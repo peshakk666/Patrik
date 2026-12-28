@@ -1,0 +1,6 @@
+36a33635de6045be94811c1da3a162e07bab714336be8da35d9bd1f2276faf41  Patrik-V-Windows-x64.zip
+245f155765d37951fdcef8d157d88a6461d845be7a66361cde6ccf9224cf207b  Patrik-V-Scenar.zip
+11da15b9d8ff71f8bc54697ee3b48dc61ebad5a0fa7e1388b68e287211dd718d  Patrik-V-Dabing.zip
+bb6d87c308cf70af8622ce74e4481995ef239d3540768f68ae7f78496129f3dc  Patrik-V-Dabing.pdf
+93e1410109d6cd2ad23d292699db777e457edc52acefd22acad001633cb1f26f  Patrik-V-Godot.zip
+517da3475fe0e410d456701c206c0fc50f374c68610bf883cc7ffcbccc9087de  Patrik-V-Snimky.zip

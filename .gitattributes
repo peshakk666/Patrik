@@ -1,0 +1,2 @@
+Patrik-V-Windows-x64.zip filter=lfs diff=lfs merge=lfs -text
+Patrik-V-Godot.zip filter=lfs diff=lfs merge=lfs -text
