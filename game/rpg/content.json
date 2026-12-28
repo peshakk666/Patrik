@@ -1,0 +1,131 @@
+{
+ "items": {
+  "whistle": [
+   "Stříbrná píšťalka",
+   "unikát",
+   "♪",
+   "Dvě noty, čtyři uši. Na kovu stojí tvé jméno. Na volném místě zapískej klávesou K."
+  ],
+  "apple": [
+   "Plod přání",
+   "běžný",
+   "●",
+   "Zrníčka v něm chrastí jako déšť."
+  ],
+  "acorn": [
+   "Žalud od lišky",
+   "sbírka",
+   "♠",
+   "Ze sněmu u ohně. Je pořád trochu teplý."
+  ],
+  "ember": [
+   "Žhavý uhlík",
+   "běžný",
+   "♦",
+   "Hřeje i pod vodou."
+  ],
+  "water": [
+   "Kapka ze studánky",
+   "úkol",
+   "◊",
+   "Nese odraz světla. Můžeš ji dovézt k jabloni v Sýkořicích."
+  ],
+  "echo": [
+   "Zrno ozvěny",
+   "sbírka",
+   "♫",
+   "Když zavřeš oči, zaslechneš jméno."
+  ],
+  "dust": [
+   "Pyl ze snu",
+   "běžný",
+   "✧",
+   "Na světle je téměř neviditelný."
+  ],
+  "star": [
+   "Střep oblohy",
+   "sbírka",
+   "✦",
+   "Ostré hrany jsou studené."
+  ],
+  "seed": [
+   "Zrnko rána",
+   "unikát",
+   "☼",
+   "Strom u jabloně odteď pamatuje, kdo mu přinesl vodu."
+  ],
+  "scope": [
+   "Mosazné hledítko",
+   "unikát",
+   "◉",
+   "Kroužek z vrby u tůně. Přilož ho k oku při pozorování hladiny ze břehu."
+  ],
+  "sticks": [
+   "Martinovy paličky",
+   "úkol",
+   "♫",
+   "Od Martina. Jedna stačí k podepření západky. Druhou můžeš vyťukat vlastní rytmus."
+  ],
+  "letter": [
+   "List ze čtvrtého svazku",
+   "listina",
+   "§",
+   "Zpráva z kurníku. Můžeme se přijít podívat a zase se vrátit?"
+  ],
+  "pip": [
+   "Jadérko z Janova jablka",
+   "unikát",
+   "✧",
+   "Zahrada se vejde pod křídlo."
+  ],
+  "feather0": [
+   "První pero úsvitu",
+   "unikát",
+   "✦",
+   "Dar Strážce úsvitu za první zastavení Pouti peří. V deníku najdeš svou volbu i její ozvěnu."
+  ],
+  "feather1": [
+   "Druhé pero úsvitu",
+   "unikát",
+   "✦",
+   "Dar Strážce úsvitu za druhou zastavení Pouti peří. V deníku najdeš svou volbu i její ozvěnu."
+  ],
+  "feather2": [
+   "Třetí pero úsvitu",
+   "unikát",
+   "✦",
+   "Dar Strážce úsvitu za třetí zastavení Pouti peří. V deníku najdeš svou volbu i její ozvěnu."
+  ],
+  "feather3": [
+   "Čtvrté pero úsvitu",
+   "unikát",
+   "✦",
+   "Dar Strážce úsvitu za čtvrtou zastavení Pouti peří. V deníku najdeš svou volbu i její ozvěnu."
+  ]
+ },
+ "quests": {
+  "spring": {
+   "name": "Žízeň kořenů",
+   "category": "Vedlejší • doručení",
+   "story": "Pod jabloní v Sýkořicích praská suchá země. Kousek na jih leží Studánka liščích stop.",
+   "reward": {
+    "seed": 1
+   },
+   "steps": [
+    [
+     "water",
+     "Naber kapku ve studánce",
+     2
+    ],
+    [
+     "give",
+     "Zalij kořeny u jabloně",
+     0,
+     {
+      "water": 1
+     }
+    ]
+   ]
+  }
+ }
+}

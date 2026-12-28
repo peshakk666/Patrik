@@ -1,0 +1,56 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><title>Patrik • Pět plamenů bytí</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111720;color:#ece9e2;font:16px/1.53 system-ui}main,header{max-width:1180px;margin:auto;padding:20px}header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #536166}h1,h2{font:normal 29px Georgia,serif;color:#f8cc88;margin:0 0 12px}h1{margin:auto auto auto 0}b,small{color:#92d9ce}small{display:block;letter-spacing:1px}button,input,textarea,select{font:inherit;color:inherit;background:#182432;border:1px solid #42505e;border-radius:6px;padding:8px}button{cursor:pointer}button.active,button:hover{background:#32434b;color:#f2cb8a;border-color:#f2cb8a}textarea{width:100%;margin:5px 0 12px;min-height:78px}input[type=number]{width:118px}#panel{display:grid;grid-template-columns:310px 1fr;gap:28px}#nav{max-height:73vh;overflow:auto}#nav button{width:100%;display:block;text-align:left;border:none;margin-bottom:3px}label{display:block;margin:10px 0}#detail{padding:22px;border-radius:10px;background:#1a222f}#detail input[type=text]{width:100%}#detail button{margin:4px}aside{color:#b6c3cc;padding:5px 0 18px}#tabs{margin-bottom:20px}#tabs button{padding:10px 18px;margin:3px}#save{background:#ecc07a;color:#142532}#status{color:#eabc88}#search{width:100%;margin-bottom:12px}@media(max-width:740px){#panel{display:block}#nav{max-height:190px;margin-bottom:16px}}
+</style>
+<header><h1>Pět plamenů bytí</h1><button id="open">Otevřít JSON</button><input id="file" type="file" accept=".json" hidden><button id="save">Uložit project.json</button></header>
+<main><div id="tabs"></div><aside>Úpravy probíhají v prohlížeči. Před zavřením je ulož. Ve hře je použiješ podle návodu v souboru START.md.</aside><div id="status"></div><div id="panel"><div><input id="search" placeholder="Hledat scénu nebo repliku"><div id="nav"></div></div><div id="detail"></div></div></main>
+<script type="application/json" id="source">__PROJECT__</script>
+<script>
+const $=id=>document.getElementById(id),base=JSON.parse($('source').textContent),names=['Scény','Objekty','Vedlejší úkoly','Rady a dabing'];
+let data=structuredClone(base),tab=0,id='ohen.intro',dirty=false
+function make(el,tag,text){let e=document.createElement(tag);e.textContent=text;el.append(e);return e}
+function btn(el,title,fn,active=false){let b=make(el,'button',title);b.onclick=fn;if(active)b.className='active';return b}
+function mark(){dirty=true;$('status').textContent='Neuložené změny'}
+const detail=$('detail')
+function field(label,obj,k,type='text',list=null,lock=false){
+ let w=make(detail,'label',label+' '),e=make(w,list?'select':type==='area'?'textarea':'input','');
+ if(list){for(let i of list){let o=make(e,'option',data.objects[i]?.label||i);o.value=i}}
+ else if(type!=='area')e.type=type;
+ if(type==='checkbox')e.checked=obj[k];else e.value=obj[k]??'';e.disabled=lock;
+ e.oninput=()=>{obj[k]=type==='number'?Number(e.value):type==='checkbox'?e.checked:e.value;mark()};
+ e.onchange=()=>{if(type==='checkbox')render();else nav()};return e}
+function rows(){return tab===0?Object.entries(data.scenes).map(([k,v])=>[k,String(v.number).padStart(2,'0')+'   '+k,v.lines.map(l=>l.text).join(' ')]):tab===1?Object.entries(data.objects).map(([k,v])=>[k,v.label,k]):tab===2?data.side.map((q,i)=>[i,q.id+'   '+(q.name||'Volná šablona'),'']):data.hints.map((h,i)=>[i,'Rada '+(i+1),h])}
+function nav(){let el=$('nav');el.replaceChildren();let query=$('search').value.toLowerCase();for(let [k,label,txt] of rows())if((label+txt).toLowerCase().includes(query))btn(el,label,()=>{id=k;render()},k===id)}
+function render(){
+ $('tabs').replaceChildren();names.forEach((v,i)=>btn($('tabs'),v,()=>{tab=i;id=rows()[0][0];$('search').value='';render()},i===tab));nav();detail.replaceChildren()
+ let keys=Object.keys(data.objects)
+ if(tab===0){
+ let sc=data.scenes[id];make(detail,'small',sc.chapter+'    /    '+sc.place);make(detail,'h2',id)
+ field('Cíl v deníku',sc,'goal','area');field('Objekt',sc,'object','text',keys,true)
+ make(detail,'aside','Vazby a pořadí hlavní kampaně jsou chráněné. Kliknutím na volbu přejdeš do navazující scény.')
+ for(let l of sc.lines){
+ make(detail,'small',l.speaker+'   /   '+l.id+(['Režie','Deník'].includes(l.speaker)?'':' .wav'))
+ field(l.page?'ELOHIM • s. '+l.page:'',l,'text','area',null,!!l.page)}
+ for(let c of sc.choices){btn(detail,c.label+' → '+data.scenes[c.to].number,()=>{id=c.to;render();window.scrollTo(0,0)});make(detail,'small',c.when.join(' + ')||'Bez podmínky')}
+ }else if(tab===1){let o=data.objects[id];make(detail,'h2',id);field('Název',o,'label');field('Oblast',o,'zone','text',null,true)
+ make(detail,'aside','Souřadnice jsou v metrech v místní soustavě. V jeskyni je druhou souřadnicí hloubka. Při posunu ověř průchodnost ve hře. Umístění staveb, postav a terén se nemění.')
+ field('X',o,'x','number');field('Z',o,'z','number')
+ for(let [k,v]of Object.entries(data.scenes))if(v.object===id)btn(detail,k,()=>{tab=0;id=k;render()})
+ }else if(tab===2){let q=data.side[id];make(detail,'h2',q.id);field('Aktivovat',q,'enabled','checkbox');field('Název',q,'name');field('Zadavatel',q,'giver','text',keys)
+ make(detail,'p','Dokončené úkoly potřebné pro odemčení. Prázdný výběr dovolí začít kdykoliv.')
+ for(let key of ['Q0','Q1','Q2','Q3','Q4','Q5','Q6',...data.side.slice(0,id).filter(v=>v.enabled).map(v=>v.id)]){let obj={val:q.after.includes(key)},e=field(key,obj,'val','checkbox');e.oninput=()=>{mark();q.after=e.checked?[...q.after,key]:q.after.filter(x=>x!==key)}}
+ q.steps.forEach((s,i)=>{field('Krok '+(i+1),s,'text');field('Cíl',s,'target','text',keys);btn(detail,'Odebrat krok',()=>{mark();q.steps.splice(i,1);render()})})
+ btn(detail,'Přidat krok',()=>{mark();q.steps.push({text:'',target:q.giver});render()});make(detail,'aside','Po posledním kroku se hráč vrátí za zadavatelem.')
+ }else{make(detail,'h2','Jan u ohně');field('jan.hint.'+(id+1)+'.wav',data.hints,id,'area');make(detail,'p','Zvukové stopy • mono WAV, 48 kHz. Importuj přes hlasové studio ve hře.')}
+}
+function check(v){
+ if(v.version!==1||Object.keys(v.scenes).length!==90||v.hints.length!==5||v.side.length!==3)throw Error('Neočekávaná verze projektu.')
+ for(let [k,x] of Object.entries(base.scenes)){let t=v.scenes[k];if(t.object!==x.object||t.place!==x.place||!t.goal.trim()||JSON.stringify(t.choices)!==JSON.stringify(x.choices)||t.lines.length!==x.lines.length||t.lines.some((l,i)=>l.id!==x.lines[i].id||!l.text.trim()||l.speaker!==x.lines[i].speaker||l.page!==x.lines[i].page||l.page&&l.text!==x.lines[i].text))throw Error('Neplatná scéna '+k)}
+ for(let k in base.objects){let o=v.objects[k];if(!(o.label.trim()&&o.zone===base.objects[k].zone&&Number.isFinite(o.x)&&Number.isFinite(o.z)))throw Error(k)}
+ v.side.forEach((q,i)=>{if(q.id!==base.side[i].id||q.enabled&&(!q.name.trim()||!v.objects[q.giver]||!q.steps.length||q.after.some(k=>!/^Q[0-6]$/.test(k)&&!v.side.slice(0,i).some(t=>t.enabled&&t.id===k))||q.steps.some(s=>!s.text.trim()||!v.objects[s.target])))throw Error('Doplň zadání a vazby '+q.id)})
+}
+$('search').oninput=nav;$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());check(v);data=v;dirty=false;tab=0;id='ohen.intro';render();$('status').textContent='Načteno'}catch(e){$('status').textContent=e.message}}
+$('save').onclick=()=>{try{check(data);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='project.json';a.click();dirty=false;$('status').textContent='Exportováno';setTimeout(()=>URL.revokeObjectURL(a.href),10000)}catch(e){$('status').textContent=e.message}}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};render()
+</script></html>

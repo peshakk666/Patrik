@@ -1,0 +1,339 @@
+extends Node
+# Native quest state machines own story payloads. This is the single public
+# interface for lifecycle, eligibility, markers, offers, journal and focus.
+signal changed(key)
+const LOCKED="LOCKED"
+const AVAILABLE="AVAILABLE"
+const ACTIVE="ACTIVE"
+const READY="READY_TO_TURN_IN"
+const COMPLETED="COMPLETED"
+const FAILED="FAILED"
+const ABANDONED="ABANDONED"
+const STATES={LOCKED:"Nedostupný",AVAILABLE:"Dostupný",ACTIVE:"Na cestě",READY:"K odevzdání",COMPLETED:"Dokončeno",FAILED:"Nesplněno",ABANDONED:"Opuštěno"}
+const GROUPS=["Hlavní příběh","Jan  ·  Pět plamenů","Svatý kohout  ·  Pouť peří","Vedlejší úkoly","Dokončené úkoly","Nesplněné úkoly","Poznání a vzpomínky","Patrikovy ozvěny","Kniha bloudících duší"]
+const MEDALS=["…","?","!","◆","✓","•"]
+const COLORS=["d6d3e2","f6c361","ffcf62","83c9ff","a4cdbd","cbd7e8"]
+var a
+var c
+var r
+var j
+var tr
+var m={}
+var defs={}
+var timers=0.
+var last={}
+var queue=[]
+var delay=0.
+var dev=false
+var spirits=preload("res://rpg/spirits.gd").new()
+var routes=JSON.parse_string(FileAccess.get_file_as_string("res://rpg/steps.json"))
+func setup(app):
+	a=app
+	c=a.chapter
+	r=a.rpg
+	j=a.journey
+	tr=a.tracker
+	spirits.book=self
+	dev=OS.get_cmdline_user_args().has("--dev") or OS.get_cmdline_user_args().has("--open-npc-editor")
+func init(memory):
+	m=memory.get("ledger",{})
+	if not m is Dictionary:m={}
+	for field in ["accepted","visits","soul","history","archive","neighbors","decisions"]:
+		if not m.get(field) is Dictionary:m[field]={}
+	m.version=1
+	m.hidden=m.get("hidden",false)==true
+	m.bank=m.get("bank",false)==true
+	m.willow=m.get("willow",false)==true
+	m.visit=m.get("visit",false)==true
+	m.report=m.get("report",false)==true
+	memory.ledger=m
+	queue.clear()
+	delay=0
+	last.clear()
+	collect()
+	c.enabled=true
+	if tr.focus in ["flames","feathers","echo","quest","resident","walk"] and not tracked():tr.focus=""
+	refresh(false)
+func define(id,title,actor,desc,reward,cat,code,num):
+	defs[id]={"id":id,"name":title,"giver":actor,"story":desc,"reward":reward,"group":cat,"code":code,"num":num}
+func collect():
+	defs.clear()
+	for i in 5:
+		var t=c.s.book.trials[i]
+		define(t.id,t.title,"Jan",t.jan.start,"Plamen   ·   "+t.name,1,"flames",i)
+	for i in 4:
+		var q=j.route.quests[i]
+		define("pero"+str(i),q.name,"Strážce úsvitu",q.start,"Pero úsvitu",2,"feathers",i)
+	define("echo","Třetí tón","Martin","Kdo ve skalách opakuje tři tóny Martinova bratra?","Vzpomínka na ladičku",3,"echo",0)
+	for row in c.fire.book.walks:
+		define(row[0],row[1],"Jan",row[3],"List ze zápisníku",3,"walk",0)
+	for key in r.defs:
+		var t=r.defs[key]
+		var rewards=[]
+		for it in t.reward:rewards.append(r.items[it].name+" × "+str(int(t.reward[it])))
+		define(key,t.name,t.get("giver","Nápis ve skále" if key=="coop" else "Jabloň v Sýkořicích" if key=="spring" else "Krajina"),t.story,", ".join(rewards),0 if key=="coop" else 3,"quest",0)
+	for key in m.neighbors:defs[key]=m.neighbors[key]
+func state(key):
+	if key not in defs:return LOCKED
+	var d=defs[key]
+	var i=int(d.num)
+	match d.code:
+		"flames":
+			if i<c.s.history.size():return COMPLETED
+			if i>c.s.history.size():return LOCKED
+			if c.s.active:return READY if c.s.chosen>=0 else ACTIVE
+			return AVAILABLE
+		"feathers":
+			if i<j.feathers.size():return COMPLETED
+			if i>j.feathers.size():return LOCKED
+			return [AVAILABLE,ACTIVE,READY][j.phase]
+		"echo":return AVAILABLE if tr.stage<0 else READY if tr.stage==3 else COMPLETED if tr.stage==4 else ACTIVE
+		"walk":return [ABANDONED if key in m.archive else AVAILABLE,ACTIVE,READY,COMPLETED][int(c.fire.m.walks.get(key,0))]
+		"resident":return d.get("state",ACTIVE)
+		"quest":
+			var q=r.defs[key]
+			var n=r.phase(key)
+			if n<0:return FAILED
+			if n>=q.steps.size():return COMPLETED
+			if n==0 and key not in m.accepted:
+				if key in m.archive:return ABANDONED
+				return AVAILABLE if r.eligible(key) else LOCKED
+			if n==q.steps.size()-1 and key!="coop":return READY
+			return ACTIVE
+	return LOCKED
+func current(code):
+	if code=="quest":return r.chosen
+	if code=="resident":return m.get("resident","")
+	if code=="walk":return m.get("walk","")
+	for k in defs:
+		if defs[k].code==code and state(k) in [AVAILABLE,ACTIVE,READY]:return k
+	return ""
+func tracked():
+	var id=current(tr.focus)
+	return id if state(id) in [ACTIVE,READY] else ""
+func watch(key):
+	if state(key) not in [ACTIVE,READY]:return
+	var code=defs[key].code
+	if code=="quest":r.chosen=key
+	if code=="walk":m.walk=key
+	if code=="resident":
+		m.resident=key
+		r.data.resident=defs[key].person
+	tr.focus=code
+	tr.clock=0.
+	tr.goal_cache=[]
+	r.mark_timer=0.
+func follow(key):
+	if tracked()==key:
+		tr.focus=""
+		tr.goal_cache=[]
+	else:watch(key)
+	c.close()
+func flag(k):
+	return {AVAILABLE:1,READY:2,ACTIVE:3,COMPLETED:4,ABANDONED:1}.get(state(k),0)
+func choice(text,action,icon=0):
+	var button=a.ui.btn(c.ui,a.voice.reply(text),action)
+	decorate(button,icon)
+	return button
+func decorate(button,icon):
+	button.text=MEDALS[icon]+"     "+button.text.trim_prefix("›     ")
+	button.set_meta("sign",icon)
+	button.add_theme_color_override("font_color",Color(COLORS[icon]))
+func tell(text):
+	if text!="" and not text in queue:
+		queue.append(text)
+		if queue.size()>8:queue.pop_front()
+func local_stage(k):
+	var d=defs[k]
+	match d.code:
+		"flames":
+			if state(k)==COMPLETED:return routes[k].size()
+			if state(k)==READY:return routes[k].size()-1+(1 if k=="vjem" and m.report else 0)
+			var n=c.s.evidence.size()
+			if k=="vjem":
+				if not m.visit and c.s.item=="":return 0
+				if not m.willow and c.s.item=="":return 1
+				if c.s.item=="":return 2
+				if n==0:return 4 if c.trial.m.has("guess") else 3
+				return 5 if n==1 else 6
+			if k=="otazka" and c.s.martin_path<0:return 0
+			return (1 if k=="otazka" else 0)+(1+n if c.s.item!="" else 0)
+		"feathers":return 3 if state(k)==COMPLETED else 2 if j.phase==2 else 1 if c.fire.m.has(k) else 0
+		"echo":return maxi(0,tr.stage)
+		"walk":return maxi(0,int(c.fire.m.walks.get(k,0))-1)
+		"quest":return maxi(0,r.phase(k))
+		"resident":return [ACTIVE,READY,COMPLETED].find(state(k))
+	return 0
+func stages(k):
+	var d=defs[k]
+	match d.code:
+		"flames","echo":return routes[k]
+		"feathers":
+			var q=j.route.quests[int(d.num)]
+			return [[q.place,"EXACT"],[q.probe,"AREA"],["Pověz o tom Strážci úsvitu.","RETURN"]]
+		"walk":return [[d.story,"HIDDEN"],["Vrať se k Janovi.","RETURN"]]
+		"resident":return [[d.target,"NPC"],["Vrať se k duši "+d.giver,"RETURN"]]
+		"quest":
+			var out=[]
+			for step in r.defs[k].steps:out.append([step[1],"HIDDEN" if k=="coop" and step[0] in ["inspect","meet","speak","free","escort","exit"] else "EXACT"])
+			return out
+	return []
+func objective(k):
+	if not k in defs:return ["","HIDDEN"]
+	if state(k)==COMPLETED:return ["Dokončeno","HIDDEN"]
+	var steps=stages(k)
+	var i=clampi(local_stage(k),0,steps.size()-1)
+	return steps[i]
+func refresh(notify=true):
+	if m.is_empty():return
+	for k in defs:
+		var st=state(k)
+		if st in [LOCKED,AVAILABLE]:continue
+		var token=st+str(local_stage(k))
+		if last.get(k)==token:continue
+		var before=last.get(k,"")
+		last[k]=token
+		if not m.history.has(k):m.history[k]=[]
+		var entry=objective(k)[0] if st in [ACTIVE,READY] else STATES[st]
+		if not m.history[k] or m.history[k].back()!=entry:m.history[k].append(entry)
+		if notify:
+			var title="Přijatý úkol" if before=="" else "Další krok"
+			if st==READY:title="K odevzdání"
+			if st==COMPLETED:
+				title="Dokončeno"
+				if defs[k].code==tr.focus and not tracked():tr.focus=""
+				if defs[k].code in ["feathers","flames"]:tell("✧    Do zápisníku přibyla vzpomínka")
+			tell("◇    "+title+"    ·    "+defs[k].name)
+		r.mark_timer=0.
+		tr.clock=0.
+		changed.emit(k)
+func _process(dt):
+	if not a or a.title or a.loading or m.is_empty():return
+	timers-=dt
+	if timers<=0.:
+		timers=.24
+		if a.in_village() and state("vjem")==ACTIVE and a.point().distance_to(a.ORIGIN+c.SPOTS[0])<10.:m.visit=true
+		refresh()
+	if a.ui.section!="play":return
+	delay-=dt
+	if delay<=0 and queue:
+		delay=2.4
+		a.ui.note(queue.pop_front())
+		a.ui.toast_time=2.3
+		if a.options.ui_volume>0:a.voice.click.play()
+func offer(k,callback=Callable()):
+	if state(k) not in [AVAILABLE,ABANDONED]:return
+	var d=defs[k]
+	c.say(d.name,d.giver+"    /    "+GROUPS[int(d.group)]+"\n\n"+d.story,"book")
+	a.ui.body_text(c.ui,"Cíl    ·    "+stages(k)[0][0],a.ui.gold,18)
+	if d.reward!="":a.ui.body_text(c.ui,"Odměna    ·    "+d.reward,a.ui.silver,17)
+	choice("Přijmout úkol",accept.bind(k,callback),1)
+	choice("Zeptat se na podrobnosti",details.bind(k,callback))
+	choice("Odmítnout",decline.bind(k))
+	choice("Rozhodnout se později",c.close)
+func details(k,callback):
+	var d=defs[k]
+	var desc=d.story
+	if d.code=="flames":desc=c.s.current().question+"\n"+c.s.current().idea
+	elif d.code=="feathers":desc=j.route.quests[int(d.num)].probe
+	elif d.code=="echo":desc="Zkus s Martinem přijít na to, které zvuky dokážeš znovu vyvolat."
+	elif d.code=="walk":desc="Můžeš jít kdykoli. Po návratu si o tom promluvte u ohně."
+	else:desc+="\n\n"+stages(k)[0][0]
+	c.say(d.name,desc,"book")
+	choice("Zpět k nabídce",offer.bind(k,callback))
+func decline(k):
+	tell("Dveře zůstávají otevřené    ·    "+defs[k].name)
+	c.close()
+func accept(k,callback=Callable()):
+	if state(k) not in [AVAILABLE,ABANDONED]:return
+	var was=tracked()
+	if callback.is_valid():callback.call()
+	elif defs[k].code=="quest":
+		m.archive.erase(k)
+		m.accepted[k]=true
+		if k=="coop":r.event(k,"discover")
+		if k=="spring" and r.count_item("water")>0:r.event(k,"water")
+	else:return
+	if state(k) not in [ACTIVE,READY]:return
+	if was=="":watch(k)
+	refresh()
+	c.close()
+	if k=="coop":r.mouth()
+func category(group):
+	if group==6:memories();return
+	if group==7:j.notes();return
+	if group==8:spirits.index_page();return
+	c.say(GROUPS[group],"","book")
+	var number=0
+	for k in defs:
+		if group_for(k)==group:
+			number+=1
+			choice(defs[k].name+"     ·     "+STATES[state(k)],page.bind(k),flag(k))
+	if not number:a.ui.body_text(c.ui,"Na těchto stránkách zatím není žádný zápis.")
+	choice("Zpět do deníku",journal)
+func group_for(k):
+	match state(k):
+		ACTIVE,READY:return int(defs[k].group)
+		COMPLETED:return 4
+		FAILED,ABANDONED:return 5
+	return -1
+func journal():
+	refresh()
+	c.say("Deník poutníka","","book")
+	var totals=[0,0,0,0,0,0]
+	for k in defs:
+		var group=group_for(k)
+		if group>=0:totals[group]+=1
+	var id=tracked()
+	if id!="":choice("Sleduji    /    "+defs[id].name,page.bind(id),flag(id))
+	for i in GROUPS.size():
+		var count=("    ·    "+str(totals[i])) if i<6 else ""
+		choice(GROUPS[i]+count,category.bind(i),[3,3,3,3,4,0,5,5,5][i])
+	choice("Zavřít deník",c.close)
+func memories():
+	c.say("Poznání a vzpomínky","\n".join(a.memory.fragments.values()) if a.memory.fragments else "První stránka čeká.","book")
+	choice("Janův zápisník",tr.leaves)
+	choice("Deset duší",tr.roster)
+	choice("Místa obřadů",j.atlas)
+	choice("Živá krajina",a.wild.catalog)
+	if c.s.history.size()>=4:choice("Návrat k náhonu",tr.visit_soul.bind(6))
+	if r.phase()==11:choice("Čtvrtý svazek",r.journal.bind("coop"),4)
+	choice("Deník",journal)
+func page(k):
+	if group_for(k)<0:return
+	var d=defs[k]
+	var s=state(k)
+	c.say(d.name,d.giver+"     /     "+STATES[s]+"\n\n"+d.story,"book")
+	if s in [ACTIVE,READY]:
+		var step=objective(k)
+		a.ui.body_text(c.ui,"◆    "+step[0],a.ui.gold,18)
+		choice("Přestat sledovat" if tracked()==k else "Sledovat",follow.bind(k),3)
+		if not r.inside() and step[1]!="HIDDEN":
+			choice("Zobrazit na mapě",show_map.bind(k))
+			if step[1]!="AREA":choice("Přesunout se k cíli",jump.bind(k))
+		if d.code=="walk" and s==ACTIVE:choice("Odložit výpravu",abandon.bind(k))
+	if d.reward!="":a.ui.body_text(c.ui,"Odměna   ·   "+d.reward,a.ui.gold,17)
+	if k in m.decisions:a.ui.body_text(c.ui,"Tvoje volba   ·   "+m.decisions[k],a.ui.silver,18)
+	if s==COMPLETED and d.code=="flames":a.ui.body_text(c.ui,c.s.history[int(d.num)].answer)
+	var steps=stages(k)
+	for idx in mini(local_stage(k),steps.size()):a.ui.body_text(c.ui,"✓    "+steps[idx][0],a.ui.silver,16)
+	choice("Historie zápisů",chronicle.bind(k))
+	choice("Deník",journal)
+func abandon(k):
+	if defs[k].code!="walk" or state(k)!=ACTIVE:return
+	m.archive[k]=true
+	c.fire.m.walks.erase(k)
+	if tr.focus=="walk" and m.get("walk")==k:tr.focus=""
+	refresh()
+	c.close()
+func chronicle(k):
+	c.say(defs[k].name,"\n\n".join(m.history.get(k,[])),"book")
+	choice("Zpět",page.bind(k))
+func jump(k):
+	watch(k)
+	c.close()
+	tr.travel.call_deferred()
+func show_map(k):
+	watch(k)
+	var g=tr.quest(tr.focus)
+	if g:a.ui.atlas(g[3]+(a.ORIGIN if g[2] else Vector2.ZERO))

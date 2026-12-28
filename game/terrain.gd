@@ -1,0 +1,263 @@
+extends Node3D
+var meta: Dictionary
+var heights: PackedFloat32Array
+var material := ShaderMaterial.new()
+var sectors := {}
+var last := Vector2i(-999,-999)
+var radius := 1
+var grass_mask: Image
+var road_mask:Image
+var water_mask:Image
+var far_tiles:={}
+var grass_mesh: ArrayMesh
+var quality:=1
+var crop_mask:Image
+var crop_meshes:Dictionary={}
+var near_crop_meshes:Dictionary={}
+var proxy_grass:Mesh
+var crop_nodes:Dictionary={}
+var grass_nodes:Dictionary={}
+var last_actor:=Vector2i(-999,-999)
+const V7=preload("res://assets/v7_art.gd")
+const V6=preload("res://assets/v6_art.gd")
+
+func setup(config: Dictionary, directory: String):
+	meta = config
+	heights = FileAccess.get_file_as_bytes(directory+"height.f32").to_float32_array()
+	material.shader = preload("res://assets/ground.gdshader")
+	material.set_shader_parameter("lichen",preload("res://wild/lichen.png"))
+	material.set_shader_parameter("grass_detail",preload("res://assets/art.gd").texture("meadow"))
+	material.set_shader_parameter("grit",preload("res://assets/art.gd").texture("gravel"))
+	for key in ["forest_floor","asphalt","dirt","rock","cobbles"]:
+		material.set_shader_parameter(key,preload("res://assets/art.gd").texture(key))
+	for key in ["trails","shoulder"]:
+		material.set_shader_parameter(key,preload("res://assets/art.gd").load_texture("res://assets/v4/"+key+".png"))
+	for layer in ["land","roads","water"]:
+		var path: String = "res://assets/v5/water.png" if layer=="water" else directory+layer+".png"
+		var texture: Texture2D
+		if ResourceLoader.exists(path):
+			texture = load(path)
+		else:
+			texture = ImageTexture.create_from_image(Image.load_from_file(path))
+		material.set_shader_parameter(layer,texture)
+		if layer=="roads" or layer=="water":
+			var image:=texture.get_image()
+			if image.is_compressed():image.decompress()
+			if layer=="roads":road_mask=image
+			else:water_mask=image
+	var mask:Texture2D=preload("res://assets/art.gd").load_texture("res://assets/v6/grass_mask.png")
+	if mask==null:mask=preload("res://assets/art.gd").load_texture("res://assets/v5/grass_mask.png")
+	grass_mask=mask.get_image()
+	if grass_mask.is_compressed(): grass_mask.decompress()
+	grass_mesh=preload("res://assets/art.gd").meadow_mesh()
+	proxy_grass=V7.grass()
+	var crop_texture:Texture2D=preload("res://assets/art.gd").load_texture("res://assets/v6/crops.png")
+	if crop_texture!=null:
+		crop_mask=crop_texture.get_image()
+		if crop_mask.is_compressed():crop_mask.decompress()
+		material.set_shader_parameter("crop_mask",crop_texture)
+		near_crop_meshes={"wheat":V6.crop("wheat"),"corn":V6.crop("corn")}
+		crop_meshes={"wheat":V7.crop("wheat"),"corn":V7.crop("corn")}
+	build_far_terrain()
+
+func grid_x(x: float) -> float:
+	return x/meta.step+(meta.nx-1)*0.5
+
+func grid_z(z: float) -> float:
+	return z/meta.step+(meta.nz-1)*0.5
+
+func inside(p: Vector3) -> bool:
+	return grid_x(p.x)>=0 and grid_z(p.z)>=0 and grid_x(p.x)<=meta.nx-1 and grid_z(p.z)<=meta.nz-1
+
+func h(x: int,z: int) -> float:
+	return heights[clampi(z,0,meta.nz-1)*int(meta.nx)+clampi(x,0,meta.nx-1)]
+
+func elevation(p: Vector3) -> float:
+	var x := clampf(grid_x(p.x),0,meta.nx-1)
+	var z := clampf(grid_z(p.z),0,meta.nz-1)
+	var i := mini(floori(x),meta.nx-2)
+	var j := mini(floori(z),meta.nz-2)
+	x-=i
+	z-=j
+	if x+z<=1:
+		return h(i,j)*(1-x-z)+h(i+1,j)*x+h(i,j+1)*z
+	return h(i+1,j+1)*(x+z-1)+h(i+1,j)*(1-z)+h(i,j+1)*(1-x)
+
+# Every surface and every vegetation placement exists across the entire map. Stream only
+# collision shapes; vehicle physics gets a 3x3 collision safety ring.
+var watching_last:=false
+func update_at(p: Vector3, actor: Vector3, watching:=false):
+	var center:=Vector2i(floori(grid_x(p.x)/meta.cells),floori(grid_z(p.z)/meta.cells))
+	var player_cell:=Vector2i(floori(grid_x(actor.x)/meta.cells),floori(grid_z(actor.z)/meta.cells))
+	if center==last and player_cell==last_actor and watching_last==watching:return
+	watching_last=watching
+	last=center
+	last_actor=player_cell
+	var wanted:Dictionary={}
+	for dz in range(-1,2):
+		for dx in range(-1,2):
+			var key:=player_cell+Vector2i(dx,dz)
+			if far_tiles.has(key):wanted[key]=true
+			if watching:
+				var watched_cell:=center+Vector2i(dx,dz)
+				if far_tiles.has(watched_cell):wanted[watched_cell]=true
+	for key in sectors.keys():
+		if not wanted.has(key):
+			var body:StaticBody3D=sectors[key]
+			body.get_parent().remove_child(body)
+			body.queue_free()
+			sectors.erase(key)
+	for key in wanted:
+		if not sectors.has(key):
+			var tile:MeshInstance3D=far_tiles[key]
+			var body:=StaticBody3D.new()
+			var shape:=CollisionShape3D.new()
+			shape.shape=tile.mesh.create_trimesh_shape()
+			body.add_child(shape)
+			tile.add_child(body)
+			sectors[key]=body
+	# The same plants are always drawn. Swap only their geometry detail, never their density.
+	for key in crop_nodes:
+		var close:bool=key==center and quality>0
+		for node in crop_nodes[key]:
+			var kind:String=node.get_meta("crop")
+			var mesh:Mesh=near_crop_meshes[kind] if close else crop_meshes[kind]
+			if node.multimesh.mesh!=mesh:node.multimesh.mesh=mesh
+	for key in grass_nodes:
+		var close:bool=absi(key.x-center.x)<=radius and absi(key.y-center.y)<=radius
+		var node:MultiMeshInstance3D=grass_nodes[key]
+		var mesh:Mesh=grass_mesh if close else proxy_grass
+		if node.multimesh.mesh!=mesh:node.multimesh.mesh=mesh
+
+func sector(key: Vector2i) -> MeshInstance3D:
+	var x0 := key.x*int(meta.cells)
+	var z0 := key.y*int(meta.cells)
+	var nx := mini(meta.cells,meta.nx-1-x0)+1
+	var nz := mini(meta.cells,meta.nz-1-z0)+1
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for row in nz:
+		for col in nx:
+			var x := x0+col
+			var z := z0+row
+			vertices.append(Vector3((x-(meta.nx-1)*0.5)*meta.step,h(x,z),(z-(meta.nz-1)*0.5)*meta.step))
+			normals.append(Vector3(h(x-1,z)-h(x+1,z),2*meta.step,h(x,z-1)-h(x,z+1)).normalized())
+			uv.append(Vector2(float(x)/(meta.nx-1),float(z)/(meta.nz-1)))
+			if col+1<nx and row+1<nz:
+				var i := row*nx+col
+				indices.append_array(PackedInt32Array([i,i+1,i+nx,i+1,i+nx+1,i+nx]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	var tile := MeshInstance3D.new()
+	tile.mesh=mesh
+	tile.material_override=material
+	add_child(tile)
+	if grass_mesh!=null: decorate(tile,key,x0,z0,nx,nz)
+	if crop_mask!=null:decorate_fields(tile,key,x0,z0,nx,nz)
+	return tile
+
+
+func mask_pixel(image: Image, uv: Vector2) -> Color:
+	return image.get_pixel(clampi(int(uv.x*image.get_width()),0,image.get_width()-1),clampi(int(uv.y*image.get_height()),0,image.get_height()-1))
+
+func grass_batch(tile:MeshInstance3D,key:Vector2i,placements:Array[Transform3D]):
+	if placements.is_empty():return
+	var multi:=MultiMesh.new()
+	multi.transform_format=MultiMesh.TRANSFORM_3D
+	multi.mesh=proxy_grass
+	multi.instance_count=placements.size()
+	for i in placements.size():multi.set_instance_transform(i,placements[i])
+	var node:=MultiMeshInstance3D.new()
+	node.name="PermanentGrass"
+	node.multimesh=multi
+	node.extra_cull_margin=1.0
+	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tile.add_child(node)
+	grass_nodes[key]=node
+
+func decorate(tile: MeshInstance3D,key: Vector2i,x0:int,z0:int,nx:int,nz:int):
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=123456+key.x*92821+key.y*68917
+	var placements:Array[Transform3D]=[]
+	for i in range(3900):
+		var gx:=float(x0)+rng.randf()*float(nx-1)
+		var gz:=float(z0)+rng.randf()*float(nz-1)
+		var uv:=Vector2(gx/float(meta.nx-1),gz/float(meta.nz-1))
+		var cover:=mask_pixel(grass_mask,uv).r
+		if crop_mask!=null and mask_pixel(crop_mask,uv).r>.1:continue
+		if cover<.15:continue
+		if cover<.7 and rng.randf()<.65:continue
+		var pos:=Vector3((gx-(meta.nx-1)*.5)*meta.step,0,(gz-(meta.nz-1)*.5)*meta.step)
+		pos.y=elevation(pos)
+		var scale_factor:=rng.randf_range(.65,1.35)
+		var t:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale_factor),pos)
+		placements.append(t)
+	grass_batch(tile,key,placements)
+
+func set_quality(value:int):
+	quality=clampi(value,0,2)
+	radius=[0,1,1][quality]
+	last=Vector2i(-999,-999)
+
+# Full-resolution visual sectors remove visible terrain seams and keep vegetation grounded.
+# Physics remains local. Frustum culling works per 128 m tile.
+func build_far_terrain():
+	for z in range(0,int(meta.nz)-1,int(meta.cells)):
+		for x in range(0,int(meta.nx)-1,int(meta.cells)):
+			var key:=Vector2i(x/int(meta.cells),z/int(meta.cells))
+			far_tiles[key]=sector(key)
+
+# Field row clusters exist permanently as lightweight MultiMeshes; detail swaps only geometry.
+func decorate_fields(tile:MeshInstance3D,key:Vector2i,x0:int,z0:int,nx:int,nz:int):
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=6667+key.x*11213+key.y*19991
+	var rows:Dictionary={"wheat":[],"corn":[]}
+	var start_x:float=float(x0)*meta.step
+	var end_x:float=float(x0+nx-1)*meta.step
+	var start_z:float=float(z0)*meta.step
+	var end_z:float=float(z0+nz-1)*meta.step
+	for zi in range(ceili(start_z/2.1),ceili(end_z/2.1)):
+		for xi in range(ceili(start_x/2.2),ceili(end_x/2.2)):
+			var gx:=float(xi)*2.2+.65+rng.randf_range(-.12,.12)
+			var gz:=float(zi)*2.1+.60+rng.randf_range(-.10,.10)
+			if gx>=end_x or gz>=end_z:continue
+			var uv:=Vector2(gx/(meta.step*(meta.nx-1)),gz/(meta.step*(meta.nz-1)))
+			var code:=mask_pixel(crop_mask,uv).r
+			if code<.2:continue
+			var kind:="corn" if code>.6 else "wheat"
+			var p:=Vector3(gx-(meta.nx-1)*meta.step*.5,0,gz-(meta.nz-1)*meta.step*.5)
+			p.y=elevation(p)
+			var scale_factor:=rng.randf_range(.85,1.17)
+			rows[kind].append(Transform3D(Basis(Vector3.UP,rng.randf_range(-.12,.12)).scaled_local(Vector3(1.7,scale_factor,1.6)),p))
+	for kind in rows:
+		var transforms:Array=rows[kind]
+		if transforms.is_empty():continue
+		# deterministic pseudo-shuffle to avoid quality settings removing entire rows
+		for i in range(transforms.size()-1,0,-1):
+			var j:=rng.randi_range(0,i)
+			var tmp:Transform3D=transforms[i];transforms[i]=transforms[j];transforms[j]=tmp
+		var multi:=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=crop_meshes[kind];multi.instance_count=transforms.size()
+		for i in transforms.size():multi.set_instance_transform(i,transforms[i])
+		multi.visible_instance_count=-1
+		var node:=MultiMeshInstance3D.new();node.multimesh=multi;node.set_meta("crop",kind);node.extra_cull_margin=1.0;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tile.add_child(node)
+		if not crop_nodes.has(key):crop_nodes[key]=[]
+		crop_nodes[key].append(node)
+
+func map_uv(p:Vector3)->Vector2:
+	return Vector2(grid_x(p.x)/float(meta.nx-1),grid_z(p.z)/float(meta.nz-1))
+
+func is_road(p:Vector3)->bool:
+	return road_mask!=null and mask_pixel(road_mask,map_uv(p)).a>.15
+
+func vehicle_allowed(p:Vector3)->bool:
+	if not inside(p):return false
+	return water_mask==null or mask_pixel(water_mask,map_uv(p)).a<.2 or is_road(p)

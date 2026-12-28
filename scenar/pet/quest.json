@@ -1,0 +1,3408 @@
+{
+  "ohen.intro": {
+    "place": "trosky.fire",
+    "goal": "Promluv s Janem u věčného ohně.",
+    "lines": [
+      {
+        "id": "ohen.intro.0",
+        "speaker": "Režie",
+        "text": "Soumrak mezi Babou a Pannou. Jan sedí zády k ohni. V jeho tváři na okamžik zahlédneme mladíka."
+      },
+      {
+        "id": "ohen.intro.1",
+        "speaker": "Jan",
+        "text": "Konečně ses vrátil."
+      },
+      {
+        "id": "ohen.intro.2",
+        "speaker": "Patrik",
+        "text": "Já jsem tady nikdy nebyl."
+      },
+      {
+        "id": "ohen.intro.3",
+        "speaker": "Jan",
+        "text": "To říkáš pokaždé."
+      }
+    ],
+    "choices": [
+      {
+        "id": "talk",
+        "label": "Přisednout k ohni",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.ask": {
+    "place": "trosky.fire",
+    "goal": "Zeptej se Jana, co tě přivedlo na Trosky.",
+    "lines": [
+      {
+        "id": "ohen.ask.0",
+        "speaker": "Jan",
+        "text": "Tady vedle mě je volno."
+      }
+    ],
+    "choices": [
+      {
+        "id": "who",
+        "label": "Kdo jsi?",
+        "to": "ohen.who",
+        "add": [
+          "who"
+        ],
+        "when": [
+          "!who"
+        ]
+      },
+      {
+        "id": "life",
+        "label": "Jsi živý?",
+        "to": "ohen.alive",
+        "add": [
+          "life"
+        ],
+        "when": [
+          "!life"
+        ]
+      },
+      {
+        "id": "word",
+        "label": "Co je Elohim?",
+        "to": "ohen.name",
+        "add": [
+          "word"
+        ],
+        "when": [
+          "!word"
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Podívat se na plameny",
+        "to": "plamen.vnimani",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.who": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.who.0",
+        "speaker": "Jan",
+        "text": "Říkají mi Jan. Někteří mi říkají Svědek. Dlouho jsem se domníval, že jsem tím, kdo se dívá na svět. Potom jsem začal pozorovat vlastní myšlenky."
+      },
+      {
+        "id": "ohen.who.1",
+        "speaker": "Patrik",
+        "text": "A cos viděl?"
+      },
+      {
+        "id": "ohen.who.2",
+        "speaker": "Jan",
+        "text": "Sebe, jak se na ně dívám. A od té chvíle mě zajímá, kdo si uvědomuje toho, který pozoruje."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.alive": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.alive.0",
+        "speaker": "Jan",
+        "text": "Jednoho rána jsem se probudil ve vzpomínce někoho jiného. Ostatní rána už byla docela obyčejná."
+      },
+      {
+        "id": "ohen.alive.1",
+        "speaker": "Patrik",
+        "text": "Jak jsi poznal, že je cizí?"
+      },
+      {
+        "id": "ohen.alive.2",
+        "speaker": "Jan",
+        "text": "Viděl jsem se přicházet po téhle cestě. A přitom jsem na sebe čekal."
+      },
+      {
+        "id": "ohen.alive.3",
+        "speaker": "Patrik",
+        "text": "Takže jsi duch?"
+      },
+      {
+        "id": "ohen.alive.4",
+        "speaker": "Jan",
+        "text": "Jakmile mě nějak pojmenuješ, začneš ode mě očekávat vlastnosti toho jména. Zkus se mnou chvíli pobýt."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.name": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.name.0",
+        "speaker": "Jan",
+        "text": "Kdybych ti odpověděl jediným slovem, dostal bys ode mě další slovo. A ty ses vydal na cestu, protože ti ta dosavadní přestala stačit."
+      },
+      {
+        "id": "ohen.name.1",
+        "speaker": "Patrik",
+        "text": "Kohoutovi většinou stačí jedno."
+      },
+      {
+        "id": "ohen.name.2",
+        "speaker": "Jan",
+        "text": "A kolik rán už jsi jím přivítal?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "plamen.vnimani": {
+    "place": "trosky.fire",
+    "goal": "Přijmi první plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.vnimani.0",
+        "speaker": "Režie",
+        "text": "V popelu se objeví pět slabých bodů ve zlaté spirále."
+      },
+      {
+        "id": "plamen.vnimani.1",
+        "speaker": "Jan",
+        "text": "Není důležité kým jsme byli ani kým či čím budeme. Důležitější je být.",
+        "page": 4
+      },
+      {
+        "id": "plamen.vnimani.2",
+        "speaker": "Jan",
+        "text": "Mám pro tebe pět otázek. Zajímá mě, co se stane s tím, kdo se vydá odpovědi hledat."
+      },
+      {
+        "id": "plamen.vnimani.3",
+        "speaker": "Jan",
+        "text": "Když zavřeš oči, Patriku, kam odejde svět?"
+      },
+      {
+        "id": "plamen.vnimani.4",
+        "speaker": "Patrik",
+        "text": "Nikam. Slyším tě. Cítím oheň."
+      },
+      {
+        "id": "plamen.vnimani.5",
+        "speaker": "Jan",
+        "text": "Představ si místo, kde ses narodil."
+      },
+      {
+        "id": "plamen.vnimani.6",
+        "speaker": "Režie",
+        "text": "V ohni se na okamžik objeví dvůr."
+      },
+      {
+        "id": "plamen.vnimani.7",
+        "speaker": "Jan",
+        "text": "Kde teď existuje ten dvůr? A kde bude náš rozhovor, až se na něj jednou rozpomeneš?"
+      },
+      {
+        "id": "plamen.vnimani.8",
+        "speaker": "Jan",
+        "text": "V Žernově je tůň. Zahlédl jsem v ní bytost, kterou tam nikdo jiný neviděl. Zkus zjistit, koho tam spatříš ty."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept1",
+        "label": "Přijmout úkol a vydat se do Žernova",
+        "to": "voda.binah",
+        "add": [
+          "q1"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.binah": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.binah.0",
+        "speaker": "Binah",
+        "text": "Zkusila jsem tu tůň zakreslit sedmkrát. Pokaždé jsem nakreslila něco jiného."
+      },
+      {
+        "id": "voda.binah.1",
+        "speaker": "Patrik",
+        "text": "Tak třeba neumíš kreslit."
+      },
+      {
+        "id": "voda.binah.2",
+        "speaker": "Binah",
+        "text": "To mě také napadlo. Potom jsem si ale uvědomila, že jsem pokaždé přišla s jinou náladou."
+      },
+      {
+        "id": "voda.binah.3",
+        "speaker": "Binah",
+        "text": "Možná největší překážkou poznání je naše potřeba všechno pojmenovat, abychom měli pocit, že tomu rozumíme.",
+        "page": 9
+      },
+      {
+        "id": "voda.binah.4",
+        "speaker": "Binah",
+        "text": "Ve vrbě jsem nechala mosazné hledítko. Zkus se dívat stejným kroužkem ze tří míst."
+      }
+    ],
+    "choices": [
+      {
+        "id": "take",
+        "label": "Vyjmout hledítko z kůry",
+        "to": "voda.breh",
+        "add": [
+          "scope"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.breh": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.breh.0",
+        "speaker": "Režie",
+        "text": "Ve skle se odráží větve. Tři místa na břehu označují drobné zářezy."
+      }
+    ],
+    "choices": [
+      {
+        "id": "now",
+        "label": "Pod vrbou",
+        "to": "voda.ted",
+        "add": [
+          "now"
+        ],
+        "when": [
+          "!now"
+        ]
+      },
+      {
+        "id": "past",
+        "label": "U mělkého brodu",
+        "to": "voda.kure",
+        "add": [
+          "past"
+        ],
+        "when": [
+          "!past"
+        ]
+      },
+      {
+        "id": "light",
+        "label": "Na kameni pod hvězdami",
+        "to": "voda.svetlo",
+        "add": [
+          "light"
+        ],
+        "when": [
+          "!light"
+        ]
+      },
+      {
+        "id": "lay",
+        "label": "Odložit hledítko",
+        "to": "voda.hlubina",
+        "add": [],
+        "when": [
+          "now",
+          "past",
+          "light"
+        ]
+      }
+    ]
+  },
+  "voda.ted": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.ted.0",
+        "speaker": "Režie",
+        "text": "Kohout s mošnou přivře oko. Odraz udělá totéž."
+      },
+      {
+        "id": "voda.ted.1",
+        "speaker": "Patrik",
+        "text": "Až na to pírko za uchem vypadáme úplně stejně."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.kure": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.kure.0",
+        "speaker": "Režie",
+        "text": "Uprostřed odrazu stojí kuře z dávného dvora. Pod křídlem má dospělou mošnu."
+      },
+      {
+        "id": "voda.kure.1",
+        "speaker": "Patrik",
+        "text": "Kdy vlastně přestalo být mnou?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.svetlo": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.svetlo.0",
+        "speaker": "Režie",
+        "text": "Obrys těla mizí ve světle hvězd. Nad vodou sedí Chochma."
+      },
+      {
+        "id": "voda.svetlo.1",
+        "speaker": "Chochma",
+        "text": "Kdybych neviděl hvězdy, tak ony neuvidí mne.",
+        "page": 11
+      },
+      {
+        "id": "voda.svetlo.2",
+        "speaker": "Chochma",
+        "text": "Se synem jsme si kreslili stejnou hvězdu. Jednou mi poslal prázdný list. U něj pršelo."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.hlubina": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.hlubina.0",
+        "speaker": "Režie",
+        "text": "V hladině se objeví dvě věže a obraz podzemí. Zlatá slepice se tyčí nad hejnem. Šest úderů, chvilka ticha. Obraz je vjem, jeho příčina zatím zůstává otevřená."
+      }
+    ],
+    "choices": [
+      {
+        "id": "touch",
+        "label": "Dotknout se odrazu",
+        "to": "voda.touch",
+        "add": [
+          "touch"
+        ],
+        "when": []
+      },
+      {
+        "id": "watch",
+        "label": "Sledovat zlatou slepici",
+        "to": "voda.watch",
+        "add": [
+          "watch"
+        ],
+        "when": []
+      },
+      {
+        "id": "hear",
+        "label": "Zavřít oči",
+        "to": "voda.hear",
+        "add": [
+          "hear"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.touch": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.touch.0",
+        "speaker": "Režie",
+        "text": "Všechny tvé podoby zmizí. Voda pod pařátem studí. V kapce na drápu zůstala celá věž."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.watch": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.watch.0",
+        "speaker": "Režie",
+        "text": "Drobná slepice pod světlem se poškrábe. Zlatá udělá totéž."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.hear": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.hear.0",
+        "speaker": "Režie",
+        "text": "Šest úderů přichází od skal. Mezi nimi se ozve tvůj dech."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.navrat": {
+    "place": "trosky.fire",
+    "goal": "Pověz Janovi, koho jsi viděl.",
+    "lines": [
+      {
+        "id": "voda.navrat.0",
+        "speaker": "Jan",
+        "text": "Tak koho jsi viděl?"
+      },
+      {
+        "id": "voda.navrat.1",
+        "speaker": "Patrik",
+        "text": "Sebe. Několikrát. Pokaždé jinak."
+      },
+      {
+        "id": "voda.navrat.2",
+        "speaker": "Jan",
+        "text": "Který z nich ses rozhodl být?"
+      },
+      {
+        "id": "voda.navrat.3",
+        "speaker": "Patrik",
+        "text": "Já jsem přece ten, který se na ně díval."
+      },
+      {
+        "id": "voda.navrat.4",
+        "speaker": "Jan",
+        "text": "A přece jsi mi ještě před chvílí tvrdil, že jsi kohout."
+      },
+      {
+        "id": "voda.navrat.5",
+        "speaker": "Patrik",
+        "text": "Pořád jsem kohout."
+      },
+      {
+        "id": "voda.navrat.6",
+        "speaker": "Jan",
+        "text": "Samozřejmě. Jen jsi možná objevil, že se do toho slova celý nevejdeš."
+      },
+      {
+        "id": "voda.navrat.7",
+        "speaker": "Jan",
+        "text": "Svět se rodí v okamžiku, kdy jej někdo prožívá.",
+        "page": 12
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat kapku na pařátu",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "touch"
+        ]
+      },
+      {
+        "id": "show",
+        "label": "Předvést pohyb slepice",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "watch"
+        ]
+      },
+      {
+        "id": "tap",
+        "label": "Vyťukat šest dob",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "hear"
+        ]
+      }
+    ]
+  },
+  "plamen.rytmus": {
+    "place": "trosky.fire",
+    "goal": "Přijmi druhý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.rytmus.0",
+        "speaker": "Režie",
+        "text": "První plamen hoří zlatobíle."
+      },
+      {
+        "id": "plamen.rytmus.1",
+        "speaker": "Patrik",
+        "text": "U té vody jsem také něco slyšel."
+      },
+      {
+        "id": "plamen.rytmus.2",
+        "speaker": "Jan",
+        "text": "Šest úderů?"
+      },
+      {
+        "id": "plamen.rytmus.3",
+        "speaker": "Patrik",
+        "text": "Jak to víš?"
+      },
+      {
+        "id": "plamen.rytmus.4",
+        "speaker": "Jan",
+        "text": "Znám člověka, který se dlouho snaží zjistit, odkud přichází ten první. Jmenuje se Martin. Když jsem ho naposledy viděl, seděl několik hodin před bicími a neudeřil ani jednou."
+      },
+      {
+        "id": "plamen.rytmus.5",
+        "speaker": "Patrik",
+        "text": "Zapomněl hrát?"
+      },
+      {
+        "id": "plamen.rytmus.6",
+        "speaker": "Jan",
+        "text": "Možná se právě učil poslouchat něco, co předtím vlastní hrou přehlušoval."
+      },
+      {
+        "id": "plamen.rytmus.7",
+        "speaker": "Jan",
+        "text": "Najdi ho v Kruhu ticha. Zeptej se ho za mě. Jestliže je celý vesmír v pohybu, kdo udává jeho rytmus?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept2",
+        "label": "Přijmout úkol a jít za zvukem bicích",
+        "to": "martin.intro",
+        "add": [
+          "q2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.intro": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.intro.0",
+        "speaker": "Režie",
+        "text": "Ve skalách doznívá činel. Martin medituje před bicí soupravou. Obě ruce spočívají na kolenou."
+      },
+      {
+        "id": "martin.intro.1",
+        "speaker": "Martin",
+        "text": "Můžeš přijít blíž. Už několik minut hraju podle tvých kroků."
+      },
+      {
+        "id": "martin.intro.2",
+        "speaker": "Patrik",
+        "text": "Vždyť vůbec nehraješ."
+      },
+      {
+        "id": "martin.intro.3",
+        "speaker": "Martin",
+        "text": "A přesto přesně vím, kde jsi zakopl."
+      },
+      {
+        "id": "martin.intro.4",
+        "speaker": "Patrik",
+        "text": "Posílá mě Jan."
+      },
+      {
+        "id": "martin.intro.5",
+        "speaker": "Martin",
+        "text": "Aha. Takže přišla nějaká otázka."
+      },
+      {
+        "id": "martin.intro.6",
+        "speaker": "Patrik",
+        "text": "Jestliže je celý vesmír v pohybu, kdo udává jeho rytmus?"
+      },
+      {
+        "id": "martin.intro.7",
+        "speaker": "Martin",
+        "text": "To je celý Jan. Člověk se konečně naučí přestat přemýšlet a on mu pošle kohouta."
+      },
+      {
+        "id": "martin.intro.8",
+        "speaker": "Martin",
+        "text": "Občas se při hraní zapomenu. Ruce hrají dál a já sám jsem zvědavý, co přijde."
+      },
+      {
+        "id": "martin.intro.9",
+        "speaker": "Patrik",
+        "text": "Kdo tedy v tu chvíli hraje?"
+      },
+      {
+        "id": "martin.intro.10",
+        "speaker": "Martin",
+        "text": "Právě kvůli tomu tady sedím."
+      }
+    ],
+    "choices": [
+      {
+        "id": "sit",
+        "label": "Přisednout k bicím",
+        "to": "martin.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.volba": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.volba.0",
+        "speaker": "Martin",
+        "text": "Můžeme poslouchat skály, zůstat chvíli potichu nebo to zkusit spolu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "matter",
+        "label": "Rytmus hmoty",
+        "to": "martin.hreben",
+        "add": [],
+        "when": [
+          "!matter"
+        ]
+      },
+      {
+        "id": "silence",
+        "label": "Rytmus prázdnoty",
+        "to": "martin.ticho",
+        "add": [],
+        "when": [
+          "!silence"
+        ]
+      },
+      {
+        "id": "free",
+        "label": "Rytmus svobodné vůle",
+        "to": "martin.hra",
+        "add": [],
+        "when": [
+          "!free"
+        ]
+      },
+      {
+        "id": "secret",
+        "label": "Vystoupat po spirále",
+        "to": "martin.hora",
+        "add": [],
+        "when": [
+          "matter",
+          "silence",
+          "free",
+          "!dance"
+        ]
+      },
+      {
+        "id": "crack",
+        "label": "Prozkoumat puklinu a uzavřít výpravu",
+        "to": "martin.puklina",
+        "add": [],
+        "when": [
+          "ready",
+          "!all"
+        ]
+      },
+      {
+        "id": "after",
+        "label": "Sestoupit k puklině",
+        "to": "martin.puklina",
+        "add": [],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "martin.hreben": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hreben.0",
+        "speaker": "Režie",
+        "text": "V puklině vedle olivínu na hřebeni hučí vítr."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Zakryj štěrbinu křídlem",
+        "to": "martin.oltar",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.oltar": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.oltar.0",
+        "speaker": "Režie",
+        "text": "Hukot utichne. U křišťálu na oltáři dopadá voda na dutou desku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Zachyť kapku na špičce křídla",
+        "to": "martin.chodba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.chodba": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.chodba.0",
+        "speaker": "Režie",
+        "text": "Jedna rána chybí. U ametystu v průchodu se tvé kroky vracejí ozvěnou."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Změň délku kroku",
+        "to": "martin.hmota",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.hmota": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hmota.0",
+        "speaker": "Režie",
+        "text": "Martin přenese hučení na činel, kapky na ráfek a kroky na velký buben."
+      },
+      {
+        "id": "martin.hmota.1",
+        "speaker": "Martin",
+        "text": "Kámen, voda, vzduch, napnutá blána, moje ruka. Kolik věcí se muselo potkat, aby vznikl jediný úder?"
+      },
+      {
+        "id": "martin.hmota.2",
+        "speaker": "Patrik",
+        "text": "Docela dost."
+      },
+      {
+        "id": "martin.hmota.3",
+        "speaker": "Martin",
+        "text": "A přesto bych ti ještě včera řekl, že jsem ho zahrál já."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Zapamatovat si souvislost",
+        "to": "martin.volba",
+        "add": [
+          "matter",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.ticho": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.ticho.0",
+        "speaker": "Martin",
+        "text": "Teprve tehdy, až se přestaneme ptát, nastane ticho.",
+        "page": 17
+      },
+      {
+        "id": "martin.ticho.1",
+        "speaker": "Režie",
+        "text": "Martin drží pravidelný puls. V dalším kole vynechá poslední úder. Při zavření očí lze zvolit jemné fialové a zlatobílé světlo."
+      },
+      {
+        "id": "martin.ticho.2",
+        "speaker": "Martin",
+        "text": "Slyšel jsi ho?"
+      },
+      {
+        "id": "martin.ticho.3",
+        "speaker": "Patrik",
+        "text": "Vždyť jsi neudeřil."
+      },
+      {
+        "id": "martin.ticho.4",
+        "speaker": "Martin",
+        "text": "Jak jsi tedy poznal, že tam měl být?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "fill",
+        "label": "Doplnit úder pařátem",
+        "to": "martin.cas",
+        "add": [
+          "fill"
+        ],
+        "when": []
+      },
+      {
+        "id": "pause",
+        "label": "Nechat chvíli projít",
+        "to": "martin.cas",
+        "add": [
+          "pause"
+        ],
+        "when": []
+      },
+      {
+        "id": "stop",
+        "label": "Ukončit meditaci a vrátit se k výběru",
+        "to": "martin.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.cas": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.cas.0",
+        "speaker": "Martin",
+        "text": "Čas plyne různě, ale to, že něco jest, zůstává otázkou věčnosti.",
+        "page": 16
+      },
+      {
+        "id": "martin.cas.1",
+        "speaker": "Martin",
+        "text": "Představ si, že by se celý vesmír na okamžik zastavil."
+      },
+      {
+        "id": "martin.cas.2",
+        "speaker": "Patrik",
+        "text": "To by bylo úplné ticho."
+      },
+      {
+        "id": "martin.cas.3",
+        "speaker": "Martin",
+        "text": "A kdyby se zároveň zastavilo i to, co v tobě čeká na další úder? Jak dlouho by ten okamžik trval?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Otevřít oči",
+        "to": "martin.volba",
+        "add": [
+          "silence",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.hra": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hra.0",
+        "speaker": "Martin",
+        "text": "Co když myšlenka není začátkem poznání, ale až výsledkem něčeho, co už dávno probíhá, jen si to ještě neuvědomujeme?",
+        "page": 5
+      },
+      {
+        "id": "martin.hra.1",
+        "speaker": "Martin",
+        "text": "Zkus udělat něco, co nebudu očekávat."
+      },
+      {
+        "id": "martin.hra.2",
+        "speaker": "Režie",
+        "text": "Šest dob. Hráč položí důraz, Martin odpoví druhým členěním."
+      }
+    ],
+    "choices": [
+      {
+        "id": "two",
+        "label": "Tři dvojice, klovat na 1, 3 a 5",
+        "to": "martin.duet",
+        "add": [
+          "two"
+        ],
+        "when": []
+      },
+      {
+        "id": "three",
+        "label": "Dvě trojice, dupnout na 1 a 4",
+        "to": "martin.duet",
+        "add": [
+          "three"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.duet": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.duet.0",
+        "speaker": "Režie",
+        "text": "Na začátku dalšího kola se oba sejdou. Martin se přizpůsobí Patrikovým krokům. Pak zvolní."
+      },
+      {
+        "id": "martin.duet.1",
+        "speaker": "Martin",
+        "text": "Kdy ses rozhodl udělat ten poslední pohyb?"
+      },
+      {
+        "id": "martin.duet.2",
+        "speaker": "Patrik",
+        "text": "Když jsem slyšel tebe."
+      },
+      {
+        "id": "martin.duet.3",
+        "speaker": "Martin",
+        "text": "A já jsem ho zahrál, protože jsem slyšel tebe."
+      },
+      {
+        "id": "martin.duet.4",
+        "speaker": "Patrik",
+        "text": "Tak kdo začal?"
+      },
+      {
+        "id": "martin.duet.5",
+        "speaker": "Martin",
+        "text": "Možná se snažíme najít začátek něčeho, do čeho jsme oba vstoupili, když už to dávno probíhalo."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Nechat doznít společný rytmus",
+        "to": "martin.volba",
+        "add": [
+          "free",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.hora": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hora.0",
+        "speaker": "Režie",
+        "text": "Vrchol skal. Kamenná spirála. Martin hraje podle kroků. Obloha se v Patrikově představě pomalu otáčí."
+      },
+      {
+        "id": "martin.hora.1",
+        "speaker": "Martin",
+        "text": "Jan mi vyprávěl o své hoře. Každý prý máme vystoupit na tu vlastní a tančit se Zemí."
+      },
+      {
+        "id": "martin.hora.2",
+        "speaker": "Patrik",
+        "text": "Já myslel, že kameny netančí."
+      },
+      {
+        "id": "martin.hora.3",
+        "speaker": "Martin",
+        "text": "A na čem právě stojíš?"
+      },
+      {
+        "id": "martin.hora.4",
+        "speaker": "Režie",
+        "text": "Bicí umlknou. Dole cvaká západka, dopadá zrní. Stín pohne hlavou až potom."
+      },
+      {
+        "id": "martin.hora.5",
+        "speaker": "Patrik",
+        "text": "Oni se uklánějí, protože padá zrní. Myslel jsem, že je to obráceně."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Zapamatovat si pořadí pohybů",
+        "to": "martin.volba",
+        "add": [
+          "dance"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.puklina": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.puklina.0",
+        "speaker": "Režie",
+        "text": "Puklinou je vidět hejno, zlatá silueta a dávkovač. Každou šestou dobu přepážka povolí."
+      },
+      {
+        "id": "martin.puklina.1",
+        "speaker": "Martin",
+        "text": "Zkusil jsem jim jednou zahrát jiný rytmus. Přestaly zobat a všechny se podívaly ke stěně."
+      },
+      {
+        "id": "martin.puklina.2",
+        "speaker": "Patrik",
+        "text": "Proč?"
+      },
+      {
+        "id": "martin.puklina.3",
+        "speaker": "Martin",
+        "text": "Možná měly poprvé důvod pochybovat o něčem, co považovaly za přirozený řád svého světa."
+      },
+      {
+        "id": "martin.puklina.4",
+        "speaker": "Martin",
+        "text": "Tady máš dvě paličky. Kdybys u těch dvířek potřeboval obě křídla, nech si aspoň jednu za uchem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k ohni",
+        "to": "martin.navrat",
+        "add": [
+          "sticks"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.navrat": {
+    "place": "trosky.fire",
+    "goal": "Odpověz Janovi vlastními slovy.",
+    "lines": [
+      {
+        "id": "martin.navrat.0",
+        "speaker": "Jan",
+        "text": "Tak kdo udává rytmus vesmíru?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "all",
+        "label": "Všechno, co existuje.",
+        "to": "martin.all",
+        "add": [
+          "answer_all"
+        ],
+        "when": []
+      },
+      {
+        "id": "mind",
+        "label": "Možná ho vytváří naše vědomí.",
+        "to": "martin.mind",
+        "add": [
+          "answer_mind"
+        ],
+        "when": []
+      },
+      {
+        "id": "none",
+        "label": "Nikdo.",
+        "to": "martin.none",
+        "add": [
+          "answer_none"
+        ],
+        "when": []
+      },
+      {
+        "id": "open",
+        "label": "Nevím.",
+        "to": "martin.open",
+        "add": [
+          "answer_open"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.all": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.all.0",
+        "speaker": "Jan",
+        "text": "Potom i tvoje nejtišší přítomnost mění celek."
+      },
+      {
+        "id": "martin.all.1",
+        "speaker": "Patrik",
+        "text": "Pod skalami žijí slepice. Všechny se uklánějí zlatému stínu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.mind": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.mind.0",
+        "speaker": "Jan",
+        "text": "A odkud se vzala jeho schopnost rytmus vytvářet?"
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.none": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.none.0",
+        "speaker": "Jan",
+        "text": "Zajímavé, kolik pořádku dokážeš objevit i bez dirigenta."
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.open": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.open.0",
+        "speaker": "Jan",
+        "text": "Tak jsme se konečně dostali na místo, odkud můžeme společně hledat."
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.soucit": {
+    "place": "trosky.fire",
+    "goal": "Přijmi třetí plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.soucit.0",
+        "speaker": "Režie",
+        "text": "Druhý plamen hoří fialově."
+      },
+      {
+        "id": "plamen.soucit.1",
+        "speaker": "Jan",
+        "text": "Představ si, že někdo od narození poznává svět pouze prostřednictvím stínů. Přijdeš k němu a oznámíš mu, že celý život žil v omylu."
+      },
+      {
+        "id": "plamen.soucit.2",
+        "speaker": "Patrik",
+        "text": "Ukázal bych mu skutečný svět."
+      },
+      {
+        "id": "plamen.soucit.3",
+        "speaker": "Jan",
+        "text": "A kdyby ti totéž někdo právě teď řekl o tvém světě?"
+      },
+      {
+        "id": "plamen.soucit.4",
+        "speaker": "Patrik",
+        "text": "Asi bych chtěl nějaký důkaz."
+      },
+      {
+        "id": "plamen.soucit.5",
+        "speaker": "Jan",
+        "text": "Dopřej tedy druhým stejnou možnost, jakou bys žádal pro sebe. Najdi tu slepici. Zeptej se jí, co vidí ona."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept3",
+        "label": "Přijmout úkol a sestoupit ke dvířkům",
+        "to": "coop.dvere",
+        "add": [
+          "q3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.dvere": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.dvere.0",
+        "speaker": "Režie",
+        "text": "Páčka na vnější straně průchodu povoluje spolu s dávkovačem. Na šestou dobu je možné podložit ji paličkou. Dávkovač zůstane funkční."
+      }
+    ],
+    "choices": [
+      {
+        "id": "wait",
+        "label": "Sledovat šest dob a podepřít západku",
+        "to": "coop.meet",
+        "add": [
+          "gate"
+        ],
+        "when": []
+      },
+      {
+        "id": "listen",
+        "label": "Poznat šestou dobu podle cvaknutí",
+        "to": "coop.meet",
+        "add": [
+          "gate",
+          "fast"
+        ],
+        "when": [
+          "hear"
+        ]
+      },
+      {
+        "id": "shortcut",
+        "label": "Použít znalost z vrcholu a otevřít servisní průchod",
+        "to": "coop.meet",
+        "add": [
+          "gate",
+          "service"
+        ],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "coop.meet": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.meet.0",
+        "speaker": "Ornithus",
+        "text": "Stůj! Zakrýváš nám počátek všeho."
+      },
+      {
+        "id": "coop.meet.1",
+        "speaker": "Patrik",
+        "text": "Promiň. Myslel jsem, že je to můj zobák."
+      },
+      {
+        "id": "coop.meet.2",
+        "speaker": "Ornithus",
+        "text": "Po sedmadvacet let pozoruji tento posvátný vrchol. Kdykoliv se objeví a zazní šest úderů, přichází potrava. Sepsala jsem o tom tři svazky."
+      },
+      {
+        "id": "coop.meet.3",
+        "speaker": "Patrik",
+        "text": "A když otevřu zobák?"
+      },
+      {
+        "id": "coop.meet.4",
+        "speaker": "Režie",
+        "text": "Stín se rozdělí."
+      },
+      {
+        "id": "coop.meet.5",
+        "speaker": "Ornithus",
+        "text": "Dva vrcholy… Prosím tě, zavři ho. Právě jsi mi rozpůlil akademickou dráhu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "look",
+        "label": "Obejít stěnu a podívat se za hřad",
+        "to": "coop.stin",
+        "add": [
+          "source"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.stin": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.stin.0",
+        "speaker": "Režie",
+        "text": "Lampa osvětluje Ornithus. Kovový kruh za její hlavou promítá korunu. Drobky padají ze zásobníku poháněného vodním kolem."
+      },
+      {
+        "id": "coop.stin.1",
+        "speaker": "Patrik",
+        "text": "Víš, kdo je ta Posvátná slepice?"
+      },
+      {
+        "id": "coop.stin.2",
+        "speaker": "Ornithus",
+        "text": "Je původkyní všeho, co nás živí."
+      },
+      {
+        "id": "coop.stin.3",
+        "speaker": "Patrik",
+        "text": "Myslím, že jsi to ty."
+      },
+      {
+        "id": "coop.stin.4",
+        "speaker": "Ornithus",
+        "text": "To je nesmysl. Já přece sedím tady."
+      },
+      {
+        "id": "coop.stin.5",
+        "speaker": "Patrik",
+        "text": "A já jsem také stál u vody, když jsem se v ní viděl."
+      }
+    ],
+    "choices": [
+      {
+        "id": "dark",
+        "label": "Zhasnout lampu",
+        "to": "coop.tma",
+        "add": [
+          "dark"
+        ],
+        "when": []
+      },
+      {
+        "id": "mirror",
+        "label": "Přinést misku s vodou",
+        "to": "coop.voda",
+        "add": [
+          "mirror"
+        ],
+        "when": []
+      },
+      {
+        "id": "beat",
+        "label": "Zahrát jiný rytmus",
+        "to": "coop.hra",
+        "add": [
+          "beat"
+        ],
+        "when": []
+      },
+      {
+        "id": "wing",
+        "label": "Připomenout si pohyb křídla z tůně",
+        "to": "coop.kridlo",
+        "add": [
+          "wing"
+        ],
+        "when": [
+          "watch"
+        ]
+      },
+      {
+        "id": "gear",
+        "label": "Předvést, co se pohne dřív",
+        "to": "coop.kolo",
+        "add": [
+          "gear"
+        ],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "coop.tma": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.tma.0",
+        "speaker": "Režie",
+        "text": "Hejno se vyleká. Jedno kuře se tiskne ke stěně."
+      },
+      {
+        "id": "coop.tma.1",
+        "speaker": "Ornithus",
+        "text": "Rozsviť, prosím. Já po tmě nedokážu ani najít vlastní hřad."
+      },
+      {
+        "id": "coop.tma.2",
+        "speaker": "Patrik",
+        "text": "Promiň. To jsem měl vzít v úvahu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "restore",
+        "label": "Rozsvítit a nabídnout zkoušku s vodou",
+        "to": "coop.voda",
+        "add": [
+          "relit"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.voda": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.voda.0",
+        "speaker": "Režie",
+        "text": "Ornithus zvedne křídlo. Voda i stín odpovědí společně. Sama zkusí o krok ustoupit. Koruna zůstane ve vzduchu."
+      },
+      {
+        "id": "coop.voda.1",
+        "speaker": "Ornithus",
+        "text": "Celý život jsem se modlila k někomu, koho jsem se ani jednou nepokusila poznat."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Nechat Ornithus pokus zopakovat",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.hra": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.hra.0",
+        "speaker": "Režie",
+        "text": "Patrik poklepe paličkou mezi údery. Jedno kuře zobne jindy. Dávkovač dál sype zrní každou šestou dobu."
+      },
+      {
+        "id": "coop.hra.1",
+        "speaker": "Ornithus",
+        "text": "Takže jsme mohly tančit?"
+      },
+      {
+        "id": "coop.hra.2",
+        "speaker": "Patrik",
+        "text": "Myslím, že ano."
+      },
+      {
+        "id": "coop.hra.3",
+        "speaker": "Ornithus",
+        "text": "A já jim tolik let zakazovala roztáhnout křídla, aby si nestínily."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Posunout lampu a ukázat korunu",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.kridlo": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.kridlo.0",
+        "speaker": "Patrik",
+        "text": "U tůně ses poškrábala. A ona taky. Mohla bys teď zvednout jen levé křídlo?"
+      },
+      {
+        "id": "coop.kridlo.1",
+        "speaker": "Ornithus",
+        "text": "Zvednu pravé. Aby sis to nemohl připravit."
+      },
+      {
+        "id": "coop.kridlo.2",
+        "speaker": "Režie",
+        "text": "Stín zvedne pravé křídlo. Ornithus se zasměje."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Ustoupit stranou",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.kolo": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.kolo.0",
+        "speaker": "Režie",
+        "text": "Patrik ukáže Ornithus spojení kola a přepážky. Hejno vyčká bez úklony. Nejprve cvakne západka, pak dopadne zrní."
+      },
+      {
+        "id": "coop.kolo.1",
+        "speaker": "Ornithus",
+        "text": "Sedmadvacet let jsem si pletla poděkování s příčinou."
+      },
+      {
+        "id": "coop.kolo.2",
+        "speaker": "Patrik",
+        "text": "Poděkovat pořád můžeš."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Ukázat kruh za hlavou",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.prah": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.prah.0",
+        "speaker": "Režie",
+        "text": "Patrik otevře východ k obloze. Ornithus mžourá na světle."
+      },
+      {
+        "id": "coop.prah.1",
+        "speaker": "Ornithus",
+        "text": "Jak poznám, že i to, co mi ukazuješ venku, není jen další stín?"
+      },
+      {
+        "id": "coop.prah.2",
+        "speaker": "Patrik",
+        "text": "Nevím."
+      },
+      {
+        "id": "coop.prah.3",
+        "speaker": "Ornithus",
+        "text": "Tak proč bych měla jít s tebou?"
+      },
+      {
+        "id": "coop.prah.4",
+        "speaker": "Patrik",
+        "text": "Protože jestli se spleteme, budeme na to dva."
+      }
+    ],
+    "choices": [
+      {
+        "id": "guide",
+        "label": "Nabídnout křídlo",
+        "to": "coop.spolu",
+        "add": [
+          "guide"
+        ],
+        "when": []
+      },
+      {
+        "id": "wait",
+        "label": "Počkat opodál",
+        "to": "coop.sama",
+        "add": [
+          "wait"
+        ],
+        "when": []
+      },
+      {
+        "id": "leave",
+        "label": "Nechat otevřeno a rozloučit se",
+        "to": "coop.doma",
+        "add": [
+          "stay"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.spolu": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.spolu.0",
+        "speaker": "Ornithus",
+        "text": "Podej mi křídlo. Až tě pustím, zastav."
+      },
+      {
+        "id": "coop.spolu.1",
+        "speaker": "Režie",
+        "text": "Ornithus překročí práh."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ok",
+        "label": "Pustit ji na její pokyn",
+        "to": "coop.sun",
+        "add": [
+          "outside"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.sama": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.sama.0",
+        "speaker": "Režie",
+        "text": "Ornithus položí za práh zrnko. Po chvíli udělá vlastní krok."
+      },
+      {
+        "id": "coop.sama.1",
+        "speaker": "Ornithus",
+        "text": "Tak. Teď už můžu říct, že jsem tam byla."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ok",
+        "label": "Podívat se s ní vzhůru",
+        "to": "coop.sun",
+        "add": [
+          "outside"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.sun": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.sun.0",
+        "speaker": "Ornithus",
+        "text": "Tak tohle je obloha… Kde má druhý konec?"
+      },
+      {
+        "id": "coop.sun.1",
+        "speaker": "Patrik",
+        "text": "Včera jsem šel až k poslednímu kopci. Za ním byl pro jistotu další."
+      },
+      {
+        "id": "coop.sun.2",
+        "speaker": "Režie",
+        "text": "Část hejna zamíří k sadu. Ornithus si pod křídlo zastrčí čtvrtý svazek s prázdnou první stránkou."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se k ohni",
+        "to": "coop.return",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "coop.doma": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.doma.0",
+        "speaker": "Ornithus",
+        "text": "Zůstanu tu dneska s kuřaty. Mohl by ses zeptat, kde bychom venku našly něco k snědku?"
+      },
+      {
+        "id": "coop.doma.1",
+        "speaker": "Patrik",
+        "text": "Zeptám. Dvířka nechám otevřená."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se k ohni",
+        "to": "coop.return",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "coop.return": {
+    "place": "trosky.fire",
+    "goal": "Vypověz, kdo rozhodl o odchodu.",
+    "lines": [
+      {
+        "id": "coop.return.0",
+        "speaker": "Jan",
+        "text": "Osvobodil jsi ji?"
+      },
+      {
+        "id": "coop.return.1",
+        "speaker": "Patrik",
+        "text": "Otevřel jsem jí dveře."
+      }
+    ],
+    "choices": [
+      {
+        "id": "yes",
+        "label": "Vyprávět o prvním pohledu na nebe",
+        "to": "coop.yes",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "no",
+        "label": "Říct, proč zůstala",
+        "to": "coop.no",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "coop.yes": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "coop.yes.0",
+        "speaker": "Jan",
+        "text": "A kdo se rozhodl projít?"
+      },
+      {
+        "id": "coop.yes.1",
+        "speaker": "Patrik",
+        "text": "Ona."
+      },
+      {
+        "id": "coop.yes.2",
+        "speaker": "Jan",
+        "text": "Ponechal jsi jí to jediné, bez čeho by její svoboda neměla žádný význam."
+      },
+      {
+        "id": "coop.yes.3",
+        "speaker": "Jan",
+        "text": "Ten, jenž dokáže milovat, dokáže i pomoci. Pro každého je to jiné, avšak vším.",
+        "page": 29
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Promluvit o budoucnosti hejna",
+        "to": "plamen.stvoreni",
+        "add": [
+          "f3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.no": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "coop.no.0",
+        "speaker": "Patrik",
+        "text": "Rozhodla se zůstat s kuřaty."
+      },
+      {
+        "id": "coop.no.1",
+        "speaker": "Jan",
+        "text": "Dokázal ses s tím smířit?"
+      },
+      {
+        "id": "coop.no.2",
+        "speaker": "Patrik",
+        "text": "Chvíli mi to trvalo. Měl jsem pro ni připravenou celou oblohu."
+      },
+      {
+        "ref": "coop.yes.2"
+      },
+      {
+        "ref": "coop.yes.3"
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Promluvit o budoucnosti hejna",
+        "to": "plamen.stvoreni",
+        "add": [
+          "f3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.stvoreni": {
+    "place": "trosky.fire",
+    "goal": "Přijmi čtvrtý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.stvoreni.0",
+        "speaker": "Režie",
+        "text": "Třetí plamen zezelená. Jan rozkrojí jablko."
+      },
+      {
+        "id": "plamen.stvoreni.1",
+        "speaker": "Jan",
+        "text": "Čím se venku bude hejno živit?"
+      },
+      {
+        "id": "plamen.stvoreni.2",
+        "speaker": "Patrik",
+        "text": "Na to jsem nemyslel."
+      },
+      {
+        "id": "plamen.stvoreni.3",
+        "speaker": "Jan",
+        "text": "Kolik jabloní držím v ruce?"
+      },
+      {
+        "id": "plamen.stvoreni.4",
+        "speaker": "Patrik",
+        "text": "Ani jednu. Zatím."
+      },
+      {
+        "id": "plamen.stvoreni.5",
+        "speaker": "Jan",
+        "text": "Zatím. To slovo v sobě ukrývá všechny možnosti, které ještě nedostaly příležitost vzniknout."
+      },
+      {
+        "id": "plamen.stvoreni.6",
+        "speaker": "Jan",
+        "text": "Malchut jsem kdysi ukázal, kudy přivést vodu do sadu. Až včera se mě Necach zeptal, kudy má chodit domů. Projdi s nimi zahradu i cestu pod ní. A po dešti se tam vrať."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept4",
+        "label": "Přijmout úkol",
+        "to": "sad.start",
+        "add": [
+          "q4"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.start": {
+    "place": "trosky.fire",
+    "goal": "Vydej se do Sýkořic.",
+    "lines": [
+      {
+        "id": "sad.start.0",
+        "speaker": "Jan",
+        "text": "Vezmi to po dolní pěšině. Odtud uvidíš i to, co zůstává za plotem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "out",
+        "label": "Následovat hejno",
+        "to": "sad.ven",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "in",
+        "label": "Vyřídit prosbu Ornithus",
+        "to": "sad.doma",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "sad.ven": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.ven.0",
+        "speaker": "Malchut",
+        "text": "Za ráno mi vyzobaly půl záhonu. Co s nimi?"
+      },
+      {
+        "id": "sad.ven.1",
+        "speaker": "Ornithus",
+        "text": "Dole jsme věděly, kdy dostaneme potravu. Tady máme svobodu a všechny se mě ptají, co bude zítra."
+      },
+      {
+        "id": "sad.ven.2",
+        "speaker": "Patrik",
+        "text": "A co jim říkáš?"
+      },
+      {
+        "id": "sad.ven.3",
+        "speaker": "Ornithus",
+        "text": "Že to zjistím. Přiznám se ti, že už dvakrát mě napadlo postavit další lampu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "go",
+        "label": "Obejít sad",
+        "to": "sad.mapa",
+        "add": [
+          "flock"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.doma": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.doma.0",
+        "speaker": "Režie",
+        "text": "Ornithus pošle po kuřeti list ze čtvrtého svazku. Sama zůstává u hřadu."
+      },
+      {
+        "id": "sad.doma.1",
+        "speaker": "Deník",
+        "text": "Můžeme se přijít podívat a zase se vrátit? A kolik nás zahrada uživí?"
+      },
+      {
+        "id": "sad.doma.2",
+        "speaker": "Malchut",
+        "text": "Včera tu byla dvě kuřata. Jestli mi vyzobou semena, na podzim nebude co sklízet."
+      },
+      {
+        "id": "sad.doma.3",
+        "speaker": "Patrik",
+        "text": "Nejdřív zjistíme, které místo by se dalo nabídnout."
+      }
+    ],
+    "choices": [
+      {
+        "id": "go",
+        "label": "Obejít sad a připravit odpověď",
+        "to": "sad.mapa",
+        "add": [
+          "letter"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.mapa": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.mapa.0",
+        "speaker": "Režie",
+        "text": "Z horní řady stromů není vidět dolní pěšina. Voda se ztrácí pod listím."
+      }
+    ],
+    "choices": [
+      {
+        "id": "look",
+        "label": "Prohlédnout značky na prahu",
+        "to": "sad.prah",
+        "add": [
+          "bank"
+        ],
+        "when": [
+          "!bank"
+        ]
+      },
+      {
+        "id": "ear",
+        "label": "Naslouchat vodě pod zemí",
+        "to": "sad.voda",
+        "add": [
+          "drain"
+        ],
+        "when": [
+          "!drain"
+        ]
+      },
+      {
+        "id": "speak",
+        "label": "Vyslechnout Malchut a Necacha",
+        "to": "sad.dohoda",
+        "add": [
+          "talk"
+        ],
+        "when": [
+          "!talk"
+        ]
+      },
+      {
+        "id": "choose",
+        "label": "Navrhnout dohodu",
+        "to": "sad.volba",
+        "add": [],
+        "when": [
+          "bank",
+          "drain",
+          "talk"
+        ]
+      }
+    ]
+  },
+  "sad.prah": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.prah.0",
+        "speaker": "Režie",
+        "text": "Na prahu jsou škrábance po záplavách. Za starou hrušní je zarostlé koryto. Značka jabloně se opakuje na dubovém klínu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.voda": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.voda.0",
+        "speaker": "Režie",
+        "text": "Šum pod poslední řadou stromů náhle slábne. Pod listím je ucpaný odtok. Patrik ho vyčistí. Voda poprvé doputuje až k rozcestí."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.dohoda": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.dohoda.0",
+        "speaker": "Necach",
+        "text": "Tudy jsem nosil otci večeři. Po dešti musím oklikou."
+      },
+      {
+        "id": "sad.dohoda.1",
+        "speaker": "Malchut",
+        "text": "Z mého okna ta cesta vůbec není vidět."
+      },
+      {
+        "id": "sad.dohoda.2",
+        "speaker": "Patrik",
+        "text": "Co kdybychom se tam podívali spolu?"
+      },
+      {
+        "id": "sad.dohoda.3",
+        "speaker": "Režie",
+        "text": "Na dolní mezi leží padaná jablka, v trávě se hemží hmyz. Hned vedle klíčí sazenice."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.volba": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.volba.0",
+        "speaker": "Patrik",
+        "text": "Cestu musíme udržet průchodnou i za deště. Co můžeme hejnu nabídnout, aniž bychom slíbili víc, než dokážeme dát?"
+      },
+      {
+        "id": "sad.volba.1",
+        "speaker": "Malchut",
+        "text": "Jestli půjde o moje záhony, chci u toho být."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ration",
+        "label": "Přivřít stavidlo a domluvit pravidelný příděl",
+        "to": "sad.desti",
+        "add": [
+          "ration"
+        ],
+        "when": []
+      },
+      {
+        "id": "open",
+        "label": "Položit lávku a otevřít sad",
+        "to": "sad.desti",
+        "add": [
+          "open"
+        ],
+        "when": []
+      },
+      {
+        "id": "garden",
+        "label": "Obnovit koryto, chránit záhony a nabídnout mez",
+        "to": "sad.desti",
+        "add": [
+          "garden"
+        ],
+        "when": []
+      },
+      {
+        "id": "council",
+        "label": "Svolat obyvatele a nechat je rozhodnout",
+        "to": "sad.desti",
+        "add": [
+          "council"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.desti": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.desti.0",
+        "speaker": "Režie",
+        "text": "Obyvatelé uskuteční dohodu. Kuře odnese nabídku i těm, kdo zůstali dole. Spustí se déšť. Přístřešek u sadu umožní přeskočit čekání."
+      },
+      {
+        "id": "sad.desti.1",
+        "speaker": "Deník",
+        "text": "Po dešti zkontroluj cestu, záhon i krmení."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ration",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.ration",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "ration"
+        ]
+      },
+      {
+        "id": "open",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.open",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "open"
+        ]
+      },
+      {
+        "id": "garden",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.garden",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "garden"
+        ]
+      },
+      {
+        "id": "council",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.council",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "council"
+        ]
+      }
+    ]
+  },
+  "sad.ration": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.ration.0",
+        "speaker": "Režie",
+        "text": "Pěšina vyschla. Poslední stromy mají žízeň. U prázdné misky čeká kuře, i když je kolem plno spadaných jablek."
+      },
+      {
+        "id": "sad.ration.1",
+        "speaker": "Malchut",
+        "text": "Zítra tu ráno nebudu. Kdo je nakrmí?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Převzít ranní službu a naplnit konve",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.open": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.open.0",
+        "speaker": "Režie",
+        "text": "Lávka drží, ale jedna fošna se hýbe. Dvě kuřata rozhrabala záhon."
+      },
+      {
+        "id": "sad.open.1",
+        "speaker": "Malchut",
+        "text": "Zbytek semen ještě stačí na jednu řádku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Upevnit prkno a pomoci s výsevem",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.garden": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.garden.0",
+        "speaker": "Režie",
+        "text": "Voda se vrací starým korytem. Kuřata loví hmyz. Jedno se nemůže dostat zpátky přes plůtek."
+      },
+      {
+        "id": "sad.garden.1",
+        "speaker": "Patrik",
+        "text": "Co je pro mě jen krok, může být pro někoho celá zeď."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Upravit průlez u meze a domluvit čištění odtoku",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.council": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.council.0",
+        "speaker": "Režie",
+        "text": "Sousedé se dlouho přou. Kuře mezitím obchází louži po kamenech."
+      },
+      {
+        "id": "sad.council.1",
+        "speaker": "Necach",
+        "text": "Co kdybychom kameny posunuli k sobě? Já přinesu další."
+      },
+      {
+        "id": "sad.council.2",
+        "speaker": "Malchut",
+        "text": "Já vyznačím záhony. Zkusíme to do příštího deště."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Pomoci položit kameny a zapsat termín schůzky",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.navrat": {
+    "place": "trosky.fire",
+    "goal": "Vrať se k Janovi po kontrole zahrady.",
+    "lines": [
+      {
+        "id": "sad.navrat.0",
+        "speaker": "Patrik",
+        "text": "Myslel jsem, že když jim otevřu dveře, bude hotovo."
+      },
+      {
+        "id": "sad.navrat.1",
+        "speaker": "Jan",
+        "text": "S Martinem jsi hledal, kde začíná první úder. Teď ses setkal s otázkou, kde skončí poslední."
+      },
+      {
+        "id": "sad.navrat.2",
+        "speaker": "Patrik",
+        "text": "Asi nikdy úplně."
+      },
+      {
+        "id": "sad.navrat.3",
+        "speaker": "Jan",
+        "text": "Když zasadíš strom, možná se nikdy nedozvíš, kdo jednou spočine v jeho stínu. Přesto máš dnes možnost rozhodnout, zda ho zasadíš."
+      },
+      {
+        "id": "sad.navrat.4",
+        "speaker": "Jan",
+        "text": "Veškerý moment stvoření jest zahradou.",
+        "page": 31
+      },
+      {
+        "id": "sad.navrat.5",
+        "speaker": "Režie",
+        "text": "Jan vloží Patrikovi do křídla jediné jadérko."
+      }
+    ],
+    "choices": [
+      {
+        "id": "seed",
+        "label": "Přijmout jadérko",
+        "to": "plamen.byti",
+        "add": [
+          "f4",
+          "seed"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.byti": {
+    "place": "trosky.fire",
+    "goal": "Přijmi pátý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.byti.0",
+        "speaker": "Režie",
+        "text": "Čtvrtý plamen má barvu jantaru."
+      },
+      {
+        "id": "plamen.byti.1",
+        "speaker": "Patrik",
+        "text": "Co mám udělat tentokrát?"
+      },
+      {
+        "id": "plamen.byti.2",
+        "speaker": "Jan",
+        "text": "Tentokrát tě nikam nepošlu."
+      },
+      {
+        "id": "plamen.byti.3",
+        "speaker": "Patrik",
+        "text": "A kde najdu poslední plamen?"
+      },
+      {
+        "id": "plamen.byti.4",
+        "speaker": "Jan",
+        "text": "Zkus mi ukázat, kdo jsi, aniž bys mi vyprávěl o tom, čím jsi byl, co jsi vykonal nebo čím by ses chtěl stát."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept5",
+        "label": "Přijmout úkol a zůstat u ohně",
+        "to": "byti.ja",
+        "add": [
+          "q5"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "byti.ja": {
+    "place": "trosky.fire",
+    "goal": "Kdo jsi, když o sobě přestaneš vyprávět?",
+    "lines": [
+      {
+        "id": "byti.ja.0",
+        "speaker": "Režie",
+        "text": "V plamenech se pohybuje Patrikův stín."
+      }
+    ],
+    "choices": [
+      {
+        "id": "name",
+        "label": "Jsem Patrik.",
+        "to": "byti.name",
+        "add": [
+          "self_name"
+        ],
+        "when": [
+          "!self_name"
+        ]
+      },
+      {
+        "id": "bird",
+        "label": "Jsem kohout.",
+        "to": "byti.bird",
+        "add": [
+          "self_bird"
+        ],
+        "when": [
+          "!self_bird"
+        ]
+      },
+      {
+        "id": "deed",
+        "label": "Jsem ten, který otevřel dveře.",
+        "to": "byti.deed",
+        "add": [
+          "self_deed"
+        ],
+        "when": [
+          "!self_deed"
+        ]
+      },
+      {
+        "id": "mind",
+        "label": "Jsem vědomí.",
+        "to": "byti.mind",
+        "add": [
+          "self_mind"
+        ],
+        "when": [
+          "!self_mind"
+        ]
+      },
+      {
+        "id": "dont",
+        "label": "Nevím.",
+        "to": "byti.dont",
+        "add": [
+          "self_dont"
+        ],
+        "when": [
+          "!self_dont"
+        ]
+      },
+      {
+        "id": "sit",
+        "label": "Odložit mošnu a zavřít oči",
+        "to": "byti.ticho",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.name": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.name.0",
+        "speaker": "Patrik",
+        "text": "Jsem Patrik."
+      },
+      {
+        "id": "byti.name.1",
+        "speaker": "Jan",
+        "text": "Kým jsi byl předtím, než jsi to jméno poprvé zaslechl?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.bird": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.bird.0",
+        "speaker": "Patrik",
+        "text": "Jsem kohout."
+      },
+      {
+        "id": "byti.bird.1",
+        "speaker": "Jan",
+        "text": "A když se ti zdá, že létáš mezi hvězdami, kdo prožívá ten sen?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.deed": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.deed.0",
+        "speaker": "Patrik",
+        "text": "Jsem ten, který otevřel dveře."
+      },
+      {
+        "id": "byti.deed.1",
+        "speaker": "Jan",
+        "text": "A kdyby zůstaly zavřené, přestal bys existovat?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.mind": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.mind.0",
+        "speaker": "Patrik",
+        "text": "Jsem vědomí."
+      },
+      {
+        "id": "byti.mind.1",
+        "speaker": "Jan",
+        "text": "Krásné slovo. Dokážeš ještě chvíli zůstat u toho, co jsi tím slovem pojmenoval?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.dont": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.dont.0",
+        "speaker": "Patrik",
+        "text": "Nevím."
+      },
+      {
+        "id": "byti.dont.1",
+        "speaker": "Jan",
+        "text": "A kdo si právě uvědomuje, že neví?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.ticho": {
+    "place": "trosky.fire",
+    "goal": "Nech zaznít to, co sis přinesl.",
+    "lines": [
+      {
+        "id": "byti.ticho.0",
+        "speaker": "Jan",
+        "text": "Prázdnota, ve které nic nechybí.",
+        "page": 17
+      },
+      {
+        "id": "byti.ticho.1",
+        "speaker": "Režie",
+        "text": "Voda, buben, křídla, kapky v sadu. Rytmus zpomalí. Poslední úder nepřijde."
+      }
+    ],
+    "choices": [
+      {
+        "id": "two",
+        "label": "Zahrát své dvojice",
+        "to": "byti.tri",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "two"
+        ]
+      },
+      {
+        "id": "three",
+        "label": "Zahrát své trojice",
+        "to": "byti.dva",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "three"
+        ]
+      },
+      {
+        "id": "single",
+        "label": "Odpovědět jedním úderem",
+        "to": "byti.jeden",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "!two",
+          "!three"
+        ]
+      },
+      {
+        "id": "quiet",
+        "label": "Nechat úder nezaznít",
+        "to": "byti.klid",
+        "add": [
+          "quiet"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "byti.tri": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.tri.0",
+        "speaker": "Režie",
+        "text": "Jan odpoví na první a čtvrtou dobu. V dalším kole se potkají."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.dva": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.dva.0",
+        "speaker": "Režie",
+        "text": "Jan odpoví na první, třetí a pátou dobu. V dalším kole se potkají."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.jeden": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.jeden.0",
+        "speaker": "Režie",
+        "text": "Jan zlehka odpoví dvěma prsty na kámen."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.klid": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.klid.0",
+        "speaker": "Režie",
+        "text": "Jan naslouchá s Patrikem. Oba slyší praskání dřeva."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.host": {
+    "place": "trosky.fire",
+    "goal": "Připomeň si Posvátnou slepici.",
+    "lines": [
+      {
+        "id": "byti.host.0",
+        "speaker": "Režie",
+        "text": "Přichází Ornithus. Bez koruny a bez doprovodu."
+      },
+      {
+        "id": "byti.host.1",
+        "speaker": "Ornithus",
+        "text": "Mohu si přisednout?"
+      },
+      {
+        "id": "byti.host.2",
+        "speaker": "Patrik",
+        "text": "Samozřejmě."
+      },
+      {
+        "id": "byti.host.3",
+        "speaker": "Ornithus",
+        "text": "Poslední dobou se mě pořád někdo ptá, jestli jsem opravdu posvátná."
+      },
+      {
+        "id": "byti.host.4",
+        "speaker": "Jan",
+        "text": "A co jim odpovídáš?"
+      },
+      {
+        "id": "byti.host.5",
+        "speaker": "Ornithus",
+        "text": "Že jsem slepice."
+      },
+      {
+        "id": "byti.host.6",
+        "speaker": "Jan",
+        "text": "A stačí jim to?"
+      },
+      {
+        "id": "byti.host.7",
+        "speaker": "Ornithus",
+        "text": "Nevím. Mně už ano."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Vzít do křídla jadérko",
+        "to": "byti.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.vzpominka": {
+    "place": "trosky.fire",
+    "goal": "Připomeň si Posvátnou slepici.",
+    "lines": [
+      {
+        "id": "byti.vzpominka.0",
+        "speaker": "Režie",
+        "text": "V ohni se mihne podoba Ornithus. Patrik si představuje, co by řekla. Ve skutečnosti zůstává u kuřat."
+      },
+      {
+        "ref": "byti.host.1"
+      },
+      {
+        "ref": "byti.host.2"
+      },
+      {
+        "ref": "byti.host.3"
+      },
+      {
+        "ref": "byti.host.4"
+      },
+      {
+        "ref": "byti.host.5"
+      },
+      {
+        "ref": "byti.host.6"
+      },
+      {
+        "ref": "byti.host.7"
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Vzít do křídla jadérko",
+        "to": "byti.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.volba": {
+    "place": "trosky.fire",
+    "goal": "Rozhodni se, co uděláš právě teď.",
+    "lines": [
+      {
+        "id": "byti.volba.0",
+        "speaker": "Jan",
+        "text": "Věřím už jen těm lidem, v nichž zůstává poslední myšlenka. I kdyby jediná.",
+        "page": 37
+      }
+    ],
+    "choices": [
+      {
+        "id": "plant",
+        "label": "Zasadit jadérko u ohně",
+        "to": "end.plant",
+        "add": [
+          "plant",
+          "f5"
+        ],
+        "when": []
+      },
+      {
+        "id": "gift",
+        "label": "Darovat jadérko Ornithus",
+        "to": "end.gift",
+        "add": [
+          "gift",
+          "f5"
+        ],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "send",
+        "label": "Poslat jadérko Ornithus po kuřeti",
+        "to": "end.send",
+        "add": [
+          "send",
+          "f5"
+        ],
+        "when": [
+          "stay"
+        ]
+      },
+      {
+        "id": "keep",
+        "label": "Schovat jadérko na cestu",
+        "to": "end.keep",
+        "add": [
+          "keep",
+          "f5"
+        ],
+        "when": []
+      },
+      {
+        "id": "sit",
+        "label": "Nechat je v dlani a zůstat sedět",
+        "to": "end.sit",
+        "add": [
+          "sit",
+          "f5"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "end.plant": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.plant.0",
+        "speaker": "Režie",
+        "text": "V zemi zůstane malé místo označené pírkem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.gift": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.gift.0",
+        "speaker": "Režie",
+        "text": "Ornithus vloží jadérko mezi stránky čtvrtého svazku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.send": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.send.0",
+        "speaker": "Režie",
+        "text": "Kuře odnese jadérko dolů do skal. Jan sleduje jeho kroky."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.keep": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.keep.0",
+        "speaker": "Režie",
+        "text": "Jadérko vklouzne do stejné kapsy, kde kdysi cinkalo hledítko."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.sit": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.sit.0",
+        "speaker": "Režie",
+        "text": "Jadérko hřeje v dlani. Možná ho jednou zasadíš."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "elohim.epilog": {
+    "place": "trosky.fire",
+    "goal": "Co měly všechny okamžiky společného?",
+    "lines": [
+      {
+        "id": "elohim.epilog.0",
+        "speaker": "Režie",
+        "text": "Pět plamenů se spojí ve zlatobílou spirálu. Voda, kameny, buben, křídla, zahrada. Zůstane obyčejný oheň."
+      },
+      {
+        "id": "elohim.epilog.1",
+        "speaker": "Patrik",
+        "text": "Jane? Našel jsem Elohim?"
+      },
+      {
+        "id": "elohim.epilog.2",
+        "speaker": "Jan",
+        "text": "Pamatuješ si, když ses poprvé podíval do vody? Když jsi s Martinem poslouchal skály? Když jsi vedle Ornithus stál u dveří a nevěděl, jestli projde? A když ses vrátil do zahrady?"
+      },
+      {
+        "id": "elohim.epilog.3",
+        "speaker": "Patrik",
+        "text": "Ano."
+      },
+      {
+        "id": "elohim.epilog.4",
+        "speaker": "Jan",
+        "text": "Co měly všechny ty okamžiky společného?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "say",
+        "label": "Byl jsem u toho.",
+        "to": "elohim.misto",
+        "add": [
+          "said"
+        ],
+        "when": []
+      },
+      {
+        "id": "silent",
+        "label": "Zůstat tiše vedle Jana",
+        "to": "elohim.misto",
+        "add": [
+          "silent"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "elohim.misto": {
+    "place": "trosky.fire",
+    "goal": "Přijmi Janovo místo.",
+    "lines": [
+      {
+        "id": "elohim.misto.0",
+        "speaker": "Jan",
+        "text": "Byl jsi."
+      },
+      {
+        "id": "elohim.misto.1",
+        "speaker": "Patrik",
+        "text": "A byl jsi tam také?"
+      },
+      {
+        "id": "elohim.misto.2",
+        "speaker": "Jan",
+        "text": "Kde ses na mě rozpomenul, tam jsme se setkali."
+      },
+      {
+        "id": "elohim.misto.3",
+        "speaker": "Patrik",
+        "text": "A kdo vlastně jsi?"
+      },
+      {
+        "id": "elohim.misto.4",
+        "speaker": "Jan",
+        "text": "Tentokrát se na to zkus podívat z mého místa."
+      },
+      {
+        "id": "elohim.misto.5",
+        "speaker": "Režie",
+        "text": "Jan vstane a uvolní Patrikovi kámen."
+      }
+    ],
+    "choices": [
+      {
+        "id": "sit",
+        "label": "Posadit se na Janův kámen",
+        "to": "elohim.svedek",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "elohim.svedek": {
+    "place": "trosky.fire",
+    "goal": "Podívej se na cestu mezi věžemi.",
+    "lines": [
+      {
+        "id": "elohim.svedek.0",
+        "speaker": "Režie",
+        "text": "Zopakovat začátek hry z opačného pohledu. V dálce se objeví malý kohout s mošnou. Poprvé vidíme, na koho Jan čekal."
+      }
+    ],
+    "choices": [
+      {
+        "id": "welcome",
+        "label": "Konečně ses vrátil.",
+        "to": "world.free",
+        "add": [
+          "witness"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "world.free": {
+    "place": "trosky.fire",
+    "goal": "Pět plamenů dokončeno. Svět zůstává otevřený.",
+    "lines": [
+      {
+        "id": "world.free.0",
+        "speaker": "Patrik",
+        "text": "Konečně ses vrátil."
+      },
+      {
+        "id": "world.free.1",
+        "speaker": "Režie",
+        "text": "Obraz přejde do záře ohně. Janův hlas zazní naposledy v této scéně."
+      },
+      {
+        "id": "world.free.2",
+        "speaker": "Jan",
+        "text": "Světlo přichází s imaginací pochopení téhož.",
+        "page": 38
+      }
+    ],
+    "choices": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name":"Žernov a Sýkořice", "epsg":32633,
+  "anchors_lon_lat":[[15.269739,50.5567994],[15.2658333,50.5461111],[15.2663527,50.5492233]],
+  "landscape_radius_m":500,"margin_m":200,"bounds_utm":null,
+  "spacing_m":2,"sector_m":128,"seed":577723,"trees_per_hectare":75,
+  "quality":"standard","fog":false,"texture_m":0.5,
+  "sources":{"osm":"data/raw/area.osm","dem":"data/raw/dmr.tif","buildings":"data/raw/buildings.gml"},
+  "modules":{"roads":true,"water":true,"vegetation":true,"buildings":true,"fences":true}
+}

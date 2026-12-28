@@ -1,0 +1,631 @@
+{
+ "source": "Jan Lajner, ELOHIM, první vydání, prosinec 2026",
+ "guide": {
+  "id": "svedek",
+  "name": "Jan • Svědek",
+  "location": "Trosky • věčný oheň",
+  "opening": {
+   "page": 4,
+   "text": "Není důležité kým jsme byli ani kým či čím budeme. Důležitější je být."
+  },
+  "ending": {
+   "page": 38,
+   "text": "Světlo přichází s imaginací pochopení téhož."
+  },
+  "region": [
+   0,
+   0,
+   768,
+   1024
+  ]
+ },
+ "trials": [
+  {
+   "id": "vjem",
+   "name": "Vnímání",
+   "pages": "5–12, 35",
+   "question": "Najdi v Žernově mosazné hledítko. Podívej se na světlo ze dvou břehů. Co zůstane na místě, když popojdeš?",
+   "location": "Žernov • tůň pod vrbami",
+   "scene": "Při okraji hledítka se zlatá čára oddělila od tmavých věží. Jak má Binah doplnit mapu?",
+   "voices": [
+    {
+     "id": "vjem0",
+     "name": "Binah",
+     "quote": {
+      "page": 9,
+      "text": "Možná největší překážkou poznání je naše potřeba všechno pojmenovat, abychom měli pocit, že tomu rozumíme."
+     },
+     "before": "Na mapě už ji mám. Tužkou.",
+     "after": "Nechala jsem tam místo na tvou kresbu.",
+     "extra": {
+      "page": 12,
+      "text": "Svět se rodí v okamžiku, kdy jej někdo prožívá."
+     },
+     "role": "Kartografka",
+     "symbol": "mřížka",
+     "paths": [
+      [
+       "Jak se na tvé mapě pozná nejistota?",
+       "Přerušovanou čárou. Člověk s těžkým vozem pak ví, kde má nejdřív sesednout."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Nechala jsem tam místo na tvou kresbu."
+      ]
+     ],
+     "return_line": "Dům jsem nechala na rubu. Na líci už je vidět voda.",
+     "life": "Jako učednice jsem zakreslila brod podle vyprávění. Lidé tam s vozem zapadli. Teď všechno, co jsem sama neviděla, značím tužkou."
+    },
+    {
+     "id": "vjem1",
+     "name": "Chochma",
+     "quote": {
+      "page": 11,
+      "text": "Kdybych neviděl hvězdy, tak ony neuvidí mne."
+     },
+     "before": "Když fouká, třetí věž se kýve.",
+     "after": "Dnes se mi do tůně vešel celý hrad.",
+     "extra": {
+      "page": 10,
+      "text": "Každý symbol má svou sílu, je tvořením tím či oním či někým, a v intenzitě tvoření a imaginace získává na určitosti a zviditelnění."
+     },
+     "role": "Hvězdář",
+     "symbol": "souhvězdí",
+     "paths": [
+      [
+       "A zlobils se, že nic nenakreslil?",
+       "Nejdřív ano. Pak mi došlo, že mi ukázal přesně to, co ze svého okna viděl."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Dnes se mi do tůně vešel celý hrad."
+      ]
+     ],
+     "return_line": "Přinesl jsem druhý kýbl. Pojď se se mnou dívat.",
+     "life": "Když syn odešel z domova, zakreslovali jsme si každý večer stejnou hvězdu. Jednou mi poslal prázdný list. U něj pršelo."
+    }
+   ],
+   "choices": [
+    {
+     "id": "vjem1a",
+     "action": "Zakreslit lucernu",
+     "effect": "V deníku zůstane kresba větve s lucernou.",
+     "reflection": "Načrtl jsi lucernu. Teď může druhý poutník najít zdroj světla. Do kresby už se ti nevešlo, jak snadno sis její odraz spletl s věží."
+    },
+    {
+     "id": "vjem2a",
+     "action": "Zakreslit oba pohledy",
+     "effect": "Dvě kresby téže tůně se překryjí na průsvitném listu.",
+     "reflection": "Na jedné kresbě je věž, na druhé lucerna. Voda se nezměnila. Změnilo se místo, odkud ses díval. Když ukážeš obě kresby, může si to druhý ověřit."
+    }
+   ],
+   "title": "Třetí věž",
+   "item": {
+    "id": "item_vjem",
+    "name": "Mosazné hledítko",
+    "find": "Ve vrbě u tůně se v kůře leskne mosazný kroužek."
+   },
+   "steps": [
+    "Zaměřit světlo přes hladinu",
+    "Přejít na druhý břeh a srovnat obě věže"
+   ],
+   "jan": {
+    "start": "Binah nechala v mapě Žernova bílé místo. Zjevuje se jí tam třetí věž Trosek. Zítra má předat mapu dětem. Včera mě napadlo, že jsem jí o té věži vyprávěl jako první.",
+    "paths": [
+     [
+      "Je na tom místě aspoň voda?",
+      "Je. Až budeš kreslit, nech si kousek papíru na to, co jsem ti zapomněl říct."
+     ],
+     [
+      "Takže už jsi mi tu věž taky ukázal.",
+      "Ještě než jsi ji viděl. To už nespravím. Zapiš si tedy i to, cos očekával."
+     ]
+    ],
+    "end": "Kdyby sis nic nepředstavil, nejspíš bys ten odlesk minul. Jsem rád, žes té představě dopřál ještě jeden břeh."
+   },
+   "lesson": "Kdyby sis nic nepředstavil, nejspíš bys ten odlesk minul. Jsem rád, žes té představě dopřál ještě jeden břeh.",
+   "answer": "Viděl jsem světlo. Schody do věže jsem si přistavěl sám.",
+   "reading": {
+    "page": 9,
+    "excerpt": "Jméno mi umožňuje sdílet zkušenost, ale také mě může přesvědčit, že už ji nemusím dál zkoumat.",
+    "jan": "Nakreslili jsme dětem i značku pro místo, odkud se dívat. Jedno z nich se zeptalo, jestli si může najít vlastní břeh."
+   },
+   "citation": "q9",
+   "idea": "Kdy jsi poprvé viděl věž?",
+   "challenge": "Změň břeh a vyzkoušej lucernu."
+  },
+  {
+   "id": "otazka",
+   "name": "Pochybnost",
+   "pages": "7–8, 23–24, 35",
+   "question": "Promluv s Martinem v Kruhu ticha. Jeho ladičkou zkus rozlišit vlastní ozvěnu od klepání.",
+   "location": "Skalní město • Síň ozvěn",
+   "scene": "Výška ozvěny sleduje ladičku. Po jejím doznění se znovu ozvaly tři tupé rány. Jaký zápis má zůstat Martinovi?",
+   "voices": [
+    {
+     "id": "otazka0",
+     "name": "Gevura",
+     "quote": {
+      "page": 7,
+      "text": "Proč vzniká otázka?"
+     },
+     "before": "Když jsem ohluchl na levé ucho, hlas se přestěhoval doprava.",
+     "after": "Klepání jsem slyšel taky.",
+     "extra": {
+      "page": 8,
+      "text": "Hlavolamem jest být řešením všechno."
+     },
+     "role": "Kameník",
+     "symbol": "prasklina",
+     "paths": [
+      [
+       "Čí uši nakonec rozhodly?",
+       "Položili jsme na kámen dlaň. Chvění jsme cítili oba. Od té doby zkouším i nástroj, kterým měřím."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Klepání jsem slyšel taky."
+      ]
+     ],
+     "return_line": "Dnes jsem odložil dláto. Poslouchám, jak dlouho kámen ještě zní.",
+     "life": "Kámen jsem zkoušel poklepem. Když jsem na levé ucho přestal slyšet, označil jsem tři dobré bloky za prasklé. Učeň mě přiměl vyměnit si s ním místo."
+    },
+    {
+     "id": "otazka1",
+     "name": "Hod",
+     "quote": {
+      "page": 17,
+      "text": "Teprve tehdy, až se přestaneme ptát, nastane ticho."
+     },
+     "before": "Každou odpověď tu mám zapsanou. Otázky mi chybí.",
+     "after": "Dnes jsem poprvé nechala dole volný řádek.",
+     "extra": {
+      "page": 5,
+      "text": "Co když myšlenka není začátkem poznání, ale až výsledkem něčeho, co už dávno probíhá, jen si to ještě neuvědomujeme?"
+     },
+     "role": "Písařka",
+     "symbol": "pírko",
+     "paths": [
+      [
+       "Co ses naučila zapisovat navíc?",
+       "Otázku. Když ji vyškrtnu, můžu nechat člověka přiznat skoro cokoli."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Dnes jsem poprvé nechala dole volný řádek."
+      ]
+     ],
+     "return_line": "Zapsala jsem i délku ticha před třetím úderem.",
+     "life": "Psala jsem zápisy ze soudu. Jednou jsem našla dvě stejná „ano“. První patřilo ke slibu. Druhé k otázce, zda se svědek bojí."
+    }
+   ],
+   "choices": [
+    {
+     "id": "otazka1a",
+     "action": "Zapsat ozvěnu jako pracovní vysvětlení",
+     "effect": "Do zápisu se přidá mezera pro původ klepání.",
+     "reflection": "Zopakovala se výška tónu. U tří úderů jsi v zápisu nechal otazník. Přál sis tenkrát, aby tam mohl být podpis?"
+    },
+    {
+     "id": "otazka2a",
+     "action": "Uložit oba zvuky bez výkladu",
+     "effect": "Martin si ukládá vedle sebe záznam tónu a tři tečky.",
+     "reflection": "Uložili jste oba zvuky. Až se sem Martin vrátí za jiného větru, bude mít s čím srovnávat. Zápis sám původ klepání nerozhodne."
+    }
+   ],
+   "title": "Hlas, který se vrací",
+   "item": {
+    "id": "item_otazka",
+    "name": "Martinova ladička",
+    "find": "Ve štěrbině pod borovicí leží Martinova ladička. Růžová nit na rukojeti se zachvěje."
+   },
+   "steps": [
+    "Zavolat do štěrbiny „Jsi tam?“",
+    "Zavolat „Jsem tu sám?“ a rozezvučet ladičku"
+   ],
+   "jan": {
+    "start": "Martin mi přinesl tři tečky na kousku papíru. Takhle prý klepal jeho bratr, když se ve skalách ztratili jeden druhému. Bratr zemřel. Tečky jsou ze včerejška.",
+    "paths": [
+     [
+      "Chtěl bych slyšet bratra. A taky bych se bál, že se spletu.",
+      "Tak si předem řekněte, co budete zkoušet. Na konci už člověk snadno zapomene, co čekal."
+     ],
+     [
+      "Zakokrhám. Bratr snad pozná rozdíl.",
+      "Možná ano. Hlavně dej Martinovi vědět, co se chystáš udělat."
+     ]
+    ],
+    "end": "Na papír se vejde jen počet úderů. Martin si v každém z nich pamatuje svého bratra. To je jiná zpráva, než kdybys mu řekl, kdo klepe."
+   },
+   "lesson": "Na papír se vejde jen počet úderů. Martin si v každém z nich pamatuje svého bratra. To je jiná zpráva, než kdybys mu řekl, kdo klepe.",
+   "answer": "Slyšel jsem klepání. Kdo klepal, to zatím nevím.",
+   "reading": {
+    "page": 7,
+    "excerpt": "Někdy ovšem otázkou nehledáme pravdu, nýbrž potvrzení toho, čemu už věříme.",
+    "jan": "Přál jsem si tu odpověď s Martinem. Naše společné přání by nám snadno stačilo za dva svědky."
+   },
+   "citation": "q7",
+   "idea": "Co by tě přesvědčilo, že ses mýlil?",
+   "challenge": "Změň tón a po doznění vyčkej."
+  },
+  {
+   "id": "soucit",
+   "name": "Soucit",
+   "pages": "18, 25–26, 29–30, 36",
+   "question": "Na lavičce v Žernově nabídni Chesed destičku. Z jejího gesta zkus poznat, jak blízko tě chce mít.",
+   "location": "Žernov • lavička za posledním domem",
+   "scene": "Chesed dopíše řádek a pootočí destičku. „Chci dočíst poslední větu sama. Poseď na kraji nebo mě počkej pod střechou.“",
+   "voices": [
+    {
+     "id": "soucit0",
+     "name": "Chesed",
+     "quote": {
+      "page": 18,
+      "text": "Někteří mlčí jen proto, že neznají slova."
+     },
+     "before": "Na papíře je drobným písmem napsáno jediné souvětí.",
+     "after": "Poutnice ti z dálky pokyne.",
+     "extra": {
+      "page": 29,
+      "text": "Poznej svůj odraz, poznej sám sebe. Vnímej jednotu všeho živého. Žij v přítomném okamžiku, neboť tvé konání je odrazem zrcadla."
+     },
+     "role": "Poutnice",
+     "symbol": "otevřená dlaň",
+     "paths": [
+      [
+       "Mám počkat, až dopíšeš?",
+       "Ano, prosím. A můžeš si přisednout na druhý konec. Na tomhle ještě schne inkoust."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Pod mou kresbou je teď místo, kam můžeš něco připsat i ty."
+      ]
+     ],
+     "return_line": "Pod kresbou přibyla stříška. Pod ní dvě suché boty.",
+     "life": "Po smrti sestry mi při čtení jejího dopisu vázne hlas. Lidé pak začnou věty dokončovat za mě. Podívej, na téhle destičce můžu psát vlastním tempem."
+    },
+    {
+     "id": "soucit1",
+     "name": "Tiferet",
+     "quote": {
+      "page": 30,
+      "text": "Milujme a buďme milováni."
+     },
+     "before": "Měl jsem pro ni připravenou celou řeč.",
+     "after": "Dnes mě poprvé pozdravila sama.",
+     "extra": {
+      "page": 25,
+      "text": "Strach není pouhým pocitem. Je zbraní, která nepotřebuje být namířena zvenčí, aby dokázala spoutat lidské vědomí."
+     },
+     "role": "Soused",
+     "symbol": "dvě misky",
+     "paths": [
+      [
+       "Co si přála?",
+       "Abych jí z knihovny přinesl brýle. Tolik jsem chtěl být dobrý soused, že jsem ji skoro neposlouchal."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Dnes mě poprvé pozdravila sama."
+      ]
+     ],
+     "return_line": "Mohl bys mi podržet hrnek? Už jsem to skoro uměl sám.",
+     "life": "Chesed jsem každý den nosil polévku. Když potřetí zůstala za dveřmi studená, urazil jsem se. Až pak jsem se zeptal, co jí schází."
+    }
+   ],
+   "choices": [
+    {
+     "id": "soucit1a",
+     "action": "Posadit se na vzdálený konec",
+     "effect": "Poutnice zůstane sedět. Po chvíli začne podupávat do rytmu deště.",
+     "reflection": "Bylo slyšet podupávání. Jak jsi poznal, jestli si přeje, abys držel rytmus s ní?"
+    },
+    {
+     "id": "soucit2a",
+     "action": "Ukázat na blízký přístřešek a počkat tam",
+     "effect": "Poutnice přikývne. Za chvíli se pod střechu přijde schovat i ona.",
+     "reflection": "Nechals ji dočíst. Přišla za tebou sama. Vždycky jsem jí chtěl ušetřit cestu a přitom mi unikalo, kolik jí na té cestě záleží."
+    }
+   ],
+   "title": "Ticho druhého",
+   "item": {
+    "id": "item_soucit",
+    "name": "Břidlicová destička",
+    "find": "Na kraji lavičky leží destička. Vedle ní je suché místo právě na šířku dlaně."
+   },
+   "steps": [
+    "Nabídnout destičku a počkat na gesto"
+   ],
+   "jan": {
+    "start": "Chesed mi vrátila deku. Pak ještě druhou. Konečně mi napsala, že si potřebuje přečíst dopis a že jí celou dobu stojím ve světle.",
+    "paths": [
+     [
+      "Takže jsi jí měl přinést lampu?",
+      "Málem jsem pro ni šel. Stačilo o krok ustoupit. Sám vidíš, jak snadné je chystat pomoc dřív, než druhý stihne promluvit."
+     ],
+     [
+      "Jak se jí mám zeptat, když mlčí?",
+      "Polož k ní destičku. Dej jí čas a nech na ní, jestli na ni něco napíše. I odmítnutí je odpověď."
+     ]
+    ],
+    "end": "Až ji zítra potkám, počkám, kde si mě bude přát mít. Třeba mi ukáže úplně jiné místo než tobě."
+   },
+   "lesson": "Až ji zítra potkám, počkám, kde si mě bude přát mít. Třeba mi ukáže úplně jiné místo než tobě.",
+   "answer": "Nejdřív se zeptám. Pak jí dám čas odpovědět.",
+   "reading": {
+    "page": 36,
+    "excerpt": "Vnímat druhou bytost jako někoho, kdo má vlastní prožitek, nikoli jen jako součást mého příběhu.",
+    "jan": "Zkoušel jsem si sám dopsat konec dopisu. Po třetí větě už v něm mluvím jen já. Složil jsem papír."
+   },
+   "citation": "q18.2",
+   "idea": "Jak ti dá druhý vědět, co potřebuje?",
+   "challenge": "Dopřej Chesed čas napsat odpověď."
+  },
+  {
+   "id": "cin",
+   "name": "Odpovědnost",
+   "pages": "31–32, 36",
+   "question": "V Sýkořicích otevři náhon dubovým klínem. Po dešti se podívej, co voda udělala s pěšinou.",
+   "location": "Sýkořice • zahrada pod svahem",
+   "scene": "Po otevření náhonu se sad zazelená. Po dešti se na dolní pěšině objeví hluboká strouha. V blátě končí stopy bot.",
+   "voices": [
+    {
+     "id": "cin0",
+     "name": "Malchut",
+     "quote": {
+      "page": 31,
+      "text": "Veškerý moment stvoření jest zahradou."
+     },
+     "before": "První jablko jsem tu ochutnala až za sedm let.",
+     "after": "Dnes jsem se byla podívat i pod zahradou.",
+     "extra": {
+      "page": 27,
+      "text": "Naprostá odevzdanost tě osvobodí."
+     },
+     "role": "Sadařka",
+     "symbol": "jabloň",
+     "paths": [
+      [
+       "Donesla jsi mu košík?",
+       "Ano. A druhý den jsme spolu měřili, kam odvést vodu. Košík by další bouřku nezastavil."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Dnes jsem se byla podívat i pod zahradou."
+      ]
+     ],
+     "return_line": "Za plotem jsme zasadily druhou jabloň.",
+     "life": "První úrodu jsem celou rozdala. Pak mi došlo, že soused, kterému voda z mého sadu odnesla schody, se k nám pro jablka ani nedostane."
+    },
+    {
+     "id": "cin1",
+     "name": "Necach",
+     "quote": {
+      "page": 28,
+      "text": "Kdo zná svou cestu, ten se na ní neztratí."
+     },
+     "before": "Tudy jsem chodil domů i potmě.",
+     "after": "Už zase slyším vodu pod nohama.",
+     "extra": {
+      "page": 12,
+      "text": "Domov je tam, kam dosáhne tvá mysl."
+     },
+     "role": "Chodec",
+     "symbol": "uzel",
+     "paths": [
+      [
+       "Ukázals jí, kudy chodíš?",
+       "Prošli jsme ji spolu. Od té doby se u stavidla ptá, jestli už jsem dnes přešel."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Už zase slyším vodu pod nohama."
+      ]
+     ],
+     "return_line": "Na kůru jsem pověsil dva zvonky. Teď se pozná cesta i v mlze.",
+     "life": "Po téhle pěšině jsem nosil otci večeři. Po dešti jsem musel oklikou a polévka vystydla. Sadařka o té cestě nevěděla, z jejího okna není vidět."
+    }
+   ],
+   "choices": [
+    {
+     "id": "cin1a",
+     "action": "Rozdělit proud mezi dvě koryta",
+     "effect": "Pěšina vyschne. Voda dosáhne jen k polovině stromů.",
+     "reflection": "Pěšina je suchá, poslední řadě jabloní chybí voda. Malchut teď musí nosit konve. Co kdybyste proud během týdne střídali?"
+    },
+    {
+     "id": "cin2a",
+     "action": "Položit přes strouhu lávku",
+     "effect": "Sad zůstane zavlažený. Po každé bouřce bude potřeba zkontrolovat prkna.",
+     "reflection": "Na prknech zůstalo bláto z prvních bot. Podařilo se ti zachovat sad i cestu. Kdo půjde po bouřce vyzkoušet, jestli lávka ještě drží?"
+    }
+   ],
+   "title": "Zahrada bez plotu",
+   "item": {
+    "id": "item_cin",
+    "name": "Dubový klín",
+    "find": "U splavu vyčnívá z mechu klín se značkou jabloně."
+   },
+   "steps": [
+    "Zvednout stavidlo a zajistit je klínem",
+    "Po dešti sejít pod sad a prohlédnout pěšinu"
+   ],
+   "jan": {
+    "start": "Tu rýhu od potoka jsem vykopal já. Malchut měla suchý sad. Šel jsem s lopatou tak daleko, dokud jsem od poslední jabloně viděl na vodu. Za tu řadu jsem se nepodíval.",
+    "paths": [
+     [
+      "A kdo po té pěšině chodí?",
+      "Necach. Nosí tudy večeři otci. Když jsem se ho ptal na úrodu, ukázal mi podrážky."
+     ],
+     [
+      "Zase to mám spravit já?",
+      "Potřebuju ještě jedny oči. Do práce se mnou nemusíš, jestli nechceš. Ať to dopadne jakkoliv, ta strouha je i moje."
+     ]
+    ],
+    "end": "Zítra beru lopatu. Přiznat se u ohně se mi podařilo docela snadno. Chci to ještě říct těm dvěma dole."
+   },
+   "lesson": "Zítra beru lopatu. Přiznat se u ohně se mi podařilo docela snadno. Chci to ještě říct těm dvěma dole.",
+   "answer": "Zítra se vrátím do sadu a zeptám se obou.",
+   "reading": {
+    "page": 36,
+    "excerpt": "Přemýšlet o tom, co po sobě zanechám, a dokázat přiznat chybu.",
+    "jan": "Od poslední jabloně půjdu příště až k tomu domu. Zjistit, komu se voda objevila před prahem."
+   },
+   "citation": "q31",
+   "idea": "Kdo bude tvoje řešení udržovat?",
+   "challenge": "Otevři stavidlo a nech přijít déšť."
+  },
+  {
+   "id": "ted",
+   "name": "Přítomnost",
+   "pages": "15–17, 33–38",
+   "question": "U ohně zvedni poleno se značkou jabloně. Co ze sadu si potřebuješ zapamatovat a co můžeš udělat právě teď?",
+   "location": "Trosky • mezi Babou a Pannou",
+   "scene": "Mezi praskáním dřeva slyšíš tiché ťukání. Jesod si zahřívá ruce. V trávě zbývá jedno rovné poleno.",
+   "voices": [
+    {
+     "id": "ted0",
+     "name": "Jesod",
+     "quote": {
+      "page": 16,
+      "text": "Čas plyne různě, ale to, že něco jest, zůstává otázkou věčnosti."
+     },
+     "before": "Počítám, jak dlouho vydrží jedno poleno.",
+     "after": "Na chvíli jsem zapomněla počítat.",
+     "extra": {
+      "page": 37,
+      "text": "Věřím už jen těm lidem, v nichž zůstává poslední myšlenka. I kdyby jediná."
+     },
+     "role": "Hodinářka",
+     "symbol": "přesýpací hodiny",
+     "paths": [
+      [
+       "Pamatuješ si aspoň začátek?",
+       "Řekla, že za stodolou zase hnízdí vlaštovky. Každý rok tam chodím. Tentokrát s někým, komu to můžu říct."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Na chvíli jsem zapomněla počítat."
+      ]
+     ],
+     "return_line": "Někomu jsem dnes dala celou hodinu. Na ciferníku nic nechybí.",
+     "life": "Spravovala jsem lidem hodiny. Poslední odpoledne s mámou jsem strávila tím, že jsem seřizovala její budík. Chtěla mi přitom něco vyprávět."
+    },
+    {
+     "id": "ted1",
+     "name": "Keter",
+     "quote": {
+      "page": 17,
+      "text": "Prázdnota, ve které nic nechybí."
+     },
+     "before": "Dnes jsem přišel bez masky.",
+     "after": "Nechal jsem ti vedle sebe místo.",
+     "extra": {
+      "page": 15,
+      "text": "Všechno je jenom divadlo jen ta jedna nejdůležitější věc trvá okamžik z celého představení."
+     },
+     "role": "Herec",
+     "symbol": "prázdný kruh",
+     "paths": [
+      [
+       "A kdo jsi, když sundáš korunu?",
+       "Teď zrovna soused, který ti drží místo u ohně. To mi stačí."
+      ],
+      [
+       "Co se změnilo od naší první návštěvy?",
+       "Nechal jsem ti vedle sebe místo."
+      ]
+     ],
+     "return_line": "Zapomněl jsem poslední větu. Kupodivu představení skončilo i tak.",
+     "life": "Na jevišti jsem hrával krále. Když mi po posledním představení syn přinesl kabát, ještě jsem mu poroučel. Začal se smát a já s ním."
+    }
+   ],
+   "choices": [
+    {
+     "id": "ted1a",
+     "action": "Přiložit poleno",
+     "effect": "V záři se objeví tváře všech u ohně.",
+     "reflection": "Přiložil jsi. V novém světle jsi poznal, že se Jesod třesou ruce. Přisedla si blíž. Tak málo stačilo, aby sis jí všiml."
+    },
+    {
+     "id": "ted2a",
+     "action": "Přisednout si a mlčet",
+     "effect": "Oheň hoří dál. Ozve se známé podupávání do rytmu deště.",
+     "reflection": "Když jsi zvedl pařát, klepání pokračovalo. Chvilku jsem si myslel, že už si je jen domýšlím. Pak jsem uviděl botu vedle tvé."
+    }
+   ],
+   "title": "Okamžik věčnosti",
+   "item": {
+    "id": "item_ted",
+    "name": "Poslední poleno",
+    "find": "Mezi Janem a tebou leží poleno. V jeho letokruzích vidíš stejnou značku jako na klínu."
+   },
+   "steps": [
+    "Otočit poleno zobákem a prohlédnout si značku"
+   ],
+   "jan": {
+    "start": "Když jsem tě poprvé uviděl u ohně, měl jsem tě za někoho, kdo se ztratil. Dneska jsem ti chtěl říct, že jsem se celý den těšil, až přijdeš.",
+    "paths": [
+     [
+      "Tos mohl říct rovnou.",
+      "Mohl. Jen mi chvíli trvalo, než jsem poznal, že mi někdo chybí."
+     ],
+     [
+      "Ještě jeden úkol a začnu si účtovat nocležné.",
+      "Tentokrát zůstaneme tady. Zkus se chvíli obejít beze mě, pak mi řekneš, co jsem přeslechl."
+     ]
+    ],
+    "end": "Až budeš chtít, můžeš mi tu jednu myšlenku nechat. Můžeš si ji také odnést. Místo u kamene znáš."
+   },
+   "lesson": "Až budeš chtít, můžeš mi tu jednu myšlenku nechat. Můžeš si ji také odnést. Místo u kamene znáš.",
+   "answer": "Dnes jsem se vrátil k ohni, i když mě nikdo nezavolal.",
+   "reading": {
+    "page": 35,
+    "excerpt": "Přítomnost je místem, kde se všechny mohou setkat.",
+    "jan": "Vedle první kresby v mém sešitě je otisk tvého pařátu. Nevím už, co jsem tam chtěl napsat. Ten otisk bych tam nechal."
+   },
+   "citation": "q37",
+   "idea": "Pro koho tu zbývá místo?",
+   "challenge": "Pozoruj oblohu a vrať se k ohni."
+  }
+ ],
+ "martin": {
+  "id": "martin",
+  "name": "Martin • Ladič skal",
+  "region": [
+   768,
+   0,
+   768,
+   1024
+  ],
+  "quote": {
+   "page": 8,
+   "text": "Hlavolamem jest být řešením všechno."
+  },
+  "extra": {
+   "page": 18,
+   "text": "Až vše stichne, tehdy bude svět v nepořádku."
+  },
+  "intro": "S bratrem jsme se v mlze svolávali třemi údery do kamene. Od jeho smrti sem chodím s ladičkou. Dvakrát se mi vrátí můj vlastní tón. Potřetí slyším klepání. Chci, aby to byl on. Proto potřebuju i tvoje uši.",
+  "paths": [
+   [
+    "Možná si odpovídáš sám.",
+    "Výborně. Už jsme na to dva. Když zavolám „Martine“, proč se otočím i já?",
+    "Protože je to tvoje jméno.",
+    "Jméno mi dali jiní. A stejně jsem na ně slyšel dřív, než jsem věděl, kdo jsem."
+   ],
+   [
+    "Třeba ti odpovídá někdo za skálou.",
+    "Tam jsem byl ráno. Z druhé strany zníš docela přesvědčivě ty.",
+    "Jak poznáme, kdo začal?",
+    "Zahrajeme tón, který nemá jméno. Když se vrátí slovo, máš svědka. Když tón, máme pořád jen tón."
+   ],
+   [
+    "Počkám, až budeš chtít začít.",
+    "Někdy sem přijdu, tři hodiny nic neslyším a stejně si domů odnáším tři rány.",
+    "Kolikrát jsi tu čekal marně?",
+    "To mě nenapadlo počítat. Příště si udělám čárku i za ticho."
+   ]
+  ]
+ }
+}

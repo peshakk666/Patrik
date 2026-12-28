@@ -1,0 +1,160 @@
+{
+  "first": [
+    "Konečně ses vrátil.",
+    [
+      [
+        "Já jsem tady nikdy nebyl.",
+        "again"
+      ]
+    ]
+  ],
+  "again": [
+    "To říkáš pokaždé.",
+    []
+  ],
+  "return": [
+    "Dnes sis přinesl jiné ticho.",
+    []
+  ],
+  "who": [
+    "Jan. Když jsem sedával u řeky, lidé za mnou chodili, abych jim potvrdil, co se stalo. Jednou se dva přátelé přeli, kdo první odešel. Viděl jsem oba břehy. Ani jednoho nenapadlo zeptat se, na koho jsem čekal já.",
+    [
+      [
+        "Na koho?",
+        "wait"
+      ]
+    ]
+  ],
+  "wait": [
+    "Na přítele, se kterým jsem se pohádal. Čekal jsem na jeho omluvu. Po letech mi došlo, že on možná čekal na tu mou. A tak teď, když mi někdo vypráví o cizí vině, zajímá mě i to, co mohl udělat sám.",
+    []
+  ],
+  "where": [
+    "Na Troskách, mezi Babou a Pannou. Ze Žernova se sem dá dojít pěšky. Když jsem se vracel domů já, každá zatáčka mi byla povědomá. A přesto mi po jednom pohřbu připadalo, že jdu cizí krajinou. Co se asi změnilo?",
+    [
+      [
+        "Mohu se vrátit?",
+        "choice"
+      ]
+    ]
+  ],
+  "choice": [
+    "Můžeš. Zkus se zastavit u tůně. Čím víc si o ní budeš pamatovat, tím snáz poznáš, co se změnilo venku a co v tobě.",
+    []
+  ],
+  "place": [
+    "Na těchto kamenech se dávno sedávalo zády k ohni. Prý aby bylo lépe vidět na ty, kteří nepřišli.",
+    []
+  ],
+  "alive": [
+    "Natáhni křídlo k ohni. Cítíš to teplo? To víš bezpečně. Jestli se ti o něm zdá, to už je další otázka. Mně sem už léta nosí květiny a taky cítím, jak to hřeje.",
+    [
+      [
+        "Co se ti stalo?",
+        "forget"
+      ]
+    ]
+  ],
+  "forget": [
+    "Jednoho rána jsem se probudil ve vzpomínce někoho jiného. Ostatní rána už byla docela obyčejná.",
+    []
+  ],
+  "name": [
+    "Zkus říct své jméno. Mně připomene kohouta s mošnou, tobě možná celý dvůr. Jediné slovo v nás otevřelo dvě odlišné zkušenosti. U slova Elohim se ještě víc vyplatí zeptat, co v něm každý z nás slyší.",
+    [
+      [
+        "A slyšíš v něm i mě?",
+        "listen"
+      ]
+    ]
+  ],
+  "listen": [
+    "Jeden z nich před chvílí tvrdil, že tu nikdy nebyl. Poznáváš ho? Já ano. Pořád ale nevím, co všechno má za sebou.",
+    []
+  ],
+  "fire": [
+    "Vidíš, že oheň hoří, i když zrovna nikdo nepřikládá. Já ho nikdy neviděl zhasnout. Kdybych ti řekl, že znám příčinu, vymýšlel bych si. Vybavíš si ještě vůni něčeho, co už tu není?",
+    [
+      [
+        "Pamatuji si vůni deště.",
+        "rain"
+      ],
+      [
+        "Nechci si vzpomenout.",
+        "hush"
+      ]
+    ]
+  ],
+  "rain": [
+    "Ano, mokrá hlína. Stačí o ní promluvit a už se ti vrací kus cesty. Podívej se do údolí. Dnes si na ten déšť vzpomnělo i ono.",
+    []
+  ],
+  "hush": [
+    "Dobře. Můžeme chvíli poslouchat jen praskání dřeva. Až budeš chtít, vrátíme se k tomu.",
+    []
+  ],
+  "questions": [
+    [
+      "Kdo jsi?",
+      "who"
+    ],
+    [
+      "Kde to jsem?",
+      "where"
+    ],
+    [
+      "Co je tohle za místo?",
+      "place"
+    ],
+    [
+      "Jsem ještě naživu?",
+      "alive"
+    ],
+    [
+      "Co znamená Elohim?",
+      "name"
+    ],
+    [
+      "Proč ten oheň nikdy nezhasne?",
+      "fire"
+    ],
+    [
+      "Mlčet a dívat se do ohně.",
+      "sit"
+    ]
+  ],
+  "villagers": [
+    [
+      "Poutník",
+      "U Žernova se mi jedna cesta vrací v každém snu."
+    ],
+    [
+      "Strážce",
+      "Za posledním domem sleduj cestu na jihozápad. Když se rozdvojí, poslouchej zvony."
+    ],
+    [
+      "Ztracený",
+      "Před chvílí jsem tu potkal o deset let mladšího sebe."
+    ],
+    [
+      "Ten, který zapomněl",
+      "Mám v kapse klíč. Dokázal bych ti nakreslit zámek, ale dům už ne."
+    ],
+    [
+      "Ten, který čeká",
+      "Včera tu touhle dobou zrovna svítalo."
+    ],
+    [
+      "Samotář",
+      "Sedni si někdy k ohni a zkus chvíli nechat myšlenky projít."
+    ],
+    [
+      "Mlčící postava",
+      "…"
+    ],
+    [
+      "Ozvěna minulosti",
+      "Tuhle větu už jsi slyšel. Tehdy ji vyslovil někdo jiný."
+    ]
+  ]
+}

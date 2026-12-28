@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrik • Rozhovory u ohně</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#e6bc7e;--mint:#8edfcf}
+body{margin:0;background:radial-gradient(ellipse at 70% 8%,#28273e,#111726 55%,#090f19) fixed;color:#ede8df;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:0 4vw}
+header{height:94px;display:flex;align-items:center;gap:26px;justify-content:space-between}
+small,.who,summary,header{font:600 11px/1.7 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+h1,h2,p{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(28px,3vw,42px);line-height:1.12;margin:18px 0 24px}h2{font-size:22px}
+p{font-size:21px;line-height:1.55;margin:5px 0 18px;white-space:pre-line}
+main{display:grid;grid-template-columns:27% 1fr;gap:clamp(16px,4vw,70px);padding-bottom:80px}
+aside{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 45px);overflow:auto;scrollbar-width:thin}
+.art{height:clamp(140px,30vh,350px);background:linear-gradient(transparent 72%,#151b2a),url(data:image/png;base64,@@ART@@) left 4% / 200% auto;border:1px solid #93785680;border-bottom:0}
+button,select{font:inherit;text-align:left;background:#1a2539;color:inherit;border:1px solid #465269;padding:12px 16px;cursor:pointer;transition:background .18s;max-width:100%}
+select{width:100%;margin-bottom:6px;color:var(--gold)}
+button:hover,button:focus-visible,button.on{color:#ffdc9b;background:#343343;border-color:var(--gold)}
+button:disabled{opacity:.42;cursor:default}
+aside button{display:block;width:100%;border:0;border-bottom:1px solid #283449;background:transparent;font-size:15px}
+section{border-top:1px solid #90795a;min-width:0}
+section .tools{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tools button{font-size:14px;background:none;border:0;padding:6px}
+.who{color:var(--mint);margin-top:22px}
+article{border-left:2px solid #6c807e;padding:0 0 0 20px}
+article.jan{border-color:var(--gold)}.jan .who{color:var(--gold)}
+blockquote{font:italic 22px/1.45 Georgia;color:#efd29d;margin:0 0 22px;border-bottom:1px solid #766546;padding:6px 6px 17px}
+.actions{display:grid;gap:7px;margin:18px 0}.actions button:before{content:'›';margin-right:14px;color:var(--gold)}
+details{padding:10px 0;color:#aab8ca;font-size:14px}summary{cursor:pointer;color:#aab8ca}
+body:not(.notes) .studio{display:none}.studio{font-size:13px;color:#aab8ca}label{cursor:pointer}
+@media(max-width:720px){header{height:74px;letter-spacing:.08em}main{display:block}aside{max-height:205px;position:static;margin-bottom:16px}.art{display:none}p{font-size:19px}}
+</style>
+<header><span>✧　P A T R I K　 /　 Cesta za Elohim</span><label><input id="directions" type="checkbox"> Režie</label></header>
+<main><aside><div class="art" role="img" aria-label="Jan u ohně"></div><select id="book" aria-label="Okruh rozhovoru"></select><nav></nav></aside>
+<section><div class="tools"><small id="group"></small><button id="back">←　Zpět</button></div><h1></h1><div id="body" aria-live="polite"></div><div class="actions"></div><details><summary>O scénáři</summary>Čtenářský náhled z herních dat. V terénu hra navíc sleduje pohyb, čas a dřívější volby. Janovy označené výroky a ukázky esejí pocházejí z knihy Jana Lajnera ELOHIM. Zbývající rozhovory tvoří herní fikci. Patrikova pouť vychází z písně In Nomine Patrik.</details></section></main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),db=JSON.parse($('#data').textContent),L=db.lines,Q=db.quests;
+const menu=$('#book'),actions=$('.actions'),body=$('#body'),pages=[],stack=[];
+function el(where,tag,text='',cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=text;where.append(e);return e}
+function go(fn){stack.push(fn);fn();$('#back').disabled=stack.length<2;window.scrollTo(0,0)}
+function choice(label,fn){el(actions,'button',label).onclick=()=>go(fn)}
+function start(title){$('h1').textContent=title;body.replaceChildren();actions.replaceChildren()}
+function read(k){
+ const l=L[k];if(!l)throw Error(k);
+ if(l.kind!=='herní dialog'){
+  const box=el(body,'blockquote','„'+l.text+'“');el(box,'br');el(box,'small','ELOHIM　/　'+l.kind+' · s. '+l.page);
+ }else{
+  const a=el(body,'article','',l.actor);el(a,'div',l.name,'who');el(a,'p',l.text)
+ }
+ el(body,'div',k+' • '+l.emotion+' • '+l.tempo+' • '+l.intonation+' • '+l.note+'　/　'+l.source+(l.page?' · s. '+l.page:''),'studio')
+}
+function topic(t,id=t.open,lead=t.ask){
+ start(t.title);if(lead!==t.ask)read(lead);read(id);
+ if(id===t.open&&t.spoken)read('list.'+t.ref);
+ for(const [p,j] of t.edges[id]||[])choice(L[p].text,()=>topic(t,j,p));
+ if(id!==t.open)choice('Vrátit se k původní otázce',()=>topic(t));
+ if(!t.spoken||id!==t.open)choice('Otevřít Janův zápisník',()=>{start(t.title);read('list.'+t.ref);choice('Pokračovat',()=>topic(t,id,lead))});
+ choice('Chvíli mlčet',()=>{start('U ohně');read('hlas.jan.silence');choice('Přisednout',()=>topic(t,id,lead))})
+}
+function flame(t,phase=0,a=0){
+ const k='plamen.'+t.id+'.';start(t.title);
+ if(!phase){read(k+'start');for(let i=0;i<2;i++)choice(L[k+'p'+i+'.0'].text,()=>flame(t,1,i))}
+ if(phase===1){read(k+'p'+a+'.0');read(k+'p'+a+'.1');read('list.'+t.citation);read(k+'goal');choice(t.item.name,()=>flame(t,2))}
+ if(phase===2){read(k+'find');el(body,'small',t.challenge);read(k+'scene');t.choices.forEach((v,i)=>choice(v.action,()=>flame(t,3,i)))}
+ if(phase===3){read(k+'effect'+a);read(k+'reflect'+a);choice('Co sis z toho odnesl ty?',()=>flame(t,4))}
+ if(phase===4){read(k+'lesson');read(k+'answer');if(t.id==='ted')read('plamen.end');choice('Zkusit druhou cestu',()=>flame(t,2))}
+}
+function feather(q,i,s=0,a=0){
+ start(q.name);const k='pero.'+i+'.';
+ if(!s){read(k+'start');read(k+'scene');q.tests.forEach((t,b)=>choice(t,()=>feather(q,i,1,b)))}
+ if(s===1){read(k+'discovery'+a);let song=db.song[2*i+1];el(body,'small','♪　'+song[0]);el(body,'p',song[1]);q.actions.forEach((t,b)=>choice(t,()=>feather(q,i,2,b)))}
+ if(s===2){read(k+'result'+a);read(k+'answer'+a);choice(q.objection,()=>feather(q,i,3,a));choice('Přinést pero k ohni',()=>feather(q,i,4,a))}
+ if(s===3){read(k+'objection');read(k+'second');choice('Přinést pero k ohni',()=>feather(q,i,4,a))}
+ if(s===4){read('hlas.jan.p'+i+a);read('hlas.jan.j'+i+a);choice('Vrátit se na místo',()=>feather(q,i))}
+}
+function cave(k){
+ start('Platónův kurník');read('coop.'+k);let next=Q.hen[k][4];
+ if(next==='unlock')choice('Odemknout okov a doprovodit Ornithus',()=>cave('sun'));
+ else if(next==='sky')choice('Čtvrtý svazek　/　doslov',fourth);
+ else if(typeof next==='string')choice('Pokračovat',()=>cave(next));
+ else for(const [key,text] of Object.entries(next))choice(text,()=>cave(key))
+}
+function fourth(){start('Čtvrtý svazek');read('hlas.jan.page4');for(let [k,label] of [['thread','Lucerny'],['window','Deska']])choice(label,()=>{start('U ohně');read('hlas.jan.'+k);read('hlas.jan.'+k+'J');choice('Po čtyřech perech',()=>{start('Po čtvrtém svazku');for(let id of k==='thread'?['lamps','crossing']:['screen','desk','chalk'])read('hlas.jan.'+id);choice('Vrátit se do komnaty',()=>cave('meet'))})})}
+for(const [i,name] of db.groups.entries())pages.push([name,Object.values(db.topics).filter(t=>t.group===i).map(t=>[t.title,()=>topic(t)])]);
+pages.push(['Pět plamenů',Q.flames.map(t=>[t.title,()=>flame(t)])],['Pouť peří',Q.feathers.map((q,i)=>[q.name,()=>feather(q,i)])],['Ornithus',[['Komnata',()=>cave('meet')],['Na světle',()=>cave('sun')],['Čtvrtý svazek',fourth]]],['Sedm výprav',db.walks.map(([k,name,ref,hint])=>[name,()=>{start(name);el(body,'p',hint);choice('Návrat k Janovi',()=>{start(name);read('cesta.'+k);read('list.'+ref)})}])]);
+for(let [s] of pages)el(menu,'option',s);
+function section(i,j=0){
+ const [name,topics]=pages[i];menu.selectedIndex=i;$('#group').textContent=name;$('nav').replaceChildren();
+ for(const [label,fn] of topics){const b=el($('nav'),'button',label);b.onclick=()=>{stack.length=0;for(let n of $('nav').children)n.classList.toggle('on',n===b);go(fn)}}
+ $('nav').children[j].click()
+}
+menu.onchange=()=>section(menu.selectedIndex);
+$('#directions').onchange=e=>document.body.classList.toggle('notes',e.target.checked);
+$('#back').onclick=()=>{if(stack.length>1){stack.pop();go(stack.pop())}};
+section(2,Object.values(db.topics).filter(t=>t.group===2).findIndex(t=>t.id==='hvezdy'))
+</script></html>

@@ -1,0 +1,75 @@
+prolog|Jan|q4|Než mi povíš, cos na cestě zjistil, zkus si vybavit, kdy tě poprvé napadlo, že bys mohl jít jinudy.|Před první výpravou ponech pauzu na nádech.
+firststep|Patrik|s6|Nejdřív se mi zvedla noha. Rozum ji doběhl až za plotem.|Vzpomeň si na útěk bez hrdinství.
+stepback|Jan|q5|Pak jsem se tě zeptal pozdě. Co kdybychom tentokrát nechali první slovo zase té noze?|Pobaví tě, že máš špatné pořadí.
+unsure|Patrik|s3|Nevím. Dlouho jsem každé ráno věděl, kde bude zrní. Otázku jsem k tomu nepotřeboval.|Překvapí tě, že ti ta rána chybí.
+grain|Jan|q7|Mně některá rána vystačí hrnek čaje. Co mě zaráží, je ten jediný den, kdy mi uprostřed pití najednou něco nestačí.|Vzhlédni od dlaní.
+dawn|Jan|q14.2|Dneska jsi přišel dřív než světlo. Smím tu chvíli zůstat s tebou a podívat se, jestli se rozední i bez povelu?|Za svítání, s lehkou úsměvnou pochybností.
+night|Jan|q11|Na hradbě nad tebou seděl před chvílí sýček. Myslel jsem, že se spolu díváme na stejnou hvězdu. Pak po ní skočil.|V noci ti dojde, že šlo o můru.
+rain|Jan|q12|Cítíš tu mokrou hlínu? Dneska jsem kvůli té vůni zahnul ke starému domu. Přitom už v něm nikoho neznám.|Vzpomeň si na volbu deště.
+sky|Jan|q11|Tu mezeru mezi dvěma hvězdami jsem od včerejška hledal marně. Teď si stoupneš přede mě a máš ji přesně mezi špičkami hřebínku.|Hvězdy, důvěrné pobavení.
+silence|Jan|e18|Víš, cos právě udělal? Počkal jsi, až mi přestane být trapné, že ti nemám co říct. Děkuju.|Po společném tichu.
+away|Jan|q16|Taky jsem si napřed počítal, jak dlouho jsi pryč. Pak jsem ti celý ten čas nechal. Kde ses měl dobře?|Po dlouhé nepřítomnosti.
+martin|Jan|e24|Martin mi jednou řekl, že po poslední notě je člověk hrozně sám. Jsem rád, žes tam s ním chvíli poslouchal.|Po setkání s Martinem.
+feathers|Jan|s7|Už máš všechna čtyři. Páté bych ti nedával ani já. Nemám peří. Spíš mě zajímá, kam by ses teď šel projít bez nás dvou.|Po čtvrtém peru.
+water|Jan|q31|Včera jsem si u vody sundal boty. Až po kotníky jsem stál ve svém dobrém úmyslu.|Vrať se k zásahu do náhonu.
+return|Jan|q16|Uhnul jsem ti, ať si můžeš sednout. Vždycky zapomenu, že ty si na kámen radši vyskočíš.|Při návratu.
+trust|Jan|q37|Dneska bych se tě chtěl na něco zeptat já. Až mě zase přistihneš, že mluvím za tebe, upozorníš mě?|Po několika rozhovorech.
+alive|Jan|e34|Pamatuješ, jak ses ptal, jestli ještě žiješ? Od té doby jsme spolu kus času strávili. Po čem bys to dneska poznal?|Po návratu ke staré otázce.
+aliveA|Patrik|s2|Ještě mě pořád bolí, když někdo zavře dvířka. I cizí.|Tvoje dnešní odpověď.
+aliveB|Patrik|s2|Pořád to nevím. Ale dvířka už umím otevřít i druhému.|Znovu připusť nejistotu.
+aliveRA|Jan|q29|Slyšel jsem, jak u sousedů zaklapla petlice. Chtěl jsem ti říct, že odsud můžeš kdykoli odejít. O ta tvoje dvířka ti ale nešlo, viď?|Odpověď na bolest druhého.
+aliveRB|Jan|e34|To mi připadá zvláštní. Stále se ptáš na vlastní život a do odpovědi se ti už vešel i cizí.|Vzácná chvíle radosti.
+door|Patrik|s5|Nechal jsem Ornithus vybrat, jestli vyjde. A přesto si pořád říkám, co by bylo, kdybych ty dveře neotevřel.|Po její smrti. Neobhajuj se.
+lamp|Patrik|s5|Stačilo zhasnout lampu, aby zmizela její hora. A teď bych dal nevímco za to, aby tu zase stála a vysvětlovala mi zrní.|Po zkoušce světla.
+wing|Patrik|s5|Slíbil jsem Ornithus, že se budeme mýlit spolu. Jak mám ten slib teď dodržet?|Po společném odchodu.
+hen|Jan|q33|Nech mi tu kousek místa. Pověz mi, co ji rozesmálo. O tom, co by měla udělat jinak, už jí nemůžu říct vůbec nic.|Dopřej mu čas truchlit.
+coop|Patrik|s5|Když jsem otevřel zobák, udělaly se na zdi dvě hory. Stála na jedné noze a pokoušela se zachránit tři svazky vědy.|Skrze žal se na chvíli vrátí smích.
+margin|Jan|q37|Můžu si tu historku napsat na okraj? Rád bych si na ni vzpomněl, až budu zase nějak moc spokojený s vlastní knihou.|Zakonči tiše.
+binah|Binah|q9|Měla by tu být třetí věž. Načrtla jsem její okno. Schodiště jsem zatím kreslila jen tužkou.|Přiznání kartografky.
+chochma|Chochma|q11|Já napočítal dvě. To třetí světlo se včera houpalo ještě dlouho potom, co vítr ustal.|Druhé svědectví na břehu.
+doubt|Martin|e24|Zkus tady zahrát jiný tón. Když zaklepe vítr, má dneska službu místo mě. Já bych si docela rád chvíli jen zavzpomínal.|Podrž ladičku, žert tě stojí námahu.
+page|Chesed|q18.2|Po sestře mi zůstal tenhle dopis. Když při čtení zadrhnu, lidé mi napovídají. Už jsem jednou zapomněla, jak ta věta končila doopravdy.|Vnitřní hlas při psaní, rty se nehýbou.
+offer|Patrik|s5|Mám ti podržet dopis?|Opatrná nabídka.
+refuse|Chesed|e29|Ne. Prosím, nech mi ho v ruce. Mohl bys mě na chvíli nechat hledat to místo?|Píšeš pomalu.
+lost|Patrik|s5|Vůbec nevím, co mám udělat.|Nemáš připravenou radu.
+lostR|Chesed|e30|Já taky ne. To se mi teď vedle tebe sedí mnohem líp.|Věta na destičce.
+space|Chesed|e18|Takhle na řádek vidím. Ještě jednu chvíli, prosím.|Po ustoupení, psaný text.
+letter|Chesed|q29.2|Už vím, co tam bylo. „Přijdu v úterý.“ V úterý jsme se vždycky učily tančit.|Po chvíli mlčení.
+back0|Chesed|e29|Vzpomínáš, jak jsme na konci lavičky bubnovali nohama? Ten krok ses naučil obráceně. Sestra taky.|Návrat k lavičce.
+back1|Chesed|e29|Pod tou střechou po tobě zůstalo suché místo. Dočetla jsem tam celý dopis. Můžu ti ho někdy přečíst sama.|Návrat k přístřešku.
+mal|Malchut|e31|Poslední tři jabloně jsou tátovy. Ty uschnou první. Jenže odtud na cestu pod sadem nevidím.|Prosba o vodu.
+nec|Necach|e32|Polévku pro tátu můžu nosit oklikou. Jen mi zkus říct, kdo ji dole znovu ohřeje.|U stržené pěšiny.
+fix0|Malchut|q31|Dnes ráno jsi mi vzal z ruky kropáč. Od zítřka se u něj po snídani vystřídáme. U té třetí už se rozvinul lístek.|Po opravě suchého ramene.
+fix1|Necach|e32|Ten příčný svlak drží. Právě jsem přešel lávku s plnou miskou a ještě se z ní kouří. Vidíš?|Po opravě lávky.
+repaired|Jan|e36|Vrátil ses. Já jsem při první návštěvě došel jen ke stromům. Ty ses šel podívat i za ně. Tentokrát půjdu s tebou až k domu.|Po opravě.
+jes|Jesod|q16|Prosím, nech hodiny ležet. Když je dnes nenatáhnu, zítra mi na ně pořád zbude čas.|U polena, trochu se třeseš.
+after|Jan|q37|Tuhle chvíli si neumím schovat. Můžu si ale zapamatovat, že ses vrátil, i když už jsem ti neměl co dát.|Po pátém plameni.
+echo|Patrik|s7|Cestou sem jsem se zapomněl zeptat, jestli už tam jsem.|Závěrečný návrat, s úsměvem.
+p00|Patrik|s1|Potom jsem tu západku namazal. Když jdu domů, nechci budit celý dvůr. Zarazilo mě, že jsem mu zase řekl doma.|To slovo ti uklouzne. Teprve pak ho uslyšíš.
+j00|Jan|q9|A mně už bylo na jazyku, že ses vrátil do klece. Ono se mi o tvé svobodě rozhoduje náramně snadno. Zejména takhle z hradu.|Přistihneš se při soudu z pohodlné dálky.
+p01|Patrik|s1|Víš, co mě na těch stopách nejvíc překvapilo? Směrem domů jsem dělal delší kroky.|Spěch tě usvědčil z radosti.
+j01|Jan|q28|Pamatuju si, jak jsem se z jednoho výletu vracel skoro během. Bál jsem se, že doma zmeškám večer, na který mi dřív bylo dlouhé čekat.|Pochop, co ho táhne zpátky.
+p10|Patrik|s2|Praská tvar, zůstává bytí. Takhle to zpívám. A přitom mi stačilo slyšet, jak za mě kokrhá kus plechu, a už jsem na něj žárlil.|Po vlastním verši se rozpačitě zasměj.
+j10|Jan|e34|Kdyby mi tu zítra někdo odříkal všechny tvé písně, stejně bych ti schoval kousek chleba. Budeš mi chybět při tom lámání.|Lámej opravdový chleba.
+p11|Patrik|s2|Když zmizel můj stín, šáhl jsem si na hřeben. Jen tak pro jistotu. Ty sis někdy ověřoval, že tu ještě jsi?|Připusť noční strach.
+j11|Jan|q4|V nemocnici. Jednou v noci jsem prstem přejížděl po švu polštáře. Když se ráno rozednilo, znal jsem každý steh.|Vzpomínka fiktivního Jana. Zpomal u posledního slova.
+p20|Patrik|s5|Vybral jsem tomu kuřeti největší zrno. Ono si vzalo jiné. Na okamžik jsem měl chuť mu vysvětlit, jak se pozná dobré zrno.|Na okamžik se sám stáváš hospodářem.
+j20|Jan|e29|Takhle jsem synovci půl hodiny rovnal ruku na pile. Pak mi ji podal. Prý jestli bych si taky nechtěl chvíli pořezat.|Přiznej, jak správně tě odhadl.
+p21|Patrik|s5|Posvítil jsem jim a odcházím. Jenže se po třech krocích ohlídnu, jestli už jdou. Ta část v písni není.|Dovětek řekni jen pro Jana.
+j21|Jan|e30|Já se taky ohlížím. Když měl můj táta po operaci poprvé sejít schody, šel jsem pozpátku až dolů. Měl jsi ho vidět, jak mě hlídal.|Přenes pozornost na otce.
+p30|Patrik|s7|Mezi kroky jsem byl chvíli docela sám. Začal jsem si v duchu chystat, jak ti o tom budu vyprávět. Tys tam vůbec neměl být.|Laskavě mu vyčti, že sis ho vzal s sebou.
+j30|Jan|e18|Tak proto jsem měl mokré boty. Příště mě klidně nech doma. Snesu i výlet, o kterém mi nebudeš nic vyprávět.|První větu vážně, teprve pak se usměj.
+p31|Patrik|s6|Zavolal jsem do údolí. Dřív bych čekal, jestli zatleskají. Tentokrát mě zajímalo, kdo je tam dole tak brzo vzhůru.|Ve druhé půlce se nakloň.
+j31|Jan|q11|Na druhém kopci jsem jednou celé ráno dával znamení zrcátkem. Až po snídani jsem zjistil, že mi odpovídá okno. Stejně jsem to druhý den zkusil zas.|Nech ho domyslet, proč.
+page4|Patrik|s5|Slíbil jsem jí pruh světla až ke dveřím. Sliboval jsem jí taky, že si smí vybrat. Jak obojí dodržím, když už tu není?|U prázdného řečnického místa. Nečekej hlas z nebe.
+thread|Patrik|s5|Položím lucerny nízko. Kdo půjde za zrnem, uvidí i cestu ven. A kdo si tady čte, tomu nebudou svítit do očí.|Při pokládání čtvrté lampy zjisti, že sis klekl do zrní.
+window|Patrik|s5|Odsunu tu desku. Ať můžou vidět, jak se stín dělá. Někdo třeba vymyslí pátý svazek a já se přijdu hádat.|Znovu vidíš místo, na kterém bývala její hora.
+threadJ|Jan|e29|Jako kluk jsem chodil v noci za světýlkem na chodbě. Teď si vybavuju, jak ho děda chodil zhasnout, až když za mnou zaklaply dveře.|Po světelné cestě.
+windowJ|Jan|q7|Teď můžou obejít i tvůj nápad a prohlédnout si ho zezadu. To je docela dobrá pojistka pro každého, kdo má v úmyslu učit.|Když odsunul desku.
+edge|Patrik|s5|U vchodu se mohla vrátit. Nechtěla. A já mám někdy v noci hroznou chuť udělat ten poslední krok za ni, zpátky.|Po nabídce návratu u dveří.
+stay|Patrik|s5|Slíbil jsem jí, že tam s ní klidně zůstanu. Víš, co mě mrzí? Že jsme si před odchodem aspoň chvilku neposeděli.|Po nabídce zůstat.
+lamps|Patrik|s5|Dneska jsem se vrátil k lucernám. U poslední hrabaly dvě slepice. Jedna mířila dovnitř a druhá ven. Tu první jsem musel obejít.|Po čtvrtém svazku, konečně dokážeš přijmout i cestu opačným směrem.
+screen|Patrik|s5|Pořád si myslím, že když někomu ukážu lampu, pochopí všechno. Ornithus by mě za to poslala do prvního ročníku.|Po čtvrtém svazku, vzpomínáš na učitelku.
+crossing|Jan|q28|Kdyby sis stoupl doprostřed, možná bys jí právě ty zahradil cestu domů.|Nespěchej s odpovědí. Oba jste se v někom spletli.
+desk|Jan|e24|Sedl bych si tam vedle tebe. Vzal bych sešit. Po všem, cos mi o ní pověděl, by mě moc zajímalo, jaký úkol by nám dala domů.|Poprvé ti učitelka chybí, i když jste se nesetkali.
+chalk|Patrik|s5|Asi by nám dala křídu a řekla, ať jí do rána obkreslíme oblohu. Každý ze své strany.|Představ si, jak by se tvářila. Za poslední větou ponech ticho.

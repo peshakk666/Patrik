@@ -1,0 +1,4969 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Patrik II · Pět plamenů bytí</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#343327,transparent 58%),#101c1c;color:#f6efdb;min-height:100vh;font:18px/1.53 Georgia,serif}main{max-width:730px;padding:4vh 5vw 6vh;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dab87d;font:13px system-ui}header{letter-spacing:1px;border-bottom:1px solid #625645;padding-bottom:17px}h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:14px 0}#where,b{font:600 12px system-ui;letter-spacing:1px;color:#f2bd79;text-transform:uppercase}#where{margin-top:30px;color:#99c5b5}#goal{color:#d5c9b3;font:16px/1.45 system-ui}article{padding:2px 0 8px}b{display:block;margin-bottom:3px}i{color:#b4c9bf}button{cursor:pointer;background:#213632;color:#fff4db;font:16px/1.4 system-ui;border:1px solid #52695e;border-radius:7px;padding:12px 16px;text-align:left}nav button{display:block;width:100%;margin-bottom:8px}button:hover,button:focus-visible{background:#374739;border-color:#ffc378}footer{margin-top:28px;color:#acbdb4}footer button{font-size:13px;background:none;padding:7px 12px}#flames{white-space:nowrap;font-size:19px;color:#ffc581}
+</style>
+<main><header>PATRIK II · PĚT PLAMENŮ BYTÍ <span id="flames"></span></header>
+<div id="where"></div><h1></h1><div id="goal"></div><article aria-live="polite"></article><nav></nav>
+<footer><span id="status"></span><button id="restart">Nová hra</button></footer></main>
+<script>
+const graph={
+  "ohen.intro": {
+    "place": "trosky.fire",
+    "goal": "Promluv s Janem u věčného ohně.",
+    "lines": [
+      {
+        "id": "ohen.intro.0",
+        "speaker": "Režie",
+        "text": "Soumrak mezi Babou a Pannou. Jan sedí zády k ohni. V jeho tváři na okamžik zahlédneme mladíka."
+      },
+      {
+        "id": "ohen.intro.1",
+        "speaker": "Jan",
+        "text": "Konečně ses vrátil."
+      },
+      {
+        "id": "ohen.intro.2",
+        "speaker": "Patrik",
+        "text": "Já jsem tady nikdy nebyl."
+      },
+      {
+        "id": "ohen.intro.3",
+        "speaker": "Jan",
+        "text": "To říkáš pokaždé."
+      }
+    ],
+    "choices": [
+      {
+        "id": "talk",
+        "label": "Přisednout k ohni",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.ask": {
+    "place": "trosky.fire",
+    "goal": "Zeptej se Jana, co tě přivedlo na Trosky.",
+    "lines": [
+      {
+        "id": "ohen.ask.0",
+        "speaker": "Jan",
+        "text": "Tady vedle mě je volno."
+      }
+    ],
+    "choices": [
+      {
+        "id": "who",
+        "label": "Kdo jsi?",
+        "to": "ohen.who",
+        "add": [
+          "who"
+        ],
+        "when": [
+          "!who"
+        ]
+      },
+      {
+        "id": "life",
+        "label": "Jsi živý?",
+        "to": "ohen.alive",
+        "add": [
+          "life"
+        ],
+        "when": [
+          "!life"
+        ]
+      },
+      {
+        "id": "word",
+        "label": "Co je Elohim?",
+        "to": "ohen.name",
+        "add": [
+          "word"
+        ],
+        "when": [
+          "!word"
+        ]
+      },
+      {
+        "id": "go",
+        "label": "Podívat se na plameny",
+        "to": "plamen.vnimani",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.who": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.who.0",
+        "speaker": "Jan",
+        "text": "Říkají mi Jan. Někteří mi říkají Svědek. Dlouho jsem se domníval, že jsem tím, kdo se dívá na svět. Potom jsem začal pozorovat vlastní myšlenky."
+      },
+      {
+        "id": "ohen.who.1",
+        "speaker": "Patrik",
+        "text": "A cos viděl?"
+      },
+      {
+        "id": "ohen.who.2",
+        "speaker": "Jan",
+        "text": "Sebe, jak se na ně dívám. A od té chvíle mě zajímá, kdo si uvědomuje toho, který pozoruje."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.alive": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.alive.0",
+        "speaker": "Jan",
+        "text": "Jednoho rána jsem se probudil ve vzpomínce někoho jiného. Ostatní rána už byla docela obyčejná."
+      },
+      {
+        "id": "ohen.alive.1",
+        "speaker": "Patrik",
+        "text": "Jak jsi poznal, že je cizí?"
+      },
+      {
+        "id": "ohen.alive.2",
+        "speaker": "Jan",
+        "text": "Viděl jsem se přicházet po téhle cestě. A přitom jsem na sebe čekal."
+      },
+      {
+        "id": "ohen.alive.3",
+        "speaker": "Patrik",
+        "text": "Takže jsi duch?"
+      },
+      {
+        "id": "ohen.alive.4",
+        "speaker": "Jan",
+        "text": "Jakmile mě nějak pojmenuješ, začneš ode mě očekávat vlastnosti toho jména. Zkus se mnou chvíli pobýt."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "ohen.name": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "ohen.name.0",
+        "speaker": "Jan",
+        "text": "Kdybych ti odpověděl jediným slovem, dostal bys ode mě další slovo. A ty ses vydal na cestu, protože ti ta dosavadní přestala stačit."
+      },
+      {
+        "id": "ohen.name.1",
+        "speaker": "Patrik",
+        "text": "Kohoutovi většinou stačí jedno."
+      },
+      {
+        "id": "ohen.name.2",
+        "speaker": "Jan",
+        "text": "A kolik rán už jsi jím přivítal?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Zůstat u ohně",
+        "to": "ohen.ask",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "plamen.vnimani": {
+    "place": "trosky.fire",
+    "goal": "Přijmi první plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.vnimani.0",
+        "speaker": "Režie",
+        "text": "V popelu se objeví pět slabých bodů ve zlaté spirále."
+      },
+      {
+        "id": "plamen.vnimani.1",
+        "speaker": "Jan",
+        "text": "Není důležité kým jsme byli ani kým či čím budeme. Důležitější je být.",
+        "page": 4
+      },
+      {
+        "id": "plamen.vnimani.2",
+        "speaker": "Jan",
+        "text": "Mám pro tebe pět otázek. Zajímá mě, co se stane s tím, kdo se vydá odpovědi hledat."
+      },
+      {
+        "id": "plamen.vnimani.3",
+        "speaker": "Jan",
+        "text": "Když zavřeš oči, Patriku, kam odejde svět?"
+      },
+      {
+        "id": "plamen.vnimani.4",
+        "speaker": "Patrik",
+        "text": "Nikam. Slyším tě. Cítím oheň."
+      },
+      {
+        "id": "plamen.vnimani.5",
+        "speaker": "Jan",
+        "text": "Představ si místo, kde ses narodil."
+      },
+      {
+        "id": "plamen.vnimani.6",
+        "speaker": "Režie",
+        "text": "V ohni se na okamžik objeví dvůr."
+      },
+      {
+        "id": "plamen.vnimani.7",
+        "speaker": "Jan",
+        "text": "Kde teď existuje ten dvůr? A kde bude náš rozhovor, až se na něj jednou rozpomeneš?"
+      },
+      {
+        "id": "plamen.vnimani.8",
+        "speaker": "Jan",
+        "text": "V Žernově je tůň. Zahlédl jsem v ní bytost, kterou tam nikdo jiný neviděl. Zkus zjistit, koho tam spatříš ty."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept1",
+        "label": "Přijmout úkol a vydat se do Žernova",
+        "to": "voda.binah",
+        "add": [
+          "q1"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.binah": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.binah.0",
+        "speaker": "Binah",
+        "text": "Zkusila jsem tu tůň zakreslit sedmkrát. Pokaždé jsem nakreslila něco jiného."
+      },
+      {
+        "id": "voda.binah.1",
+        "speaker": "Patrik",
+        "text": "Tak třeba neumíš kreslit."
+      },
+      {
+        "id": "voda.binah.2",
+        "speaker": "Binah",
+        "text": "To mě také napadlo. Potom jsem si ale uvědomila, že jsem pokaždé přišla s jinou náladou."
+      },
+      {
+        "id": "voda.binah.3",
+        "speaker": "Binah",
+        "text": "Možná největší překážkou poznání je naše potřeba všechno pojmenovat, abychom měli pocit, že tomu rozumíme.",
+        "page": 9
+      },
+      {
+        "id": "voda.binah.4",
+        "speaker": "Binah",
+        "text": "Ve vrbě jsem nechala mosazné hledítko. Zkus se dívat stejným kroužkem ze tří míst."
+      }
+    ],
+    "choices": [
+      {
+        "id": "take",
+        "label": "Vyjmout hledítko z kůry",
+        "to": "voda.breh",
+        "add": [
+          "scope"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.breh": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.breh.0",
+        "speaker": "Režie",
+        "text": "Ve skle se odráží větve. Tři místa na břehu označují drobné zářezy."
+      }
+    ],
+    "choices": [
+      {
+        "id": "now",
+        "label": "Pod vrbou",
+        "to": "voda.ted",
+        "add": [
+          "now"
+        ],
+        "when": [
+          "!now"
+        ]
+      },
+      {
+        "id": "past",
+        "label": "U mělkého brodu",
+        "to": "voda.kure",
+        "add": [
+          "past"
+        ],
+        "when": [
+          "!past"
+        ]
+      },
+      {
+        "id": "light",
+        "label": "Na kameni pod hvězdami",
+        "to": "voda.svetlo",
+        "add": [
+          "light"
+        ],
+        "when": [
+          "!light"
+        ]
+      },
+      {
+        "id": "lay",
+        "label": "Odložit hledítko",
+        "to": "voda.hlubina",
+        "add": [],
+        "when": [
+          "now",
+          "past",
+          "light"
+        ]
+      }
+    ]
+  },
+  "voda.ted": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.ted.0",
+        "speaker": "Režie",
+        "text": "Kohout s mošnou přivře oko. Odraz udělá totéž."
+      },
+      {
+        "id": "voda.ted.1",
+        "speaker": "Patrik",
+        "text": "Až na to pírko za uchem vypadáme úplně stejně."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.kure": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.kure.0",
+        "speaker": "Režie",
+        "text": "Uprostřed odrazu stojí kuře z dávného dvora. Pod křídlem má dospělou mošnu."
+      },
+      {
+        "id": "voda.kure.1",
+        "speaker": "Patrik",
+        "text": "Kdy vlastně přestalo být mnou?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.svetlo": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.svetlo.0",
+        "speaker": "Režie",
+        "text": "Obrys těla mizí ve světle hvězd. Nad vodou sedí Chochma."
+      },
+      {
+        "id": "voda.svetlo.1",
+        "speaker": "Chochma",
+        "text": "Kdybych neviděl hvězdy, tak ony neuvidí mne.",
+        "page": 11
+      },
+      {
+        "id": "voda.svetlo.2",
+        "speaker": "Chochma",
+        "text": "Se synem jsme si kreslili stejnou hvězdu. Jednou mi poslal prázdný list. U něj pršelo."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k vrbě",
+        "to": "voda.breh",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.hlubina": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.hlubina.0",
+        "speaker": "Režie",
+        "text": "V hladině se objeví dvě věže a obraz podzemí. Zlatá slepice se tyčí nad hejnem. Šest úderů, chvilka ticha. Obraz je vjem, jeho příčina zatím zůstává otevřená."
+      }
+    ],
+    "choices": [
+      {
+        "id": "touch",
+        "label": "Dotknout se odrazu",
+        "to": "voda.touch",
+        "add": [
+          "touch"
+        ],
+        "when": []
+      },
+      {
+        "id": "watch",
+        "label": "Sledovat zlatou slepici",
+        "to": "voda.watch",
+        "add": [
+          "watch"
+        ],
+        "when": []
+      },
+      {
+        "id": "hear",
+        "label": "Zavřít oči",
+        "to": "voda.hear",
+        "add": [
+          "hear"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "voda.touch": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.touch.0",
+        "speaker": "Režie",
+        "text": "Všechny tvé podoby zmizí. Voda pod pařátem studí. V kapce na drápu zůstala celá věž."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.watch": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.watch.0",
+        "speaker": "Režie",
+        "text": "Drobná slepice pod světlem se poškrábe. Zlatá udělá totéž."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.hear": {
+    "place": "zernov.pond",
+    "goal": "Zjisti, koho vidíš v tůni.",
+    "lines": [
+      {
+        "id": "voda.hear.0",
+        "speaker": "Režie",
+        "text": "Šest úderů přichází od skal. Mezi nimi se ozve tvůj dech."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se ke Svědkovi",
+        "to": "voda.navrat",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "voda.navrat": {
+    "place": "trosky.fire",
+    "goal": "Pověz Janovi, koho jsi viděl.",
+    "lines": [
+      {
+        "id": "voda.navrat.0",
+        "speaker": "Jan",
+        "text": "Tak koho jsi viděl?"
+      },
+      {
+        "id": "voda.navrat.1",
+        "speaker": "Patrik",
+        "text": "Sebe. Několikrát. Pokaždé jinak."
+      },
+      {
+        "id": "voda.navrat.2",
+        "speaker": "Jan",
+        "text": "Který z nich ses rozhodl být?"
+      },
+      {
+        "id": "voda.navrat.3",
+        "speaker": "Patrik",
+        "text": "Já jsem přece ten, který se na ně díval."
+      },
+      {
+        "id": "voda.navrat.4",
+        "speaker": "Jan",
+        "text": "A přece jsi mi ještě před chvílí tvrdil, že jsi kohout."
+      },
+      {
+        "id": "voda.navrat.5",
+        "speaker": "Patrik",
+        "text": "Pořád jsem kohout."
+      },
+      {
+        "id": "voda.navrat.6",
+        "speaker": "Jan",
+        "text": "Samozřejmě. Jen jsi možná objevil, že se do toho slova celý nevejdeš."
+      },
+      {
+        "id": "voda.navrat.7",
+        "speaker": "Jan",
+        "text": "Svět se rodí v okamžiku, kdy jej někdo prožívá.",
+        "page": 12
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat kapku na pařátu",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "touch"
+        ]
+      },
+      {
+        "id": "show",
+        "label": "Předvést pohyb slepice",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "watch"
+        ]
+      },
+      {
+        "id": "tap",
+        "label": "Vyťukat šest dob",
+        "to": "plamen.rytmus",
+        "add": [
+          "f1"
+        ],
+        "when": [
+          "hear"
+        ]
+      }
+    ]
+  },
+  "plamen.rytmus": {
+    "place": "trosky.fire",
+    "goal": "Přijmi druhý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.rytmus.0",
+        "speaker": "Režie",
+        "text": "První plamen hoří zlatobíle."
+      },
+      {
+        "id": "plamen.rytmus.1",
+        "speaker": "Patrik",
+        "text": "U té vody jsem také něco slyšel."
+      },
+      {
+        "id": "plamen.rytmus.2",
+        "speaker": "Jan",
+        "text": "Šest úderů?"
+      },
+      {
+        "id": "plamen.rytmus.3",
+        "speaker": "Patrik",
+        "text": "Jak to víš?"
+      },
+      {
+        "id": "plamen.rytmus.4",
+        "speaker": "Jan",
+        "text": "Znám člověka, který se dlouho snaží zjistit, odkud přichází ten první. Jmenuje se Martin. Když jsem ho naposledy viděl, seděl několik hodin před bicími a neudeřil ani jednou."
+      },
+      {
+        "id": "plamen.rytmus.5",
+        "speaker": "Patrik",
+        "text": "Zapomněl hrát?"
+      },
+      {
+        "id": "plamen.rytmus.6",
+        "speaker": "Jan",
+        "text": "Možná se právě učil poslouchat něco, co předtím vlastní hrou přehlušoval."
+      },
+      {
+        "id": "plamen.rytmus.7",
+        "speaker": "Jan",
+        "text": "Najdi ho v Kruhu ticha. Zeptej se ho za mě. Jestliže je celý vesmír v pohybu, kdo udává jeho rytmus?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept2",
+        "label": "Přijmout úkol a jít za zvukem bicích",
+        "to": "martin.intro",
+        "add": [
+          "q2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.intro": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.intro.0",
+        "speaker": "Režie",
+        "text": "Ve skalách doznívá činel. Martin medituje před bicí soupravou. Obě ruce spočívají na kolenou."
+      },
+      {
+        "id": "martin.intro.1",
+        "speaker": "Martin",
+        "text": "Můžeš přijít blíž. Už několik minut hraju podle tvých kroků."
+      },
+      {
+        "id": "martin.intro.2",
+        "speaker": "Patrik",
+        "text": "Vždyť vůbec nehraješ."
+      },
+      {
+        "id": "martin.intro.3",
+        "speaker": "Martin",
+        "text": "A přesto přesně vím, kde jsi zakopl."
+      },
+      {
+        "id": "martin.intro.4",
+        "speaker": "Patrik",
+        "text": "Posílá mě Jan."
+      },
+      {
+        "id": "martin.intro.5",
+        "speaker": "Martin",
+        "text": "Aha. Takže přišla nějaká otázka."
+      },
+      {
+        "id": "martin.intro.6",
+        "speaker": "Patrik",
+        "text": "Jestliže je celý vesmír v pohybu, kdo udává jeho rytmus?"
+      },
+      {
+        "id": "martin.intro.7",
+        "speaker": "Martin",
+        "text": "To je celý Jan. Člověk se konečně naučí přestat přemýšlet a on mu pošle kohouta."
+      },
+      {
+        "id": "martin.intro.8",
+        "speaker": "Martin",
+        "text": "Občas se při hraní zapomenu. Ruce hrají dál a já sám jsem zvědavý, co přijde."
+      },
+      {
+        "id": "martin.intro.9",
+        "speaker": "Patrik",
+        "text": "Kdo tedy v tu chvíli hraje?"
+      },
+      {
+        "id": "martin.intro.10",
+        "speaker": "Martin",
+        "text": "Právě kvůli tomu tady sedím."
+      }
+    ],
+    "choices": [
+      {
+        "id": "sit",
+        "label": "Přisednout k bicím",
+        "to": "martin.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.volba": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.volba.0",
+        "speaker": "Martin",
+        "text": "Můžeme poslouchat skály, zůstat chvíli potichu nebo to zkusit spolu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "matter",
+        "label": "Rytmus hmoty",
+        "to": "martin.hreben",
+        "add": [],
+        "when": [
+          "!matter"
+        ]
+      },
+      {
+        "id": "silence",
+        "label": "Rytmus prázdnoty",
+        "to": "martin.ticho",
+        "add": [],
+        "when": [
+          "!silence"
+        ]
+      },
+      {
+        "id": "free",
+        "label": "Rytmus svobodné vůle",
+        "to": "martin.hra",
+        "add": [],
+        "when": [
+          "!free"
+        ]
+      },
+      {
+        "id": "secret",
+        "label": "Vystoupat po spirále",
+        "to": "martin.hora",
+        "add": [],
+        "when": [
+          "matter",
+          "silence",
+          "free",
+          "!dance"
+        ]
+      },
+      {
+        "id": "crack",
+        "label": "Prozkoumat puklinu a uzavřít výpravu",
+        "to": "martin.puklina",
+        "add": [],
+        "when": [
+          "ready",
+          "!all"
+        ]
+      },
+      {
+        "id": "after",
+        "label": "Sestoupit k puklině",
+        "to": "martin.puklina",
+        "add": [],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "martin.hreben": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hreben.0",
+        "speaker": "Režie",
+        "text": "V puklině vedle olivínu na hřebeni hučí vítr."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Zakryj štěrbinu křídlem",
+        "to": "martin.oltar",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.oltar": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.oltar.0",
+        "speaker": "Režie",
+        "text": "Hukot utichne. U křišťálu na oltáři dopadá voda na dutou desku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Zachyť kapku na špičce křídla",
+        "to": "martin.chodba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.chodba": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.chodba.0",
+        "speaker": "Režie",
+        "text": "Jedna rána chybí. U ametystu v průchodu se tvé kroky vracejí ozvěnou."
+      }
+    ],
+    "choices": [
+      {
+        "id": "act",
+        "label": "Změň délku kroku",
+        "to": "martin.hmota",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.hmota": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hmota.0",
+        "speaker": "Režie",
+        "text": "Martin přenese hučení na činel, kapky na ráfek a kroky na velký buben."
+      },
+      {
+        "id": "martin.hmota.1",
+        "speaker": "Martin",
+        "text": "Kámen, voda, vzduch, napnutá blána, moje ruka. Kolik věcí se muselo potkat, aby vznikl jediný úder?"
+      },
+      {
+        "id": "martin.hmota.2",
+        "speaker": "Patrik",
+        "text": "Docela dost."
+      },
+      {
+        "id": "martin.hmota.3",
+        "speaker": "Martin",
+        "text": "A přesto bych ti ještě včera řekl, že jsem ho zahrál já."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Zapamatovat si souvislost",
+        "to": "martin.volba",
+        "add": [
+          "matter",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.ticho": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.ticho.0",
+        "speaker": "Martin",
+        "text": "Teprve tehdy, až se přestaneme ptát, nastane ticho.",
+        "page": 17
+      },
+      {
+        "id": "martin.ticho.1",
+        "speaker": "Režie",
+        "text": "Martin drží pravidelný puls. V dalším kole vynechá poslední úder. Při zavření očí lze zvolit jemné fialové a zlatobílé světlo."
+      },
+      {
+        "id": "martin.ticho.2",
+        "speaker": "Martin",
+        "text": "Slyšel jsi ho?"
+      },
+      {
+        "id": "martin.ticho.3",
+        "speaker": "Patrik",
+        "text": "Vždyť jsi neudeřil."
+      },
+      {
+        "id": "martin.ticho.4",
+        "speaker": "Martin",
+        "text": "Jak jsi tedy poznal, že tam měl být?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "fill",
+        "label": "Doplnit úder pařátem",
+        "to": "martin.cas",
+        "add": [
+          "fill"
+        ],
+        "when": []
+      },
+      {
+        "id": "pause",
+        "label": "Nechat chvíli projít",
+        "to": "martin.cas",
+        "add": [
+          "pause"
+        ],
+        "when": []
+      },
+      {
+        "id": "stop",
+        "label": "Ukončit meditaci a vrátit se k výběru",
+        "to": "martin.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "martin.cas": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.cas.0",
+        "speaker": "Martin",
+        "text": "Čas plyne různě, ale to, že něco jest, zůstává otázkou věčnosti.",
+        "page": 16
+      },
+      {
+        "id": "martin.cas.1",
+        "speaker": "Martin",
+        "text": "Představ si, že by se celý vesmír na okamžik zastavil."
+      },
+      {
+        "id": "martin.cas.2",
+        "speaker": "Patrik",
+        "text": "To by bylo úplné ticho."
+      },
+      {
+        "id": "martin.cas.3",
+        "speaker": "Martin",
+        "text": "A kdyby se zároveň zastavilo i to, co v tobě čeká na další úder? Jak dlouho by ten okamžik trval?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Otevřít oči",
+        "to": "martin.volba",
+        "add": [
+          "silence",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.hra": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hra.0",
+        "speaker": "Martin",
+        "text": "Co když myšlenka není začátkem poznání, ale až výsledkem něčeho, co už dávno probíhá, jen si to ještě neuvědomujeme?",
+        "page": 5
+      },
+      {
+        "id": "martin.hra.1",
+        "speaker": "Martin",
+        "text": "Zkus udělat něco, co nebudu očekávat."
+      },
+      {
+        "id": "martin.hra.2",
+        "speaker": "Režie",
+        "text": "Šest dob. Hráč položí důraz, Martin odpoví druhým členěním."
+      }
+    ],
+    "choices": [
+      {
+        "id": "two",
+        "label": "Tři dvojice, klovat na 1, 3 a 5",
+        "to": "martin.duet",
+        "add": [
+          "two"
+        ],
+        "when": []
+      },
+      {
+        "id": "three",
+        "label": "Dvě trojice, dupnout na 1 a 4",
+        "to": "martin.duet",
+        "add": [
+          "three"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.duet": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.duet.0",
+        "speaker": "Režie",
+        "text": "Na začátku dalšího kola se oba sejdou. Martin se přizpůsobí Patrikovým krokům. Pak zvolní."
+      },
+      {
+        "id": "martin.duet.1",
+        "speaker": "Martin",
+        "text": "Kdy ses rozhodl udělat ten poslední pohyb?"
+      },
+      {
+        "id": "martin.duet.2",
+        "speaker": "Patrik",
+        "text": "Když jsem slyšel tebe."
+      },
+      {
+        "id": "martin.duet.3",
+        "speaker": "Martin",
+        "text": "A já jsem ho zahrál, protože jsem slyšel tebe."
+      },
+      {
+        "id": "martin.duet.4",
+        "speaker": "Patrik",
+        "text": "Tak kdo začal?"
+      },
+      {
+        "id": "martin.duet.5",
+        "speaker": "Martin",
+        "text": "Možná se snažíme najít začátek něčeho, do čeho jsme oba vstoupili, když už to dávno probíhalo."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Nechat doznít společný rytmus",
+        "to": "martin.volba",
+        "add": [
+          "free",
+          "ready"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.hora": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.hora.0",
+        "speaker": "Režie",
+        "text": "Vrchol skal. Kamenná spirála. Martin hraje podle kroků. Obloha se v Patrikově představě pomalu otáčí."
+      },
+      {
+        "id": "martin.hora.1",
+        "speaker": "Martin",
+        "text": "Jan mi vyprávěl o své hoře. Každý prý máme vystoupit na tu vlastní a tančit se Zemí."
+      },
+      {
+        "id": "martin.hora.2",
+        "speaker": "Patrik",
+        "text": "Já myslel, že kameny netančí."
+      },
+      {
+        "id": "martin.hora.3",
+        "speaker": "Martin",
+        "text": "A na čem právě stojíš?"
+      },
+      {
+        "id": "martin.hora.4",
+        "speaker": "Režie",
+        "text": "Bicí umlknou. Dole cvaká západka, dopadá zrní. Stín pohne hlavou až potom."
+      },
+      {
+        "id": "martin.hora.5",
+        "speaker": "Patrik",
+        "text": "Oni se uklánějí, protože padá zrní. Myslel jsem, že je to obráceně."
+      }
+    ],
+    "choices": [
+      {
+        "id": "done",
+        "label": "Zapamatovat si pořadí pohybů",
+        "to": "martin.volba",
+        "add": [
+          "dance"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.puklina": {
+    "place": "skaly.kruh",
+    "goal": "Prozkoumej s Martinem rytmus a najdi zdroj šesti úderů.",
+    "lines": [
+      {
+        "id": "martin.puklina.0",
+        "speaker": "Režie",
+        "text": "Puklinou je vidět hejno, zlatá silueta a dávkovač. Každou šestou dobu přepážka povolí."
+      },
+      {
+        "id": "martin.puklina.1",
+        "speaker": "Martin",
+        "text": "Zkusil jsem jim jednou zahrát jiný rytmus. Přestaly zobat a všechny se podívaly ke stěně."
+      },
+      {
+        "id": "martin.puklina.2",
+        "speaker": "Patrik",
+        "text": "Proč?"
+      },
+      {
+        "id": "martin.puklina.3",
+        "speaker": "Martin",
+        "text": "Možná měly poprvé důvod pochybovat o něčem, co považovaly za přirozený řád svého světa."
+      },
+      {
+        "id": "martin.puklina.4",
+        "speaker": "Martin",
+        "text": "Tady máš dvě paličky. Kdybys u těch dvířek potřeboval obě křídla, nech si aspoň jednu za uchem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Vrátit se k ohni",
+        "to": "martin.navrat",
+        "add": [
+          "sticks"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.navrat": {
+    "place": "trosky.fire",
+    "goal": "Odpověz Janovi vlastními slovy.",
+    "lines": [
+      {
+        "id": "martin.navrat.0",
+        "speaker": "Jan",
+        "text": "Tak kdo udává rytmus vesmíru?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "all",
+        "label": "Všechno, co existuje.",
+        "to": "martin.all",
+        "add": [
+          "answer_all"
+        ],
+        "when": []
+      },
+      {
+        "id": "mind",
+        "label": "Možná ho vytváří naše vědomí.",
+        "to": "martin.mind",
+        "add": [
+          "answer_mind"
+        ],
+        "when": []
+      },
+      {
+        "id": "none",
+        "label": "Nikdo.",
+        "to": "martin.none",
+        "add": [
+          "answer_none"
+        ],
+        "when": []
+      },
+      {
+        "id": "open",
+        "label": "Nevím.",
+        "to": "martin.open",
+        "add": [
+          "answer_open"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.all": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.all.0",
+        "speaker": "Jan",
+        "text": "Potom i tvoje nejtišší přítomnost mění celek."
+      },
+      {
+        "id": "martin.all.1",
+        "speaker": "Patrik",
+        "text": "Pod skalami žijí slepice. Všechny se uklánějí zlatému stínu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.mind": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.mind.0",
+        "speaker": "Jan",
+        "text": "A odkud se vzala jeho schopnost rytmus vytvářet?"
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.none": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.none.0",
+        "speaker": "Jan",
+        "text": "Zajímavé, kolik pořádku dokážeš objevit i bez dirigenta."
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "martin.open": {
+    "place": "trosky.fire",
+    "goal": "Vyprávěj o podzemí.",
+    "lines": [
+      {
+        "id": "martin.open.0",
+        "speaker": "Jan",
+        "text": "Tak jsme se konečně dostali na místo, odkud můžeme společně hledat."
+      },
+      {
+        "ref": "martin.all.1"
+      }
+    ],
+    "choices": [
+      {
+        "id": "tell",
+        "label": "Popsat šest úderů a dávkovač",
+        "to": "plamen.soucit",
+        "add": [
+          "f2"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.soucit": {
+    "place": "trosky.fire",
+    "goal": "Přijmi třetí plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.soucit.0",
+        "speaker": "Režie",
+        "text": "Druhý plamen hoří fialově."
+      },
+      {
+        "id": "plamen.soucit.1",
+        "speaker": "Jan",
+        "text": "Představ si, že někdo od narození poznává svět pouze prostřednictvím stínů. Přijdeš k němu a oznámíš mu, že celý život žil v omylu."
+      },
+      {
+        "id": "plamen.soucit.2",
+        "speaker": "Patrik",
+        "text": "Ukázal bych mu skutečný svět."
+      },
+      {
+        "id": "plamen.soucit.3",
+        "speaker": "Jan",
+        "text": "A kdyby ti totéž někdo právě teď řekl o tvém světě?"
+      },
+      {
+        "id": "plamen.soucit.4",
+        "speaker": "Patrik",
+        "text": "Asi bych chtěl nějaký důkaz."
+      },
+      {
+        "id": "plamen.soucit.5",
+        "speaker": "Jan",
+        "text": "Dopřej tedy druhým stejnou možnost, jakou bys žádal pro sebe. Najdi tu slepici. Zeptej se jí, co vidí ona."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept3",
+        "label": "Přijmout úkol a sestoupit ke dvířkům",
+        "to": "coop.dvere",
+        "add": [
+          "q3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.dvere": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.dvere.0",
+        "speaker": "Režie",
+        "text": "Páčka na vnější straně průchodu povoluje spolu s dávkovačem. Na šestou dobu je možné podložit ji paličkou. Dávkovač zůstane funkční."
+      }
+    ],
+    "choices": [
+      {
+        "id": "wait",
+        "label": "Sledovat šest dob a podepřít západku",
+        "to": "coop.meet",
+        "add": [
+          "gate"
+        ],
+        "when": []
+      },
+      {
+        "id": "listen",
+        "label": "Poznat šestou dobu podle cvaknutí",
+        "to": "coop.meet",
+        "add": [
+          "gate",
+          "fast"
+        ],
+        "when": [
+          "hear"
+        ]
+      },
+      {
+        "id": "shortcut",
+        "label": "Použít znalost z vrcholu a otevřít servisní průchod",
+        "to": "coop.meet",
+        "add": [
+          "gate",
+          "service"
+        ],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "coop.meet": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.meet.0",
+        "speaker": "Ornithus",
+        "text": "Stůj! Zakrýváš nám počátek všeho."
+      },
+      {
+        "id": "coop.meet.1",
+        "speaker": "Patrik",
+        "text": "Promiň. Myslel jsem, že je to můj zobák."
+      },
+      {
+        "id": "coop.meet.2",
+        "speaker": "Ornithus",
+        "text": "Po sedmadvacet let pozoruji tento posvátný vrchol. Kdykoliv se objeví a zazní šest úderů, přichází potrava. Sepsala jsem o tom tři svazky."
+      },
+      {
+        "id": "coop.meet.3",
+        "speaker": "Patrik",
+        "text": "A když otevřu zobák?"
+      },
+      {
+        "id": "coop.meet.4",
+        "speaker": "Režie",
+        "text": "Stín se rozdělí."
+      },
+      {
+        "id": "coop.meet.5",
+        "speaker": "Ornithus",
+        "text": "Dva vrcholy… Prosím tě, zavři ho. Právě jsi mi rozpůlil akademickou dráhu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "look",
+        "label": "Obejít stěnu a podívat se za hřad",
+        "to": "coop.stin",
+        "add": [
+          "source"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.stin": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.stin.0",
+        "speaker": "Režie",
+        "text": "Lampa osvětluje Ornithus. Kovový kruh za její hlavou promítá korunu. Drobky padají ze zásobníku poháněného vodním kolem."
+      },
+      {
+        "id": "coop.stin.1",
+        "speaker": "Patrik",
+        "text": "Víš, kdo je ta Posvátná slepice?"
+      },
+      {
+        "id": "coop.stin.2",
+        "speaker": "Ornithus",
+        "text": "Je původkyní všeho, co nás živí."
+      },
+      {
+        "id": "coop.stin.3",
+        "speaker": "Patrik",
+        "text": "Myslím, že jsi to ty."
+      },
+      {
+        "id": "coop.stin.4",
+        "speaker": "Ornithus",
+        "text": "To je nesmysl. Já přece sedím tady."
+      },
+      {
+        "id": "coop.stin.5",
+        "speaker": "Patrik",
+        "text": "A já jsem také stál u vody, když jsem se v ní viděl."
+      }
+    ],
+    "choices": [
+      {
+        "id": "dark",
+        "label": "Zhasnout lampu",
+        "to": "coop.tma",
+        "add": [
+          "dark"
+        ],
+        "when": []
+      },
+      {
+        "id": "mirror",
+        "label": "Přinést misku s vodou",
+        "to": "coop.voda",
+        "add": [
+          "mirror"
+        ],
+        "when": []
+      },
+      {
+        "id": "beat",
+        "label": "Zahrát jiný rytmus",
+        "to": "coop.hra",
+        "add": [
+          "beat"
+        ],
+        "when": []
+      },
+      {
+        "id": "wing",
+        "label": "Připomenout si pohyb křídla z tůně",
+        "to": "coop.kridlo",
+        "add": [
+          "wing"
+        ],
+        "when": [
+          "watch"
+        ]
+      },
+      {
+        "id": "gear",
+        "label": "Předvést, co se pohne dřív",
+        "to": "coop.kolo",
+        "add": [
+          "gear"
+        ],
+        "when": [
+          "dance"
+        ]
+      }
+    ]
+  },
+  "coop.tma": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.tma.0",
+        "speaker": "Režie",
+        "text": "Hejno se vyleká. Jedno kuře se tiskne ke stěně."
+      },
+      {
+        "id": "coop.tma.1",
+        "speaker": "Ornithus",
+        "text": "Rozsviť, prosím. Já po tmě nedokážu ani najít vlastní hřad."
+      },
+      {
+        "id": "coop.tma.2",
+        "speaker": "Patrik",
+        "text": "Promiň. To jsem měl vzít v úvahu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "restore",
+        "label": "Rozsvítit a nabídnout zkoušku s vodou",
+        "to": "coop.voda",
+        "add": [
+          "relit"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.voda": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.voda.0",
+        "speaker": "Režie",
+        "text": "Ornithus zvedne křídlo. Voda i stín odpovědí společně. Sama zkusí o krok ustoupit. Koruna zůstane ve vzduchu."
+      },
+      {
+        "id": "coop.voda.1",
+        "speaker": "Ornithus",
+        "text": "Celý život jsem se modlila k někomu, koho jsem se ani jednou nepokusila poznat."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Nechat Ornithus pokus zopakovat",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.hra": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.hra.0",
+        "speaker": "Režie",
+        "text": "Patrik poklepe paličkou mezi údery. Jedno kuře zobne jindy. Dávkovač dál sype zrní každou šestou dobu."
+      },
+      {
+        "id": "coop.hra.1",
+        "speaker": "Ornithus",
+        "text": "Takže jsme mohly tančit?"
+      },
+      {
+        "id": "coop.hra.2",
+        "speaker": "Patrik",
+        "text": "Myslím, že ano."
+      },
+      {
+        "id": "coop.hra.3",
+        "speaker": "Ornithus",
+        "text": "A já jim tolik let zakazovala roztáhnout křídla, aby si nestínily."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Posunout lampu a ukázat korunu",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.kridlo": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.kridlo.0",
+        "speaker": "Patrik",
+        "text": "U tůně ses poškrábala. A ona taky. Mohla bys teď zvednout jen levé křídlo?"
+      },
+      {
+        "id": "coop.kridlo.1",
+        "speaker": "Ornithus",
+        "text": "Zvednu pravé. Aby sis to nemohl připravit."
+      },
+      {
+        "id": "coop.kridlo.2",
+        "speaker": "Režie",
+        "text": "Stín zvedne pravé křídlo. Ornithus se zasměje."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Ustoupit stranou",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.kolo": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.kolo.0",
+        "speaker": "Režie",
+        "text": "Patrik ukáže Ornithus spojení kola a přepážky. Hejno vyčká bez úklony. Nejprve cvakne západka, pak dopadne zrní."
+      },
+      {
+        "id": "coop.kolo.1",
+        "speaker": "Ornithus",
+        "text": "Sedmadvacet let jsem si pletla poděkování s příčinou."
+      },
+      {
+        "id": "coop.kolo.2",
+        "speaker": "Patrik",
+        "text": "Poděkovat pořád můžeš."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Ukázat kruh za hlavou",
+        "to": "coop.prah",
+        "add": [
+          "proof"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.prah": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.prah.0",
+        "speaker": "Režie",
+        "text": "Patrik otevře východ k obloze. Ornithus mžourá na světle."
+      },
+      {
+        "id": "coop.prah.1",
+        "speaker": "Ornithus",
+        "text": "Jak poznám, že i to, co mi ukazuješ venku, není jen další stín?"
+      },
+      {
+        "id": "coop.prah.2",
+        "speaker": "Patrik",
+        "text": "Nevím."
+      },
+      {
+        "id": "coop.prah.3",
+        "speaker": "Ornithus",
+        "text": "Tak proč bych měla jít s tebou?"
+      },
+      {
+        "id": "coop.prah.4",
+        "speaker": "Patrik",
+        "text": "Protože jestli se spleteme, budeme na to dva."
+      }
+    ],
+    "choices": [
+      {
+        "id": "guide",
+        "label": "Nabídnout křídlo",
+        "to": "coop.spolu",
+        "add": [
+          "guide"
+        ],
+        "when": []
+      },
+      {
+        "id": "wait",
+        "label": "Počkat opodál",
+        "to": "coop.sama",
+        "add": [
+          "wait"
+        ],
+        "when": []
+      },
+      {
+        "id": "leave",
+        "label": "Nechat otevřeno a rozloučit se",
+        "to": "coop.doma",
+        "add": [
+          "stay"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.spolu": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.spolu.0",
+        "speaker": "Ornithus",
+        "text": "Podej mi křídlo. Až tě pustím, zastav."
+      },
+      {
+        "id": "coop.spolu.1",
+        "speaker": "Režie",
+        "text": "Ornithus překročí práh."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ok",
+        "label": "Pustit ji na její pokyn",
+        "to": "coop.sun",
+        "add": [
+          "outside"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.sama": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.sama.0",
+        "speaker": "Režie",
+        "text": "Ornithus položí za práh zrnko. Po chvíli udělá vlastní krok."
+      },
+      {
+        "id": "coop.sama.1",
+        "speaker": "Ornithus",
+        "text": "Tak. Teď už můžu říct, že jsem tam byla."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ok",
+        "label": "Podívat se s ní vzhůru",
+        "to": "coop.sun",
+        "add": [
+          "outside"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.sun": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.sun.0",
+        "speaker": "Ornithus",
+        "text": "Tak tohle je obloha… Kde má druhý konec?"
+      },
+      {
+        "id": "coop.sun.1",
+        "speaker": "Patrik",
+        "text": "Včera jsem šel až k poslednímu kopci. Za ním byl pro jistotu další."
+      },
+      {
+        "id": "coop.sun.2",
+        "speaker": "Režie",
+        "text": "Část hejna zamíří k sadu. Ornithus si pod křídlo zastrčí čtvrtý svazek s prázdnou první stránkou."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se k ohni",
+        "to": "coop.return",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "coop.doma": {
+    "place": "skaly.kurnik",
+    "goal": "Pomoz Ornithus prozkoumat stín a svobodně se rozhodnout.",
+    "lines": [
+      {
+        "id": "coop.doma.0",
+        "speaker": "Ornithus",
+        "text": "Zůstanu tu dneska s kuřaty. Mohl by ses zeptat, kde bychom venku našly něco k snědku?"
+      },
+      {
+        "id": "coop.doma.1",
+        "speaker": "Patrik",
+        "text": "Zeptám. Dvířka nechám otevřená."
+      }
+    ],
+    "choices": [
+      {
+        "id": "return",
+        "label": "Vrátit se k ohni",
+        "to": "coop.return",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "coop.return": {
+    "place": "trosky.fire",
+    "goal": "Vypověz, kdo rozhodl o odchodu.",
+    "lines": [
+      {
+        "id": "coop.return.0",
+        "speaker": "Jan",
+        "text": "Osvobodil jsi ji?"
+      },
+      {
+        "id": "coop.return.1",
+        "speaker": "Patrik",
+        "text": "Otevřel jsem jí dveře."
+      }
+    ],
+    "choices": [
+      {
+        "id": "yes",
+        "label": "Vyprávět o prvním pohledu na nebe",
+        "to": "coop.yes",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "no",
+        "label": "Říct, proč zůstala",
+        "to": "coop.no",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "coop.yes": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "coop.yes.0",
+        "speaker": "Jan",
+        "text": "A kdo se rozhodl projít?"
+      },
+      {
+        "id": "coop.yes.1",
+        "speaker": "Patrik",
+        "text": "Ona."
+      },
+      {
+        "id": "coop.yes.2",
+        "speaker": "Jan",
+        "text": "Ponechal jsi jí to jediné, bez čeho by její svoboda neměla žádný význam."
+      },
+      {
+        "id": "coop.yes.3",
+        "speaker": "Jan",
+        "text": "Ten, jenž dokáže milovat, dokáže i pomoci. Pro každého je to jiné, avšak vším.",
+        "page": 29
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Promluvit o budoucnosti hejna",
+        "to": "plamen.stvoreni",
+        "add": [
+          "f3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "coop.no": {
+    "place": "trosky.fire",
+    "goal": "Naslouchej Janovi.",
+    "lines": [
+      {
+        "id": "coop.no.0",
+        "speaker": "Patrik",
+        "text": "Rozhodla se zůstat s kuřaty."
+      },
+      {
+        "id": "coop.no.1",
+        "speaker": "Jan",
+        "text": "Dokázal ses s tím smířit?"
+      },
+      {
+        "id": "coop.no.2",
+        "speaker": "Patrik",
+        "text": "Chvíli mi to trvalo. Měl jsem pro ni připravenou celou oblohu."
+      },
+      {
+        "ref": "coop.yes.2"
+      },
+      {
+        "ref": "coop.yes.3"
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Promluvit o budoucnosti hejna",
+        "to": "plamen.stvoreni",
+        "add": [
+          "f3"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.stvoreni": {
+    "place": "trosky.fire",
+    "goal": "Přijmi čtvrtý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.stvoreni.0",
+        "speaker": "Režie",
+        "text": "Třetí plamen zezelená. Jan rozkrojí jablko."
+      },
+      {
+        "id": "plamen.stvoreni.1",
+        "speaker": "Jan",
+        "text": "Čím se venku bude hejno živit?"
+      },
+      {
+        "id": "plamen.stvoreni.2",
+        "speaker": "Patrik",
+        "text": "Na to jsem nemyslel."
+      },
+      {
+        "id": "plamen.stvoreni.3",
+        "speaker": "Jan",
+        "text": "Kolik jabloní držím v ruce?"
+      },
+      {
+        "id": "plamen.stvoreni.4",
+        "speaker": "Patrik",
+        "text": "Ani jednu. Zatím."
+      },
+      {
+        "id": "plamen.stvoreni.5",
+        "speaker": "Jan",
+        "text": "Zatím. To slovo v sobě ukrývá všechny možnosti, které ještě nedostaly příležitost vzniknout."
+      },
+      {
+        "id": "plamen.stvoreni.6",
+        "speaker": "Jan",
+        "text": "Malchut jsem kdysi ukázal, kudy přivést vodu do sadu. Až včera se mě Necach zeptal, kudy má chodit domů. Projdi s nimi zahradu i cestu pod ní. A po dešti se tam vrať."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept4",
+        "label": "Přijmout úkol",
+        "to": "sad.start",
+        "add": [
+          "q4"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.start": {
+    "place": "trosky.fire",
+    "goal": "Vydej se do Sýkořic.",
+    "lines": [
+      {
+        "id": "sad.start.0",
+        "speaker": "Jan",
+        "text": "Vezmi to po dolní pěšině. Odtud uvidíš i to, co zůstává za plotem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "out",
+        "label": "Následovat hejno",
+        "to": "sad.ven",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "in",
+        "label": "Vyřídit prosbu Ornithus",
+        "to": "sad.doma",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "sad.ven": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.ven.0",
+        "speaker": "Malchut",
+        "text": "Za ráno mi vyzobaly půl záhonu. Co s nimi?"
+      },
+      {
+        "id": "sad.ven.1",
+        "speaker": "Ornithus",
+        "text": "Dole jsme věděly, kdy dostaneme potravu. Tady máme svobodu a všechny se mě ptají, co bude zítra."
+      },
+      {
+        "id": "sad.ven.2",
+        "speaker": "Patrik",
+        "text": "A co jim říkáš?"
+      },
+      {
+        "id": "sad.ven.3",
+        "speaker": "Ornithus",
+        "text": "Že to zjistím. Přiznám se ti, že už dvakrát mě napadlo postavit další lampu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "go",
+        "label": "Obejít sad",
+        "to": "sad.mapa",
+        "add": [
+          "flock"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.doma": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.doma.0",
+        "speaker": "Režie",
+        "text": "Ornithus pošle po kuřeti list ze čtvrtého svazku. Sama zůstává u hřadu."
+      },
+      {
+        "id": "sad.doma.1",
+        "speaker": "Deník",
+        "text": "Můžeme se přijít podívat a zase se vrátit? A kolik nás zahrada uživí?"
+      },
+      {
+        "id": "sad.doma.2",
+        "speaker": "Malchut",
+        "text": "Včera tu byla dvě kuřata. Jestli mi vyzobou semena, na podzim nebude co sklízet."
+      },
+      {
+        "id": "sad.doma.3",
+        "speaker": "Patrik",
+        "text": "Nejdřív zjistíme, které místo by se dalo nabídnout."
+      }
+    ],
+    "choices": [
+      {
+        "id": "go",
+        "label": "Obejít sad a připravit odpověď",
+        "to": "sad.mapa",
+        "add": [
+          "letter"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.mapa": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.mapa.0",
+        "speaker": "Režie",
+        "text": "Z horní řady stromů není vidět dolní pěšina. Voda se ztrácí pod listím."
+      }
+    ],
+    "choices": [
+      {
+        "id": "look",
+        "label": "Prohlédnout značky na prahu",
+        "to": "sad.prah",
+        "add": [
+          "bank"
+        ],
+        "when": [
+          "!bank"
+        ]
+      },
+      {
+        "id": "ear",
+        "label": "Naslouchat vodě pod zemí",
+        "to": "sad.voda",
+        "add": [
+          "drain"
+        ],
+        "when": [
+          "!drain"
+        ]
+      },
+      {
+        "id": "speak",
+        "label": "Vyslechnout Malchut a Necacha",
+        "to": "sad.dohoda",
+        "add": [
+          "talk"
+        ],
+        "when": [
+          "!talk"
+        ]
+      },
+      {
+        "id": "choose",
+        "label": "Navrhnout dohodu",
+        "to": "sad.volba",
+        "add": [],
+        "when": [
+          "bank",
+          "drain",
+          "talk"
+        ]
+      }
+    ]
+  },
+  "sad.prah": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.prah.0",
+        "speaker": "Režie",
+        "text": "Na prahu jsou škrábance po záplavách. Za starou hrušní je zarostlé koryto. Značka jabloně se opakuje na dubovém klínu."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.voda": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.voda.0",
+        "speaker": "Režie",
+        "text": "Šum pod poslední řadou stromů náhle slábne. Pod listím je ucpaný odtok. Patrik ho vyčistí. Voda poprvé doputuje až k rozcestí."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.dohoda": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.dohoda.0",
+        "speaker": "Necach",
+        "text": "Tudy jsem nosil otci večeři. Po dešti musím oklikou."
+      },
+      {
+        "id": "sad.dohoda.1",
+        "speaker": "Malchut",
+        "text": "Z mého okna ta cesta vůbec není vidět."
+      },
+      {
+        "id": "sad.dohoda.2",
+        "speaker": "Patrik",
+        "text": "Co kdybychom se tam podívali spolu?"
+      },
+      {
+        "id": "sad.dohoda.3",
+        "speaker": "Režie",
+        "text": "Na dolní mezi leží padaná jablka, v trávě se hemží hmyz. Hned vedle klíčí sazenice."
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Pokračovat v obhlídce",
+        "to": "sad.mapa",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "sad.volba": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.volba.0",
+        "speaker": "Patrik",
+        "text": "Cestu musíme udržet průchodnou i za deště. Co můžeme hejnu nabídnout, aniž bychom slíbili víc, než dokážeme dát?"
+      },
+      {
+        "id": "sad.volba.1",
+        "speaker": "Malchut",
+        "text": "Jestli půjde o moje záhony, chci u toho být."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ration",
+        "label": "Přivřít stavidlo a domluvit pravidelný příděl",
+        "to": "sad.desti",
+        "add": [
+          "ration"
+        ],
+        "when": []
+      },
+      {
+        "id": "open",
+        "label": "Položit lávku a otevřít sad",
+        "to": "sad.desti",
+        "add": [
+          "open"
+        ],
+        "when": []
+      },
+      {
+        "id": "garden",
+        "label": "Obnovit koryto, chránit záhony a nabídnout mez",
+        "to": "sad.desti",
+        "add": [
+          "garden"
+        ],
+        "when": []
+      },
+      {
+        "id": "council",
+        "label": "Svolat obyvatele a nechat je rozhodnout",
+        "to": "sad.desti",
+        "add": [
+          "council"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.desti": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.desti.0",
+        "speaker": "Režie",
+        "text": "Obyvatelé uskuteční dohodu. Kuře odnese nabídku i těm, kdo zůstali dole. Spustí se déšť. Přístřešek u sadu umožní přeskočit čekání."
+      },
+      {
+        "id": "sad.desti.1",
+        "speaker": "Deník",
+        "text": "Po dešti zkontroluj cestu, záhon i krmení."
+      }
+    ],
+    "choices": [
+      {
+        "id": "ration",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.ration",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "ration"
+        ]
+      },
+      {
+        "id": "open",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.open",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "open"
+        ]
+      },
+      {
+        "id": "garden",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.garden",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "garden"
+        ]
+      },
+      {
+        "id": "council",
+        "label": "Přečkat déšť a projít dolní cestu",
+        "to": "sad.council",
+        "add": [
+          "rain"
+        ],
+        "when": [
+          "council"
+        ]
+      }
+    ]
+  },
+  "sad.ration": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.ration.0",
+        "speaker": "Režie",
+        "text": "Pěšina vyschla. Poslední stromy mají žízeň. U prázdné misky čeká kuře, i když je kolem plno spadaných jablek."
+      },
+      {
+        "id": "sad.ration.1",
+        "speaker": "Malchut",
+        "text": "Zítra tu ráno nebudu. Kdo je nakrmí?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Převzít ranní službu a naplnit konve",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.open": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.open.0",
+        "speaker": "Režie",
+        "text": "Lávka drží, ale jedna fošna se hýbe. Dvě kuřata rozhrabala záhon."
+      },
+      {
+        "id": "sad.open.1",
+        "speaker": "Malchut",
+        "text": "Zbytek semen ještě stačí na jednu řádku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Upevnit prkno a pomoci s výsevem",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.garden": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.garden.0",
+        "speaker": "Režie",
+        "text": "Voda se vrací starým korytem. Kuřata loví hmyz. Jedno se nemůže dostat zpátky přes plůtek."
+      },
+      {
+        "id": "sad.garden.1",
+        "speaker": "Patrik",
+        "text": "Co je pro mě jen krok, může být pro někoho celá zeď."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Upravit průlez u meze a domluvit čištění odtoku",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.council": {
+    "place": "sykorice.sad",
+    "goal": "Domluv se s obyvateli sadu a ověř následky po dešti.",
+    "lines": [
+      {
+        "id": "sad.council.0",
+        "speaker": "Režie",
+        "text": "Sousedé se dlouho přou. Kuře mezitím obchází louži po kamenech."
+      },
+      {
+        "id": "sad.council.1",
+        "speaker": "Necach",
+        "text": "Co kdybychom kameny posunuli k sobě? Já přinesu další."
+      },
+      {
+        "id": "sad.council.2",
+        "speaker": "Malchut",
+        "text": "Já vyznačím záhony. Zkusíme to do příštího deště."
+      }
+    ],
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Pomoci položit kameny a zapsat termín schůzky",
+        "to": "sad.navrat",
+        "add": [
+          "checked"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "sad.navrat": {
+    "place": "trosky.fire",
+    "goal": "Vrať se k Janovi po kontrole zahrady.",
+    "lines": [
+      {
+        "id": "sad.navrat.0",
+        "speaker": "Patrik",
+        "text": "Myslel jsem, že když jim otevřu dveře, bude hotovo."
+      },
+      {
+        "id": "sad.navrat.1",
+        "speaker": "Jan",
+        "text": "S Martinem jsi hledal, kde začíná první úder. Teď ses setkal s otázkou, kde skončí poslední."
+      },
+      {
+        "id": "sad.navrat.2",
+        "speaker": "Patrik",
+        "text": "Asi nikdy úplně."
+      },
+      {
+        "id": "sad.navrat.3",
+        "speaker": "Jan",
+        "text": "Když zasadíš strom, možná se nikdy nedozvíš, kdo jednou spočine v jeho stínu. Přesto máš dnes možnost rozhodnout, zda ho zasadíš."
+      },
+      {
+        "id": "sad.navrat.4",
+        "speaker": "Jan",
+        "text": "Veškerý moment stvoření jest zahradou.",
+        "page": 31
+      },
+      {
+        "id": "sad.navrat.5",
+        "speaker": "Režie",
+        "text": "Jan vloží Patrikovi do křídla jediné jadérko."
+      }
+    ],
+    "choices": [
+      {
+        "id": "seed",
+        "label": "Přijmout jadérko",
+        "to": "plamen.byti",
+        "add": [
+          "f4",
+          "seed"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "plamen.byti": {
+    "place": "trosky.fire",
+    "goal": "Přijmi pátý plamen u Jana.",
+    "lines": [
+      {
+        "id": "plamen.byti.0",
+        "speaker": "Režie",
+        "text": "Čtvrtý plamen má barvu jantaru."
+      },
+      {
+        "id": "plamen.byti.1",
+        "speaker": "Patrik",
+        "text": "Co mám udělat tentokrát?"
+      },
+      {
+        "id": "plamen.byti.2",
+        "speaker": "Jan",
+        "text": "Tentokrát tě nikam nepošlu."
+      },
+      {
+        "id": "plamen.byti.3",
+        "speaker": "Patrik",
+        "text": "A kde najdu poslední plamen?"
+      },
+      {
+        "id": "plamen.byti.4",
+        "speaker": "Jan",
+        "text": "Zkus mi ukázat, kdo jsi, aniž bys mi vyprávěl o tom, čím jsi byl, co jsi vykonal nebo čím by ses chtěl stát."
+      }
+    ],
+    "choices": [
+      {
+        "id": "accept5",
+        "label": "Přijmout úkol a zůstat u ohně",
+        "to": "byti.ja",
+        "add": [
+          "q5"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "byti.ja": {
+    "place": "trosky.fire",
+    "goal": "Kdo jsi, když o sobě přestaneš vyprávět?",
+    "lines": [
+      {
+        "id": "byti.ja.0",
+        "speaker": "Režie",
+        "text": "V plamenech se pohybuje Patrikův stín."
+      }
+    ],
+    "choices": [
+      {
+        "id": "name",
+        "label": "Jsem Patrik.",
+        "to": "byti.name",
+        "add": [
+          "self_name"
+        ],
+        "when": [
+          "!self_name"
+        ]
+      },
+      {
+        "id": "bird",
+        "label": "Jsem kohout.",
+        "to": "byti.bird",
+        "add": [
+          "self_bird"
+        ],
+        "when": [
+          "!self_bird"
+        ]
+      },
+      {
+        "id": "deed",
+        "label": "Jsem ten, který otevřel dveře.",
+        "to": "byti.deed",
+        "add": [
+          "self_deed"
+        ],
+        "when": [
+          "!self_deed"
+        ]
+      },
+      {
+        "id": "mind",
+        "label": "Jsem vědomí.",
+        "to": "byti.mind",
+        "add": [
+          "self_mind"
+        ],
+        "when": [
+          "!self_mind"
+        ]
+      },
+      {
+        "id": "dont",
+        "label": "Nevím.",
+        "to": "byti.dont",
+        "add": [
+          "self_dont"
+        ],
+        "when": [
+          "!self_dont"
+        ]
+      },
+      {
+        "id": "sit",
+        "label": "Odložit mošnu a zavřít oči",
+        "to": "byti.ticho",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.name": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.name.0",
+        "speaker": "Patrik",
+        "text": "Jsem Patrik."
+      },
+      {
+        "id": "byti.name.1",
+        "speaker": "Jan",
+        "text": "Kým jsi byl předtím, než jsi to jméno poprvé zaslechl?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.bird": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.bird.0",
+        "speaker": "Patrik",
+        "text": "Jsem kohout."
+      },
+      {
+        "id": "byti.bird.1",
+        "speaker": "Jan",
+        "text": "A když se ti zdá, že létáš mezi hvězdami, kdo prožívá ten sen?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.deed": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.deed.0",
+        "speaker": "Patrik",
+        "text": "Jsem ten, který otevřel dveře."
+      },
+      {
+        "id": "byti.deed.1",
+        "speaker": "Jan",
+        "text": "A kdyby zůstaly zavřené, přestal bys existovat?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.mind": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.mind.0",
+        "speaker": "Patrik",
+        "text": "Jsem vědomí."
+      },
+      {
+        "id": "byti.mind.1",
+        "speaker": "Jan",
+        "text": "Krásné slovo. Dokážeš ještě chvíli zůstat u toho, co jsi tím slovem pojmenoval?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.dont": {
+    "place": "trosky.fire",
+    "goal": "Zůstaň chvíli s otázkou.",
+    "lines": [
+      {
+        "id": "byti.dont.0",
+        "speaker": "Patrik",
+        "text": "Nevím."
+      },
+      {
+        "id": "byti.dont.1",
+        "speaker": "Jan",
+        "text": "A kdo si právě uvědomuje, že neví?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "back",
+        "label": "Přemýšlet dál",
+        "to": "byti.ja",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.ticho": {
+    "place": "trosky.fire",
+    "goal": "Nech zaznít to, co sis přinesl.",
+    "lines": [
+      {
+        "id": "byti.ticho.0",
+        "speaker": "Jan",
+        "text": "Prázdnota, ve které nic nechybí.",
+        "page": 17
+      },
+      {
+        "id": "byti.ticho.1",
+        "speaker": "Režie",
+        "text": "Voda, buben, křídla, kapky v sadu. Rytmus zpomalí. Poslední úder nepřijde."
+      }
+    ],
+    "choices": [
+      {
+        "id": "two",
+        "label": "Zahrát své dvojice",
+        "to": "byti.tri",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "two"
+        ]
+      },
+      {
+        "id": "three",
+        "label": "Zahrát své trojice",
+        "to": "byti.dva",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "three"
+        ]
+      },
+      {
+        "id": "single",
+        "label": "Odpovědět jedním úderem",
+        "to": "byti.jeden",
+        "add": [
+          "play"
+        ],
+        "when": [
+          "!two",
+          "!three"
+        ]
+      },
+      {
+        "id": "quiet",
+        "label": "Nechat úder nezaznít",
+        "to": "byti.klid",
+        "add": [
+          "quiet"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "byti.tri": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.tri.0",
+        "speaker": "Režie",
+        "text": "Jan odpoví na první a čtvrtou dobu. V dalším kole se potkají."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.dva": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.dva.0",
+        "speaker": "Režie",
+        "text": "Jan odpoví na první, třetí a pátou dobu. V dalším kole se potkají."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.jeden": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.jeden.0",
+        "speaker": "Režie",
+        "text": "Jan zlehka odpoví dvěma prsty na kámen."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.klid": {
+    "place": "trosky.fire",
+    "goal": "Otevři oči.",
+    "lines": [
+      {
+        "id": "byti.klid.0",
+        "speaker": "Režie",
+        "text": "Jan naslouchá s Patrikem. Oba slyší praskání dřeva."
+      }
+    ],
+    "choices": [
+      {
+        "id": "real",
+        "label": "Podívat se ke stezce",
+        "to": "byti.host",
+        "add": [],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "memory",
+        "label": "Vzpomenout si na Ornithus",
+        "to": "byti.vzpominka",
+        "add": [],
+        "when": [
+          "stay"
+        ]
+      }
+    ]
+  },
+  "byti.host": {
+    "place": "trosky.fire",
+    "goal": "Připomeň si Posvátnou slepici.",
+    "lines": [
+      {
+        "id": "byti.host.0",
+        "speaker": "Režie",
+        "text": "Přichází Ornithus. Bez koruny a bez doprovodu."
+      },
+      {
+        "id": "byti.host.1",
+        "speaker": "Ornithus",
+        "text": "Mohu si přisednout?"
+      },
+      {
+        "id": "byti.host.2",
+        "speaker": "Patrik",
+        "text": "Samozřejmě."
+      },
+      {
+        "id": "byti.host.3",
+        "speaker": "Ornithus",
+        "text": "Poslední dobou se mě pořád někdo ptá, jestli jsem opravdu posvátná."
+      },
+      {
+        "id": "byti.host.4",
+        "speaker": "Jan",
+        "text": "A co jim odpovídáš?"
+      },
+      {
+        "id": "byti.host.5",
+        "speaker": "Ornithus",
+        "text": "Že jsem slepice."
+      },
+      {
+        "id": "byti.host.6",
+        "speaker": "Jan",
+        "text": "A stačí jim to?"
+      },
+      {
+        "id": "byti.host.7",
+        "speaker": "Ornithus",
+        "text": "Nevím. Mně už ano."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Vzít do křídla jadérko",
+        "to": "byti.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.vzpominka": {
+    "place": "trosky.fire",
+    "goal": "Připomeň si Posvátnou slepici.",
+    "lines": [
+      {
+        "id": "byti.vzpominka.0",
+        "speaker": "Režie",
+        "text": "V ohni se mihne podoba Ornithus. Patrik si představuje, co by řekla. Ve skutečnosti zůstává u kuřat."
+      },
+      {
+        "ref": "byti.host.1"
+      },
+      {
+        "ref": "byti.host.2"
+      },
+      {
+        "ref": "byti.host.3"
+      },
+      {
+        "ref": "byti.host.4"
+      },
+      {
+        "ref": "byti.host.5"
+      },
+      {
+        "ref": "byti.host.6"
+      },
+      {
+        "ref": "byti.host.7"
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Vzít do křídla jadérko",
+        "to": "byti.volba",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "byti.volba": {
+    "place": "trosky.fire",
+    "goal": "Rozhodni se, co uděláš právě teď.",
+    "lines": [
+      {
+        "id": "byti.volba.0",
+        "speaker": "Jan",
+        "text": "Věřím už jen těm lidem, v nichž zůstává poslední myšlenka. I kdyby jediná.",
+        "page": 37
+      }
+    ],
+    "choices": [
+      {
+        "id": "plant",
+        "label": "Zasadit jadérko u ohně",
+        "to": "end.plant",
+        "add": [
+          "plant",
+          "f5"
+        ],
+        "when": []
+      },
+      {
+        "id": "gift",
+        "label": "Darovat jadérko Ornithus",
+        "to": "end.gift",
+        "add": [
+          "gift",
+          "f5"
+        ],
+        "when": [
+          "outside"
+        ]
+      },
+      {
+        "id": "send",
+        "label": "Poslat jadérko Ornithus po kuřeti",
+        "to": "end.send",
+        "add": [
+          "send",
+          "f5"
+        ],
+        "when": [
+          "stay"
+        ]
+      },
+      {
+        "id": "keep",
+        "label": "Schovat jadérko na cestu",
+        "to": "end.keep",
+        "add": [
+          "keep",
+          "f5"
+        ],
+        "when": []
+      },
+      {
+        "id": "sit",
+        "label": "Nechat je v dlani a zůstat sedět",
+        "to": "end.sit",
+        "add": [
+          "sit",
+          "f5"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "end.plant": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.plant.0",
+        "speaker": "Režie",
+        "text": "V zemi zůstane malé místo označené pírkem."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.gift": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.gift.0",
+        "speaker": "Režie",
+        "text": "Ornithus vloží jadérko mezi stránky čtvrtého svazku."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.send": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.send.0",
+        "speaker": "Režie",
+        "text": "Kuře odnese jadérko dolů do skal. Jan sleduje jeho kroky."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.keep": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.keep.0",
+        "speaker": "Režie",
+        "text": "Jadérko vklouzne do stejné kapsy, kde kdysi cinkalo hledítko."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "end.sit": {
+    "place": "trosky.fire",
+    "goal": "Pohlédni do ohně.",
+    "lines": [
+      {
+        "id": "end.sit.0",
+        "speaker": "Režie",
+        "text": "Jadérko hřeje v dlani. Možná ho jednou zasadíš."
+      }
+    ],
+    "choices": [
+      {
+        "id": "next",
+        "label": "Zvednout oči",
+        "to": "elohim.epilog",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "elohim.epilog": {
+    "place": "trosky.fire",
+    "goal": "Co měly všechny okamžiky společného?",
+    "lines": [
+      {
+        "id": "elohim.epilog.0",
+        "speaker": "Režie",
+        "text": "Pět plamenů se spojí ve zlatobílou spirálu. Voda, kameny, buben, křídla, zahrada. Zůstane obyčejný oheň."
+      },
+      {
+        "id": "elohim.epilog.1",
+        "speaker": "Patrik",
+        "text": "Jane? Našel jsem Elohim?"
+      },
+      {
+        "id": "elohim.epilog.2",
+        "speaker": "Jan",
+        "text": "Pamatuješ si, když ses poprvé podíval do vody? Když jsi s Martinem poslouchal skály? Když jsi vedle Ornithus stál u dveří a nevěděl, jestli projde? A když ses vrátil do zahrady?"
+      },
+      {
+        "id": "elohim.epilog.3",
+        "speaker": "Patrik",
+        "text": "Ano."
+      },
+      {
+        "id": "elohim.epilog.4",
+        "speaker": "Jan",
+        "text": "Co měly všechny ty okamžiky společného?"
+      }
+    ],
+    "choices": [
+      {
+        "id": "say",
+        "label": "Byl jsem u toho.",
+        "to": "elohim.misto",
+        "add": [
+          "said"
+        ],
+        "when": []
+      },
+      {
+        "id": "silent",
+        "label": "Zůstat tiše vedle Jana",
+        "to": "elohim.misto",
+        "add": [
+          "silent"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "elohim.misto": {
+    "place": "trosky.fire",
+    "goal": "Přijmi Janovo místo.",
+    "lines": [
+      {
+        "id": "elohim.misto.0",
+        "speaker": "Jan",
+        "text": "Byl jsi."
+      },
+      {
+        "id": "elohim.misto.1",
+        "speaker": "Patrik",
+        "text": "A byl jsi tam také?"
+      },
+      {
+        "id": "elohim.misto.2",
+        "speaker": "Jan",
+        "text": "Kde ses na mě rozpomenul, tam jsme se setkali."
+      },
+      {
+        "id": "elohim.misto.3",
+        "speaker": "Patrik",
+        "text": "A kdo vlastně jsi?"
+      },
+      {
+        "id": "elohim.misto.4",
+        "speaker": "Jan",
+        "text": "Tentokrát se na to zkus podívat z mého místa."
+      },
+      {
+        "id": "elohim.misto.5",
+        "speaker": "Režie",
+        "text": "Jan vstane a uvolní Patrikovi kámen."
+      }
+    ],
+    "choices": [
+      {
+        "id": "sit",
+        "label": "Posadit se na Janův kámen",
+        "to": "elohim.svedek",
+        "add": [],
+        "when": []
+      }
+    ]
+  },
+  "elohim.svedek": {
+    "place": "trosky.fire",
+    "goal": "Podívej se na cestu mezi věžemi.",
+    "lines": [
+      {
+        "id": "elohim.svedek.0",
+        "speaker": "Režie",
+        "text": "Zopakovat začátek hry z opačného pohledu. V dálce se objeví malý kohout s mošnou. Poprvé vidíme, na koho Jan čekal."
+      }
+    ],
+    "choices": [
+      {
+        "id": "welcome",
+        "label": "Konečně ses vrátil.",
+        "to": "world.free",
+        "add": [
+          "witness"
+        ],
+        "when": []
+      }
+    ]
+  },
+  "world.free": {
+    "place": "trosky.fire",
+    "goal": "Pět plamenů dokončeno. Svět zůstává otevřený.",
+    "lines": [
+      {
+        "id": "world.free.0",
+        "speaker": "Patrik",
+        "text": "Konečně ses vrátil."
+      },
+      {
+        "id": "world.free.1",
+        "speaker": "Režie",
+        "text": "Obraz přejde do záře ohně. Janův hlas zazní naposledy v této scéně."
+      },
+      {
+        "id": "world.free.2",
+        "speaker": "Jan",
+        "text": "Světlo přichází s imaginací pochopení téhož.",
+        "page": 38
+      }
+    ],
+    "choices": []
+  }
+},project={
+  "version": 2,
+  "main": [
+    {
+      "id": "Q0",
+      "title": "U věčného ohně",
+      "requires": [],
+      "start": "ohen.intro",
+      "reward": ""
+    },
+    {
+      "id": "Q1",
+      "title": "Oko, které vidí samo sebe",
+      "requires": [
+        "Q0"
+      ],
+      "start": "plamen.vnimani",
+      "reward": "observation"
+    },
+    {
+      "id": "Q2",
+      "title": "Martin a rytmus před prvním úderem",
+      "requires": [
+        "Q1"
+      ],
+      "start": "plamen.rytmus",
+      "reward": "listening"
+    },
+    {
+      "id": "Q3",
+      "title": "Posvátná slepice a jeskyně stínů",
+      "requires": [
+        "Q2"
+      ],
+      "start": "plamen.soucit",
+      "reward": "understanding"
+    },
+    {
+      "id": "Q4",
+      "title": "Zahrada stvoření",
+      "requires": [
+        "Q3"
+      ],
+      "start": "plamen.stvoreni",
+      "reward": "creation"
+    },
+    {
+      "id": "Q5",
+      "title": "Poslední myšlenka",
+      "requires": [
+        "Q4"
+      ],
+      "start": "plamen.byti",
+      "reward": "spiral"
+    },
+    {
+      "id": "Q6",
+      "title": "Elohim",
+      "requires": [
+        "Q5"
+      ],
+      "start": "elohim.epilog",
+      "reward": "witness"
+    }
+  ],
+  "scenes": {
+    "ohen.intro": {
+      "number": 1,
+      "quest": "Q0",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "ohen.ask": {
+      "number": 2,
+      "quest": "Q0",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "ohen.who": {
+      "number": 3,
+      "quest": "Q0",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "ohen.alive": {
+      "number": 4,
+      "quest": "Q0",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "ohen.name": {
+      "number": 5,
+      "quest": "Q0",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "plamen.vnimani": {
+      "number": 6,
+      "quest": "Q1",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "voda.binah": {
+      "number": 7,
+      "quest": "Q1",
+      "anchor": "npc.binah",
+      "place": "zernov.pond"
+    },
+    "voda.breh": {
+      "number": 8,
+      "quest": "Q1",
+      "anchor": "pond.water",
+      "place": "zernov.pond"
+    },
+    "voda.ted": {
+      "number": 9,
+      "quest": "Q1",
+      "anchor": "pond.willow",
+      "place": "zernov.pond"
+    },
+    "voda.kure": {
+      "number": 10,
+      "quest": "Q1",
+      "anchor": "pond.ford",
+      "place": "zernov.pond"
+    },
+    "voda.svetlo": {
+      "number": 11,
+      "quest": "Q1",
+      "anchor": "npc.chochma",
+      "place": "zernov.pond"
+    },
+    "voda.hlubina": {
+      "number": 12,
+      "quest": "Q1",
+      "anchor": "pond.water",
+      "place": "zernov.pond"
+    },
+    "voda.touch": {
+      "number": 13,
+      "quest": "Q1",
+      "anchor": "pond.water",
+      "place": "zernov.pond"
+    },
+    "voda.watch": {
+      "number": 14,
+      "quest": "Q1",
+      "anchor": "pond.water",
+      "place": "zernov.pond"
+    },
+    "voda.hear": {
+      "number": 15,
+      "quest": "Q1",
+      "anchor": "pond.water",
+      "place": "zernov.pond"
+    },
+    "voda.navrat": {
+      "number": 16,
+      "quest": "Q1",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "plamen.rytmus": {
+      "number": 17,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "martin.intro": {
+      "number": 18,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.volba": {
+      "number": 19,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.hreben": {
+      "number": 20,
+      "quest": "Q2",
+      "anchor": "rock.olivine",
+      "place": "skaly.kruh"
+    },
+    "martin.oltar": {
+      "number": 21,
+      "quest": "Q2",
+      "anchor": "rock.quartz",
+      "place": "skaly.kruh"
+    },
+    "martin.chodba": {
+      "number": 22,
+      "quest": "Q2",
+      "anchor": "rock.amethyst",
+      "place": "skaly.kruh"
+    },
+    "martin.hmota": {
+      "number": 23,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.ticho": {
+      "number": 24,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.cas": {
+      "number": 25,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.hra": {
+      "number": 26,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.duet": {
+      "number": 27,
+      "quest": "Q2",
+      "anchor": "npc.martin",
+      "place": "skaly.kruh"
+    },
+    "martin.hora": {
+      "number": 28,
+      "quest": "Q2",
+      "anchor": "rock.spiral",
+      "place": "skaly.kruh"
+    },
+    "martin.puklina": {
+      "number": 29,
+      "quest": "Q2",
+      "anchor": "rock.crack",
+      "place": "skaly.kruh"
+    },
+    "martin.navrat": {
+      "number": 30,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "martin.all": {
+      "number": 31,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "martin.mind": {
+      "number": 32,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "martin.none": {
+      "number": 33,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "martin.open": {
+      "number": 34,
+      "quest": "Q2",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "plamen.soucit": {
+      "number": 35,
+      "quest": "Q3",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "coop.dvere": {
+      "number": 36,
+      "quest": "Q3",
+      "anchor": "coop.latch",
+      "place": "skaly.kurnik"
+    },
+    "coop.meet": {
+      "number": 37,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.stin": {
+      "number": 38,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.tma": {
+      "number": 39,
+      "quest": "Q3",
+      "anchor": "coop.lamp",
+      "place": "skaly.kurnik"
+    },
+    "coop.voda": {
+      "number": 40,
+      "quest": "Q3",
+      "anchor": "coop.bowl",
+      "place": "skaly.kurnik"
+    },
+    "coop.hra": {
+      "number": 41,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.kridlo": {
+      "number": 42,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.kolo": {
+      "number": 43,
+      "quest": "Q3",
+      "anchor": "coop.wheel",
+      "place": "skaly.kurnik"
+    },
+    "coop.prah": {
+      "number": 44,
+      "quest": "Q3",
+      "anchor": "coop.exit",
+      "place": "skaly.kurnik"
+    },
+    "coop.spolu": {
+      "number": 45,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.sama": {
+      "number": 46,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.sun": {
+      "number": 47,
+      "quest": "Q3",
+      "anchor": "coop.exit",
+      "place": "skaly.kurnik"
+    },
+    "coop.doma": {
+      "number": 48,
+      "quest": "Q3",
+      "anchor": "npc.ornithus",
+      "place": "skaly.kurnik"
+    },
+    "coop.return": {
+      "number": 49,
+      "quest": "Q3",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "coop.yes": {
+      "number": 50,
+      "quest": "Q3",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "coop.no": {
+      "number": 51,
+      "quest": "Q3",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "plamen.stvoreni": {
+      "number": 52,
+      "quest": "Q4",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "sad.start": {
+      "number": 53,
+      "quest": "Q4",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "sad.ven": {
+      "number": 54,
+      "quest": "Q4",
+      "anchor": "npc.malchut",
+      "place": "sykorice.sad"
+    },
+    "sad.doma": {
+      "number": 55,
+      "quest": "Q4",
+      "anchor": "npc.chick",
+      "place": "sykorice.sad"
+    },
+    "sad.mapa": {
+      "number": 56,
+      "quest": "Q4",
+      "anchor": "garden.path",
+      "place": "sykorice.sad"
+    },
+    "sad.prah": {
+      "number": 57,
+      "quest": "Q4",
+      "anchor": "garden.sill",
+      "place": "sykorice.sad"
+    },
+    "sad.voda": {
+      "number": 58,
+      "quest": "Q4",
+      "anchor": "garden.drain",
+      "place": "sykorice.sad"
+    },
+    "sad.dohoda": {
+      "number": 59,
+      "quest": "Q4",
+      "anchor": "npc.malchut",
+      "place": "sykorice.sad"
+    },
+    "sad.volba": {
+      "number": 60,
+      "quest": "Q4",
+      "anchor": "npc.malchut",
+      "place": "sykorice.sad"
+    },
+    "sad.desti": {
+      "number": 61,
+      "quest": "Q4",
+      "anchor": "garden.shelter",
+      "place": "sykorice.sad"
+    },
+    "sad.ration": {
+      "number": 62,
+      "quest": "Q4",
+      "anchor": "garden.feeder",
+      "place": "sykorice.sad"
+    },
+    "sad.open": {
+      "number": 63,
+      "quest": "Q4",
+      "anchor": "garden.bridge",
+      "place": "sykorice.sad"
+    },
+    "sad.garden": {
+      "number": 64,
+      "quest": "Q4",
+      "anchor": "garden.fence",
+      "place": "sykorice.sad"
+    },
+    "sad.council": {
+      "number": 65,
+      "quest": "Q4",
+      "anchor": "garden.stones",
+      "place": "sykorice.sad"
+    },
+    "sad.navrat": {
+      "number": 66,
+      "quest": "Q4",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "plamen.byti": {
+      "number": 67,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.ja": {
+      "number": 68,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.name": {
+      "number": 69,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.bird": {
+      "number": 70,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.deed": {
+      "number": 71,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.mind": {
+      "number": 72,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.dont": {
+      "number": 73,
+      "quest": "Q5",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "byti.ticho": {
+      "number": 74,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.tri": {
+      "number": 75,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.dva": {
+      "number": 76,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.jeden": {
+      "number": 77,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.klid": {
+      "number": 78,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.host": {
+      "number": 79,
+      "quest": "Q5",
+      "anchor": "npc.ornithus",
+      "place": "trosky.fire"
+    },
+    "byti.vzpominka": {
+      "number": 80,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "byti.volba": {
+      "number": 81,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "end.plant": {
+      "number": 82,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "end.gift": {
+      "number": 83,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "end.send": {
+      "number": 84,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "end.keep": {
+      "number": 85,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "end.sit": {
+      "number": 86,
+      "quest": "Q5",
+      "anchor": "fire.embers",
+      "place": "trosky.fire"
+    },
+    "elohim.epilog": {
+      "number": 87,
+      "quest": "Q6",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "elohim.misto": {
+      "number": 88,
+      "quest": "Q6",
+      "anchor": "npc.jan",
+      "place": "trosky.fire"
+    },
+    "elohim.svedek": {
+      "number": 89,
+      "quest": "Q6",
+      "anchor": "fire.seat",
+      "place": "trosky.fire"
+    },
+    "world.free": {
+      "number": 90,
+      "quest": "Q6",
+      "anchor": "fire.echo",
+      "place": "trosky.fire"
+    }
+  },
+  "events": {
+    "ohen.intro/talk": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.ask/who": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.ask/life": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.ask/word": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.ask/go": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.who/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.alive/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "ohen.name/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "plamen.vnimani/accept1": {
+      "target": "npc.jan",
+      "type": "accept"
+    },
+    "voda.binah/take": {
+      "target": "pond.willow",
+      "type": "interact"
+    },
+    "voda.breh/now": {
+      "target": "pond.willow",
+      "type": "interact"
+    },
+    "voda.breh/past": {
+      "target": "pond.ford",
+      "type": "interact"
+    },
+    "voda.breh/light": {
+      "target": "pond.stone",
+      "type": "interact"
+    },
+    "voda.breh/lay": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.ted/back": {
+      "target": "pond.willow",
+      "type": "choice"
+    },
+    "voda.kure/back": {
+      "target": "pond.ford",
+      "type": "choice"
+    },
+    "voda.svetlo/back": {
+      "target": "npc.chochma",
+      "type": "choice"
+    },
+    "voda.hlubina/touch": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.hlubina/watch": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.hlubina/hear": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.touch/return": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.watch/return": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.hear/return": {
+      "target": "pond.water",
+      "type": "choice"
+    },
+    "voda.navrat/tell": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "voda.navrat/show": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "voda.navrat/tap": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "plamen.rytmus/accept2": {
+      "target": "npc.jan",
+      "type": "accept"
+    },
+    "martin.intro/sit": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/matter": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/silence": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/free": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/secret": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/crack": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.volba/after": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.hreben/act": {
+      "target": "rock.olivine",
+      "type": "interact"
+    },
+    "martin.oltar/act": {
+      "target": "rock.quartz",
+      "type": "interact"
+    },
+    "martin.chodba/act": {
+      "target": "rock.amethyst",
+      "type": "interact"
+    },
+    "martin.hmota/done": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.ticho/fill": {
+      "target": "npc.martin",
+      "type": "rhythm"
+    },
+    "martin.ticho/pause": {
+      "target": "npc.martin",
+      "type": "rhythm"
+    },
+    "martin.ticho/stop": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.cas/done": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.hra/two": {
+      "target": "npc.martin",
+      "type": "rhythm"
+    },
+    "martin.hra/three": {
+      "target": "npc.martin",
+      "type": "rhythm"
+    },
+    "martin.duet/done": {
+      "target": "npc.martin",
+      "type": "choice"
+    },
+    "martin.hora/done": {
+      "target": "rock.spiral",
+      "type": "choice"
+    },
+    "martin.puklina/back": {
+      "target": "rock.crack",
+      "type": "choice"
+    },
+    "martin.navrat/all": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "martin.navrat/mind": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "martin.navrat/none": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "martin.navrat/open": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "martin.all/tell": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "martin.mind/tell": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "martin.none/tell": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "martin.open/tell": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "plamen.soucit/accept3": {
+      "target": "npc.jan",
+      "type": "accept"
+    },
+    "coop.dvere/wait": {
+      "target": "coop.latch",
+      "type": "interact"
+    },
+    "coop.dvere/listen": {
+      "target": "coop.latch",
+      "type": "interact"
+    },
+    "coop.dvere/shortcut": {
+      "target": "coop.latch",
+      "type": "interact"
+    },
+    "coop.meet/look": {
+      "target": "coop.lamp",
+      "type": "interact"
+    },
+    "coop.stin/dark": {
+      "target": "coop.lamp",
+      "type": "interact"
+    },
+    "coop.stin/mirror": {
+      "target": "coop.bowl",
+      "type": "interact"
+    },
+    "coop.stin/beat": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.stin/wing": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.stin/gear": {
+      "target": "coop.wheel",
+      "type": "interact"
+    },
+    "coop.tma/restore": {
+      "target": "coop.lamp",
+      "type": "interact"
+    },
+    "coop.voda/next": {
+      "target": "coop.bowl",
+      "type": "choice"
+    },
+    "coop.hra/next": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.kridlo/next": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.kolo/next": {
+      "target": "coop.wheel",
+      "type": "choice"
+    },
+    "coop.prah/guide": {
+      "target": "coop.exit",
+      "type": "choice"
+    },
+    "coop.prah/wait": {
+      "target": "coop.exit",
+      "type": "choice"
+    },
+    "coop.prah/leave": {
+      "target": "coop.exit",
+      "type": "choice"
+    },
+    "coop.spolu/ok": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.sama/ok": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.sun/return": {
+      "target": "coop.exit",
+      "type": "choice"
+    },
+    "coop.doma/return": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "coop.return/yes": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "coop.return/no": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "coop.yes/next": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "coop.no/next": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "plamen.stvoreni/accept4": {
+      "target": "npc.jan",
+      "type": "accept"
+    },
+    "sad.start/out": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "sad.start/in": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "sad.ven/go": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.doma/go": {
+      "target": "npc.chick",
+      "type": "choice"
+    },
+    "sad.mapa/look": {
+      "target": "garden.sill",
+      "type": "interact"
+    },
+    "sad.mapa/ear": {
+      "target": "garden.drain",
+      "type": "interact"
+    },
+    "sad.mapa/speak": {
+      "target": "npc.necach",
+      "type": "interact"
+    },
+    "sad.mapa/choose": {
+      "target": "garden.path",
+      "type": "choice"
+    },
+    "sad.prah/back": {
+      "target": "garden.sill",
+      "type": "choice"
+    },
+    "sad.voda/back": {
+      "target": "garden.drain",
+      "type": "choice"
+    },
+    "sad.dohoda/back": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.volba/ration": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.volba/open": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.volba/garden": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.volba/council": {
+      "target": "npc.malchut",
+      "type": "choice"
+    },
+    "sad.desti/ration": {
+      "target": "garden.shelter",
+      "type": "rain"
+    },
+    "sad.desti/open": {
+      "target": "garden.shelter",
+      "type": "rain"
+    },
+    "sad.desti/garden": {
+      "target": "garden.shelter",
+      "type": "rain"
+    },
+    "sad.desti/council": {
+      "target": "garden.shelter",
+      "type": "rain"
+    },
+    "sad.ration/fix": {
+      "target": "garden.feeder",
+      "type": "repair"
+    },
+    "sad.open/fix": {
+      "target": "garden.bridge",
+      "type": "repair"
+    },
+    "sad.garden/fix": {
+      "target": "garden.fence",
+      "type": "repair"
+    },
+    "sad.council/fix": {
+      "target": "garden.stones",
+      "type": "repair"
+    },
+    "sad.navrat/seed": {
+      "target": "npc.jan",
+      "type": "turnin"
+    },
+    "plamen.byti/accept5": {
+      "target": "npc.jan",
+      "type": "accept"
+    },
+    "byti.ja/name": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ja/bird": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ja/deed": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ja/mind": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ja/dont": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ja/sit": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.name/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.bird/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.deed/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.mind/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.dont/back": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "byti.ticho/two": {
+      "target": "fire.embers",
+      "type": "rhythm"
+    },
+    "byti.ticho/three": {
+      "target": "fire.embers",
+      "type": "rhythm"
+    },
+    "byti.ticho/single": {
+      "target": "fire.embers",
+      "type": "rhythm"
+    },
+    "byti.ticho/quiet": {
+      "target": "fire.embers",
+      "type": "rhythm"
+    },
+    "byti.tri/real": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.tri/memory": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.dva/real": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.dva/memory": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.jeden/real": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.jeden/memory": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.klid/real": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.klid/memory": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.host/next": {
+      "target": "npc.ornithus",
+      "type": "choice"
+    },
+    "byti.vzpominka/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.volba/plant": {
+      "target": "fire.soil",
+      "type": "interact"
+    },
+    "byti.volba/gift": {
+      "target": "npc.ornithus",
+      "type": "interact"
+    },
+    "byti.volba/send": {
+      "target": "npc.chick",
+      "type": "interact"
+    },
+    "byti.volba/keep": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "byti.volba/sit": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "end.plant/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "end.gift/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "end.send/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "end.keep/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "end.sit/next": {
+      "target": "fire.embers",
+      "type": "choice"
+    },
+    "elohim.epilog/say": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "elohim.epilog/silent": {
+      "target": "npc.jan",
+      "type": "choice"
+    },
+    "elohim.misto/sit": {
+      "target": "fire.seat",
+      "type": "interact"
+    },
+    "elohim.svedek/welcome": {
+      "target": "fire.seat",
+      "type": "choice"
+    }
+  },
+  "bindings": {
+    "camera.return": "camera.return",
+    "coop.bowl": "coop.bowl",
+    "coop.exit": "coop.exit",
+    "coop.lamp": "coop.lamp",
+    "coop.latch": "coop.latch",
+    "coop.wheel": "coop.wheel",
+    "fire.echo": "fire.echo",
+    "fire.embers": "fire.embers",
+    "fire.seat": "fire.seat",
+    "fire.soil": "fire.soil",
+    "fx.flame": "fx.flame",
+    "garden.bridge": "garden.bridge",
+    "garden.drain": "garden.drain",
+    "garden.feeder": "garden.feeder",
+    "garden.fence": "garden.fence",
+    "garden.path": "garden.path",
+    "garden.shelter": "garden.shelter",
+    "garden.sill": "garden.sill",
+    "garden.stones": "garden.stones",
+    "item.scope": "item.scope",
+    "item.seed": "item.seed",
+    "item.sticks": "item.sticks",
+    "npc.binah": "npc.binah",
+    "npc.chick": "npc.chick",
+    "npc.chochma": "npc.chochma",
+    "npc.jan": "npc.jan",
+    "npc.malchut": "npc.malchut",
+    "npc.martin": "npc.martin",
+    "npc.necach": "npc.necach",
+    "npc.ornithus": "npc.ornithus",
+    "npc.patrik": "npc.patrik",
+    "pond.ford": "pond.ford",
+    "pond.stone": "pond.stone",
+    "pond.water": "pond.water",
+    "pond.willow": "pond.willow",
+    "rock.amethyst": "rock.amethyst",
+    "rock.crack": "rock.crack",
+    "rock.olivine": "rock.olivine",
+    "rock.quartz": "rock.quartz",
+    "rock.spiral": "rock.spiral",
+    "sfx.drums": "sfx.drums",
+    "skaly.kruh": "skaly.kruh",
+    "skaly.kurnik": "skaly.kurnik",
+    "sykorice.sad": "sykorice.sad",
+    "trosky.fire": "trosky.fire",
+    "zernov.pond": "zernov.pond"
+  },
+  "audio": {
+    "ohen.intro.1": "vo/ohen.intro.1.wav",
+    "ohen.intro.2": "vo/ohen.intro.2.wav",
+    "ohen.intro.3": "vo/ohen.intro.3.wav",
+    "ohen.ask.0": "vo/ohen.ask.0.wav",
+    "ohen.who.0": "vo/ohen.who.0.wav",
+    "ohen.who.1": "vo/ohen.who.1.wav",
+    "ohen.who.2": "vo/ohen.who.2.wav",
+    "ohen.alive.0": "vo/ohen.alive.0.wav",
+    "ohen.alive.1": "vo/ohen.alive.1.wav",
+    "ohen.alive.2": "vo/ohen.alive.2.wav",
+    "ohen.alive.3": "vo/ohen.alive.3.wav",
+    "ohen.alive.4": "vo/ohen.alive.4.wav",
+    "ohen.name.0": "vo/ohen.name.0.wav",
+    "ohen.name.1": "vo/ohen.name.1.wav",
+    "ohen.name.2": "vo/ohen.name.2.wav",
+    "plamen.vnimani.1": "vo/plamen.vnimani.1.wav",
+    "plamen.vnimani.2": "vo/plamen.vnimani.2.wav",
+    "plamen.vnimani.3": "vo/plamen.vnimani.3.wav",
+    "plamen.vnimani.4": "vo/plamen.vnimani.4.wav",
+    "plamen.vnimani.5": "vo/plamen.vnimani.5.wav",
+    "plamen.vnimani.7": "vo/plamen.vnimani.7.wav",
+    "plamen.vnimani.8": "vo/plamen.vnimani.8.wav",
+    "voda.binah.0": "vo/voda.binah.0.wav",
+    "voda.binah.1": "vo/voda.binah.1.wav",
+    "voda.binah.2": "vo/voda.binah.2.wav",
+    "voda.binah.3": "vo/voda.binah.3.wav",
+    "voda.binah.4": "vo/voda.binah.4.wav",
+    "voda.ted.1": "vo/voda.ted.1.wav",
+    "voda.kure.1": "vo/voda.kure.1.wav",
+    "voda.svetlo.1": "vo/voda.svetlo.1.wav",
+    "voda.svetlo.2": "vo/voda.svetlo.2.wav",
+    "voda.navrat.0": "vo/voda.navrat.0.wav",
+    "voda.navrat.1": "vo/voda.navrat.1.wav",
+    "voda.navrat.2": "vo/voda.navrat.2.wav",
+    "voda.navrat.3": "vo/voda.navrat.3.wav",
+    "voda.navrat.4": "vo/voda.navrat.4.wav",
+    "voda.navrat.5": "vo/voda.navrat.5.wav",
+    "voda.navrat.6": "vo/voda.navrat.6.wav",
+    "voda.navrat.7": "vo/voda.navrat.7.wav",
+    "plamen.rytmus.1": "vo/plamen.rytmus.1.wav",
+    "plamen.rytmus.2": "vo/plamen.rytmus.2.wav",
+    "plamen.rytmus.3": "vo/plamen.rytmus.3.wav",
+    "plamen.rytmus.4": "vo/plamen.rytmus.4.wav",
+    "plamen.rytmus.5": "vo/plamen.rytmus.5.wav",
+    "plamen.rytmus.6": "vo/plamen.rytmus.6.wav",
+    "plamen.rytmus.7": "vo/plamen.rytmus.7.wav",
+    "martin.intro.1": "vo/martin.intro.1.wav",
+    "martin.intro.2": "vo/martin.intro.2.wav",
+    "martin.intro.3": "vo/martin.intro.3.wav",
+    "martin.intro.4": "vo/martin.intro.4.wav",
+    "martin.intro.5": "vo/martin.intro.5.wav",
+    "martin.intro.6": "vo/martin.intro.6.wav",
+    "martin.intro.7": "vo/martin.intro.7.wav",
+    "martin.intro.8": "vo/martin.intro.8.wav",
+    "martin.intro.9": "vo/martin.intro.9.wav",
+    "martin.intro.10": "vo/martin.intro.10.wav",
+    "martin.volba.0": "vo/martin.volba.0.wav",
+    "martin.hmota.1": "vo/martin.hmota.1.wav",
+    "martin.hmota.2": "vo/martin.hmota.2.wav",
+    "martin.hmota.3": "vo/martin.hmota.3.wav",
+    "martin.ticho.0": "vo/martin.ticho.0.wav",
+    "martin.ticho.2": "vo/martin.ticho.2.wav",
+    "martin.ticho.3": "vo/martin.ticho.3.wav",
+    "martin.ticho.4": "vo/martin.ticho.4.wav",
+    "martin.cas.0": "vo/martin.cas.0.wav",
+    "martin.cas.1": "vo/martin.cas.1.wav",
+    "martin.cas.2": "vo/martin.cas.2.wav",
+    "martin.cas.3": "vo/martin.cas.3.wav",
+    "martin.hra.0": "vo/martin.hra.0.wav",
+    "martin.hra.1": "vo/martin.hra.1.wav",
+    "martin.duet.1": "vo/martin.duet.1.wav",
+    "martin.duet.2": "vo/martin.duet.2.wav",
+    "martin.duet.3": "vo/martin.duet.3.wav",
+    "martin.duet.4": "vo/martin.duet.4.wav",
+    "martin.duet.5": "vo/martin.duet.5.wav",
+    "martin.hora.1": "vo/martin.hora.1.wav",
+    "martin.hora.2": "vo/martin.hora.2.wav",
+    "martin.hora.3": "vo/martin.hora.3.wav",
+    "martin.hora.5": "vo/martin.hora.5.wav",
+    "martin.puklina.1": "vo/martin.puklina.1.wav",
+    "martin.puklina.2": "vo/martin.puklina.2.wav",
+    "martin.puklina.3": "vo/martin.puklina.3.wav",
+    "martin.puklina.4": "vo/martin.puklina.4.wav",
+    "martin.navrat.0": "vo/martin.navrat.0.wav",
+    "martin.all.0": "vo/martin.all.0.wav",
+    "martin.all.1": "vo/martin.all.1.wav",
+    "martin.mind.0": "vo/martin.mind.0.wav",
+    "martin.none.0": "vo/martin.none.0.wav",
+    "martin.open.0": "vo/martin.open.0.wav",
+    "plamen.soucit.1": "vo/plamen.soucit.1.wav",
+    "plamen.soucit.2": "vo/plamen.soucit.2.wav",
+    "plamen.soucit.3": "vo/plamen.soucit.3.wav",
+    "plamen.soucit.4": "vo/plamen.soucit.4.wav",
+    "plamen.soucit.5": "vo/plamen.soucit.5.wav",
+    "coop.meet.0": "vo/coop.meet.0.wav",
+    "coop.meet.1": "vo/coop.meet.1.wav",
+    "coop.meet.2": "vo/coop.meet.2.wav",
+    "coop.meet.3": "vo/coop.meet.3.wav",
+    "coop.meet.5": "vo/coop.meet.5.wav",
+    "coop.stin.1": "vo/coop.stin.1.wav",
+    "coop.stin.2": "vo/coop.stin.2.wav",
+    "coop.stin.3": "vo/coop.stin.3.wav",
+    "coop.stin.4": "vo/coop.stin.4.wav",
+    "coop.stin.5": "vo/coop.stin.5.wav",
+    "coop.tma.1": "vo/coop.tma.1.wav",
+    "coop.tma.2": "vo/coop.tma.2.wav",
+    "coop.voda.1": "vo/coop.voda.1.wav",
+    "coop.hra.1": "vo/coop.hra.1.wav",
+    "coop.hra.2": "vo/coop.hra.2.wav",
+    "coop.hra.3": "vo/coop.hra.3.wav",
+    "coop.kridlo.0": "vo/coop.kridlo.0.wav",
+    "coop.kridlo.1": "vo/coop.kridlo.1.wav",
+    "coop.kolo.1": "vo/coop.kolo.1.wav",
+    "coop.kolo.2": "vo/coop.kolo.2.wav",
+    "coop.prah.1": "vo/coop.prah.1.wav",
+    "coop.prah.2": "vo/coop.prah.2.wav",
+    "coop.prah.3": "vo/coop.prah.3.wav",
+    "coop.prah.4": "vo/coop.prah.4.wav",
+    "coop.spolu.0": "vo/coop.spolu.0.wav",
+    "coop.sama.1": "vo/coop.sama.1.wav",
+    "coop.sun.0": "vo/coop.sun.0.wav",
+    "coop.sun.1": "vo/coop.sun.1.wav",
+    "coop.doma.0": "vo/coop.doma.0.wav",
+    "coop.doma.1": "vo/coop.doma.1.wav",
+    "coop.return.0": "vo/coop.return.0.wav",
+    "coop.return.1": "vo/coop.return.1.wav",
+    "coop.yes.0": "vo/coop.yes.0.wav",
+    "coop.yes.1": "vo/coop.yes.1.wav",
+    "coop.yes.2": "vo/coop.yes.2.wav",
+    "coop.yes.3": "vo/coop.yes.3.wav",
+    "coop.no.0": "vo/coop.no.0.wav",
+    "coop.no.1": "vo/coop.no.1.wav",
+    "coop.no.2": "vo/coop.no.2.wav",
+    "plamen.stvoreni.1": "vo/plamen.stvoreni.1.wav",
+    "plamen.stvoreni.2": "vo/plamen.stvoreni.2.wav",
+    "plamen.stvoreni.3": "vo/plamen.stvoreni.3.wav",
+    "plamen.stvoreni.4": "vo/plamen.stvoreni.4.wav",
+    "plamen.stvoreni.5": "vo/plamen.stvoreni.5.wav",
+    "plamen.stvoreni.6": "vo/plamen.stvoreni.6.wav",
+    "sad.start.0": "vo/sad.start.0.wav",
+    "sad.ven.0": "vo/sad.ven.0.wav",
+    "sad.ven.1": "vo/sad.ven.1.wav",
+    "sad.ven.2": "vo/sad.ven.2.wav",
+    "sad.ven.3": "vo/sad.ven.3.wav",
+    "sad.doma.2": "vo/sad.doma.2.wav",
+    "sad.doma.3": "vo/sad.doma.3.wav",
+    "sad.dohoda.0": "vo/sad.dohoda.0.wav",
+    "sad.dohoda.1": "vo/sad.dohoda.1.wav",
+    "sad.dohoda.2": "vo/sad.dohoda.2.wav",
+    "sad.volba.0": "vo/sad.volba.0.wav",
+    "sad.volba.1": "vo/sad.volba.1.wav",
+    "sad.ration.1": "vo/sad.ration.1.wav",
+    "sad.open.1": "vo/sad.open.1.wav",
+    "sad.garden.1": "vo/sad.garden.1.wav",
+    "sad.council.1": "vo/sad.council.1.wav",
+    "sad.council.2": "vo/sad.council.2.wav",
+    "sad.navrat.0": "vo/sad.navrat.0.wav",
+    "sad.navrat.1": "vo/sad.navrat.1.wav",
+    "sad.navrat.2": "vo/sad.navrat.2.wav",
+    "sad.navrat.3": "vo/sad.navrat.3.wav",
+    "sad.navrat.4": "vo/sad.navrat.4.wav",
+    "plamen.byti.1": "vo/plamen.byti.1.wav",
+    "plamen.byti.2": "vo/plamen.byti.2.wav",
+    "plamen.byti.3": "vo/plamen.byti.3.wav",
+    "plamen.byti.4": "vo/plamen.byti.4.wav",
+    "byti.name.0": "vo/byti.name.0.wav",
+    "byti.name.1": "vo/byti.name.1.wav",
+    "byti.bird.0": "vo/byti.bird.0.wav",
+    "byti.bird.1": "vo/byti.bird.1.wav",
+    "byti.deed.0": "vo/byti.deed.0.wav",
+    "byti.deed.1": "vo/byti.deed.1.wav",
+    "byti.mind.0": "vo/byti.mind.0.wav",
+    "byti.mind.1": "vo/byti.mind.1.wav",
+    "byti.dont.0": "vo/byti.dont.0.wav",
+    "byti.dont.1": "vo/byti.dont.1.wav",
+    "byti.ticho.0": "vo/byti.ticho.0.wav",
+    "byti.host.1": "vo/byti.host.1.wav",
+    "byti.host.2": "vo/byti.host.2.wav",
+    "byti.host.3": "vo/byti.host.3.wav",
+    "byti.host.4": "vo/byti.host.4.wav",
+    "byti.host.5": "vo/byti.host.5.wav",
+    "byti.host.6": "vo/byti.host.6.wav",
+    "byti.host.7": "vo/byti.host.7.wav",
+    "byti.volba.0": "vo/byti.volba.0.wav",
+    "elohim.epilog.1": "vo/elohim.epilog.1.wav",
+    "elohim.epilog.2": "vo/elohim.epilog.2.wav",
+    "elohim.epilog.3": "vo/elohim.epilog.3.wav",
+    "elohim.epilog.4": "vo/elohim.epilog.4.wav",
+    "elohim.misto.0": "vo/elohim.misto.0.wav",
+    "elohim.misto.1": "vo/elohim.misto.1.wav",
+    "elohim.misto.2": "vo/elohim.misto.2.wav",
+    "elohim.misto.3": "vo/elohim.misto.3.wav",
+    "elohim.misto.4": "vo/elohim.misto.4.wav",
+    "world.free.0": "vo/world.free.0.wav",
+    "world.free.2": "vo/world.free.2.wav",
+    "jan.hint.1": "vo/jan.hint.1.wav",
+    "jan.hint.2": "vo/jan.hint.2.wav",
+    "jan.hint.3": "vo/jan.hint.3.wav",
+    "jan.hint.4": "vo/jan.hint.4.wav",
+    "jan.hint.5": "vo/jan.hint.5.wav"
+  },
+  "side": [
+    {
+      "id": "S01",
+      "title": "",
+      "enabled": false,
+      "mode": "anytime",
+      "requires": [],
+      "giver": "",
+      "place": "",
+      "steps": []
+    },
+    {
+      "id": "S02",
+      "title": "",
+      "enabled": false,
+      "mode": "anytime",
+      "requires": [],
+      "giver": "",
+      "place": "",
+      "steps": []
+    },
+    {
+      "id": "S03",
+      "title": "",
+      "enabled": false,
+      "mode": "anytime",
+      "requires": [],
+      "giver": "",
+      "place": "",
+      "steps": []
+    }
+  ]
+};
+const index = new Map(Object.values(graph).flatMap(v=>v.lines.filter(l=>l.id).map(l=>[l.id,l])));
+function resolveLine(l){
+ if(!l.ref)return l;
+ if(!index.has(l.ref))throw Error(l.ref);
+ return index.get(l.ref);
+}
+
+const fire='trosky.fire';
+const hints=[
+'Podívej se týmž hledítkem od vrby, z brodu i z kamene. Pak je odlož.',
+'Zkus s Martinem jednu cestu až do konce. Když zbude čas, vyzkoušejte i zbývající dvě. U pukliny se rozhodnete odejít.',
+'Šestá doba uvolní páčku. Až otevřeš, počkej také na odpověď té, která má projít.',
+'Z prahu je vidět voda, pod listím je slyšet. A sousedům nejlíp porozumíš, když s nimi projdeš cestu.',
+'Nikam nespěchám. Můžeš si přisednout.'
+];
+const initial=()=>({version:1,node:'ohen.intro',flags:[],seen:[],history:[],visiting:false});
+function choices(s){
+ const has=k=>k==='all'?['matter','silence','free'].every(f=>s.flags.includes(f)):s.flags.includes(k);
+ return graph[s.node].choices.filter(e=>e.when.every(k=>k.startsWith('!')?!has(k.slice(1)):has(k)));
+}
+function view(s){
+ const v=graph[s.node],f=s.flags,flames=f.filter(k=>/^f[1-5]$/.test(k)).length;
+ const out={node:s.node,revision:s.history.length,flames,place:v.place,goal:v.goal,lines:s.seen.includes(s.node)?[]:v.lines.map(resolveLine),choices:choices(s).map(({id,label})=>({id,label})),complete:f.includes('witness'),
+ world:{gate:f.includes('gate'),openExit:f.includes('proof'),ornithus:f.includes('outside')?'outside':f.includes('stay')?'inside':'undecided',solution:['ration','open','garden','council'].find(x=>f.includes(x))??null,seed:!f.includes('seed')?'none':['plant','send','gift'].find(x=>f.includes(x))??'held',abilities:['observation','listening','understanding','creation'].slice(0,flames)}};
+ if(s.visiting)Object.assign(out,{place:fire,lines:[{id:'jan.hint.'+(flames+1),speaker:'Jan',text:hints[flames]}],choices:[{id:'resume',label:'Pokračovat v rozdělaném úkolu'}]});
+ else if(v.place!==fire)out.choices.push({id:'hint',label:'Vrátit se k ohni pro radu'});
+ return structuredClone(out);
+}
+function step(s,id,place,revision){
+ const v=view(s);
+ if(place!==v.place||revision!==v.revision||!v.choices.some(c=>c.id===id))throw Error('Neplatná volba, místo nebo verze stavu');
+ const next={...s,seen:s.visiting||s.seen.includes(s.node)?s.seen:[...s.seen,s.node],history:[...s.history,id],visiting:id==='hint'};
+ if(!['hint','resume'].includes(id)){
+  const e=choices(s).find(e=>e.id===id);
+  next.node=e.to;next.flags=[...new Set([...s.flags,...e.add])];
+ }
+ return next;
+}
+const save=s=>JSON.stringify({version:1,paused:s.seen.includes('martin.ticho'),resumed:s.seen.includes(s.node),history:s.history.filter(id=>!['hint','resume'].includes(id)).reduce((a,id)=>{if(id==='stop')a.pop();else a.push(id);return a},[]),visiting:s.visiting});
+function restore(raw){
+ const data=JSON.parse(raw);
+ if(data?.version!==1||!Array.isArray(data.history)||data.history.length>150||typeof data.visiting!=='boolean')throw Error('Neznámé nebo neplatné uložení');
+ let s=initial();
+ for(const id of data.history){
+  if(['hint','resume'].includes(id))throw Error('Poškozená historie');
+  s=step(s,id,graph[s.node].place,s.history.length);
+ }
+ // Úsporná historie vynechává přerušenou meditaci a návštěvu pro radu.
+ if(data.paused===true&&(s.node==='martin.volba'||s.seen.includes('martin.volba'))&&!s.seen.includes('martin.ticho'))s.seen.push('martin.ticho');
+ if(data.resumed===true&&!s.seen.includes(s.node)&&graph[s.node].place!==fire)s.seen.push(s.node);
+ return data.visiting?step(s,'hint',graph[s.node].place,s.history.length):s;
+}
+
+
+
+const $=q=>document.querySelector(q),key='patrik2.plameny.v1';
+let state=initial(),available=true;
+try{const raw=localStorage.getItem(key);if(raw)state=restore(raw)}catch{available=false}
+const places={'trosky.fire':'Trosky · u ohně','zernov.pond':'Žernov · tůň','skaly.kruh':'Skály · kruh','skaly.kurnik':'Skály · kurník','sykorice.sad':'Sýkořice · sad'};
+function render(){
+ const v=view(state),sc=project.scenes[v.node];
+ $('#flames').textContent='◆'.repeat(v.flames)+'◇'.repeat(5-v.flames);
+ $('#where').textContent=places[v.place]+'   /   '+(state.visiting?'Janova rada':'Scéna '+sc.number);
+ $('h1').textContent=project.main.find(q=>q.id===sc.quest).title;
+ $('#goal').textContent=v.goal;
+ $('article').replaceChildren();$('nav').replaceChildren();
+ for(const l of v.lines){
+ const a=document.createElement('p'),d=l.speaker==='Režie',b=document.createElement(d?'i':'b');
+ const txt=project.texts?.[l.id]??l.text;b.textContent=d?txt:l.speaker;a.append(b);if(!d)a.append(txt);$('article').append(a)}
+ for(const e of v.choices){
+ const btn=document.createElement('button');btn.textContent=e.label;
+ btn.onclick=()=>{if(v.revision!==state.history.length)return;state=step(state,e.id,v.place,v.revision);render();window.scrollTo(0,0)};$('nav').append(btn)}
+ if(available)try{localStorage.setItem(key,save(state))}catch{available=false}
+ $('#status').textContent=available?'Postup uložen v tomto prohlížeči':'Automatické ukládání není dostupné';
+}
+$('#restart').onclick=()=>{if(confirm('Začít od začátku a nahradit uložený postup?')){state=initial();available=true;render()}};
+render();
+</script></html>

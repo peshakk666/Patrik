@@ -1,0 +1,156 @@
+{
+ "meet": [
+  "Ornithus",
+  "Stůj. Ještě krok a zakryješ nám východ slunce.",
+  "vznešeně",
+  "S naprostou vážností. Pohled na stěnu.",
+  "wall"
+ ],
+ "wall": [
+  "Patrik",
+  "Promiň. Myslel jsem, že to je stín mého zobáku.",
+  "rozpačitě",
+  "Krátká pauza po omluvě.",
+  "proof"
+ ],
+ "proof": [
+  "Ornithus",
+  "Dvacet sedm let tu pozoruji ten ostrý vrchol. Kdykoli se objeví, dostaneme zrní. Z toho jsem odvodila, že hora plodí obilí. Mám na to tři svazky.",
+  "s hrdostí",
+  "Poslední věta je důvěrná.",
+  "ask"
+ ],
+ "ask": [
+  "Patrik",
+  "A když otevřu zobák?",
+  "zvědavě",
+  "Zkusí to.",
+  "split"
+ ],
+ "split": [
+  "Ornithus",
+  "Dvě hory. … Prosím tě, zavři ho. Právě jsi mi rozpůlil akademickou dráhu.",
+  "otřeseně",
+  "Nech chvíli doznít ticho.",
+  "doubt"
+ ],
+ "doubt": [
+  "Ornithus",
+  "My tady soudíme, co je skutečné, podle toho, co vydrží na zdi. Kdybych se otočila a spatřila lampu, jak bych poznala, že i ona není jen něčí stín?",
+  "tiše",
+  "Opravdová otázka.",
+  {
+   "test": "Můžeme ji zhasnout.",
+   "hand": "Nemusíš se otáčet sama.",
+   "door": "Můžu ti otevřít. Smíš zůstat."
+  }
+ ],
+ "test": [
+  "Patrik",
+  "Můžeme ji zhasnout. Když zmizí hora a já tě pořád budu držet za křídlo, máme aspoň jeden rozdíl.",
+  "věcně",
+  "Bez výsměchu.",
+  "lamp"
+ ],
+ "hand": [
+  "Patrik",
+  "Nemusíš se otáčet sama. A když venku zjistíme, že jsme se spletli oba, aspoň budeme dva.",
+  "laskavě",
+  "Nabídka.",
+  "wing"
+ ],
+ "resolve": [
+  "Ornithus",
+  "Výborně. Sepíšu čtvrtý svazek. Tentokrát nechám první stránku prázdnou, kdyby se svět rozhodl nesouhlasit. Odemkni ten kruh, prosím.",
+  "odhodlaně",
+  "Pokus o návrat k důstojnosti.",
+  "unlock"
+ ],
+ "sun": [
+  "Ornithus",
+  "Tak tohle je obloha… Kde má druhý konec?",
+  "v úžasu",
+  "Dlouhý nádech před otázkou.",
+  "horizon"
+ ],
+ "horizon": [
+  "Patrik",
+  "Včera jsem šel až k poslednímu kopci. Za ním byl pro jistotu další.",
+  "něžně",
+  "Nechat vtip projít bez důrazu.",
+  "lesson"
+ ],
+ "lesson": [
+  "Ornithus",
+  "Tolik místa. A já jsem jim tam dole zakazovala roztáhnout křídla, aby si nestínily.",
+  "smutně",
+  "Pomalu.",
+  "promise"
+ ],
+ "flight": [
+  "Ornithus",
+  "Ano! Postavím se stranou, aby jim nic nestínilo. Jenom ještě krátký úvod do svobody. Předně…",
+  "radostně",
+  "Rozběhnout větu a zůstat v nádechu.",
+  "sky"
+ ],
+ "lamp": [
+  "Ornithus",
+  "Hora je pryč. A ty mi pořád stojíš na noze. Vezmi to prosím jako první výsledek měření.",
+  "úleva",
+  "Druhou větu téměř bez důrazu.",
+  "will"
+ ],
+ "wing": [
+  "Ornithus",
+  "Když jsem tu poprvé roztáhla křídla, ostatní se polekaly zatmění. Podrž mi prosím lampu, ať se podívají, co ho dělá.",
+  "něha",
+  "Vzpomeneš si, jak malé byly.",
+  "will"
+ ],
+ "door": [
+  "Patrik",
+  "Můžu ti otevřít. Smíš zůstat. Naposled jsem vystěhoval jedno kuře z krabice a ono se tam stěhovalo dobrovolně.",
+  "rozpaky",
+  "Připusť vlastní omyl.",
+  "choice"
+ ],
+ "choice": [
+  "Ornithus",
+  "Měla jsem za to, že osvoboditel má povinnost někoho osvobodit. To tu se mnou dokážeš zůstat, i kdybych nikam nešla?",
+  "nedůvěra",
+  "Poprvé beze stopy přednesu.",
+  {
+   "stay": "Sednu si sem.",
+   "edge": "U vchodu se můžeme obrátit."
+  }
+ ],
+ "stay": [
+  "Patrik",
+  "Sednu si sem. Na té straně, kde ti nebudu dělat další pohoří.",
+  "něha",
+  "Uvolni jí místo.",
+  "will"
+ ],
+ "edge": [
+  "Patrik",
+  "U vchodu se můžeme obrátit. Klíč ti nechám.",
+  "jistota",
+  "Mluvíš z vlastní zkušenosti.",
+  "will"
+ ],
+ "will": [
+  "Ornithus",
+  "Už jsem se rozhodla. Já bych strašně ráda viděla, kam se ten stín poděje, když ho nikdo nepřidržuje zdí.",
+  "zvědavost",
+  "Chvíli pozoruj hrot zobáku.",
+  "resolve"
+ ],
+ "promise": [
+  "Patrik",
+  "Kdybychom jim nechali pruh světla až ke dveřím, mohly by jít, kdy samy chtějí.",
+  "zamyšlení",
+  "Vybav si vlastní útěk.",
+  "flight"
+ ]
+}

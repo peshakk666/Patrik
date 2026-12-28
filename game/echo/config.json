@@ -1,0 +1,6 @@
+{
+ "bounds": [-1056,-6048,4128,1056],
+ "stream_radius": 2, "density": 1.0, "motes": 1.0,
+ "atmosphere": 3, "forest_start": [-39.85,-80.57], "seed": 731,
+ "note": "Limity v metrech od nádvoří. Rozsah lze zmenšit uvnitř dat při zachování celé trasy."
+}

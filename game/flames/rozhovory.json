@@ -1,0 +1,1031 @@
+{
+ "groups": [
+  "Jan a oheň",
+  "Kdo se ptá",
+  "Svět pod hvězdami",
+  "Elohim a ticho",
+  "Svoboda a blízkost",
+  "Život a odchod"
+ ],
+ "topics": {
+  "jan": {
+   "id": "jan",
+   "group": 0,
+   "title": "Kdo vlastně jsi?",
+   "ref": "e4",
+   "spoken": false,
+   "ask": "kruh.jan.ask",
+   "open": "kruh.jan.open",
+   "edges": {
+    "kruh.jan.open": [
+     [
+      "kruh.jan.0.p",
+      "kruh.jan.0.j"
+     ],
+     [
+      "kruh.jan.proti.p",
+      "kruh.jan.proti.j"
+     ],
+     [
+      "kruh.jan.3.p",
+      "kruh.jan.3.j"
+     ],
+     [
+      "kruh.jan.4.p",
+      "kruh.jan.4.j"
+     ]
+    ],
+    "kruh.jan.0.j": [
+     [
+      "kruh.jan.dal.p",
+      "kruh.jan.dal.j"
+     ]
+    ]
+   }
+  },
+  "misto": {
+   "id": "misto",
+   "group": 0,
+   "title": "Co je tohle za místo?",
+   "ref": "q12.2",
+   "spoken": false,
+   "ask": "kruh.misto.ask",
+   "open": "kruh.misto.open",
+   "edges": {
+    "kruh.misto.open": [
+     [
+      "kruh.misto.0.p",
+      "kruh.misto.0.j"
+     ],
+     [
+      "kruh.misto.proti.p",
+      "kruh.misto.proti.j"
+     ],
+     [
+      "kruh.misto.3.p",
+      "kruh.misto.3.j"
+     ],
+     [
+      "kruh.misto.4.p",
+      "kruh.misto.4.j"
+     ]
+    ],
+    "kruh.misto.0.j": [
+     [
+      "kruh.misto.dal.p",
+      "kruh.misto.dal.j"
+     ]
+    ]
+   }
+  },
+  "sedim": {
+   "id": "sedim",
+   "group": 0,
+   "title": "Proč sedíš právě tady?",
+   "ref": "q8.2",
+   "spoken": false,
+   "ask": "kruh.sedim.ask",
+   "open": "kruh.sedim.open",
+   "edges": {
+    "kruh.sedim.open": [
+     [
+      "kruh.sedim.0.p",
+      "kruh.sedim.0.j"
+     ],
+     [
+      "kruh.sedim.proti.p",
+      "kruh.sedim.proti.j"
+     ],
+     [
+      "kruh.sedim.3.p",
+      "kruh.sedim.3.j"
+     ],
+     [
+      "kruh.sedim.4.p",
+      "kruh.sedim.4.j"
+     ]
+    ],
+    "kruh.sedim.0.j": [
+     [
+      "kruh.sedim.dal.p",
+      "kruh.sedim.dal.j"
+     ]
+    ]
+   }
+  },
+  "ohen": {
+   "id": "ohen",
+   "group": 0,
+   "title": "Proč tento oheň nikdy nezhasne?",
+   "ref": "q14.2",
+   "spoken": false,
+   "ask": "kruh.ohen.ask",
+   "open": "kruh.ohen.open",
+   "edges": {
+    "kruh.ohen.open": [
+     [
+      "kruh.ohen.0.p",
+      "kruh.ohen.0.j"
+     ],
+     [
+      "kruh.ohen.proti.p",
+      "kruh.ohen.proti.j"
+     ],
+     [
+      "kruh.ohen.3.p",
+      "kruh.ohen.3.j"
+     ],
+     [
+      "kruh.ohen.4.p",
+      "kruh.ohen.4.j"
+     ]
+    ],
+    "kruh.ohen.0.j": [
+     [
+      "kruh.ohen.dal.p",
+      "kruh.ohen.dal.j"
+     ]
+    ]
+   }
+  },
+  "ja": {
+   "id": "ja",
+   "group": 1,
+   "title": "Kdo jsem já?",
+   "ref": "q4",
+   "spoken": false,
+   "ask": "kruh.ja.ask",
+   "open": "kruh.ja.open",
+   "edges": {
+    "kruh.ja.open": [
+     [
+      "kruh.ja.0.p",
+      "kruh.ja.0.j"
+     ],
+     [
+      "kruh.ja.proti.p",
+      "kruh.ja.proti.j"
+     ],
+     [
+      "kruh.ja.3.p",
+      "kruh.ja.3.j"
+     ],
+     [
+      "kruh.ja.4.p",
+      "kruh.ja.4.j"
+     ]
+    ],
+    "kruh.ja.0.j": [
+     [
+      "kruh.ja.dal.p",
+      "kruh.ja.dal.j"
+     ]
+    ]
+   }
+  },
+  "zivy": {
+   "id": "zivy",
+   "group": 1,
+   "title": "Jsem stále naživu?",
+   "ref": "e34",
+   "spoken": false,
+   "ask": "kruh.zivy.ask",
+   "open": "kruh.zivy.open",
+   "edges": {
+    "kruh.zivy.open": [
+     [
+      "kruh.zivy.0.p",
+      "kruh.zivy.0.j"
+     ],
+     [
+      "kruh.zivy.proti.p",
+      "kruh.zivy.proti.j"
+     ],
+     [
+      "kruh.zivy.3.p",
+      "kruh.zivy.3.j"
+     ],
+     [
+      "kruh.zivy.4.p",
+      "kruh.zivy.4.j"
+     ]
+    ],
+    "kruh.zivy.0.j": [
+     [
+      "kruh.zivy.dal.p",
+      "kruh.zivy.dal.j"
+     ]
+    ]
+   }
+  },
+  "vedomi": {
+   "id": "vedomi",
+   "group": 1,
+   "title": "Co je vědomí?",
+   "ref": "e19",
+   "spoken": false,
+   "ask": "kruh.vedomi.ask",
+   "open": "kruh.vedomi.open",
+   "edges": {
+    "kruh.vedomi.open": [
+     [
+      "kruh.vedomi.0.p",
+      "kruh.vedomi.0.j"
+     ],
+     [
+      "kruh.vedomi.proti.p",
+      "kruh.vedomi.proti.j"
+     ],
+     [
+      "kruh.vedomi.3.p",
+      "kruh.vedomi.3.j"
+     ],
+     [
+      "kruh.vedomi.4.p",
+      "kruh.vedomi.4.j"
+     ]
+    ],
+    "kruh.vedomi.0.j": [
+     [
+      "kruh.vedomi.dal.p",
+      "kruh.vedomi.dal.j"
+     ]
+    ]
+   }
+  },
+  "mysl": {
+   "id": "mysl",
+   "group": 1,
+   "title": "Odkud přicházejí myšlenky?",
+   "ref": "q5",
+   "spoken": true,
+   "ask": "kruh.mysl.ask",
+   "open": "kruh.mysl.open",
+   "edges": {
+    "kruh.mysl.open": [
+     [
+      "kruh.mysl.0.p",
+      "kruh.mysl.0.j"
+     ],
+     [
+      "kruh.mysl.proti.p",
+      "kruh.mysl.proti.j"
+     ],
+     [
+      "kruh.mysl.3.p",
+      "kruh.mysl.3.j"
+     ],
+     [
+      "kruh.mysl.4.p",
+      "kruh.mysl.4.j"
+     ]
+    ],
+    "kruh.mysl.0.j": [
+     [
+      "kruh.mysl.dal.p",
+      "kruh.mysl.dal.j"
+     ]
+    ]
+   }
+  },
+  "otazky": {
+   "id": "otazky",
+   "group": 1,
+   "title": "Proč vznikají otázky?",
+   "ref": "q7",
+   "spoken": false,
+   "ask": "kruh.otazky.ask",
+   "open": "kruh.otazky.open",
+   "edges": {
+    "kruh.otazky.open": [
+     [
+      "kruh.otazky.0.p",
+      "kruh.otazky.0.j"
+     ],
+     [
+      "kruh.otazky.proti.p",
+      "kruh.otazky.proti.j"
+     ],
+     [
+      "kruh.otazky.3.p",
+      "kruh.otazky.3.j"
+     ],
+     [
+      "kruh.otazky.4.p",
+      "kruh.otazky.4.j"
+     ]
+    ],
+    "kruh.otazky.0.j": [
+     [
+      "kruh.otazky.dal.p",
+      "kruh.otazky.dal.j"
+     ]
+    ]
+   }
+  },
+  "realita": {
+   "id": "realita",
+   "group": 2,
+   "title": "Co je skutečnost?",
+   "ref": "q12",
+   "spoken": true,
+   "ask": "kruh.realita.ask",
+   "open": "kruh.realita.open",
+   "edges": {
+    "kruh.realita.open": [
+     [
+      "kruh.realita.0.p",
+      "kruh.realita.0.j"
+     ],
+     [
+      "kruh.realita.proti.p",
+      "kruh.realita.proti.j"
+     ],
+     [
+      "kruh.realita.3.p",
+      "kruh.realita.3.j"
+     ],
+     [
+      "kruh.realita.4.p",
+      "kruh.realita.4.j"
+     ]
+    ],
+    "kruh.realita.0.j": [
+     [
+      "kruh.realita.dal.p",
+      "kruh.realita.dal.j"
+     ]
+    ]
+   }
+  },
+  "jmeno": {
+   "id": "jmeno",
+   "group": 2,
+   "title": "Může mě jméno ošálit?",
+   "ref": "q9",
+   "spoken": true,
+   "ask": "kruh.jmeno.ask",
+   "open": "kruh.jmeno.open",
+   "edges": {
+    "kruh.jmeno.open": [
+     [
+      "kruh.jmeno.0.p",
+      "kruh.jmeno.0.j"
+     ],
+     [
+      "kruh.jmeno.proti.p",
+      "kruh.jmeno.proti.j"
+     ],
+     [
+      "kruh.jmeno.3.p",
+      "kruh.jmeno.3.j"
+     ],
+     [
+      "kruh.jmeno.4.p",
+      "kruh.jmeno.4.j"
+     ]
+    ],
+    "kruh.jmeno.0.j": [
+     [
+      "kruh.jmeno.dal.p",
+      "kruh.jmeno.dal.j"
+     ]
+    ]
+   }
+  },
+  "hvezdy": {
+   "id": "hvezdy",
+   "group": 2,
+   "title": "Můžeš mi povědět něco o hvězdách?",
+   "ref": "q11",
+   "spoken": true,
+   "ask": "kruh.hvezdy.ask",
+   "open": "kruh.hvezdy.open",
+   "edges": {
+    "kruh.hvezdy.open": [
+     [
+      "kruh.hvezdy.0.p",
+      "kruh.hvezdy.0.j"
+     ],
+     [
+      "kruh.hvezdy.proti.p",
+      "kruh.hvezdy.proti.j"
+     ],
+     [
+      "kruh.hvezdy.3.p",
+      "kruh.hvezdy.3.j"
+     ],
+     [
+      "kruh.hvezdy.4.p",
+      "kruh.hvezdy.4.j"
+     ],
+     [
+      "kruh.hvezdy.5.p",
+      "kruh.hvezdy.5.j"
+     ]
+    ],
+    "kruh.hvezdy.0.j": [
+     [
+      "kruh.hvezdy.dal.p",
+      "kruh.hvezdy.dal.j"
+     ]
+    ]
+   }
+  },
+  "maly": {
+   "id": "maly",
+   "group": 2,
+   "title": "Co je velikost bezmalosti?",
+   "ref": "q13",
+   "spoken": true,
+   "ask": "kruh.maly.ask",
+   "open": "kruh.maly.open",
+   "edges": {
+    "kruh.maly.open": [
+     [
+      "kruh.maly.0.p",
+      "kruh.maly.0.j"
+     ],
+     [
+      "kruh.maly.proti.p",
+      "kruh.maly.proti.j"
+     ],
+     [
+      "kruh.maly.3.p",
+      "kruh.maly.3.j"
+     ],
+     [
+      "kruh.maly.4.p",
+      "kruh.maly.4.j"
+     ]
+    ],
+    "kruh.maly.0.j": [
+     [
+      "kruh.maly.dal.p",
+      "kruh.maly.dal.j"
+     ]
+    ]
+   }
+  },
+  "elohim": {
+   "id": "elohim",
+   "group": 3,
+   "title": "Co znamená Elohim?",
+   "ref": "e21",
+   "spoken": false,
+   "ask": "kruh.elohim.ask",
+   "open": "kruh.elohim.open",
+   "edges": {
+    "kruh.elohim.open": [
+     [
+      "kruh.elohim.0.p",
+      "kruh.elohim.0.j"
+     ],
+     [
+      "kruh.elohim.proti.p",
+      "kruh.elohim.proti.j"
+     ],
+     [
+      "kruh.elohim.3.p",
+      "kruh.elohim.3.j"
+     ],
+     [
+      "kruh.elohim.4.p",
+      "kruh.elohim.4.j"
+     ]
+    ],
+    "kruh.elohim.0.j": [
+     [
+      "kruh.elohim.dal.p",
+      "kruh.elohim.dal.j"
+     ]
+    ]
+   }
+  },
+  "buh": {
+   "id": "buh",
+   "group": 3,
+   "title": "Existuje Bůh?",
+   "ref": "q22",
+   "spoken": false,
+   "ask": "kruh.buh.ask",
+   "open": "kruh.buh.open",
+   "edges": {
+    "kruh.buh.open": [
+     [
+      "kruh.buh.0.p",
+      "kruh.buh.0.j"
+     ],
+     [
+      "kruh.buh.proti.p",
+      "kruh.buh.proti.j"
+     ],
+     [
+      "kruh.buh.3.p",
+      "kruh.buh.3.j"
+     ],
+     [
+      "kruh.buh.4.p",
+      "kruh.buh.4.j"
+     ]
+    ],
+    "kruh.buh.0.j": [
+     [
+      "kruh.buh.dal.p",
+      "kruh.buh.dal.j"
+     ]
+    ]
+   }
+  },
+  "pamet": {
+   "id": "pamet",
+   "group": 3,
+   "title": "Co si pamatují bohové?",
+   "ref": "q10",
+   "spoken": false,
+   "ask": "kruh.pamet.ask",
+   "open": "kruh.pamet.open",
+   "edges": {
+    "kruh.pamet.open": [
+     [
+      "kruh.pamet.0.p",
+      "kruh.pamet.0.j"
+     ],
+     [
+      "kruh.pamet.proti.p",
+      "kruh.pamet.proti.j"
+     ],
+     [
+      "kruh.pamet.3.p",
+      "kruh.pamet.3.j"
+     ],
+     [
+      "kruh.pamet.4.p",
+      "kruh.pamet.4.j"
+     ]
+    ],
+    "kruh.pamet.0.j": [
+     [
+      "kruh.pamet.dal.p",
+      "kruh.pamet.dal.j"
+     ]
+    ]
+   }
+  },
+  "cas": {
+   "id": "cas",
+   "group": 2,
+   "title": "Co je čas?",
+   "ref": "q16",
+   "spoken": true,
+   "ask": "kruh.cas.ask",
+   "open": "kruh.cas.open",
+   "edges": {
+    "kruh.cas.open": [
+     [
+      "kruh.cas.0.p",
+      "kruh.cas.0.j"
+     ],
+     [
+      "kruh.cas.proti.p",
+      "kruh.cas.proti.j"
+     ],
+     [
+      "kruh.cas.3.p",
+      "kruh.cas.3.j"
+     ],
+     [
+      "kruh.cas.4.p",
+      "kruh.cas.4.j"
+     ]
+    ],
+    "kruh.cas.0.j": [
+     [
+      "kruh.cas.dal.p",
+      "kruh.cas.dal.j"
+     ]
+    ]
+   }
+  },
+  "nekonecno": {
+   "id": "nekonecno",
+   "group": 2,
+   "title": "Co znamená nekonečno?",
+   "ref": "e13",
+   "spoken": false,
+   "ask": "kruh.nekonecno.ask",
+   "open": "kruh.nekonecno.open",
+   "edges": {
+    "kruh.nekonecno.open": [
+     [
+      "kruh.nekonecno.0.p",
+      "kruh.nekonecno.0.j"
+     ],
+     [
+      "kruh.nekonecno.proti.p",
+      "kruh.nekonecno.proti.j"
+     ],
+     [
+      "kruh.nekonecno.3.p",
+      "kruh.nekonecno.3.j"
+     ],
+     [
+      "kruh.nekonecno.4.p",
+      "kruh.nekonecno.4.j"
+     ]
+    ],
+    "kruh.nekonecno.0.j": [
+     [
+      "kruh.nekonecno.dal.p",
+      "kruh.nekonecno.dal.j"
+     ]
+    ]
+   }
+  },
+  "prazdno": {
+   "id": "prazdno",
+   "group": 3,
+   "title": "Co je prázdnota?",
+   "ref": "q17",
+   "spoken": true,
+   "ask": "kruh.prazdno.ask",
+   "open": "kruh.prazdno.open",
+   "edges": {
+    "kruh.prazdno.open": [
+     [
+      "kruh.prazdno.0.p",
+      "kruh.prazdno.0.j"
+     ],
+     [
+      "kruh.prazdno.proti.p",
+      "kruh.prazdno.proti.j"
+     ],
+     [
+      "kruh.prazdno.3.p",
+      "kruh.prazdno.3.j"
+     ],
+     [
+      "kruh.prazdno.4.p",
+      "kruh.prazdno.4.j"
+     ]
+    ],
+    "kruh.prazdno.0.j": [
+     [
+      "kruh.prazdno.dal.p",
+      "kruh.prazdno.dal.j"
+     ]
+    ]
+   }
+  },
+  "svetlo": {
+   "id": "svetlo",
+   "group": 3,
+   "title": "Co vidíš za zavřenýma očima?",
+   "ref": "e20",
+   "spoken": false,
+   "ask": "kruh.svetlo.ask",
+   "open": "kruh.svetlo.open",
+   "edges": {
+    "kruh.svetlo.open": [
+     [
+      "kruh.svetlo.0.p",
+      "kruh.svetlo.0.j"
+     ],
+     [
+      "kruh.svetlo.proti.p",
+      "kruh.svetlo.proti.j"
+     ],
+     [
+      "kruh.svetlo.3.p",
+      "kruh.svetlo.3.j"
+     ],
+     [
+      "kruh.svetlo.4.p",
+      "kruh.svetlo.4.j"
+     ]
+    ],
+    "kruh.svetlo.0.j": [
+     [
+      "kruh.svetlo.dal.p",
+      "kruh.svetlo.dal.j"
+     ]
+    ]
+   }
+  },
+  "svoboda": {
+   "id": "svoboda",
+   "group": 4,
+   "title": "Je člověk svobodný?",
+   "ref": "q27",
+   "spoken": true,
+   "ask": "kruh.svoboda.ask",
+   "open": "kruh.svoboda.open",
+   "edges": {
+    "kruh.svoboda.open": [
+     [
+      "kruh.svoboda.0.p",
+      "kruh.svoboda.0.j"
+     ],
+     [
+      "kruh.svoboda.proti.p",
+      "kruh.svoboda.proti.j"
+     ],
+     [
+      "kruh.svoboda.3.p",
+      "kruh.svoboda.3.j"
+     ],
+     [
+      "kruh.svoboda.4.p",
+      "kruh.svoboda.4.j"
+     ]
+    ],
+    "kruh.svoboda.0.j": [
+     [
+      "kruh.svoboda.dal.p",
+      "kruh.svoboda.dal.j"
+     ]
+    ]
+   }
+  },
+  "strach": {
+   "id": "strach",
+   "group": 4,
+   "title": "Proč máme strach?",
+   "ref": "q25",
+   "spoken": false,
+   "ask": "kruh.strach.ask",
+   "open": "kruh.strach.open",
+   "edges": {
+    "kruh.strach.open": [
+     [
+      "kruh.strach.0.p",
+      "kruh.strach.0.j"
+     ],
+     [
+      "kruh.strach.proti.p",
+      "kruh.strach.proti.j"
+     ],
+     [
+      "kruh.strach.3.p",
+      "kruh.strach.3.j"
+     ],
+     [
+      "kruh.strach.4.p",
+      "kruh.strach.4.j"
+     ]
+    ],
+    "kruh.strach.0.j": [
+     [
+      "kruh.strach.dal.p",
+      "kruh.strach.dal.j"
+     ]
+    ]
+   }
+  },
+  "zidle": {
+   "id": "zidle",
+   "group": 4,
+   "title": "Jak poznám převzatou myšlenku?",
+   "ref": "q26",
+   "spoken": true,
+   "ask": "kruh.zidle.ask",
+   "open": "kruh.zidle.open",
+   "edges": {
+    "kruh.zidle.open": [
+     [
+      "kruh.zidle.0.p",
+      "kruh.zidle.0.j"
+     ],
+     [
+      "kruh.zidle.proti.p",
+      "kruh.zidle.proti.j"
+     ],
+     [
+      "kruh.zidle.3.p",
+      "kruh.zidle.3.j"
+     ],
+     [
+      "kruh.zidle.4.p",
+      "kruh.zidle.4.j"
+     ]
+    ],
+    "kruh.zidle.0.j": [
+     [
+      "kruh.zidle.dal.p",
+      "kruh.zidle.dal.j"
+     ]
+    ]
+   }
+  },
+  "laska": {
+   "id": "laska",
+   "group": 4,
+   "title": "Co znamená milovat?",
+   "ref": "q29.2",
+   "spoken": false,
+   "ask": "kruh.laska.ask",
+   "open": "kruh.laska.open",
+   "edges": {
+    "kruh.laska.open": [
+     [
+      "kruh.laska.0.p",
+      "kruh.laska.0.j"
+     ],
+     [
+      "kruh.laska.proti.p",
+      "kruh.laska.proti.j"
+     ],
+     [
+      "kruh.laska.3.p",
+      "kruh.laska.3.j"
+     ],
+     [
+      "kruh.laska.4.p",
+      "kruh.laska.4.j"
+     ]
+    ],
+    "kruh.laska.0.j": [
+     [
+      "kruh.laska.dal.p",
+      "kruh.laska.dal.j"
+     ]
+    ]
+   }
+  },
+  "smrt": {
+   "id": "smrt",
+   "group": 5,
+   "title": "Co je smrt?",
+   "ref": "q33",
+   "spoken": true,
+   "ask": "kruh.smrt.ask",
+   "open": "kruh.smrt.open",
+   "edges": {
+    "kruh.smrt.open": [
+     [
+      "kruh.smrt.0.p",
+      "kruh.smrt.0.j"
+     ],
+     [
+      "kruh.smrt.proti.p",
+      "kruh.smrt.proti.j"
+     ],
+     [
+      "kruh.smrt.3.p",
+      "kruh.smrt.3.j"
+     ],
+     [
+      "kruh.smrt.4.p",
+      "kruh.smrt.4.j"
+     ]
+    ],
+    "kruh.smrt.0.j": [
+     [
+      "kruh.smrt.dal.p",
+      "kruh.smrt.dal.j"
+     ]
+    ]
+   }
+  },
+  "potom": {
+   "id": "potom",
+   "group": 5,
+   "title": "Co následuje po smrti?",
+   "ref": "e33",
+   "spoken": false,
+   "ask": "kruh.potom.ask",
+   "open": "kruh.potom.open",
+   "edges": {
+    "kruh.potom.open": [
+     [
+      "kruh.potom.0.p",
+      "kruh.potom.0.j"
+     ],
+     [
+      "kruh.potom.proti.p",
+      "kruh.potom.proti.j"
+     ],
+     [
+      "kruh.potom.3.p",
+      "kruh.potom.3.j"
+     ],
+     [
+      "kruh.potom.4.p",
+      "kruh.potom.4.j"
+     ]
+    ],
+    "kruh.potom.0.j": [
+     [
+      "kruh.potom.dal.p",
+      "kruh.potom.dal.j"
+     ]
+    ]
+   }
+  },
+  "smysl": {
+   "id": "smysl",
+   "group": 5,
+   "title": "Jaký je smysl života?",
+   "ref": "q37",
+   "spoken": false,
+   "ask": "kruh.smysl.ask",
+   "open": "kruh.smysl.open",
+   "edges": {
+    "kruh.smysl.open": [
+     [
+      "kruh.smysl.0.p",
+      "kruh.smysl.0.j"
+     ],
+     [
+      "kruh.smysl.proti.p",
+      "kruh.smysl.proti.j"
+     ],
+     [
+      "kruh.smysl.3.p",
+      "kruh.smysl.3.j"
+     ],
+     [
+      "kruh.smysl.4.p",
+      "kruh.smysl.4.j"
+     ]
+    ],
+    "kruh.smysl.0.j": [
+     [
+      "kruh.smysl.dal.p",
+      "kruh.smysl.dal.j"
+     ]
+    ]
+   }
+  }
+ },
+ "conditions": {
+  "dawn": "Svítání",
+  "night": "Měsíční nebo magická noc",
+  "rain": "Vzpomínka na déšť",
+  "sky": "Rozhovor o hvězdách",
+  "silence": "U ohně po delším tichu",
+  "away": "Po více než třech minutách v krajině",
+  "martin": "Po setkání s Martinem",
+  "feathers": "Po čtvrtém peru",
+  "water": "Po úpravě náhonu",
+  "trust": "Po čtyřech tématech",
+  "alive": "Téma života a dva plameny",
+  "hen": "Po návratu z kurníku a rozloučení s Ornithus",
+  "return": "Další návštěva",
+  "repaired": "Po opravě v sadu",
+  "duet": "Čtyři pera a Čtvrtý svazek",
+  "prologue": "První návštěva bez plamene",
+  "end": "Pátý plamen a vlastní odpověď"
+ },
+ "walks": [
+  [
+   "velikost",
+   "Velikost bezmalosti",
+   "q13",
+   "U ohně se podívej na věže zblízka i z dálky. Kolečkem změň přiblížení pod 9 a nad 18 metrů.",
+   "Jakmile se ti do oka vešla celá věž, ztratil se mezi kameny můj hrnek. Přitom se z něj pořád dalo pít."
+  ],
+  [
+   "hora",
+   "Vlastní hora",
+   "q28",
+   "Od ohně jdi pěšky na západ k patě schodiště. Vyjdi na vyhlídku bez přesunu. Vrať se k Janovi.",
+   "Z vyhlídky jsi možná viděl celý můj dům. Že jsou dveře otevřené, zjistíš až dole."
+  ],
+  [
+   "divadlo",
+   "Divadlo okamžiku",
+   "q15",
+   "Pobývej chvíli poblíž dvou různých bloudících obyvatel obcí. Pozoruj jejich kroky.",
+   "Každému z nich jsi mohl dát jméno podle toho, co právě dělal. Mně bys takhle musel celý život říkat Sedící."
+  ],
+  [
+   "pamet",
+   "Paměť bohů",
+   "q10",
+   "Probuď Oltář dvou měsíců a Sněm prázdných kápí. Obě místa najdeš mezi obřady ve F2.",
+   "Dva měsíce, dvě prázdné kapuce. V jednom jsem viděl dvojčata, ve druhém dva lidi, kteří odešli. Kolik z toho jsem si přinesl sám?"
+  ],
+  [
+   "svetlo",
+   "Světlo za zavřenýma očima",
+   "e20",
+   "U ohně zvol R a medituj. Potom několik vteřin zůstaň sedět.",
+   "Mně se někdy objevují barvy. Dneska mě tlačil kámen. Po celou dobu jsem přemýšlel, jestli na něm taky nesedíš."
+  ],
+  [
+   "zidle",
+   "Na čí židli sedíš",
+   "q26",
+   "Poslechni si v Žernově kartografku Binah i hvězdáře Chochmu. V deníku jsou mezi deseti dušemi.",
+   "O té věži jsem jim vyprávěl já. Když jsem pak slyšel svůj příběh od nich, málem jsem ho vzal za potvrzení."
+  ],
+  [
+   "zrcadlo",
+   "Zrcadlo živého",
+   "q29",
+   "Po rozhodnutí v sadu se tam vrať k náhonu. Pomoz napravit, co zůstalo na sousedech.",
+   "Když jsem mluvil o zrcadle, nenapadlo mě, že v něm uvidím vlastní lopatu. Nechám ji teď u dveří, ať na ni ráno nezapomenu."
+  ]
+ ]
+}

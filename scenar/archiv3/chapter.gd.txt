@@ -1,0 +1,115 @@
+extends SceneTree
+var w
+var ch
+var bad=0
+var count=0
+func _initialize():run.call_deferred()
+func expect(b,title):
+	count+=1
+	if not b:
+		bad+=1
+		printerr("FAIL ",title)
+func press(wanted=0):
+	var k=0
+	var labels=[]
+	for n in ch.ui.get_children():
+		if n is Button:
+			labels.append(n.text)
+			if (wanted is int and k==wanted) or (wanted is String and n.text.contains(wanted)):
+				n.pressed.emit()
+				return
+			k+=1
+	printerr("FAIL missing ",wanted," in ",labels)
+	bad+=1
+	quit(1)
+func jump():
+	await ch.travel()
+	for j in 3:await physics_frame
+	ch._process(0.01)
+	print(ch.goal()," / ",ch.nearby())
+	expect(ch.goal()==ch.nearby(),"cíl")
+	ch.interact()
+func run():
+	w=load("res://echo/elohim.tscn").instantiate()
+	root.add_child(w)
+	w.start("chapter")
+	ch=w.chapter
+	w.tracker.leaves()
+	for i in 5:w.tracker.leaf(i)
+	ch.close()
+	for i in 5:
+		await jump()
+		if i==0:
+			press()
+			press()
+		else:press("Chci přijmout")
+		press(i%2)
+		press("Otevřít zápisník")
+		press("Kam se")
+		press("Přijmout")
+		expect(ch.s.active,"nabídka")
+		if i==1:
+			await jump()
+			press(2)
+			press()
+			press()
+		await jump()
+		press("Vzít")
+		match i:
+			0:
+				press(2)
+				press("Přiložit")
+				press("Zakrýt")
+				press("Zapsat")
+			1:
+				press("olivín")
+				press("ametyst")
+				press("doznít")
+				await create_timer(2.4).timeout
+				press("Porovnat")
+			2:
+				press("podržet")
+				press("ustoupit")
+				press("naslouchat")
+				await create_timer(3.6).timeout
+				press()
+			3:
+				press("klín")
+				press("Přeměřit")
+				press("rozhodnout")
+			4:
+				press("hvězdám")
+				await jump()
+				press("Otočit")
+		press(i%2)
+		expect(ch.s.chosen==i%2,"rozhodnutí")
+		press()
+		await jump()
+		press("odnesl")
+		if i==4:
+			for n in ch.ui.get_children():
+				if n is LineEdit:n.text="Už nejdu na povel."
+			press("Uložit vlastní")
+			press(0)
+			expect(ch.fire.m.get("end",false),"epilog")
+			press("Odejít")
+		else:press(1)
+		expect(ch.s.history.size()==i+1,"návrat")
+		w.load_path("pout")
+		expect(ch.enabled and ch.s.history.size()==i+1,"obnova")
+	for i in 5:
+		w.tracker.leaf(i)
+		var present=false
+		for child in ch.ui.get_children():
+			if child is Label and child.text.contains(ch.s.book.trials[i].reading.jan):present=true
+		expect(present,"zápis")
+	expect(ch.s.history[4].answer=="Už nejdu na povel.","vlastní slova")
+	w.journey.ending()
+	press()
+	press()
+	ch.close()
+	print("Chapter checks=",count," failures=",bad)
+	await w.drain_audio()
+	w.queue_free()
+	for j in 4:await process_frame
+	quit(bad)

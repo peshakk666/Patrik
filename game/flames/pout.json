@@ -1,0 +1,191 @@
+{
+ "title": "Patrik, cesta za Elohim",
+ "guide": "Svatý kohout • Strážce úsvitu",
+ "source": "Výňatky z dodaného textu písně. Ostatní repliky a ozvěny jsou původní herní texty.",
+ "songs": [
+  [
+   "In Nomine Patrik",
+   "In nomine Patrik incipit peregrinatio sacra galli.\nVe jménu Patrika začíná posvátná pouť kohouta."
+  ],
+  [
+   "Memoria Resurrectionis",
+   "Pamatuju si plot, ty šprycle\nvedle sebe nad sebou, jako\nje psaný zákon na papíře.\n\nSvoboda není venku.\nSvoboda je neplést si klec\ns domovem."
+  ],
+  [
+   "Animum Suscitatio",
+   "Rozpad.\nDech.\nPrach.\n\nPraská tvar,\nzůstává bytí."
+  ],
+  [
+   "Inter Mortuos Ambulans",
+   "Ráno — zrní.\nPoledne — stín.\nVečer — spánek.\nA mezi tím: žádná otázka."
+  ],
+  [
+   "Instrumental Contemplatio",
+   ""
+  ],
+  [
+   "Die Rückkehr",
+   "Ich ziehe niemanden mehr aus dem Traum,\nich leuchte nur –\nwer will, wird sehen.\n\nUž nikoho netahám ze snu, jen svítím, kdo chce, uvidí."
+  ],
+  [
+   "Peregrinatio Solitaria",
+   "Samota ho nepotrestá.\nSamota ho zbaví svědků.\n\nKaždý krok je otázka,\nkterou si klade tělo,\nne rozum."
+  ],
+  [
+   "Peregrinus ad Quietem",
+   "Klid není cíl na obzoru.\nKlid se objeví\nmezi dvěma kroky,\nkdyž se přestaneš ptát,\njestli už tam jsi."
+  ]
+ ],
+ "last": "Buď teď a tady, tady a teď, teď a tady , buď v přítomnosti pičo.",
+ "quests": [
+  {
+   "name": "Plot, který uměl číst",
+   "place": "Dvůr • třináctá šprycle",
+   "start": "Patriku, zkus se vrátit na dvůr. Minule jsi utekl tak rychle, že sis ani nevšiml, ze které strany je západka.",
+   "scene": "Západka visí zevnitř. Zrní je ještě teplé. Ze spáry mezi prkny vyráží tráva. Za plotem i před ním je tráva stejná.",
+   "actions": [
+    "Nadzvednout západku zobákem",
+    "Podhrabat plot pařátem"
+   ],
+   "results": [
+    "Dvířka se otevřou dovnitř. Když ustoupíš, jedna slepice si k tobě přisedne na práh.",
+    "V hlíně je stará stopa tvého pařátu. Tudy ses kdysi dostal ven. Tentokrát jdeš dovnitř."
+   ],
+   "reply": [
+    "Otevřel jsi zevnitř. Tolikrát ses bál, že tě dvůr drží, až ses zapomněl podívat na západku. Co z domácího bezpečí si chceš nechat?",
+    "Našel jsi vlastní stopu. Stejná cesta ti jednou posloužila k útěku a dnes k návratu. Vybral sis ji sám."
+   ],
+   "pages": "9–12",
+   "probe": "Na čí straně je vlastně západka?",
+   "tests": [
+    "Přiložit oko k otvoru po suku",
+    "Podívat se na zem pod prahem"
+   ],
+   "discovery": [
+    "Pod jazýčkem se zachytilo mé vlastní peří. Na dřevě jsou rýhy jen zevnitř.",
+    "V trávě vedou stopy oběma směry. Bál jsem se, že když se vrátím, už neodejdu."
+   ],
+   "objection": "Na dvoře jsem se naučil jíst a poznal první kamarády. To si nechám. Klec ať si nechají oni.",
+   "second": "Jestli se tam někdy vrátíš, zkus se zeptat, kdo si smí vzít klíč k sobě."
+  },
+  {
+   "name": "Kdo kokrhá po smrti",
+   "place": "Platónův kurník • stěna stínů",
+   "start": "V jeskyni pod skalami od rána kokrhá tvůj stín. Jdi zjistit, jestli se také bojí tmy.",
+   "scene": "Stín na prkně roztáhne křídla. Patrik je má složená. Na okamžik se zableskne ostří. Zvuk ustane. Zůstane jediný nádech.",
+   "actions": [
+    "Nadechnout se bez zakokrhání",
+    "Otočit se od stěny ke světlu"
+   ],
+   "results": [
+    "Vítr se opře do korouhve. Zase to kokrhá. Za prknem vrže stará korouhev. Poprvé slyšíš vlastní dech.",
+    "Na podlaze leží tvé pírko. Zvedneš ho. Stín je pryč a v zobáku tě lechtá život."
+   ],
+   "reply": [
+    "Nechal jsi cizí hlas dokokrhat. Svůj dech jsi poznal i bez svědků. A podle čeho bys poznal svoje ráno?",
+    "Když ses otočil, zmizel stín. Kolik strachu pocházelo z prkna a kolik z toho, že jsi v tom stínu poznal sebe?"
+   ],
+   "pages": "7–8, 25",
+   "probe": "Potřebuje můj hlas pořád ještě mě?",
+   "tests": [
+    "Sklopit křídlo před lampou",
+    "Přidržet na okamžik korouhev"
+   ],
+   "discovery": [
+    "Zobák na prkně zmizel. Kokrhání se vrací. Tak vida, beze mě přece jen něco jde.",
+    "Kohout na zdi otvírá zobák docela potichu. Uvnitř mě zas něco škrábe. Poprvé za to škrábání děkuju."
+   ],
+   "objection": "Po smrti jsem čekal nějakou slavnost. Místo ní jsem dostal do zobáku prach. A musel jsem se nadechnout sám.",
+   "second": "Tak dej tomu nádechu dnes přednost. Nikomu tu ráno nedlužíš."
+  },
+  {
+   "name": "Porucha v účetnictví reality",
+   "place": "Dvůr • krmítko",
+   "start": "Na dvoře se každé ráno sečte třicet zobáků. Dnes jich napočítali jednatřicet. Zkus se vejít do hejna, aniž někoho vystrčíš.",
+   "scene": "„Hlavně nevyčnívej.“ Slepice zobou v jediném rytmu. Jedna má pod křídlem malé kuře. Zdá se, že v tom počítání na ně někdo zapomněl.",
+   "actions": [
+    "Nechat zrno ležet pro kuře",
+    "Posvítit křídlem na volné místo"
+   ],
+   "results": [
+    "Kuře přestane na okamžik napodobovat matku. Pak si vybere jiné zrnko, než jsi mu nechal.",
+    "Slepice sleduje světlo. Zůstane na místě. Až po tvém odchodu do něj vstoupí sama."
+   ],
+   "reply": [
+    "Kuře si vybralo jiné zrno. Přesto jsi mu pomohl. Dalo se do jídla, když dostalo na výběr.",
+    "Ukázal jsi volné místo a počkal, až k němu kuře samo dojde. Přesně tolik světla potřebovalo."
+   ],
+   "pages": "29–32",
+   "probe": "Chce se vůbec nechat zachránit?",
+   "tests": [
+    "Počkat, kam kuře samo zamíří",
+    "Ustoupit z řady před krmítkem"
+   ],
+   "discovery": [
+    "Nejde za zrnem. Sleduje sluneční skvrnu pod křídlem matky.",
+    "Někdo za mnou vykřikl, že nás nesouhlasí počet. Kuře si mezitím vlezlo do mezery."
+   ],
+   "objection": "Našel jsem v sobě docela malého dozorce. Hned jsem tomu kuřeti chtěl vysvětlit, kudy se chodí na svobodu.",
+   "second": "Třeba se ti zítra vysměje a půjde spát do staré bedny. Nech mu u ní volné dveře."
+  },
+  {
+   "name": "Mezi dvěma kroky",
+   "place": "Borový hřeben • poslední stopa",
+   "start": "Tady končí moje pokyny. Za borovicí nenajdeš odměnu. Jestli tam přesto půjdeš, všimni si, kdy přestaneš počítat kroky.",
+   "scene": "Pod pařátem studí pískovec. Za tebou není hejno. Před tebou není ani jedna značka. V dálce někdo směšně falešně kokrhá.",
+   "actions": [
+    "Zůstat mezi dvěma kroky",
+    "Odpovědět a vrátit se potichu"
+   ],
+   "results": [
+    "Les se dál hýbe. Mezi dvěma kapkami deště je dost času na celý jeden nádech.",
+    "Zavoláš. Z údolí se ozve slabý hlas. Na zpáteční cestu už jeho pochvalu nepotřebuješ."
+   ],
+   "reply": [
+    "Na okamžik jsi přestal měřit, kolik ti zbývá. Co jsi v tom tichu uslyšel poprvé?",
+    "Nemusels na hřebeni hlídat, jestli někdo ocení tvůj hlas. Přesto ses ozval. Pro koho?"
+   ],
+   "pages": "15–17, 36",
+   "probe": "Kdy jsem naposled šel a nikam se nehnal?",
+   "tests": [
+    "Zaposlouchat se mezi kroky",
+    "Zavřít oči a povolit prsty"
+   ],
+   "discovery": [
+    "Když jsem přestal počítat, zůstalo na hřebeni slyšet jen vítr a moje peří.",
+    "Zaryl jsem pařáty do hlíny, jako bych měl z téhle hory odletět. A ona mě docela dobře unese i tak."
+   ],
+   "objection": "Šel jsem tak dlouho, až mi přestalo vadit, že to nikdo nevidí. A pak jsem se ti s tím přišel pochlubit.",
+   "second": "To mám na tvé samotě nejradši. Že se mi z ní vrátíš a všechno mi vykvokáš."
+  }
+ ],
+ "echoes": [
+  [
+   "Šprycle vrhají na hladinu čáry. Patrik zkusí zavřít jedno oko. Z celé klece zbyde žebřík.",
+   "Ve vodě vidím pařát. Kdybych neznal tu stopu, poznal bych, že je můj?"
+  ],
+  [
+   "Korouhev zní přesně jako já. To bude vysvětlovat, proč mě ráno tak bolí v krku, i když spím.",
+   "Pírko v zobáku. Martin čeká na můj úder. Co když se rozhodnu jenom poslouchat?"
+  ],
+  [
+   "Nechal jsem mu zrno. Ono si vybralo jiné. Poprvé mi došlo, že se mnou nemusí souhlasit ani hladové kuře.",
+   "Kdybych ji byl táhl do světla, neuviděl bych, kdy se rozhodla sama."
+  ],
+  [
+   "Po proudu moje zrno doplulo až k cizímu plotu. Kdo z nás dnes vlastně krmil koho?",
+   "Pod lávkou se vlní stopa světla. Teď už vím, proč se musím podívat i za vlastní křídlo."
+  ],
+  [
+   "Tak. Stojím. A svět kupodivu nespadl ze hřadu.",
+   "Vrátil jsem se tiše. Vlastní kroky jsem slyšel až ve chvíli, kdy jsem se zastavil."
+  ]
+ ],
+ "links": [
+  0,
+  1,
+  2,
+  2,
+  3
+ ]
+}

@@ -1,0 +1,8 @@
+{"seed":577723,"count":30,"spirits":80,"near":64,"far":82,
+"first_m":["Matěj","Viktor","Jakub","Karel","Robin","Zbyněk","Pavel","Vilém"],
+"first_f":["Jitka","Eliška","Zora","Anna","Julie","Bára","Lenka","Irena"],
+"surnames":["Skalník","Větrovec","Sládek","Záleský","Hrabánek","Klenec","Holub","Vrbata"],
+"nicknames":["Sojka","Špunt","Dub","Křídlo","Sova","Rys","Čáp","Brčko"],
+"coats":["846a48","547562","a05f45","5a708c","824d5c","c69b58"],
+"weekday":[[0,"SLEEPING"],[360,"AT_HOME"],[445,"WORKING"],[720,"SHOPPING"],[775,"WORKING"],[980,"WANDERING"],[1100,"SOCIALIZING"],[1210,"AT_HOME"],[1380,"SLEEPING"]],
+"weekend":[[0,"SLEEPING"],[470,"AT_HOME"],[560,"WANDERING"],[700,"SHOPPING"],[810,"AT_HOME"],[1010,"SOCIALIZING"],[1190,"AT_HOME"],[1390,"SLEEPING"]]}

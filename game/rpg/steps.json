@@ -1,0 +1,174 @@
+{
+  "vjem": [
+    [
+      "Vydej se k tůni u Žernova.",
+      "AREA",
+      "vjem.1"
+    ],
+    [
+      "Prozkoumej starou vrbu.",
+      "AREA",
+      "vjem.2"
+    ],
+    [
+      "Najdi mosazné hledítko.",
+      "AREA",
+      "vjem.3"
+    ],
+    [
+      "Pozoruj odraz Trosek.",
+      "AREA",
+      "vjem.4"
+    ],
+    [
+      "Přejdi na druhý břeh.",
+      "AREA",
+      "vjem.5"
+    ],
+    [
+      "Porovnej oba pohledy.",
+      "AREA",
+      "vjem.6"
+    ],
+    [
+      "Zaznamenej své pozorování.",
+      "AREA",
+      "vjem.7"
+    ],
+    [
+      "Vrať se k Janovi.",
+      "RETURN",
+      "vjem.8"
+    ],
+    [
+      "Pověz Janovi, co jsi viděl.",
+      "RETURN",
+      "vjem.9"
+    ]
+  ],
+  "otazka": [
+    [
+      "Promluv s Martinem ve skalách.",
+      "NPC",
+      "otazka.1"
+    ],
+    [
+      "Najdi ladičku v puklině.",
+      "AREA",
+      "otazka.2"
+    ],
+    [
+      "Vyzkoušej spodní tón.",
+      "AREA",
+      "otazka.3"
+    ],
+    [
+      "Změň tón a poslouchej.",
+      "AREA",
+      "otazka.4"
+    ],
+    [
+      "Porovnej údery s ozvěnou.",
+      "AREA",
+      "otazka.5"
+    ],
+    [
+      "Vrať se k Janovi.",
+      "RETURN",
+      "otazka.6"
+    ]
+  ],
+  "soucit": [
+    [
+      "Najdi destičku u lavičky.",
+      "EXACT",
+      "soucit.1"
+    ],
+    [
+      "Dopřej Chesed čas.",
+      "AREA",
+      "soucit.2"
+    ],
+    [
+      "Vyber místo, kde počkáš.",
+      "AREA",
+      "soucit.3"
+    ],
+    [
+      "Vrať se k Janovi.",
+      "RETURN",
+      "soucit.4"
+    ]
+  ],
+  "cin": [
+    [
+      "Prohlédni náhon v sadě.",
+      "EXACT",
+      "cin.1"
+    ],
+    [
+      "Uvolni klín.",
+      "AREA",
+      "cin.2"
+    ],
+    [
+      "Sleduj vodu po dešti.",
+      "AREA",
+      "cin.3"
+    ],
+    [
+      "Rozhodni o cestě a sadu.",
+      "AREA",
+      "cin.4"
+    ],
+    [
+      "Vrať se k Janovi.",
+      "RETURN",
+      "cin.5"
+    ]
+  ],
+  "ted": [
+    [
+      "Najdi poslední poleno.",
+      "EXACT",
+      "ted.1"
+    ],
+    [
+      "Zůstaň pod hvězdami.",
+      "AREA",
+      "ted.2"
+    ],
+    [
+      "Co uděláš pro Jesod?",
+      "AREA",
+      "ted.3"
+    ],
+    [
+      "Přisedni k Janovi.",
+      "RETURN",
+      "ted.4"
+    ]
+  ],
+  "echo": [
+    [
+      "Poslechni si olivín.",
+      "EXACT",
+      "echo.1"
+    ],
+    [
+      "Zkus křišťál u oltáře.",
+      "EXACT",
+      "echo.2"
+    ],
+    [
+      "Zkus ametyst v průchodu.",
+      "EXACT",
+      "echo.3"
+    ],
+    [
+      "Vrať se k Martinovi.",
+      "RETURN",
+      "echo.4"
+    ]
+  ]
+}

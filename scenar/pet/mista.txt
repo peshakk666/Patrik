@@ -1,0 +1,37 @@
+npc.jan hrad 1.02 2.1 Jan u věčného ohně
+fire.embers hrad -1.6 0.1 Žhavé uhlíky
+fire.seat hrad 1.02 2.1 Kámen Svědka
+fire.echo hrad 1.02 2.1 Cesta mezi věžemi
+npc.binah obec 79.06 -755.28 Binah u tůně
+pond.water obec 82 -753.5 Tůň v Žernově
+pond.willow obec 83.8 -755.1 Vrba s hledítkem
+pond.ford obec 80 -757 Mělký brod
+npc.chochma obec 84.94 -752.72 Chochma na kameni
+npc.martin hrad -72 -94.5 Martin u bubnů
+rock.olivine hrad -76 -99 Olivín na hřebeni
+rock.quartz hrad -72 -100 Křišťálový oltář
+rock.amethyst hrad -68 -97 Ametystová chodba
+rock.spiral hrad -74 -104 Kamenná spirála
+rock.crack hrad -66 -95 Průrva s výhledem
+coop.latch hrad 1341 -1257 Západka kurníku
+npc.ornithus cave 0.68 36 Ornithus
+coop.lamp cave -2.5 34 Lampa na zdi
+coop.bowl cave 2.6 33 Miska s vodou
+coop.wheel cave -1.2 28 Kolo dávkovače
+coop.exit cave 0 2 Práh kurníku
+npc.malchut obec -165.34 182.42 Malchut v sadu
+npc.necach obec -164.66 189.58 Necach na mezi
+npc.chick obec -163 184 Kuře s dopisem
+garden.path obec -165 186 Dolní pěšina
+garden.sill obec -169 182 Práh u hrušně
+garden.drain obec -167 184.5 Odtok pod listím
+garden.shelter obec -170 188 Přístřešek
+garden.feeder obec -163 188 Miska u jabloně
+garden.bridge obec -162 184.5 Dřevěná lávka
+garden.fence obec -161 189 Plot na mezi
+garden.stones obec -168 190 Kameny v kaluži
+pond.stone obec 85.65 -752.36 Kámen pod hvězdami
+fire.soil hrad -2.2 -1.47 Zem u ohně
+fire.hen hrad -2.46 -0.8 Ornithus u Jana
+fire.courier hrad -2.92 1.17 Kuře na cestě do skal
+coop.threshold cave 0.68 2 Ornithus u prahu

@@ -1,0 +1,17 @@
+env/
+.venv/
+__pycache__/
+data/raw/*
+data/processed/*
+game/generated/*
+!**/.gitkeep
+game/.godot/
+*.import
+*.part
+build/
+
+.ruff_cache/
+
+game/echo/map/*.bin
+game/echo/map/*.png
+!game/echo/**/*.import

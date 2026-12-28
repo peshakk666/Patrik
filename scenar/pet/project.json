@@ -1,0 +1,1476 @@
+{
+ "version": 2,
+ "main": [
+  {
+   "id": "Q0",
+   "title": "U věčného ohně",
+   "requires": [],
+   "start": "ohen.intro",
+   "reward": ""
+  },
+  {
+   "id": "Q1",
+   "title": "Oko, které vidí samo sebe",
+   "requires": [
+    "Q0"
+   ],
+   "start": "plamen.vnimani",
+   "reward": "observation"
+  },
+  {
+   "id": "Q2",
+   "title": "Martin a rytmus před prvním úderem",
+   "requires": [
+    "Q1"
+   ],
+   "start": "plamen.rytmus",
+   "reward": "listening"
+  },
+  {
+   "id": "Q3",
+   "title": "Posvátná slepice a jeskyně stínů",
+   "requires": [
+    "Q2"
+   ],
+   "start": "plamen.soucit",
+   "reward": "understanding"
+  },
+  {
+   "id": "Q4",
+   "title": "Zahrada stvoření",
+   "requires": [
+    "Q3"
+   ],
+   "start": "plamen.stvoreni",
+   "reward": "creation"
+  },
+  {
+   "id": "Q5",
+   "title": "Poslední myšlenka",
+   "requires": [
+    "Q4"
+   ],
+   "start": "plamen.byti",
+   "reward": "spiral"
+  },
+  {
+   "id": "Q6",
+   "title": "Elohim",
+   "requires": [
+    "Q5"
+   ],
+   "start": "elohim.epilog",
+   "reward": "witness"
+  }
+ ],
+ "scenes": {
+  "ohen.intro": {
+   "number": 1,
+   "quest": "Q0",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "ohen.ask": {
+   "number": 2,
+   "quest": "Q0",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "ohen.who": {
+   "number": 3,
+   "quest": "Q0",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "ohen.alive": {
+   "number": 4,
+   "quest": "Q0",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "ohen.name": {
+   "number": 5,
+   "quest": "Q0",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "plamen.vnimani": {
+   "number": 6,
+   "quest": "Q1",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "voda.binah": {
+   "number": 7,
+   "quest": "Q1",
+   "anchor": "npc.binah",
+   "place": "zernov.pond"
+  },
+  "voda.breh": {
+   "number": 8,
+   "quest": "Q1",
+   "anchor": "pond.water",
+   "place": "zernov.pond"
+  },
+  "voda.ted": {
+   "number": 9,
+   "quest": "Q1",
+   "anchor": "pond.willow",
+   "place": "zernov.pond"
+  },
+  "voda.kure": {
+   "number": 10,
+   "quest": "Q1",
+   "anchor": "pond.ford",
+   "place": "zernov.pond"
+  },
+  "voda.svetlo": {
+   "number": 11,
+   "quest": "Q1",
+   "anchor": "npc.chochma",
+   "place": "zernov.pond"
+  },
+  "voda.hlubina": {
+   "number": 12,
+   "quest": "Q1",
+   "anchor": "pond.water",
+   "place": "zernov.pond"
+  },
+  "voda.touch": {
+   "number": 13,
+   "quest": "Q1",
+   "anchor": "pond.water",
+   "place": "zernov.pond"
+  },
+  "voda.watch": {
+   "number": 14,
+   "quest": "Q1",
+   "anchor": "pond.water",
+   "place": "zernov.pond"
+  },
+  "voda.hear": {
+   "number": 15,
+   "quest": "Q1",
+   "anchor": "pond.water",
+   "place": "zernov.pond"
+  },
+  "voda.navrat": {
+   "number": 16,
+   "quest": "Q1",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "plamen.rytmus": {
+   "number": 17,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "martin.intro": {
+   "number": 18,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.volba": {
+   "number": 19,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.hreben": {
+   "number": 20,
+   "quest": "Q2",
+   "anchor": "rock.olivine",
+   "place": "skaly.kruh"
+  },
+  "martin.oltar": {
+   "number": 21,
+   "quest": "Q2",
+   "anchor": "rock.quartz",
+   "place": "skaly.kruh"
+  },
+  "martin.chodba": {
+   "number": 22,
+   "quest": "Q2",
+   "anchor": "rock.amethyst",
+   "place": "skaly.kruh"
+  },
+  "martin.hmota": {
+   "number": 23,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.ticho": {
+   "number": 24,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.cas": {
+   "number": 25,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.hra": {
+   "number": 26,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.duet": {
+   "number": 27,
+   "quest": "Q2",
+   "anchor": "npc.martin",
+   "place": "skaly.kruh"
+  },
+  "martin.hora": {
+   "number": 28,
+   "quest": "Q2",
+   "anchor": "rock.spiral",
+   "place": "skaly.kruh"
+  },
+  "martin.puklina": {
+   "number": 29,
+   "quest": "Q2",
+   "anchor": "rock.crack",
+   "place": "skaly.kruh"
+  },
+  "martin.navrat": {
+   "number": 30,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "martin.all": {
+   "number": 31,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "martin.mind": {
+   "number": 32,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "martin.none": {
+   "number": 33,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "martin.open": {
+   "number": 34,
+   "quest": "Q2",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "plamen.soucit": {
+   "number": 35,
+   "quest": "Q3",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "coop.dvere": {
+   "number": 36,
+   "quest": "Q3",
+   "anchor": "coop.latch",
+   "place": "skaly.kurnik"
+  },
+  "coop.meet": {
+   "number": 37,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.stin": {
+   "number": 38,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.tma": {
+   "number": 39,
+   "quest": "Q3",
+   "anchor": "coop.lamp",
+   "place": "skaly.kurnik"
+  },
+  "coop.voda": {
+   "number": 40,
+   "quest": "Q3",
+   "anchor": "coop.bowl",
+   "place": "skaly.kurnik"
+  },
+  "coop.hra": {
+   "number": 41,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.kridlo": {
+   "number": 42,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.kolo": {
+   "number": 43,
+   "quest": "Q3",
+   "anchor": "coop.wheel",
+   "place": "skaly.kurnik"
+  },
+  "coop.prah": {
+   "number": 44,
+   "quest": "Q3",
+   "anchor": "coop.exit",
+   "place": "skaly.kurnik"
+  },
+  "coop.spolu": {
+   "number": 45,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.sama": {
+   "number": 46,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.sun": {
+   "number": 47,
+   "quest": "Q3",
+   "anchor": "coop.exit",
+   "place": "skaly.kurnik"
+  },
+  "coop.doma": {
+   "number": 48,
+   "quest": "Q3",
+   "anchor": "npc.ornithus",
+   "place": "skaly.kurnik"
+  },
+  "coop.return": {
+   "number": 49,
+   "quest": "Q3",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "coop.yes": {
+   "number": 50,
+   "quest": "Q3",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "coop.no": {
+   "number": 51,
+   "quest": "Q3",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "plamen.stvoreni": {
+   "number": 52,
+   "quest": "Q4",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "sad.start": {
+   "number": 53,
+   "quest": "Q4",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "sad.ven": {
+   "number": 54,
+   "quest": "Q4",
+   "anchor": "npc.malchut",
+   "place": "sykorice.sad"
+  },
+  "sad.doma": {
+   "number": 55,
+   "quest": "Q4",
+   "anchor": "npc.chick",
+   "place": "sykorice.sad"
+  },
+  "sad.mapa": {
+   "number": 56,
+   "quest": "Q4",
+   "anchor": "garden.path",
+   "place": "sykorice.sad"
+  },
+  "sad.prah": {
+   "number": 57,
+   "quest": "Q4",
+   "anchor": "garden.sill",
+   "place": "sykorice.sad"
+  },
+  "sad.voda": {
+   "number": 58,
+   "quest": "Q4",
+   "anchor": "garden.drain",
+   "place": "sykorice.sad"
+  },
+  "sad.dohoda": {
+   "number": 59,
+   "quest": "Q4",
+   "anchor": "npc.malchut",
+   "place": "sykorice.sad"
+  },
+  "sad.volba": {
+   "number": 60,
+   "quest": "Q4",
+   "anchor": "npc.malchut",
+   "place": "sykorice.sad"
+  },
+  "sad.desti": {
+   "number": 61,
+   "quest": "Q4",
+   "anchor": "garden.shelter",
+   "place": "sykorice.sad"
+  },
+  "sad.ration": {
+   "number": 62,
+   "quest": "Q4",
+   "anchor": "garden.feeder",
+   "place": "sykorice.sad"
+  },
+  "sad.open": {
+   "number": 63,
+   "quest": "Q4",
+   "anchor": "garden.bridge",
+   "place": "sykorice.sad"
+  },
+  "sad.garden": {
+   "number": 64,
+   "quest": "Q4",
+   "anchor": "garden.fence",
+   "place": "sykorice.sad"
+  },
+  "sad.council": {
+   "number": 65,
+   "quest": "Q4",
+   "anchor": "garden.stones",
+   "place": "sykorice.sad"
+  },
+  "sad.navrat": {
+   "number": 66,
+   "quest": "Q4",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "plamen.byti": {
+   "number": 67,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.ja": {
+   "number": 68,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.name": {
+   "number": 69,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.bird": {
+   "number": 70,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.deed": {
+   "number": 71,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.mind": {
+   "number": 72,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.dont": {
+   "number": 73,
+   "quest": "Q5",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "byti.ticho": {
+   "number": 74,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.tri": {
+   "number": 75,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.dva": {
+   "number": 76,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.jeden": {
+   "number": 77,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.klid": {
+   "number": 78,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.host": {
+   "number": 79,
+   "quest": "Q5",
+   "anchor": "npc.ornithus",
+   "place": "trosky.fire"
+  },
+  "byti.vzpominka": {
+   "number": 80,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "byti.volba": {
+   "number": 81,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "end.plant": {
+   "number": 82,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "end.gift": {
+   "number": 83,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "end.send": {
+   "number": 84,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "end.keep": {
+   "number": 85,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "end.sit": {
+   "number": 86,
+   "quest": "Q5",
+   "anchor": "fire.embers",
+   "place": "trosky.fire"
+  },
+  "elohim.epilog": {
+   "number": 87,
+   "quest": "Q6",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "elohim.misto": {
+   "number": 88,
+   "quest": "Q6",
+   "anchor": "npc.jan",
+   "place": "trosky.fire"
+  },
+  "elohim.svedek": {
+   "number": 89,
+   "quest": "Q6",
+   "anchor": "fire.seat",
+   "place": "trosky.fire"
+  },
+  "world.free": {
+   "number": 90,
+   "quest": "Q6",
+   "anchor": "fire.echo",
+   "place": "trosky.fire"
+  }
+ },
+ "events": {
+  "ohen.intro/talk": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.ask/who": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.ask/life": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.ask/word": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.ask/go": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.who/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.alive/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "ohen.name/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "plamen.vnimani/accept1": {
+   "target": "npc.jan",
+   "type": "accept"
+  },
+  "voda.binah/take": {
+   "target": "pond.willow",
+   "type": "interact"
+  },
+  "voda.breh/now": {
+   "target": "pond.willow",
+   "type": "interact"
+  },
+  "voda.breh/past": {
+   "target": "pond.ford",
+   "type": "interact"
+  },
+  "voda.breh/light": {
+   "target": "pond.stone",
+   "type": "interact"
+  },
+  "voda.breh/lay": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.ted/back": {
+   "target": "pond.willow",
+   "type": "choice"
+  },
+  "voda.kure/back": {
+   "target": "pond.ford",
+   "type": "choice"
+  },
+  "voda.svetlo/back": {
+   "target": "npc.chochma",
+   "type": "choice"
+  },
+  "voda.hlubina/touch": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.hlubina/watch": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.hlubina/hear": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.touch/return": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.watch/return": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.hear/return": {
+   "target": "pond.water",
+   "type": "choice"
+  },
+  "voda.navrat/tell": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "voda.navrat/show": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "voda.navrat/tap": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "plamen.rytmus/accept2": {
+   "target": "npc.jan",
+   "type": "accept"
+  },
+  "martin.intro/sit": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/matter": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/silence": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/free": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/secret": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/crack": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.volba/after": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.hreben/act": {
+   "target": "rock.olivine",
+   "type": "interact"
+  },
+  "martin.oltar/act": {
+   "target": "rock.quartz",
+   "type": "interact"
+  },
+  "martin.chodba/act": {
+   "target": "rock.amethyst",
+   "type": "interact"
+  },
+  "martin.hmota/done": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.ticho/fill": {
+   "target": "npc.martin",
+   "type": "rhythm"
+  },
+  "martin.ticho/pause": {
+   "target": "npc.martin",
+   "type": "rhythm"
+  },
+  "martin.ticho/stop": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.cas/done": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.hra/two": {
+   "target": "npc.martin",
+   "type": "rhythm"
+  },
+  "martin.hra/three": {
+   "target": "npc.martin",
+   "type": "rhythm"
+  },
+  "martin.duet/done": {
+   "target": "npc.martin",
+   "type": "choice"
+  },
+  "martin.hora/done": {
+   "target": "rock.spiral",
+   "type": "choice"
+  },
+  "martin.puklina/back": {
+   "target": "rock.crack",
+   "type": "choice"
+  },
+  "martin.navrat/all": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "martin.navrat/mind": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "martin.navrat/none": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "martin.navrat/open": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "martin.all/tell": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "martin.mind/tell": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "martin.none/tell": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "martin.open/tell": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "plamen.soucit/accept3": {
+   "target": "npc.jan",
+   "type": "accept"
+  },
+  "coop.dvere/wait": {
+   "target": "coop.latch",
+   "type": "interact"
+  },
+  "coop.dvere/listen": {
+   "target": "coop.latch",
+   "type": "interact"
+  },
+  "coop.dvere/shortcut": {
+   "target": "coop.latch",
+   "type": "interact"
+  },
+  "coop.meet/look": {
+   "target": "coop.lamp",
+   "type": "interact"
+  },
+  "coop.stin/dark": {
+   "target": "coop.lamp",
+   "type": "interact"
+  },
+  "coop.stin/mirror": {
+   "target": "coop.bowl",
+   "type": "interact"
+  },
+  "coop.stin/beat": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.stin/wing": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.stin/gear": {
+   "target": "coop.wheel",
+   "type": "interact"
+  },
+  "coop.tma/restore": {
+   "target": "coop.lamp",
+   "type": "interact"
+  },
+  "coop.voda/next": {
+   "target": "coop.bowl",
+   "type": "choice"
+  },
+  "coop.hra/next": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.kridlo/next": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.kolo/next": {
+   "target": "coop.wheel",
+   "type": "choice"
+  },
+  "coop.prah/guide": {
+   "target": "coop.exit",
+   "type": "choice"
+  },
+  "coop.prah/wait": {
+   "target": "coop.exit",
+   "type": "choice"
+  },
+  "coop.prah/leave": {
+   "target": "coop.exit",
+   "type": "choice"
+  },
+  "coop.spolu/ok": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.sama/ok": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.sun/return": {
+   "target": "coop.exit",
+   "type": "choice"
+  },
+  "coop.doma/return": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "coop.return/yes": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "coop.return/no": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "coop.yes/next": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "coop.no/next": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "plamen.stvoreni/accept4": {
+   "target": "npc.jan",
+   "type": "accept"
+  },
+  "sad.start/out": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "sad.start/in": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "sad.ven/go": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.doma/go": {
+   "target": "npc.chick",
+   "type": "choice"
+  },
+  "sad.mapa/look": {
+   "target": "garden.sill",
+   "type": "interact"
+  },
+  "sad.mapa/ear": {
+   "target": "garden.drain",
+   "type": "interact"
+  },
+  "sad.mapa/speak": {
+   "target": "npc.necach",
+   "type": "interact"
+  },
+  "sad.mapa/choose": {
+   "target": "garden.path",
+   "type": "choice"
+  },
+  "sad.prah/back": {
+   "target": "garden.sill",
+   "type": "choice"
+  },
+  "sad.voda/back": {
+   "target": "garden.drain",
+   "type": "choice"
+  },
+  "sad.dohoda/back": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.volba/ration": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.volba/open": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.volba/garden": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.volba/council": {
+   "target": "npc.malchut",
+   "type": "choice"
+  },
+  "sad.desti/ration": {
+   "target": "garden.shelter",
+   "type": "rain"
+  },
+  "sad.desti/open": {
+   "target": "garden.shelter",
+   "type": "rain"
+  },
+  "sad.desti/garden": {
+   "target": "garden.shelter",
+   "type": "rain"
+  },
+  "sad.desti/council": {
+   "target": "garden.shelter",
+   "type": "rain"
+  },
+  "sad.ration/fix": {
+   "target": "garden.feeder",
+   "type": "repair"
+  },
+  "sad.open/fix": {
+   "target": "garden.bridge",
+   "type": "repair"
+  },
+  "sad.garden/fix": {
+   "target": "garden.fence",
+   "type": "repair"
+  },
+  "sad.council/fix": {
+   "target": "garden.stones",
+   "type": "repair"
+  },
+  "sad.navrat/seed": {
+   "target": "npc.jan",
+   "type": "turnin"
+  },
+  "plamen.byti/accept5": {
+   "target": "npc.jan",
+   "type": "accept"
+  },
+  "byti.ja/name": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ja/bird": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ja/deed": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ja/mind": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ja/dont": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ja/sit": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.name/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.bird/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.deed/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.mind/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.dont/back": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "byti.ticho/two": {
+   "target": "fire.embers",
+   "type": "rhythm"
+  },
+  "byti.ticho/three": {
+   "target": "fire.embers",
+   "type": "rhythm"
+  },
+  "byti.ticho/single": {
+   "target": "fire.embers",
+   "type": "rhythm"
+  },
+  "byti.ticho/quiet": {
+   "target": "fire.embers",
+   "type": "rhythm"
+  },
+  "byti.tri/real": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.tri/memory": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.dva/real": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.dva/memory": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.jeden/real": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.jeden/memory": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.klid/real": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.klid/memory": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.host/next": {
+   "target": "npc.ornithus",
+   "type": "choice"
+  },
+  "byti.vzpominka/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.volba/plant": {
+   "target": "fire.soil",
+   "type": "interact"
+  },
+  "byti.volba/gift": {
+   "target": "npc.ornithus",
+   "type": "interact"
+  },
+  "byti.volba/send": {
+   "target": "npc.chick",
+   "type": "interact"
+  },
+  "byti.volba/keep": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "byti.volba/sit": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "end.plant/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "end.gift/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "end.send/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "end.keep/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "end.sit/next": {
+   "target": "fire.embers",
+   "type": "choice"
+  },
+  "elohim.epilog/say": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "elohim.epilog/silent": {
+   "target": "npc.jan",
+   "type": "choice"
+  },
+  "elohim.misto/sit": {
+   "target": "fire.seat",
+   "type": "interact"
+  },
+  "elohim.svedek/welcome": {
+   "target": "fire.seat",
+   "type": "choice"
+  }
+ },
+ "bindings": {
+  "camera.return": "camera.return",
+  "coop.bowl": "coop.bowl",
+  "coop.exit": "coop.exit",
+  "coop.lamp": "coop.lamp",
+  "coop.latch": "coop.latch",
+  "coop.wheel": "coop.wheel",
+  "fire.echo": "fire.echo",
+  "fire.embers": "fire.embers",
+  "fire.seat": "fire.seat",
+  "fire.soil": "fire.soil",
+  "fx.flame": "fx.flame",
+  "garden.bridge": "garden.bridge",
+  "garden.drain": "garden.drain",
+  "garden.feeder": "garden.feeder",
+  "garden.fence": "garden.fence",
+  "garden.path": "garden.path",
+  "garden.shelter": "garden.shelter",
+  "garden.sill": "garden.sill",
+  "garden.stones": "garden.stones",
+  "item.scope": "item.scope",
+  "item.seed": "item.seed",
+  "item.sticks": "item.sticks",
+  "npc.binah": "npc.binah",
+  "npc.chick": "npc.chick",
+  "npc.chochma": "npc.chochma",
+  "npc.jan": "npc.jan",
+  "npc.malchut": "npc.malchut",
+  "npc.martin": "npc.martin",
+  "npc.necach": "npc.necach",
+  "npc.ornithus": "npc.ornithus",
+  "npc.patrik": "npc.patrik",
+  "pond.ford": "pond.ford",
+  "pond.stone": "pond.stone",
+  "pond.water": "pond.water",
+  "pond.willow": "pond.willow",
+  "rock.amethyst": "rock.amethyst",
+  "rock.crack": "rock.crack",
+  "rock.olivine": "rock.olivine",
+  "rock.quartz": "rock.quartz",
+  "rock.spiral": "rock.spiral",
+  "sfx.drums": "sfx.drums",
+  "skaly.kruh": "skaly.kruh",
+  "skaly.kurnik": "skaly.kurnik",
+  "sykorice.sad": "sykorice.sad",
+  "trosky.fire": "trosky.fire",
+  "zernov.pond": "zernov.pond"
+ },
+ "audio": {
+  "ohen.intro.1": "vo/ohen.intro.1.wav",
+  "ohen.intro.2": "vo/ohen.intro.2.wav",
+  "ohen.intro.3": "vo/ohen.intro.3.wav",
+  "ohen.ask.0": "vo/ohen.ask.0.wav",
+  "ohen.who.0": "vo/ohen.who.0.wav",
+  "ohen.who.1": "vo/ohen.who.1.wav",
+  "ohen.who.2": "vo/ohen.who.2.wav",
+  "ohen.alive.0": "vo/ohen.alive.0.wav",
+  "ohen.alive.1": "vo/ohen.alive.1.wav",
+  "ohen.alive.2": "vo/ohen.alive.2.wav",
+  "ohen.alive.3": "vo/ohen.alive.3.wav",
+  "ohen.alive.4": "vo/ohen.alive.4.wav",
+  "ohen.name.0": "vo/ohen.name.0.wav",
+  "ohen.name.1": "vo/ohen.name.1.wav",
+  "ohen.name.2": "vo/ohen.name.2.wav",
+  "plamen.vnimani.1": "vo/plamen.vnimani.1.wav",
+  "plamen.vnimani.2": "vo/plamen.vnimani.2.wav",
+  "plamen.vnimani.3": "vo/plamen.vnimani.3.wav",
+  "plamen.vnimani.4": "vo/plamen.vnimani.4.wav",
+  "plamen.vnimani.5": "vo/plamen.vnimani.5.wav",
+  "plamen.vnimani.7": "vo/plamen.vnimani.7.wav",
+  "plamen.vnimani.8": "vo/plamen.vnimani.8.wav",
+  "voda.binah.0": "vo/voda.binah.0.wav",
+  "voda.binah.1": "vo/voda.binah.1.wav",
+  "voda.binah.2": "vo/voda.binah.2.wav",
+  "voda.binah.3": "vo/voda.binah.3.wav",
+  "voda.binah.4": "vo/voda.binah.4.wav",
+  "voda.ted.1": "vo/voda.ted.1.wav",
+  "voda.kure.1": "vo/voda.kure.1.wav",
+  "voda.svetlo.1": "vo/voda.svetlo.1.wav",
+  "voda.svetlo.2": "vo/voda.svetlo.2.wav",
+  "voda.navrat.0": "vo/voda.navrat.0.wav",
+  "voda.navrat.1": "vo/voda.navrat.1.wav",
+  "voda.navrat.2": "vo/voda.navrat.2.wav",
+  "voda.navrat.3": "vo/voda.navrat.3.wav",
+  "voda.navrat.4": "vo/voda.navrat.4.wav",
+  "voda.navrat.5": "vo/voda.navrat.5.wav",
+  "voda.navrat.6": "vo/voda.navrat.6.wav",
+  "voda.navrat.7": "vo/voda.navrat.7.wav",
+  "plamen.rytmus.1": "vo/plamen.rytmus.1.wav",
+  "plamen.rytmus.2": "vo/plamen.rytmus.2.wav",
+  "plamen.rytmus.3": "vo/plamen.rytmus.3.wav",
+  "plamen.rytmus.4": "vo/plamen.rytmus.4.wav",
+  "plamen.rytmus.5": "vo/plamen.rytmus.5.wav",
+  "plamen.rytmus.6": "vo/plamen.rytmus.6.wav",
+  "plamen.rytmus.7": "vo/plamen.rytmus.7.wav",
+  "martin.intro.1": "vo/martin.intro.1.wav",
+  "martin.intro.2": "vo/martin.intro.2.wav",
+  "martin.intro.3": "vo/martin.intro.3.wav",
+  "martin.intro.4": "vo/martin.intro.4.wav",
+  "martin.intro.5": "vo/martin.intro.5.wav",
+  "martin.intro.6": "vo/martin.intro.6.wav",
+  "martin.intro.7": "vo/martin.intro.7.wav",
+  "martin.intro.8": "vo/martin.intro.8.wav",
+  "martin.intro.9": "vo/martin.intro.9.wav",
+  "martin.intro.10": "vo/martin.intro.10.wav",
+  "martin.volba.0": "vo/martin.volba.0.wav",
+  "martin.hmota.1": "vo/martin.hmota.1.wav",
+  "martin.hmota.2": "vo/martin.hmota.2.wav",
+  "martin.hmota.3": "vo/martin.hmota.3.wav",
+  "martin.ticho.0": "vo/martin.ticho.0.wav",
+  "martin.ticho.2": "vo/martin.ticho.2.wav",
+  "martin.ticho.3": "vo/martin.ticho.3.wav",
+  "martin.ticho.4": "vo/martin.ticho.4.wav",
+  "martin.cas.0": "vo/martin.cas.0.wav",
+  "martin.cas.1": "vo/martin.cas.1.wav",
+  "martin.cas.2": "vo/martin.cas.2.wav",
+  "martin.cas.3": "vo/martin.cas.3.wav",
+  "martin.hra.0": "vo/martin.hra.0.wav",
+  "martin.hra.1": "vo/martin.hra.1.wav",
+  "martin.duet.1": "vo/martin.duet.1.wav",
+  "martin.duet.2": "vo/martin.duet.2.wav",
+  "martin.duet.3": "vo/martin.duet.3.wav",
+  "martin.duet.4": "vo/martin.duet.4.wav",
+  "martin.duet.5": "vo/martin.duet.5.wav",
+  "martin.hora.1": "vo/martin.hora.1.wav",
+  "martin.hora.2": "vo/martin.hora.2.wav",
+  "martin.hora.3": "vo/martin.hora.3.wav",
+  "martin.hora.5": "vo/martin.hora.5.wav",
+  "martin.puklina.1": "vo/martin.puklina.1.wav",
+  "martin.puklina.2": "vo/martin.puklina.2.wav",
+  "martin.puklina.3": "vo/martin.puklina.3.wav",
+  "martin.puklina.4": "vo/martin.puklina.4.wav",
+  "martin.navrat.0": "vo/martin.navrat.0.wav",
+  "martin.all.0": "vo/martin.all.0.wav",
+  "martin.all.1": "vo/martin.all.1.wav",
+  "martin.mind.0": "vo/martin.mind.0.wav",
+  "martin.none.0": "vo/martin.none.0.wav",
+  "martin.open.0": "vo/martin.open.0.wav",
+  "plamen.soucit.1": "vo/plamen.soucit.1.wav",
+  "plamen.soucit.2": "vo/plamen.soucit.2.wav",
+  "plamen.soucit.3": "vo/plamen.soucit.3.wav",
+  "plamen.soucit.4": "vo/plamen.soucit.4.wav",
+  "plamen.soucit.5": "vo/plamen.soucit.5.wav",
+  "coop.meet.0": "vo/coop.meet.0.wav",
+  "coop.meet.1": "vo/coop.meet.1.wav",
+  "coop.meet.2": "vo/coop.meet.2.wav",
+  "coop.meet.3": "vo/coop.meet.3.wav",
+  "coop.meet.5": "vo/coop.meet.5.wav",
+  "coop.stin.1": "vo/coop.stin.1.wav",
+  "coop.stin.2": "vo/coop.stin.2.wav",
+  "coop.stin.3": "vo/coop.stin.3.wav",
+  "coop.stin.4": "vo/coop.stin.4.wav",
+  "coop.stin.5": "vo/coop.stin.5.wav",
+  "coop.tma.1": "vo/coop.tma.1.wav",
+  "coop.tma.2": "vo/coop.tma.2.wav",
+  "coop.voda.1": "vo/coop.voda.1.wav",
+  "coop.hra.1": "vo/coop.hra.1.wav",
+  "coop.hra.2": "vo/coop.hra.2.wav",
+  "coop.hra.3": "vo/coop.hra.3.wav",
+  "coop.kridlo.0": "vo/coop.kridlo.0.wav",
+  "coop.kridlo.1": "vo/coop.kridlo.1.wav",
+  "coop.kolo.1": "vo/coop.kolo.1.wav",
+  "coop.kolo.2": "vo/coop.kolo.2.wav",
+  "coop.prah.1": "vo/coop.prah.1.wav",
+  "coop.prah.2": "vo/coop.prah.2.wav",
+  "coop.prah.3": "vo/coop.prah.3.wav",
+  "coop.prah.4": "vo/coop.prah.4.wav",
+  "coop.spolu.0": "vo/coop.spolu.0.wav",
+  "coop.sama.1": "vo/coop.sama.1.wav",
+  "coop.sun.0": "vo/coop.sun.0.wav",
+  "coop.sun.1": "vo/coop.sun.1.wav",
+  "coop.doma.0": "vo/coop.doma.0.wav",
+  "coop.doma.1": "vo/coop.doma.1.wav",
+  "coop.return.0": "vo/coop.return.0.wav",
+  "coop.return.1": "vo/coop.return.1.wav",
+  "coop.yes.0": "vo/coop.yes.0.wav",
+  "coop.yes.1": "vo/coop.yes.1.wav",
+  "coop.yes.2": "vo/coop.yes.2.wav",
+  "coop.yes.3": "vo/coop.yes.3.wav",
+  "coop.no.0": "vo/coop.no.0.wav",
+  "coop.no.1": "vo/coop.no.1.wav",
+  "coop.no.2": "vo/coop.no.2.wav",
+  "plamen.stvoreni.1": "vo/plamen.stvoreni.1.wav",
+  "plamen.stvoreni.2": "vo/plamen.stvoreni.2.wav",
+  "plamen.stvoreni.3": "vo/plamen.stvoreni.3.wav",
+  "plamen.stvoreni.4": "vo/plamen.stvoreni.4.wav",
+  "plamen.stvoreni.5": "vo/plamen.stvoreni.5.wav",
+  "plamen.stvoreni.6": "vo/plamen.stvoreni.6.wav",
+  "sad.start.0": "vo/sad.start.0.wav",
+  "sad.ven.0": "vo/sad.ven.0.wav",
+  "sad.ven.1": "vo/sad.ven.1.wav",
+  "sad.ven.2": "vo/sad.ven.2.wav",
+  "sad.ven.3": "vo/sad.ven.3.wav",
+  "sad.doma.2": "vo/sad.doma.2.wav",
+  "sad.doma.3": "vo/sad.doma.3.wav",
+  "sad.dohoda.0": "vo/sad.dohoda.0.wav",
+  "sad.dohoda.1": "vo/sad.dohoda.1.wav",
+  "sad.dohoda.2": "vo/sad.dohoda.2.wav",
+  "sad.volba.0": "vo/sad.volba.0.wav",
+  "sad.volba.1": "vo/sad.volba.1.wav",
+  "sad.ration.1": "vo/sad.ration.1.wav",
+  "sad.open.1": "vo/sad.open.1.wav",
+  "sad.garden.1": "vo/sad.garden.1.wav",
+  "sad.council.1": "vo/sad.council.1.wav",
+  "sad.council.2": "vo/sad.council.2.wav",
+  "sad.navrat.0": "vo/sad.navrat.0.wav",
+  "sad.navrat.1": "vo/sad.navrat.1.wav",
+  "sad.navrat.2": "vo/sad.navrat.2.wav",
+  "sad.navrat.3": "vo/sad.navrat.3.wav",
+  "sad.navrat.4": "vo/sad.navrat.4.wav",
+  "plamen.byti.1": "vo/plamen.byti.1.wav",
+  "plamen.byti.2": "vo/plamen.byti.2.wav",
+  "plamen.byti.3": "vo/plamen.byti.3.wav",
+  "plamen.byti.4": "vo/plamen.byti.4.wav",
+  "byti.name.0": "vo/byti.name.0.wav",
+  "byti.name.1": "vo/byti.name.1.wav",
+  "byti.bird.0": "vo/byti.bird.0.wav",
+  "byti.bird.1": "vo/byti.bird.1.wav",
+  "byti.deed.0": "vo/byti.deed.0.wav",
+  "byti.deed.1": "vo/byti.deed.1.wav",
+  "byti.mind.0": "vo/byti.mind.0.wav",
+  "byti.mind.1": "vo/byti.mind.1.wav",
+  "byti.dont.0": "vo/byti.dont.0.wav",
+  "byti.dont.1": "vo/byti.dont.1.wav",
+  "byti.ticho.0": "vo/byti.ticho.0.wav",
+  "byti.host.1": "vo/byti.host.1.wav",
+  "byti.host.2": "vo/byti.host.2.wav",
+  "byti.host.3": "vo/byti.host.3.wav",
+  "byti.host.4": "vo/byti.host.4.wav",
+  "byti.host.5": "vo/byti.host.5.wav",
+  "byti.host.6": "vo/byti.host.6.wav",
+  "byti.host.7": "vo/byti.host.7.wav",
+  "byti.volba.0": "vo/byti.volba.0.wav",
+  "elohim.epilog.1": "vo/elohim.epilog.1.wav",
+  "elohim.epilog.2": "vo/elohim.epilog.2.wav",
+  "elohim.epilog.3": "vo/elohim.epilog.3.wav",
+  "elohim.epilog.4": "vo/elohim.epilog.4.wav",
+  "elohim.misto.0": "vo/elohim.misto.0.wav",
+  "elohim.misto.1": "vo/elohim.misto.1.wav",
+  "elohim.misto.2": "vo/elohim.misto.2.wav",
+  "elohim.misto.3": "vo/elohim.misto.3.wav",
+  "elohim.misto.4": "vo/elohim.misto.4.wav",
+  "world.free.0": "vo/world.free.0.wav",
+  "world.free.2": "vo/world.free.2.wav",
+  "jan.hint.1": "vo/jan.hint.1.wav",
+  "jan.hint.2": "vo/jan.hint.2.wav",
+  "jan.hint.3": "vo/jan.hint.3.wav",
+  "jan.hint.4": "vo/jan.hint.4.wav",
+  "jan.hint.5": "vo/jan.hint.5.wav"
+ },
+ "side": [
+  {
+   "id": "S01",
+   "title": "",
+   "enabled": false,
+   "mode": "anytime",
+   "requires": [],
+   "giver": "",
+   "place": "",
+   "steps": []
+  },
+  {
+   "id": "S02",
+   "title": "",
+   "enabled": false,
+   "mode": "anytime",
+   "requires": [],
+   "giver": "",
+   "place": "",
+   "steps": []
+  },
+  {
+   "id": "S03",
+   "title": "",
+   "enabled": false,
+   "mode": "anytime",
+   "requires": [],
+   "giver": "",
+   "place": "",
+   "steps": []
+  }
+ ]
+}

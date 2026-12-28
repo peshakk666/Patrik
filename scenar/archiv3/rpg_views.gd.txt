@@ -1,0 +1,42 @@
+extends SceneTree
+var w
+func _initialize():run.call_deferred()
+func shot(key,frames=3):
+	var t=Time.get_ticks_msec()
+	for j in frames:await RenderingServer.frame_post_draw
+	var ms=Time.get_ticks_msec()-t
+	print(key," ",RenderingServer.get_video_adapter_name()," ",root.size," ms / ",frames," = ",ms,"  FPS ",snappedf(1000.*frames/maxf(ms,1.),.01)," calls ",Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)," objects ",Performance.get_monitor(Performance.OBJECT_NODE_COUNT)," MiB ",OS.get_static_memory_usage()/1048576)
+	root.get_texture().get_image().save_png("/workspace/"+key+".png")
+func run():
+	w=load("res://echo/elohim.tscn").instantiate()
+	root.add_child(w)
+	w.ui.settings()
+	await shot("SettingsII")
+	w.ui.menu()
+	w.start("forest")
+	for j in 3:await RenderingServer.frame_post_draw
+	await shot("LesII",7)
+	var r=w.rpg
+	w.tracker.focus="quest"
+	await r.travel()
+	await shot("VchodII")
+	r.mouth()
+	r.enter()
+	r.cave.pt=Vector2(0,32.7)
+	r.cave.face=.02
+	r.cave.refresh(0.)
+	for j in 3:await RenderingServer.frame_post_draw
+	await shot("KurnikII",9)
+	r.line("proof")
+	await shot("RozhovorII")
+	w.play()
+	r.exit_cave()
+	w.ui.settings()
+	r.workshop.open()
+	r.workshop.edit("")
+	await shot("DilnaII")
+	r.workshop.hide()
+	await w.drain_audio()
+	w.queue_free()
+	for i in 4:await process_frame
+	quit()

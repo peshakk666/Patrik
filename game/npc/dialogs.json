@@ -1,0 +1,67 @@
+{
+  "greeting": "Dobrý den. Co vás sem přivádí?",
+  "familiar": "Zase se potkáváme! Jak se daří?",
+  "topics": {
+    "Představit se": "Jmenuji se {first} {last}. Tady mi říkají {nick}.",
+    "Jaké bude počasí?": "Dnes je {weather}. Od lesa to bývá znát dřív než tady.",
+    "Jak se tu žije?": "Mezi Žernovem a Sýkořicemi se rád projdu. Znám tu skoro každý dům.",
+    "Koho tu znáte?": "Zkuste se zeptat u sousedů na člověka jménem {friend}."
+  },
+  "tasks": [
+    {
+      "name": "Pozdrav ze sousedství",
+      "action": "message",
+      "request": "Vyřiď prosím pozdrav: {friend}. Pak mi řekni, jak se daří.",
+      "reward": 45
+    },
+    {
+      "name": "Pohlednice",
+      "action": "pickup",
+      "request": "Vyzvedni u {friend} pohlednici a přines mi ji.",
+      "item": "pohlednice",
+      "reward": 65
+    },
+    {
+      "name": "Cesta k sousedům",
+      "action": "visit",
+      "request": "Podívej se ke vchodu, kde bydlí {friend}, a vrať se.",
+      "reward": 35
+    }
+  ],
+  "branches": [
+    {
+      "id": "work",
+      "label": "Jak jde práce?",
+      "conditions": {
+        "min_affinity": 1,
+        "after": 6,
+        "before": 20
+      },
+      "text": "Pracuji jako {job}. Zítra mě čeká zase stejná cesta.",
+      "answers": [
+        {
+          "label": "A po práci?",
+          "text": "To se většinou stavím u známých nebo se projdu."
+        },
+        {
+          "label": "Díky za rozhovor.",
+          "exit": true
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "label": "Neruším večer?",
+      "conditions": {
+        "after": 19
+      },
+      "text": "Na krátké popovídání ještě chvilku mám.",
+      "answers": [
+        {
+          "label": "Tak dobrou noc.",
+          "exit": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D cover : filter_linear,repeat_disable;
+uniform sampler2D leaf : source_color,filter_linear_mipmap;
+uniform sampler2D normal_leaf : hint_normal,filter_linear_mipmap;
+uniform sampler2D rock : source_color,filter_linear_mipmap;
+uniform sampler2D normal_rock : hint_normal,filter_linear_mipmap;
+uniform sampler2D rough_leaf : filter_linear_mipmap;
+uniform sampler2D rough_rock : filter_linear_mipmap;
+uniform sampler2D lichen:filter_linear_mipmap,repeat_enable;
+varying vec3 world;
+varying float incline;
+void vertex(){
+ world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+ incline=1.-NORMAL.y;
+ TANGENT=normalize(cross(NORMAL,vec3(0,0,1)));
+ BINORMAL=normalize(cross(TANGENT,NORMAL));
+}
+void fragment(){
+ vec2 p=world.xz;
+ vec3 mask=texture(cover,(p+vec2(1056.,6048.)+.75)/vec2(5184.,7104.)).rgb;
+ float damp=clamp(.45-world.y*.002+.25*sin(p.x*.047)*cos(p.y*.079),0.,1.);
+ vec2 uv=p*.213+world.y*.08;
+ vec3 base=texture(leaf,uv).rgb;
+ float patch=texture(leaf,p*.016).g;
+ base=mix(base,texture(leaf,vec2(-uv.y,uv.x)*.66).rgb,smoothstep(.03,.24,patch)*.65);
+ float steep=smoothstep(.095,.38,incline);
+ float path=smoothstep(.13,.5,mask.r);
+ vec3 dirt=mix(vec3(.74,.87,.61),vec3(.47,.91,.66),mask.g);
+ dirt=mix(dirt,vec3(1.47,1.18,.65),smoothstep(.15,.31,mask.b));
+ vec3 stone=texture(rock,uv*.62).rgb;
+ vec3 soil=mix(base*dirt*(1.21-damp*.41),stone,steep);
+ vec3 road=mix(vec3(.92,.74,.66),vec3(.59,.62,.68),smoothstep(.6,.95,mask.r));
+ soil=mix(soil,stone*road,path);
+ float water=smoothstep(.7,.82,mask.b);
+ vec2 bank=world.xz;
+    vec3 vein=texture(lichen,bank*.19).rgb;
+    float growth=texture(lichen,bank*.029+vein.g*.022).r;
+    float moss=smoothstep(.35,.76,growth*.7+vein.r*.3);
+    soil*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
+    soil+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-water)*(1.-path);
+    ALBEDO=mix(soil*.97,vec3(.038,.19,.22)+.04*sin(TIME+p.x*4.+sin(p.y)),water);
+ float w=max(steep,path);
+ NORMAL_MAP=mix(texture(normal_leaf,uv).rgb,texture(normal_rock,uv*.62).rgb,w);
+ NORMAL_MAP_DEPTH=.68;
+ ROUGHNESS=mix(mix(texture(rough_leaf,uv).r,texture(rough_rock,uv*.62).r,w),.14,water);
+}

@@ -1,0 +1,137 @@
+extends SceneTree
+var w
+var r
+var n=0
+var checks=0
+func _initialize():run.call_deferred()
+func expect(b,title):
+	print("PASS " if b else "FAIL ",title)
+	checks+=1
+	if not b:n+=1
+func press(k):
+	for down in [true,false]:
+		var e=InputEventKey.new()
+		e.pressed=down
+		e.keycode=k
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await physics_frame
+		await process_frame
+func snap(name):
+	if DisplayServer.get_name()=="headless":return
+	for j in 3:await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("/workspace/"+name+".png")
+func save_load():
+	w.save_path("pout")
+	w.load_path("pout")
+	await physics_frame
+	await process_frame
+func run():
+	w=load("res://echo/elohim.tscn").instantiate()
+	root.add_child(w)
+	r=w.rpg
+	w.ui.controls()
+	expect(w.ui.section=="controls","ovládání")
+	w.start("forest")
+	await press(KEY_ESCAPE)
+	expect(w.ui.section=="pause","pause")
+	await press(KEY_ESCAPE)
+	await press(KEY_I)
+	expect(r.inventory_open and w.ui.section=="chapter","inventory")
+	r.gain("apple",3)
+	expect(r.take("apple",2) and r.count_item("apple")==1 and not r.take("whistle",1),"remove / lock")
+	await snap("Brasna")
+	await press(KEY_I)
+	expect(w.ui.section=="play","close")
+	w.tracker.focus="quest"
+	await r.travel()
+	for j in 4:await physics_frame
+	expect(w.wild.near==28 and r.phase()<=1,"entrance")
+	await press(KEY_ENTER)
+	expect(r.phase()==1,"discover")
+	r.enter()
+	expect(r.inside() and r.phase()==2,"enter")
+	r.exit_cave()
+	expect(not r.inside() and r.phase()==2,"early exit")
+	r.enter()
+	for j in 173:r.cave.move(Vector3.FORWARD,1./60.,false)
+	await press(KEY_ENTER)
+	expect(r.phase()==3 and r.count_item("key")==1,"key")
+	await save_load()
+	expect(r.inside() and r.phase()==3 and r.cave.pt.y>10 and r.count_item("apple")==1,"load cave")
+	for j in 413:r.cave.move(Vector3.FORWARD,1./60.,false)
+	await snap("Kurnik")
+	await press(KEY_ENTER)
+	expect(r.phase()==4 and w.ui.section=="chapter","meet")
+	await press(KEY_ESCAPE)
+	expect(w.ui.section=="play","leave mid dialogue")
+	r.cave.interact()
+	var path=OS.get_environment("BRANCH")
+	if path in ["hand","door","edge"]:
+		for j in 5:w.ui.card.get_child(1).pressed.emit()
+		r.branch("hand" if path=="hand" else "door")
+		if path!="hand":
+			w.ui.card.get_child(1).pressed.emit()
+			r.branch("edge" if path=="edge" else "stay")
+	for j in 10:
+		if w.ui.section=="chapter":w.ui.card.get_child(1).pressed.emit()
+	expect(r.phase()==6 and r.count_item("key")==0 and r.count_item("scroll")==1,"free")
+	if r.phase()==6:
+		for j in 270:
+			r.cave.move(Vector3.BACK,1./60.,false)
+			r.cave.refresh(1./60.)
+		var prev=r.cave.escort
+		await save_load()
+		expect(absf(prev-r.cave.escort)<1.,"restore escort")
+		r.exit_cave()
+		expect(r.phase()==6,"interrupt escort")
+		r.enter()
+		for j in 970:r.cave.refresh(1./60.)
+		expect(r.phase()==7,"reach door")
+		r.cave.interact()
+		expect(r.phase()==8 and is_instance_valid(r.hen),"outdoors")
+		await save_load()
+		w.wild.stream()
+		r.update_hen(.01)
+		expect(is_instance_valid(r.hen),"reload outside")
+		r.mouth()
+		for j in 5:w.ui.card.get_child(1).pressed.emit()
+		expect(r.phase()==9,"last line")
+		r.update_hen(1.6)
+		expect(r.phase()==10 and r.spark.size()==48,"feathers")
+		await save_load()
+		w.wild.stream()
+		r.update_hen(2.4)
+		expect(r.phase()==11 and r.count_item("down")==1,"conclusion")
+		r.enter()
+		expect(not is_instance_valid(r.cave.hen),"no resurrection")
+		r.cave.pt.y=34.
+		r.cave.interact()
+		var action="window" if path=="hand" or path=="edge" else "thread"
+		r.cave.leave_mark(action)
+		r.cave.leave_mark("other")
+		await save_load()
+		expect(r.data.choices.fourth==action and not is_instance_valid(r.cave.hen),"fourth page")
+		expect(r.cave.chains[0].visible==(action=="thread"),"shadow")
+		r.exit_cave()
+		w.chapter.fire.ornithus()
+		for button in w.ui.card.get_children():
+			if button is Button and button.text.contains("Když jsem otevřel zobák"):button.pressed.emit()
+		var found=false
+		for button in w.ui.card.get_children():
+			if button is Button and button.text.contains("Co jsem pro ně mohl"):
+				button.pressed.emit()
+				found=true
+		expect(found and w.ui.section=="chapter","Jan & Ornithus")
+		w.journey.feathers=[0,1,1,0]
+		w.chapter.fire.hub()
+		for button in w.ui.card.get_children():
+			if button is Button and button.text.contains("Čtyři pera a čtvrtý svazek"):button.pressed.emit()
+		expect(w.chapter.fire.m.get("duet")==action,"Jan & four feathers")
+		w.chapter.close()
+		expect(r.phase()==11 and not is_instance_valid(r.hen),"exit again")
+	print("checks=",checks," errors=",n," peak MiB=",OS.get_static_memory_peak_usage()/1048576)
+	await w.drain_audio()
+	w.queue_free()
+	for j in 4:await process_frame
+	quit(n)

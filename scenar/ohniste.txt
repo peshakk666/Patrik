@@ -1,0 +1,216 @@
+jan|0|e4|Kdo vlastně jsi?|Připravíš se říct titul, pak si to rozmyslíš.
+Jan. Tady mi začali říkat Svědek. Asi proto, že jsem přišel první a měl jsem suché dřevo. Už se mě dlouho nikdo nezeptal na jméno. Děkuju.
+Čeho jsi byl svědkem?|Jednou jsem viděl, jak se dva lidé po letech minuli u řeky. Oba se ohlédli. Každý o chvilku později, než měl.
+>Jak víš, že se chtěli potkat?|To právě nevím. Jedním z těch dvou jsem byl já. O tom druhém ti umím povědět jen to, že se ohlédl.
+!Říkáš to, jako bys stál mimo vlastní příběh.|Máš pravdu. Když ho vyprávím z dálky, nemusím ti říct, že jsem se styděl zavolat.
+Já bych zakokrhal. Jméno toho druhého k tomu nepotřebuješ.|Zkusím příště aspoň pozdravit. Kdybych kokrhal, už by se asi podruhé neohlédl.
+Nevím, jestli bych na jeho místě zastavil.|Taky jsem nezastavil. Tu část si při vzpomínání rád zkracuju.
+
+misto|0|q12.2|Co je tohle za místo?|Očima sleduj cestu dolů k rozcestí.
+Trosky. Támhle máš Babu, za zády Pannu. Od Sýkořic bývají vidět obě. Kdysi mi stačilo zahlédnout ten zářez mezi nimi a hned se mi šlo lehčeji.
+Bydlel jsi tady?|Dole. Doma se zatápělo až k večeru. Ten proužek kouře jsem v duchu viděl už od hradu.
+>A domů ses vrátil?|K domu ano. Po pohřbu jsem ještě několik týdnů při příchodu otíral boty, aby mi máma nevynadala.
+!Zkus se někdy vyspat v představě kurníku. Táhne tam.|To beru. Když tě zebou nohy, mám ti půjčit kabát. O domově ti můžu povídat, až se zahřeješ.
+Můj dvůr byl domov i vězení.|Které místo by sis odtamtud vzal s sebou, kdyby se dal zbytek nechat být?
+Když uvidím tvůj kouř, budu vědět, že můžu přijít?|I kdyby ses přišel jen usušit.
+
+sedim|0|q8.2|Proč sedíš právě tady?|Uvolni vedle sebe kámen.
+Sedával jsem na druhé straně. Když se někdo blížil do kopce, viděl jsem ho první. Stačil jsem si vymyslet, co mu povím. Tady mě většinou překvapíte.
+Já tě překvapil?|Nejdřív se ozvalo takové drobné škrábání. Myslel jsem, že se pode mnou drolí hrad.
+>Co sis připravil pro hrad?|Aby ještě chvilku vydržel. Tobě jsem to nakonec chtěl říct taky.
+!Všiml jsem si, že si odpovědi chystáš i tak.|A teď mi jedna krásná přišla vniveč. Chtěl jsem ti vyprávět, jak dobře už umím naslouchat.
+Čekáš tu na někoho?|Občas na toho od řeky. Dneska jsem čekal, až se bude dát sáhnout na konvici.
+Bojím se, že si někdo přisedne a už mě nepustí.|Necháme ti místo na kraji. Tudy můžeš kdykoli odejít.
+
+ohen|0|q14.2|Proč tento oheň nikdy nezhasne?|Zvedni kousek zuhelnatělého dřeva.
+Už třikrát jsem se probudil u studeného popela. A pokaždé se někde pod ním našel kousek červeného dřeva. Překvapuje mě, jak dlouho vydrží hřát taková maličkost.
+Tak kdo přikládá, když spíš?|Jednou tu byla stopa malé boty. Podruhé vedle mě leželo mokré poleno a na něm suché pírko.
+>To pírko mohlo přiletět.|Mohlo. Je mi milé myslet si, že někdo přišel. S tou stopou bych před soudem neobstál.
+!Stačilo by jednou nepřiložit a věděl bys to.|Ano. Jenže tu dneska sedíme dva. Mám kvůli své zvědavosti nechat prochladnout i tebe?
+Třeba pokaždé hoří úplně jiný oheň.|Jako když podruhé zahraješ stejnou píseň. Kde přesně bys ji mezi tím hledal?
+Můžu se tu ohřát i bez vyřešení věčnosti?|Prosím. Zatím jsi jediný, kdo se zeptal včas.
+
+ja|1|q4|Kdo jsem já?|Vyslov jméno bez slavnostnosti.
+Patrik. Když to jméno zavolám za tebou do tmy, nevím, kolik si toho zítra budeš pamatovat. Přesto čekám, že se otočíš právě ty.
+A když se neotočím?|Budu muset popojít. Můžeš mě neslyšet. Nebo se na mě zlobíš. Obojí se dozvím spíš cestou za tebou než přemýšlením o tobě.
+>Když jsem umřel, kdo se potom nadechl?|Kde ti končí vzpomínka? Tam bych s tebou chvíli zůstal. Sám ji dál dopovědět neumím.
+!Mně nestačí být. V kleci jsem taky byl.|To mi v té větě schází. Když jsi tam byl, potřeboval jsi někoho, kdo vezme za západku.
+Já už jsem byl oběd. Aspoň podle nápisu na bedně.|A přitom ses naučil číst. Pro majitele bedny dost nepříjemný vývoj.
+Někdy se bojím, že jsem se vrátil cizí.|Možná se ti něco známého vybaví až ve chvíli, kdy to nebudeš hledat. Třeba kam si skládáš křídlo, když usínáš.
+
+zivy|1|e34|Jsem stále naživu?|Po otázce počkej, až dohoří tenká větévka.
+Když jsi přišel, uhýbal jsi jiskrám. Teď se ti jedna zachytila v šátku. Počkej, sundám ji. Tak. Co tě přimělo zeptat se právě teď?
+Pamatuju si, že jsem zemřel. Potom jsem se nadechl.|Čeho ses lekl víc? Že už se nenadechneš, nebo že se probudíš zase tam, odkud jsi utíkal?
+>Toho dvora. Všechno tam bylo jako dřív.|A přece jsi z něj tentokrát odešel. Na to, co se stalo mezi dvěma nádechy, ti odpovědět nedovedu.
+!I ve snu uhýbám jiskrám.|Ano. Nabídl jsem ti špatnou zkoušku. Co kdybychom tu otázku nechali u tebe? Po čem bys to chtěl poznat sám?
+Nevím. Měl jsem strach, že se mě už nikdo nedotkne.|Můžu ti nechat ruku tady na kameni. Přijď blíž, jen pokud budeš chtít.
+Jestli tohle je věčnost, budu potřebovat větší snídani.|Zatím to vypadá na jedno ráno. Na víc jsem nenakoupil.
+
+vedomi|1|e19|Co je vědomí?|Dívej se na vlastní dlaň, bez poučování.
+Před chvílí jsem si připomněl, že mám přiložit. Pak jsem se přistihl, že na to myslím už potřetí. Kdo si toho všiml? Jakmile řeknu „já“, rád bych věděl, co jsem tím vlastně vysvětlil.
+Je uvnitř ještě jeden Jan?|Kdybych ho tam posadil, musel bych se ptát, kdo se dívá v něm. A dříví by nám zatím došlo.
+>Co vidíš, když zavřeš oči?|Někdy fialovou mlhu. Jednou mi docela zmizel pocit, kde končí dlaň. Když jsem oči otevřel, pořád jsem v ní držel lžíci.
+!Třeba jen mozek sleduje, co před chvílí dělal.|To mi připadá docela možné. Zajímal by mě ten přechod. Kdy si při čtení uvědomíš, že už celou stránku myslíš na něco jiného?
+Já při tom slyším svůj hlas. Jen nemá zobák.|A dokážeš ho překvapit? Mně se občas uprostřed vlastní věty stane, že nevím, jak skončí.
+Bál bych se, že se mi ta ruka nevrátí.|Pak oči otevři. Mně pomáhá cítit pod chodidly kámen. Nic nemusíš vydržet kvůli mému vyprávění.
+
+mysl|1|q5|Odkud přicházejí myšlenky?|Zachyť povědomou vůni.
+Dnes ráno se mi vybavil dědův kabát. Celé dopoledne jsem pátral proč. Až teď cítím, jak se u ohně suší mokrá vlna.
+Takže dřív než myšlenka byla vůně?|V tomhle případě možná. Kabát se mi vybavil celý, i s tím jedním knoflíkem zašitým modrou nití. Vůni jsem poznal až odpoledne.
+>A před úplně první myšlenkou?|Nevím. Když se pokusím vzpomenout na dobu před svým prvním slovem, už si o ní vyprávím slovy.
+!Třeba sis ten důvod vymyslel až teď.|To bych snadno mohl. Kdybys mě nechal hádat ještě hodinu, nejspíš bych našel i důvod pro tu modrou nit.
+Já někdy škubnu hlavou dřív, než vím, že slyším západku.|Tvoje tělo si ten zvuk pamatuje dobře. Kolikrát asi musíš slyšet dveře zvenčí, aby ses přestal krčit?
+Mně myšlenky přicházejí hlavně při hrabání.|Tak já zítra vezmu motyku. Na ten knoflík už sám nestačím.
+
+otazky|1|q7|Proč vznikají otázky?|Jako by tě při rozhovoru něco právě zarazilo.
+Když jsem tě poprvé slyšel mluvit, chtěl jsem se zeptat, jak to dokážeš. Ani na okamžik mě nenapadlo, že bys měl stejný důvod zeptat se mě.
+A jak to tedy dokážeš?|Nadechnu se a začnu. Teprve když jsi to po mně chtěl vysvětlit, zjistil jsem, jak málo o tom vím.
+>Proč ses tehdy nezeptal?|Bál jsem se, že ti připomenu, co se od kohouta čeká, a ty radši přestaneš mluvit.
+!Když se ptám, kde je zrní, vím přesně, co mi chybí.|A já zas z docela prostého hladu udělal záhadu. Promiň. Pytlík je pod lavicí.
+Možná jsem přišel, abys mi dal za pravdu.|To se mi stává. Zkus mi někdy říct, co by tě přimělo změnit názor. A chtěj to i po mně.
+Nerad se ptám dvakrát. Vypadám hloupě.|Tak se dneska zeptej potřetí. Třeba jsem ti dvakrát špatně odpověděl.
+
+realita|2|q12|Co je skutečnost?|Prstem spoj dva kameny v trávě.
+Představ si, že po téhle cestě šli včera dva. Jeden mi řekl, že je to poslední kopec před domovem. Druhý se každou chvíli otáčel. Odcházel odtamtud navždy.
+Tak kolik tu máme cest?|Na opravu stačí jedna fůra štěrku. Kdybych chtěl pochopit, co se na ní včera stalo, musel bych chvíli jít s každým zvlášť.
+>A když po ní nikdo nepůjde?|Déšť ji bude vymílat dál. Zajímá mě spíš ta podivná chvíle, kdy se kus mokré hlíny stane pro někoho cestou domů.
+!Jenže pro toho, kdo ji opravuje, má taky svůj příběh.|Na toho jsem úplně zapomněl. Vidíš ho tam dole? Díváme se na jeho práci, zatímco si já vymýšlím dva chodce.
+Já z klece viděl stejnou cestu. Pro mě to byla možnost.|Až se vrátíme dolů, ukážeš mi, co z ní bylo mezi mřížemi vidět?
+Třetí cestu bych uvítal. Na téhle čeká pes.|To je další docela přesný popis krajiny. A docela dobrý důvod jít jinudy.
+
+jmeno|2|q9|Může mě jméno ošálit?|Vzpomeň si na starý nápis na mapě.
+Na jedné mapě jsem četl U studánky. Šel jsem tam bez vody. Když jsem došel, našel jsem kámen, pár kopřiv a vyschlé koryto.
+Šel jsi tam ještě někdy?|Na jaře jsem uslyšel vodu pod cestou. Název si pamatoval potok déle než lidé, kterých jsem se ptal.
+>Co si mám představit pod slovem Sukumbai?|Mně se v něm schází všechno uvnitř i kolem. Je to moje slovo. Ke slovu Šunguluku jsem si zatím nic nepřipsal.
+!Bez názvu bys tam vůbec nedošel.|Právě. Nejdřív jsem chtěl ten nápis škrtnout. Nakonec jsem vedle něj připsal měsíc, kdy se dá napít.
+Já bych tam napsal Pozor, kopřivy.|To by mi v srpnu prospělo podstatně víc než můj zápis.
+Kdo rozhodne, co znamená značka?|Ten, kdo ji vyryl, nám může povědět, co zamýšlel. Ty mi můžeš ukázat, kam tě opravdu dovedla.
+
+hvezdy|2|q11|Můžeš mi povědět něco o hvězdách?|Zvedni oči. Opravdový údiv nad nepatrností oka.
+Někdy držím nad okem jehličku. Jediným pohybem schovám půl nebe. A pak ji skloním a vůbec nechápu, jak se tolik dálky vejde do oka.
+Tak ony se na mě dívají?|O jejich zraku nevím nic. Ale světlo některých z nich se vydalo na cestu dávno před tvým narozením. A dnes večer se potkalo s tebou.
+>Aby se jeden kohout mohl podívat na oblohu?|Na ten účel bych si netroufl. Zato mě pořád udivuje, že se to jednomu kohoutovi vůbec přihodilo.
+!Myslím, že vesmíru jsem úplně lhostejný.|Možná ano. Tobě ale ta hvězda lhostejná nebyla. Když jsi ji hledal, naklonil ses tak daleko, že jsem tě málem chytil za ocas.
+Co když se vesmír našima očima dívá sám na sebe?|Na chvíli si to dovedu představit. V tom případě se právě jedním okem dívá vzhůru a druhým po drobcích u mé boty.
+Existovaly by, kdyby se nikdo nedíval?|Mám dobré důvody si myslet, že ano. Téhle chvíli by v takovém světě chyběl náš údiv.
+Já se přišel zeptat, jestli nemáš něco k jídlu.|Mám chleba. Ukrojím ti. Tu jehličku mi, prosím, podrž.
+
+maly|2|q13|Co je velikost bezmalosti?|Přejdi z rozpaků nad svým slovem do vzpomínky.
+Je to takové moje neposlušné slovo. Vymyslel jsem ho, když mi někdo chtěl ukázat, jak jsem proti hvězdám maličký. Rozměry měl správně. Pak z nich začal počítat, co znamenám.
+Jak se to dá vidět?|Přilož k dlani pírko. Když je máš u oka, překryje věž. Na váze se přitom skoro nic nepohne.
+>A proč by na tom pírku mělo záležet?|Dole v trávě z něj sýkora právě dělá vystýlku. Na mou otázku po hodnotě má docela přesnou odpověď.
+!Pod padajícím balvanem na velikosti záleží dost.|Ustoupil bych. A tu větu bych ti dořekl až vedle něj.
+Když přestanu měřit, budu dost veliký?|Zkus chvíli poslouchat to slovo „dost“. Čí hlas ho říká?
+Kdybych si stoupl na tebe, pomohlo by to?|Tobě asi ano. Začni, prosím, tím pařátem bez ostruhy.
+
+elohim|3|e21|Co znamená Elohim?|Vyslov to slovo tak, jako bys je slyšel od někoho blízkého.
+V hebrejských textech může označovat Boha, jinde bohy nebo božské bytosti. Když jsem si to slovo napsal na první list, překvapilo mě, kolik hlasů se mi při něm ozvalo.
+Čí hlas byl první?|Babiččin. Když něco rozbila, volala Boha docela jinak, než když se modlila. A já jako kluk dlouho myslel, že jeden z nich bydlí v kuchyni.
+>Co s tím mají společného ti bohové z hlíny?|Na tabulkách z Mezopotámie se mluví o Anunnacích. Jsou to jiné příběhy. Vedle sebe mi připomínají, kolika způsoby se člověk ptal, odkud je.
+!Takže sis na první list napsal cizí slovo, kterému každý rozumí jinak.|Ano. A teď mě napadá, že tím možná zvu dovnitř hlavně ty, kdo jsou ochotní se zeptat. Koho jsem tím odradil, to už se nedozvím.
+U nás se před jídlem děkovalo. Z mojí strany stolu to znělo zvláštně.|Na tvé straně jsem nikdy neseděl. Mohl bys mi někdy říct, co jsi odtamtud viděl?
+Já bych začal u toho v kuchyni.|Tam taky vedlo nejvíc mých proseb.
+
+buh|3|q22|Existuje Bůh?|Po přiznání nevědomosti nech mezeru.
+Nevím. Jednou jsem si zkoušel představit, že o každé bolesti na světě vím tak důvěrně jako o vlastní. Nedostal jsem se ani za naši ulici.
+Proč sis vybral zrovna bolest?|Předtím jsem si totiž docela pohodlně představoval, že můžu všechno. Na to, co bych musel slyšet, mě upozornil až pláč za stěnou.
+>A co jsi udělal?|Napoprvé jsem zesílil rádio. Je mi trapné ti to říkat. Pak jsem ho vypnul a šel zaklepat.
+!Třeba si do Boha promítáš svou vinu.|To je možné. Ta věta vypovídá dost o mně. O Bohu bych ji pod přísahou říct nemohl.
+Když někdo prosí o zázrak a já umím otevřít vrátka, mám počkat?|Otevři je. Zda měl zázrak zrovna tvoje pařáty, můžeme probrat potom.
+Mám strach, že se nikdo nedívá.|Já tě teď vidím. Nevím, jestli je to ten druh odpovědi, který jsi potřeboval.
+
+pamet|3|q10|Co si pamatují bohové?|Přejeď nehtem po rýze ve dřevě.
+Spíš vím, co si pamatujeme o nich. Vezmi tu spirálu na trámu. Jeden poutník se jí před odchodem dotkne. Druhý se mě ptal, proč mám na dřevě šneka.
+Proč se jí dotýkáš ty?|Vyryl jsem ji, když jsem se potřetí pohádal o tutéž věc. Pokaždé oběhnu střed, jen o kousek dál. Někdy aspoň vidím, kudy jsem šel posledně.
+>Mohl to být vážně šnek?|Ten můj vznikl nožem. U starého kamene bych si bez toho, kdo jej vytesal, jistý nebyl.
+!Vymyslel sis příběh. Třeba si tak lidé vymysleli i mě.|Kdybych si tě vymýšlel já, nechal bych tě se mnou častěji souhlasit.
+Já v ní vidím cestu z klece. Musel jsem se vrátit až do místa, kde jsem se bál.|Ukážeš mi prstem, kde na té čáře začíná návrat? Rád bych si tam udělal malou značku.
+Zrno uprostřed by jí dodalo smysl.|A po první snídani by archeologové museli začít znovu.
+
+cas|2|q16|Co je čas?|Nech doznít dvě prasknutí v ohni.
+Dvě minuty. Tak dlouho mi jednou trvalo donést vodu od pumpy k posteli. Vzpomenu si na každý schod. Celé léto předtím si vybavím nanejvýš v barvě jedné košile.
+A kdo na tu vodu čekal?|Táta. Měl žízeň a já chtěl, aby ta chodba byla ještě o pár kroků delší. Dokud jsem nesl sklenici, měl jsem ještě co pro něj udělat.
+>Stihl ses vrátit?|Stihl. Vypil ji a řekl, že jsem přinesl tu na zuby. Oba jsme se začali smát. Na tohle jsem si vzpomněl až teď.
+!Hodiny by přitom ukázaly stejné dvě minuty.|Naštěstí. Jinak bychom se nesešli. Když jsme tady spolu, může být těch pár minut pro každého z nás jinak dlouhých.
+Na dvoře jsem měl za hodiny žaludek.|Po takových hodinách jsem taky dlouho řídil den. Až mi někdo přestal chystat večeři, všiml jsem si, kdo je natahoval.
+Bojím se, že jsem něco propásl.|Je někdo, za kým by se ještě dalo zajít? Oheň tu vydrží.
+
+nekonecno|2|e13|Co znamená nekonečno?|Nesnaž se rukama ukázat velikost.
+Zkusil jsem jako kluk připočítávat jedničku tak dlouho, až mi čísla dojdou. Došlo mi odpoledne. Věčnost mě napadá jindy. Třeba když mi připadá zvláštní už to, že nějaké odpoledne vůbec bylo.
+Není věčnost jen nekonečně moc zítřků?|Tak bych dokázal prodlužovat kalendář. Pořád bych v něm hledal, kam napsat údiv nad tím, že teď spolu sedíme.
+>A kam sis ho zapsal?|Dovnitř na desky. Tam, kde se nepředpokládá datum.
+!Konec čísel si neumíš představit. Tím ještě nic nedokazuješ.|Tohle je přesná námitka. Jako důkaz jsem ti nabídl jen unaveného kluka. V matematice bych musel začít jinak.
+Po smrti jsem chvíli neměl žádné zítra. I teď mi to chybí.|Že sis nemusel nic chystat? Tomu bych rozuměl. Co se tam dělo, to mi musíš vyprávět ty.
+Já bych se u čísla třicet zastavil. Pak už se v hejnu počítá špatně.|Zvlášť když ti první pořád přebíhá na konec.
+
+prazdno|3|q17|Co je prázdnota?|Nech slova chvíli hledat místo, nespěchej do útěchy.
+Když jsem sem začal chodit, nosil jsem si na každý večer nějakou pořádnou otázku. Jednou jsem zapomněl sešit dole. Seděl jsem tu až do rána. Ani jednou jsem po něm nesáhl.
+Co jsi celou noc dělal?|Chvíli mi byla zima. Pak jsem si uvědomil, že se vůbec nesnažím přijít na to, kým se ještě musím stát. Šlo mi najednou docela dobře dýchat.
+>A ráno se to vrátilo?|Hned na prvním schodě. Napadlo mě, že bych se měl stát člověkem, kterému je takhle pořád.
+!Prázdné místo po druhém bolí. Tam někdo chybí.|Ano. Na tu židli bych svou větu nenapsal. Sedával tam někdo, komu jsi mohl říct dobrou noc.
+Nevím, co by ze mě zbylo, kdybych přestal utíkat.|Můžeme to zkusit na jediný nádech. Pak se můžeš znovu rozběhnout.
+Můj žaludek má jinou představu o prázdnotě.|Naprosto oprávněnou. V takové chvíli je krajíc přesnější než moje kniha.
+
+svetlo|3|e20|Co vidíš za zavřenýma očima?|Opři ruce o kolena. Druhému dej možnost zůstat vzhůru.
+Jednou se přede mnou rozvinula taková fialová mlhovina. Na kraji bylo zlato. Celé týdny potom jsem se těšil, že ji uvidím znovu. Pamatuju si hlavně, jak mi při tom čekání trnuly nohy.
+A když nevidím nic?|Klidně otevři oči. Zajímalo by mě, jestli teď slyšíš tu větvičku nad námi. Já ji před chvílí úplně přehlédl.
+>Jak dlouho mám vydržet?|Dokud je ti to příjemné. Jestli tě něco zneklidní, opři se o kámen a podívej se kolem.
+!Co když je ta záře jenom od ohně?|I se zavřenýma očima bych si mohl zkusit sednout jinam. Tenkrát mě to vůbec nenapadlo.
+Já vidím pruhy světla. Jako mezi prkny.|Chceš, abych popošel? Můžeš sledovat můj stín a sám mi říct, kdy mám zastavit.
+Už spím?|Mírně jsi chrápl. Zbytek si netroufám posoudit.
+
+svoboda|4|q27|Je člověk svobodný?|Naslouchej někomu, kdo zná cenu otevřených dveří.
+Mluví se mi o tom snadno. Mohl jsem dnes ráno sejít dolů. Ty jsi jednou musel nadzvednout západku, na kterou jsi sotva dosáhl. Co se stalo, když povolila?
+Zůstal jsem stát. Nikdo mi neřekl, že mám jít.|Ten okamžik bych si rád vypůjčil. Já jsem kolikrát cestou ze dveří ještě čekal, až mi někdo dovolí odejít.
+>A cos myslel tou odevzdaností?|Přestal jsem se přít s tím, že kamarád už nepřijde. Najednou jsem měl volné ruce, abych mu sám napsal.
+!Mně by odevzdanost v kleci zlomila vaz.|Ano. Kdybych ti tu větu říkal z druhé strany mříží, měl bys plné právo mě klovnout. Se svým osudem můžu nakládat jen já sám.
+Za plotem jsem dlouho chodil přesně tolik kroků, kolik se jich vešlo dovnitř.|Pamatuješ si ten první krok navíc? Ten bych chtěl někdy ujít s tebou.
+Někdy se chci vrátit. To jsem utekl špatně?|Zkus při návratu nechat otevřeno. Třeba se ti pak bude snáz poslouchat, proč ses vrátil.
+
+strach|4|q25|Proč máme strach?|Tlum hlas, jako když se blížíš k plachému zvířeti.
+Když se ti nad hlavou mihne stín, přikrčíš se dřív, než rozeznáš jestřába. Tak rychlou pomoc bych ti nerad vzal. Jenže ty se někdy přikrčíš i v místnosti bez oken.
+Zase jsem slyšel broušení nože.|Je tu kus plechu, o který dře větev. Můžu ji přidržet. Poslechneme si, jestli to byl ten zvuk?
+>A když ho uslyším dál?|Pak dál nebudu tvrdit, že znám příčinu. Půjdeme tam, kde je ti líp.
+!Prodělal jsi někdy to, co já? Jak víš, kdy se mám bát?|Nevím. Vzal jsem si tvé tělo jako příklad, aniž bych se zeptal. Promiň.
+Nejhorší je, že se za to stydím.|Třásly se mi ruce, když jsem šel poprosit o odpuštění. Držel jsem za zády čepici, aby to nebylo vidět.
+Co když jednou přestanu utíkat moc brzo?|Zůstaň klidně u východu. Pro dnešek můžeš poslouchat odsud.
+
+zidle|4|q26|Jak poznám převzatou myšlenku?|Nezvyklé slovo v zápisu neopravuj.
+Když jsem hlídal sad, říkával jsem dětem, že každé spadlé jablko někomu patří. V den, kdy mi přestali platit, jsem si jedno zvedl. Najednou mě napadlo, kolik jich tam shnije.
+Znamená to zvláštní slovo v sešitě, že jsi zhřešil?|Slyším v něm řeč i provinění. Tenkrát by mi stačilo přiznat, že mám o práci strach. Místo toho jsem dětem vykládal, co je spravedlivé.
+>Tak mám všemu, co mi říkali, přestat věřit?|To by ti pořád určovali, co si myslíš. Stačilo by jim říkat věci obráceně.
+!A co kdyžs měl při hlídání pravdu a teď si jen omlouváš krádež?|Vidíš, na cenu toho jablka jsem se po odchodu nezeptal o nic víc než předtím. Tuhle otázku si nechám.
+U nás se říkalo, že za plotem je konec světa.|Kdo z vás byl první, kdo se vrátil a mohl o tom něco říct?
+Já na židli nesedím.|To odvolávám. Jak se u vás rozhoduje, kdo smí mluvit z horního hřadu?
+
+laska|4|q29.2|Co znamená milovat?|Začni docela prakticky, vzpomínkou na ruce.
+Máma mi poslední rok vracela upletenou šálu. Pořád jsem ji navlékal na její krk. Až mě jednou popadla za ucho a omotala mi ji kolem hlavy. Pletla ji pro mě.
+Proč jsi ji nechtěl přijmout?|Už jsem si zvykl, že pomáhám já jí. Abych mohl něco dostat, musel jsem na chvíli připustit, že mi taky bývá zima.
+>A když ten druhý moji pomoc odmítne?|Můžeš se zeptat, co by uvítal místo ní. A taky si můžeš vyslechnout, že dneska vůbec nic.
+!Milovat můžu i někoho, komu už nedokážu pomoct.|Ano. Když jsem tu větu psal, myslel jsem na chvíle, kdy ruce ještě něco zmůžou. Dál už se mnou musíš chvíli nést i tu bezmoc.
+Mám někoho rád a přitom se na něj strašně zlobím.|Zkus si vybavit, co tě zabolelo těsně předtím. Mně se pak o tom někdy podaří mluvit bez křiku.
+Já občas nechávám nejlepší zrní druhým. Pak počítám, jestli si toho všimli.|Já jsem jednou po dobrém skutku šel domů oklikou. Abych náhodou potkal svědka.
+
+smrt|5|q33|Co je smrt?|Nebraň se jeho opravě. Nedělej z ní poučku.
+Pamatuju si zvuk, když přestala jít pumpa na dvoře. Teprve tehdy jsem slyšel, že v pokoji vedle už nikdo nedýchá. O smrti ti umím vyprávět hlavně z téhle strany dveří.
+Já byl na druhé. Pamatuju si ostří, prach a potom dech.|Zůstanu u toho dechu, jestli dovolíš. Poznal jsi v něm tehdy sám sebe?
+>Nejdřív mě štvalo, že mě v krku pořád škrábe.|Tohle bych si byl nikdy nevymyslel. Vyprávěj mi to někdy celé, i s tím škrábáním.
+!Takže podle tebe duše neexistuje?|To nevím. Psal jsem to ve chvíli, kdy jsem se tolik zabýval tím, co se stane s duší, že jsem vedle sebe přeslechl prosbu o vodu.
+Bojím se, že příště se už nenadechnu.|Já taky. Můžu tu s tebou zůstat, dokud nepřejde první náraz toho strachu.
+Na mém pohřbu měli připravenou zeleninu.|Nevím, jestli se můžu zasmát. Podle toho, jak se na mě díváš, asi trochu ano.
+
+potom|5|e33|Co následuje po smrti?|Mluv pomalu, s očima na prázdném kameni.
+U nás doma se ráno dál prostíralo pro čtyři. U čtvrtého talíře se vždycky někdo zarazil. O tom, co se zatím dělo s tím čtvrtým, nemám zprávu.
+Kdy jste přestali?|Jednou přijel host. Ulevilo se mi, že se u toho talíře může někdo najíst. Pak mi bylo stydno, jak se mi ulevilo.
+>A přestalo ti to chybět?|Pořád umím podle zvuku poznat, kterou lžíci by si vybral. Zvláštní, co všechno se v nás udrží.
+!Máš přece mě. Já jsem se vrátil.|Ano. A ty mi můžeš povědět, co se stalo tobě. Za všechny ostatní bych tě mluvit nenechal. Ani kdybys o to sám stál.
+Nepamatuju si vůbec nic. Je to taky zpráva?|Je. Že v tom místě nemáš vzpomínku. Prázdné místo mě svádí k tomu, abych si ho domaloval.
+U nás by hostem byl nejspíš ten čtvrtý.|A já bych ho zas nechal čekat ve dveřích, než bych si byl jistý, že opravdu přišel.
+
+smysl|5|q37|Jaký je smysl života?|Přiznej, že se tvoje odpověď mění.
+Dnes ráno jsem u cesty obrátil brouka, co sebou zmítal na zádech. Chvíli běžel po mém prstu. Ptal ses mě na celý život a mně se pořád vybavuje těch šest nožiček.
+Tím to pro tebe končí?|Kdepak. Ještě jsem přemýšlel, kolik jsem jich cestou za ním zašlápl. Když jsem se vracel, dával jsem si větší pozor.
+>A stačilo ti to?|Pro tu cestu ano. Co mi bude stačit v poslední hodině, to bych ti dneska jen hádal.
+!Brouk možná zrovna chtěl ležet na zádech.|To jsem si neověřil. Nechal jsem ho na prstu tak dlouho, až sám slezl. Příště bych mu ten prst mohl jen nabídnout.
+Mně někdy stačí, když se ráno můžu ozvat a nikdo mi neřekne proč.|Zítra to zkus. Tentokrát si nepřipravím hodinky.
+A když žádný smysl nenajdu?|Pak si můžeš přisednout i bez něj. Já mám dnes večer docela chuť mlčet.

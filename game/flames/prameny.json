@@ -1,0 +1,992 @@
+{
+ "q4": {
+  "id": "q4",
+  "page": 4,
+  "chapter": "Než vzniklo slovo",
+  "text": "Není důležité kým jsme byli ani kým či čím budeme. Důležitější je být.",
+  "kind": "výrok",
+  "theme": "Bytí",
+  "context": "Pozorovatel a vlastní životopis",
+  "dialog": "Přežil Patrik své přezdívky?",
+  "quest": "Nechat chvíli volnou před prvním úkolem",
+  "related": [
+   "e4",
+   "q5"
+  ]
+ },
+ "q5": {
+  "id": "q5",
+  "page": 5,
+  "chapter": "Před zrozením myšlenky",
+  "text": "Co když myšlenka není začátkem poznání, ale až výsledkem něčeho, co už dávno probíhá, jen si to ještě neuvědomujeme?",
+  "kind": "výrok",
+  "theme": "Zrození myšlenky",
+  "context": "Vědomá formulace může přijít později",
+  "dialog": "Vzpomínka na zvuk západky",
+  "quest": "Vyslovit odhad před pohledem do tůně",
+  "related": [
+   "e5",
+   "q6"
+  ]
+ },
+ "q6": {
+  "id": "q6",
+  "page": 6,
+  "chapter": "Před zrozením myšlenky",
+  "text": "Není to ‚logická věta‘, spíš vyjádření stavu mysli.",
+  "kind": "výrok",
+  "theme": "Obraz a řeč",
+  "context": "Logika sdělení a stav mluvčího",
+  "dialog": "Popsat probuzení beze slov",
+  "quest": "Zkusit druhou kresbu",
+  "related": [
+   "e6",
+   "q5"
+  ]
+ },
+ "q7": {
+  "id": "q7",
+  "page": 7,
+  "chapter": "Proč vzniká otázka?",
+  "text": "Proč vzniká otázka?",
+  "kind": "výrok",
+  "theme": "Otázka",
+  "context": "Zkušenost naráží na hranici výkladu",
+  "dialog": "Co opravdu potřebuje vědět Martin?",
+  "quest": "Změnit předpověď ozvěny",
+  "related": [
+   "e7",
+   "q8"
+  ]
+ },
+ "q8": {
+  "id": "q8",
+  "page": 8,
+  "chapter": "Proč vzniká otázka?",
+  "text": "Hlavolamem jest být řešením všechno.",
+  "kind": "výrok",
+  "theme": "Celek",
+  "context": "Souvislost příčiny a očekávání",
+  "dialog": "Dva svědci u skály",
+  "quest": "Srovnat dvě výpovědi",
+  "related": [
+   "q8.2",
+   "q7"
+  ]
+ },
+ "q8.2": {
+  "id": "q8.2",
+  "page": 8,
+  "chapter": "Proč vzniká otázka?",
+  "text": "Ten, kdo dokáže přečíst, tak dokáže pochopit.",
+  "kind": "výrok",
+  "theme": "Čtení",
+  "context": "Pochopení vyžaduje souvislosti",
+  "dialog": "Kdo smí dočíst dopis?",
+  "quest": "Ponechat Chesed čas",
+  "related": [
+   "q8",
+   "q7"
+  ]
+ },
+ "q9": {
+  "id": "q9",
+  "page": 9,
+  "chapter": "Jméno, symbol a imaginace",
+  "text": "Možná největší překážkou poznání je naše potřeba všechno pojmenovat, abychom měli pocit, že tomu rozumíme.",
+  "kind": "výrok",
+  "theme": "Pojmenování",
+  "context": "Jméno pomáhá orientaci i svádí k závěru",
+  "dialog": "Kde se vzala věž?",
+  "quest": "Změnit břeh",
+  "related": [
+   "e9",
+   "q10"
+  ]
+ },
+ "q10": {
+  "id": "q10",
+  "page": 10,
+  "chapter": "Jméno, symbol a imaginace",
+  "text": "Každý symbol má svou sílu, je tvořením tím či oním či někým, a v intenzitě tvoření a imaginace získává na určitosti a zviditelnění.",
+  "kind": "výrok",
+  "theme": "Symbol",
+  "context": "Význam vzniká činností a pamětí",
+  "dialog": "Spirála, Sukumbai a Šunguluku",
+  "quest": "Srovnat dva výklady znamení",
+  "related": [
+   "e10",
+   "q9"
+  ]
+ },
+ "q11": {
+  "id": "q11",
+  "page": 11,
+  "chapter": "Hvězdy a zrození světa",
+  "text": "Kdybych neviděl hvězdy, tak ony neuvidí mne.",
+  "kind": "výrok",
+  "theme": "Hvězdy",
+  "context": "Vztah pohledu a spatřeného",
+  "dialog": "Má hvězda oči?",
+  "quest": "Pozorovat světlo u ohně",
+  "related": [
+   "e11",
+   "q12"
+  ]
+ },
+ "q12": {
+  "id": "q12",
+  "page": 12,
+  "chapter": "Hvězdy a zrození světa",
+  "text": "Svět se rodí v okamžiku, kdy jej někdo prožívá.",
+  "kind": "výrok",
+  "theme": "Prožívaný svět",
+  "context": "Zkušenost nezakládá fyzický vesmír",
+  "dialog": "Čí je cesta mezi vesnicemi?",
+  "quest": "Prohlédnout stejné místo podruhé",
+  "related": [
+   "q12.2",
+   "q11"
+  ]
+ },
+ "q12.2": {
+  "id": "q12.2",
+  "page": 12,
+  "chapter": "Hvězdy a zrození světa",
+  "text": "Domov je tam, kam dosáhne tvá mysl.",
+  "kind": "výrok",
+  "theme": "Domov",
+  "context": "Bezpečí i vztah k místu",
+  "dialog": "Co si kohout odnesl ze dvora?",
+  "quest": "Návrat k jabloni",
+  "related": [
+   "q12",
+   "q11"
+  ]
+ },
+ "q13": {
+  "id": "q13",
+  "page": 13,
+  "chapter": "Velikost bezmalosti",
+  "text": "Velikost bezmalosti nemá existenční pouto.",
+  "kind": "výrok",
+  "theme": "Bezmalost",
+  "context": "Hodnota bez žebříčku rozměrů",
+  "dialog": "Váha peří",
+  "quest": "Porovnat pohledy z výšek",
+  "related": [
+   "e13",
+   "q14"
+  ]
+ },
+ "q14": {
+  "id": "q14",
+  "page": 14,
+  "chapter": "Velikost bezmalosti",
+  "text": "Bytost není tvořena světlem ani tmou, ale substancí, která skrze ně pouze projevuje svou existenci.",
+  "kind": "výrok",
+  "theme": "Podoba a projev",
+  "context": "Substance jako filozofický obraz",
+  "dialog": "Lze změnit vlastní roli?",
+  "quest": "Opustit naučenou odpověď",
+  "related": [
+   "q14.2",
+   "q13"
+  ]
+ },
+ "q14.2": {
+  "id": "q14.2",
+  "page": 14,
+  "chapter": "Velikost bezmalosti",
+  "text": "Jednoho večera nastalo ráno. Jako energie měnící polaritu.",
+  "kind": "výrok",
+  "theme": "Obrat",
+  "context": "Ráno jako změna pohledu",
+  "dialog": "Znovuzrození při soumraku",
+  "quest": "Změnit osvětlení",
+  "related": [
+   "q14",
+   "q13"
+  ]
+ },
+ "q15": {
+  "id": "q15",
+  "page": 15,
+  "chapter": "Divadlo okamžiku",
+  "text": "Všechno je jenom divadlo jen ta jedna nejdůležitější věc trvá okamžik z celého představení.",
+  "kind": "výrok",
+  "theme": "Role",
+  "context": "Divadlo neznamená podvod",
+  "dialog": "Kdo zbude po poslední scéně?",
+  "quest": "Pozorovat proměny duší",
+  "related": [
+   "q15.2",
+   "q16"
+  ]
+ },
+ "q15.2": {
+  "id": "q15.2",
+  "page": 15,
+  "chapter": "Divadlo okamžiku",
+  "text": "Zlomový bod pro nás, pro to, co jest jsoucnem okamžiku.",
+  "kind": "výrok",
+  "theme": "Zlom",
+  "context": "Odklon od navyklého scénáře",
+  "dialog": "Náhlé rozhodnutí u dveří",
+  "quest": "Zůstat místo odchodu",
+  "related": [
+   "q15",
+   "q16"
+  ]
+ },
+ "q16": {
+  "id": "q16",
+  "page": 16,
+  "chapter": "Divadlo okamžiku",
+  "text": "Čas plyne různě, ale to, že něco jest, zůstává otázkou věčnosti.",
+  "kind": "výrok",
+  "theme": "Čas",
+  "context": "Prožitek a fyzikální délka",
+  "dialog": "Čekání na zazvonění",
+  "quest": "Odložit další otázku",
+  "related": [
+   "e16",
+   "q15"
+  ]
+ },
+ "q17": {
+  "id": "q17",
+  "page": 17,
+  "chapter": "Prázdnota, ve které nic nechybí",
+  "text": "Prázdnota, ve které nic nechybí.",
+  "kind": "výrok",
+  "theme": "Prázdnota",
+  "context": "Dočasné odložení nároků",
+  "dialog": "Co dnes nemusíš dokázat?",
+  "quest": "Sedět u ohně",
+  "related": [
+   "q17.2",
+   "q18"
+  ]
+ },
+ "q17.2": {
+  "id": "q17.2",
+  "page": 17,
+  "chapter": "Prázdnota, ve které nic nechybí",
+  "text": "Teprve tehdy, až se přestaneme ptát, nastane ticho.",
+  "kind": "výrok",
+  "theme": "Klid",
+  "context": "Dobrovolné přerušení tázání",
+  "dialog": "Nechat doznít tón",
+  "quest": "Poslouchat bez dalšího úderu",
+  "related": [
+   "q17",
+   "q18"
+  ]
+ },
+ "q18": {
+  "id": "q18",
+  "page": 18,
+  "chapter": "Prázdnota, ve které nic nechybí",
+  "text": "Až vše stichne, tehdy bude svět v nepořádku.",
+  "kind": "výrok",
+  "theme": "Umlčení",
+  "context": "Klid a nepřítomnost živého zvuku",
+  "dialog": "Kdy se les odmlčel?",
+  "quest": "Rozlišit vítr a úder",
+  "related": [
+   "q18.2",
+   "e18"
+  ]
+ },
+ "q18.2": {
+  "id": "q18.2",
+  "page": 18,
+  "chapter": "Prázdnota, ve které nic nechybí",
+  "text": "Někteří mlčí jen proto, že neznají slova.",
+  "kind": "výrok",
+  "theme": "Ticho druhého",
+  "context": "Mlčení neznačí souhlas",
+  "dialog": "Dopis po sestře",
+  "quest": "Vyčkat na vlastní gesto",
+  "related": [
+   "q18",
+   "e18"
+  ]
+ },
+ "q22": {
+  "id": "q22",
+  "page": 22,
+  "chapter": "Paměť bohů a hranice poznání",
+  "text": "Každý by chtěl vidět boha a být jim. Jen nikdo nechce nazírat jeho uvědomění našich všech hříchů. Nekonečné utrpení je Bůh.",
+  "kind": "výrok",
+  "theme": "Moc",
+  "context": "Provokace o ceně vševědoucnosti",
+  "dialog": "Odpovědnost za cizí bolest",
+  "quest": "Dojít za vlastní zahradu",
+  "related": [
+   "q22.2",
+   "e21"
+  ]
+ },
+ "q22.2": {
+  "id": "q22.2",
+  "page": 22,
+  "chapter": "Paměť bohů a hranice poznání",
+  "text": "Dionýse, odpusť mi. Miluji tě, ale tvá smrt vykoupí životy těch, které jsem nikdy nedokázal milovat.",
+  "kind": "výrok",
+  "theme": "Oběť",
+  "context": "Autorský dramatický obraz",
+  "dialog": "Čí život chci obětovat?",
+  "quest": "Vyslechnout druhého před rozhodnutím",
+  "related": [
+   "q22",
+   "e21"
+  ]
+ },
+ "q25": {
+  "id": "q25",
+  "page": 25,
+  "chapter": "Strach, emoce a převzaté slovo",
+  "text": "Strach není pouhým pocitem. Je zbraní, která nepotřebuje být namířena zvenčí, aby dokázala spoutat lidské vědomí.",
+  "kind": "výrok",
+  "theme": "Strach",
+  "context": "Nebezpečí a obava z následků",
+  "dialog": "Prázdná klec",
+  "quest": "Rozpoznat převzaté varování",
+  "related": [
+   "q25.2",
+   "q25.3"
+  ]
+ },
+ "q25.2": {
+  "id": "q25.2",
+  "page": 25,
+  "chapter": "Strach, emoce a převzaté slovo",
+  "text": "Když člověk zvládá své emoce, nemusí tolik bojovat se svými myšlenkami. Myšlení se pak stává nástrojem, ne pánem.",
+  "kind": "výrok",
+  "theme": "Emoce",
+  "context": "Rozlišení pocitu a reakce",
+  "dialog": "Co udělat s hněvem?",
+  "quest": "Vyčkat před zásahem",
+  "related": [
+   "q25",
+   "q25.3"
+  ]
+ },
+ "q25.3": {
+  "id": "q25.3",
+  "page": 25,
+  "chapter": "Strach, emoce a převzaté slovo",
+  "text": "Velká část lidského utrpení a konfliktů vzniká z toho, že neumíme vědomě zacházet se svými emocemi.",
+  "kind": "výrok",
+  "theme": "Konflikt",
+  "context": "Autor na další straně odmítá obviňování trpících",
+  "dialog": "Čí je vina za ztrátu?",
+  "quest": "Nabídnout pomoc bez hodnocení",
+  "related": [
+   "q25",
+   "q25.2"
+  ]
+ },
+ "q26": {
+  "id": "q26",
+  "page": 26,
+  "chapter": "Strach, emoce a převzaté slovo",
+  "text": "Na či židli sedíš toho slova zhříš",
+  "kind": "výrok",
+  "theme": "Převzaté slovo",
+  "context": "Neobvyklé znění je ponecháno",
+  "dialog": "Od koho máš tu větu?",
+  "quest": "Dohledat dvě verze téhož příběhu",
+  "related": [
+   "e26",
+   "q25"
+  ]
+ },
+ "q27": {
+  "id": "q27",
+  "page": 27,
+  "chapter": "Odevzdání a vlastní hora",
+  "text": "Naprostá odevzdanost tě osvobodí.",
+  "kind": "výrok",
+  "theme": "Odevzdání",
+  "context": "Přijetí hranic vlivu",
+  "dialog": "Je otevřená klec svobodou?",
+  "quest": "Vydat se bez ukazatele",
+  "related": [
+   "q27.2",
+   "e27"
+  ]
+ },
+ "q27.2": {
+  "id": "q27.2",
+  "page": 27,
+  "chapter": "Odevzdání a vlastní hora",
+  "text": "Ten, kdo žádá, očekává. Apropo, kdo žádá, nemá nic.",
+  "kind": "výrok",
+  "theme": "Žádost",
+  "context": "Právo požádat a tíha očekávání",
+  "dialog": "Jak říci o pomoc?",
+  "quest": "Dovolit odmítnutí",
+  "related": [
+   "q27",
+   "e27"
+  ]
+ },
+ "q28": {
+  "id": "q28",
+  "page": 28,
+  "chapter": "Odevzdání a vlastní hora",
+  "text": "Kdo zná svou cestu, ten se na ní neztratí.",
+  "kind": "výrok",
+  "theme": "Vlastní hora",
+  "context": "Směr beze znalosti všech zatáček",
+  "dialog": "Vzpomínka na sestup",
+  "quest": "Vyjít na vyhlídku",
+  "related": [
+   "e28",
+   "q27"
+  ]
+ },
+ "q29": {
+  "id": "q29",
+  "page": 29,
+  "chapter": "Zrcadlo živého",
+  "text": "Poznej svůj odraz, poznej sám sebe. Vnímej jednotu všeho živého. Žij v přítomném okamžiku, neboť tvé konání je odrazem zrcadla.",
+  "kind": "výrok",
+  "theme": "Zrcadlo",
+  "context": "Čin jako odraz postoje, bez přisouzení viny oběti",
+  "dialog": "Přemýšlet o dopadu vlastní pomoci",
+  "quest": "Vrátit se k lavičce",
+  "related": [
+   "q29.2",
+   "e29"
+  ]
+ },
+ "q29.2": {
+  "id": "q29.2",
+  "page": 29,
+  "chapter": "Zrcadlo živého",
+  "text": "Ten, jenž dokáže milovat, dokáže i pomoci. Pro každého je to jiné, avšak vším.",
+  "kind": "výrok",
+  "theme": "Pomoc",
+  "context": "Potřeby určuje také příjemce",
+  "dialog": "Kdy rada překáží?",
+  "quest": "Volit způsob nabídky",
+  "related": [
+   "q29",
+   "e29"
+  ]
+ },
+ "q30": {
+  "id": "q30",
+  "page": 30,
+  "chapter": "Zrcadlo živého",
+  "text": "Milujme a buďme milováni.",
+  "kind": "výrok",
+  "theme": "Vzájemnost",
+  "context": "Možnost pomoc přijmout",
+  "dialog": "Kdo pomáhá komu?",
+  "quest": "Nechat druhého vést",
+  "related": [
+   "e30",
+   "q29"
+  ]
+ },
+ "q31": {
+  "id": "q31",
+  "page": 31,
+  "chapter": "Zahrada stvoření",
+  "text": "Veškerý moment stvoření jest zahradou.",
+  "kind": "výrok",
+  "theme": "Stvoření",
+  "context": "Živý svět se dál proměňuje",
+  "dialog": "Koho se týká náhon?",
+  "quest": "Změnit tok a vrátit se",
+  "related": [
+   "e31",
+   "e32"
+  ]
+ },
+ "q33": {
+  "id": "q33",
+  "page": 33,
+  "chapter": "Život, smrt a to, co zůstává",
+  "text": "Vždycky šlo jenom o život, ne o duši.",
+  "kind": "výrok",
+  "theme": "Pomíjivost",
+  "context": "Otázka duše zůstává otevřená",
+  "dialog": "Patrikův poslední nádech",
+  "quest": "Věnovat někomu dnešní večer",
+  "related": [
+   "q33.2",
+   "e33"
+  ]
+ },
+ "q33.2": {
+  "id": "q33.2",
+  "page": 33,
+  "chapter": "Život, smrt a to, co zůstává",
+  "text": "To, co budou po mé smrti prožívat ostatní, už není moje odpovědnost, protože už nebudu existovat jako někdo, kdo by za to mohl nést odpovědnost nebo se s tím ztotožnit.",
+  "kind": "výrok",
+  "theme": "Odkaz",
+  "context": "Následky činů a možnost jednat mají odlišné trvání",
+  "dialog": "Komu po nás zbude práce?",
+  "quest": "Opravit lávku",
+  "related": [
+   "q33",
+   "e33"
+  ]
+ },
+ "q37": {
+  "id": "q37",
+  "page": 37,
+  "chapter": "Poslední myšlenka",
+  "text": "Věřím už jen těm lidem, v nichž zůstává poslední myšlenka. I kdyby jediná.",
+  "kind": "výrok",
+  "theme": "Vlastní myšlenka",
+  "context": "Po odložení přijatých rolí zbývá otázka",
+  "dialog": "Co řekneš vlastním hlasem?",
+  "quest": "Zapsat vlastní větu",
+  "related": [
+   "e37",
+   "q38"
+  ]
+ },
+ "q38": {
+  "id": "q38",
+  "page": 38,
+  "chapter": "Poslední myšlenka",
+  "text": "Světlo přichází s imaginací pochopení téhož.",
+  "kind": "výrok",
+  "theme": "Imaginace",
+  "context": "Návrat k témuž z jiné zkušenosti",
+  "dialog": "Neuzavírat výklad poslední věty",
+  "quest": "Porovnat první a poslední stopu",
+  "related": [
+   "e38",
+   "q37"
+  ]
+ },
+ "e4": {
+  "id": "e4",
+  "page": 4,
+  "chapter": "Než vzniklo slovo",
+  "text": "Ale příběh není totéž co jeho pozorovatel.",
+  "kind": "esej",
+  "theme": "Než vzniklo slovo",
+  "context": "Z čeho se skládá vlastní příběh",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q4",
+   "q5"
+  ]
+ },
+ "e5": {
+  "id": "e5",
+  "page": 5,
+  "chapter": "Před zrozením myšlenky",
+  "text": "Myšlenka se mi ukazuje jako setkání mnoha podnětů.",
+  "kind": "esej",
+  "theme": "Před zrozením myšlenky",
+  "context": "Co se v nás setkává dříve, než najdeme slovo",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q5",
+   "q6"
+  ]
+ },
+ "e6": {
+  "id": "e6",
+  "page": 6,
+  "chapter": "Před zrozením myšlenky",
+  "text": "Nechci tím zrušit význam logiky.",
+  "kind": "esej",
+  "theme": "Před zrozením myšlenky",
+  "context": "Překvapivý nápad a jeho ověřování",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q6",
+   "q5"
+  ]
+ },
+ "e7": {
+  "id": "e7",
+  "page": 7,
+  "chapter": "Proč vzniká otázka?",
+  "text": "Důkaz musí obstát také mimo můj osobní příběh.",
+  "kind": "esej",
+  "theme": "Proč vzniká otázka?",
+  "context": "Vysvětlení prožitku má jinou váhu než prožitek sám",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q7",
+   "q8"
+  ]
+ },
+ "e9": {
+  "id": "e9",
+  "page": 9,
+  "chapter": "Jméno, symbol a imaginace",
+  "text": "Mapa je užitečná právě proto, že není krajinou.",
+  "kind": "esej",
+  "theme": "Jméno, symbol a imaginace",
+  "context": "Jméno jako pomůcka k orientaci",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q9",
+   "q10"
+  ]
+ },
+ "e10": {
+  "id": "e10",
+  "page": 10,
+  "chapter": "Jméno, symbol a imaginace",
+  "text": "Ne každé slovo musí být ihned přeloženo do jiného slova.",
+  "kind": "esej",
+  "theme": "Jméno, symbol a imaginace",
+  "context": "Ponechat chvíli volný význam slova",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q10",
+   "q9"
+  ]
+ },
+ "e11": {
+  "id": "e11",
+  "page": 11,
+  "chapter": "Hvězdy a zrození světa",
+  "text": "Bez toho, kdo vidí, bych nemohl mluvit o vlastním vidění.",
+  "kind": "esej",
+  "theme": "Hvězdy a zrození světa",
+  "context": "Okamžik, kdy světlo potká zrak",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q11",
+   "q12"
+  ]
+ },
+ "e13": {
+  "id": "e13",
+  "page": 13,
+  "chapter": "Velikost bezmalosti",
+  "text": "Člověk nemusí být středem celku, aby byl jeho součástí.",
+  "kind": "esej",
+  "theme": "Velikost bezmalosti",
+  "context": "Hodnota jedné malé součásti celku",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q13",
+   "q14"
+  ]
+ },
+ "e16": {
+  "id": "e16",
+  "page": 16,
+  "chapter": "Divadlo okamžiku",
+  "text": "Přítomnost není majetkem.",
+  "kind": "esej",
+  "theme": "Divadlo okamžiku",
+  "context": "Pokus přítomnost zachytit a udržet",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q16",
+   "q15"
+  ]
+ },
+ "e18": {
+  "id": "e18",
+  "page": 18,
+  "chapter": "Prázdnota, ve které nic nechybí",
+  "text": "Úplné umlčení světa by nebylo totéž co jeho harmonie.",
+  "kind": "esej",
+  "theme": "Prázdnota, ve které nic nechybí",
+  "context": "Jak může v tichu doznívat svět",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q18",
+   "q18.2"
+  ]
+ },
+ "e19": {
+  "id": "e19",
+  "page": 19,
+  "chapter": "Světlo za zavřenýma očima",
+  "text": "Výzkum nedokládá vystoupení vědomí z těla.",
+  "kind": "esej",
+  "theme": "Světlo za zavřenýma očima",
+  "context": "Hranice výkladu změněného prožívání času",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e20",
+   "q18"
+  ]
+ },
+ "e20": {
+  "id": "e20",
+  "page": 20,
+  "chapter": "Světlo za zavřenýma očima",
+  "text": "Světlo není odměna za správné provedení meditace.",
+  "kind": "esej",
+  "theme": "Světlo za zavřenýma očima",
+  "context": "Odlišnost osobních zkušeností při meditaci",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e19",
+   "e21"
+  ]
+ },
+ "e21": {
+  "id": "e21",
+  "page": 21,
+  "chapter": "Paměť bohů a hranice poznání",
+  "text": "V hebrejských textech se výraz Elohim užívá mimo jiné pro Boha, ale podle kontextu také pro bohy či božské bytosti.",
+  "kind": "esej",
+  "theme": "Paměť bohů a hranice poznání",
+  "context": "Významy jména v jazyce a osobní interpretace",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q22",
+   "q22.2"
+  ]
+ },
+ "e23": {
+  "id": "e23",
+  "page": 23,
+  "chapter": "Otevřenost bez slepé jistoty",
+  "text": "Ani vojenský zájem však nenahrazuje nezávislé ověření.",
+  "kind": "esej",
+  "theme": "Otevřenost bez slepé jistoty",
+  "context": "Doložený zájem institucí a důkazy",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e24",
+   "q22"
+  ]
+ },
+ "e24": {
+  "id": "e24",
+  "page": 24,
+  "chapter": "Otevřenost bez slepé jistoty",
+  "text": "Vnitřní svoboda se týká i schopnosti změnit svůj názor.",
+  "kind": "esej",
+  "theme": "Otevřenost bez slepé jistoty",
+  "context": "Změnit názor i po silném prožitku",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e23",
+   "q25"
+  ]
+ },
+ "e26": {
+  "id": "e26",
+  "page": 26,
+  "chapter": "Strach, emoce a převzaté slovo",
+  "text": "I odpor se může stát převzatým přesvědčením.",
+  "kind": "esej",
+  "theme": "Strach, emoce a převzaté slovo",
+  "context": "Rozpoznat převzatou jistotu v odporu",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q26",
+   "q25"
+  ]
+ },
+ "e27": {
+  "id": "e27",
+  "page": 27,
+  "chapter": "Odevzdání a vlastní hora",
+  "text": "Odevzdání není rezignace.",
+  "kind": "esej",
+  "theme": "Odevzdání a vlastní hora",
+  "context": "Jednat bez nároku na výsledek",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q27",
+   "q27.2"
+  ]
+ },
+ "e28": {
+  "id": "e28",
+  "page": 28,
+  "chapter": "Odevzdání a vlastní hora",
+  "text": "Ze své hory se nakonec musím vrátit dolů, k lidem.",
+  "kind": "esej",
+  "theme": "Odevzdání a vlastní hora",
+  "context": "Návrat mezi ostatní po vlastní zkušenosti",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q28",
+   "q27"
+  ]
+ },
+ "e29": {
+  "id": "e29",
+  "page": 29,
+  "chapter": "Zrcadlo živého",
+  "text": "Pomoc nemusí mít pro každého stejnou podobu.",
+  "kind": "esej",
+  "theme": "Zrcadlo živého",
+  "context": "Přání druhého při nabídce pomoci",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q29",
+   "q29.2"
+  ]
+ },
+ "e30": {
+  "id": "e30",
+  "page": 30,
+  "chapter": "Zrcadlo živého",
+  "text": "Přijmout pomoc není menší schopností než ji poskytnout.",
+  "kind": "esej",
+  "theme": "Zrcadlo živého",
+  "context": "Vzájemnost při přijímání pomoci",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q30",
+   "q29"
+  ]
+ },
+ "e31": {
+  "id": "e31",
+  "page": 31,
+  "chapter": "Zahrada stvoření",
+  "text": "Zahrada není hotový předmět.",
+  "kind": "esej",
+  "theme": "Zahrada stvoření",
+  "context": "Co jsme převzali do péče",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q31",
+   "e32"
+  ]
+ },
+ "e32": {
+  "id": "e32",
+  "page": 32,
+  "chapter": "Zahrada stvoření",
+  "text": "Ne každou škodu dokážu odstranit sám.",
+  "kind": "esej",
+  "theme": "Zahrada stvoření",
+  "context": "Následky každodenních rozhodnutí",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q31",
+   "e31"
+  ]
+ },
+ "e33": {
+  "id": "e33",
+  "page": 33,
+  "chapter": "Život, smrt a to, co zůstává",
+  "text": "Jaký je rozdíl mezi životem, kterým právě procházím, a tím, co nazývám duší?",
+  "kind": "esej",
+  "theme": "Život, smrt a to, co zůstává",
+  "context": "Setkat se s druhým ještě za života",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q33",
+   "q33.2"
+  ]
+ },
+ "e34": {
+  "id": "e34",
+  "page": 34,
+  "chapter": "Život, smrt a to, co zůstává",
+  "text": "Je možné žít s otevřenou otázkou a současně chránit život, který právě trvá.",
+  "kind": "esej",
+  "theme": "Život, smrt a to, co zůstává",
+  "context": "Péče o člověka tváří v tvář nejistotě",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q33",
+   "q33.2"
+  ]
+ },
+ "e35": {
+  "id": "e35",
+  "page": 35,
+  "chapter": "Pět plamenů",
+  "text": "Pochybnost chrání před předčasným uzavřením otázky.",
+  "kind": "esej",
+  "theme": "Pět plamenů",
+  "context": "Pět souvisejících schopností",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e36",
+   "e34"
+  ]
+ },
+ "e36": {
+  "id": "e36",
+  "page": 36,
+  "chapter": "Pět plamenů",
+  "text": "Poznání nemá být pouze ozdobou vlastního ega.",
+  "kind": "esej",
+  "theme": "Pět plamenů",
+  "context": "Přiznání a náprava vlastní chyby",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "e35",
+   "q37"
+  ]
+ },
+ "e37": {
+  "id": "e37",
+  "page": 37,
+  "chapter": "Poslední myšlenka",
+  "text": "Nechci uzavřít bytí do jedné definice.",
+  "kind": "esej",
+  "theme": "Poslední myšlenka",
+  "context": "Jak se změní původní otázka",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q37",
+   "q38"
+  ]
+ },
+ "e38": {
+  "id": "e38",
+  "page": 38,
+  "chapter": "Poslední myšlenka",
+  "text": "Možná postačí jediná myšlenka, která je skutečně tvoje.",
+  "kind": "esej",
+  "theme": "Poslední myšlenka",
+  "context": "Po zavření knihy zbývá vlastní zkušenost",
+  "dialog": "Rozvinout téma vlastní zkušeností",
+  "quest": "Srovnat se zápisem po návratu",
+  "related": [
+   "q38",
+   "q37"
+  ]
+ }
+}

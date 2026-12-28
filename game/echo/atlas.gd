@@ -1,0 +1,222 @@
+extends Control
+# One UTM reference for both map scales. Only redraw when view changes.
+const NORTH=Vector2(-1056,-6048)
+const EXTENT=Vector2(5184,7104)
+const GOLD=Color("f6c465")
+const CYAN=Color("79fae3")
+const IVORY=Color("f0e2d5")
+var app
+var info
+var center=NORTH+EXTENT*.5
+var zoom=.081
+var target=.081
+var anchor=Vector2.ZERO
+var labels=[]
+var hits=[]
+var features=[]
+var roads=[]
+var houses=[]
+var start_mouse
+var pressed=false
+var picked={}
+var active_title=""
+var font=ThemeDB.fallback_font
+func project(p):
+	return (p-center)*zoom+size*.5
+func to_world(q):
+	return (q-size*.5)/zoom+center
+func locate(p,level=1.6):
+	center=p
+	target=level
+	anchor=size*.5
+	queue_redraw()
+func zoom_at(k,p):
+	target=clampf(k,.081,14.)
+	anchor=p
+func _process(dt):
+	if absf(zoom-target)<.000001:return
+	var spot=to_world(anchor)
+	zoom=lerpf(zoom,target,1.-exp(-dt*13.))
+	if absf(zoom-target)<.00001:zoom=target
+	center+=spot-to_world(anchor)
+	queue_redraw()
+func _gui_input(e):
+	if e is InputEventMouseButton:
+		if e.button_index==MOUSE_BUTTON_LEFT:
+			pressed=e.pressed
+			if pressed:start_mouse=e.position
+			elif start_mouse!=null and e.position.distance_to(start_mouse)<5:
+				for h in hits:
+					if h[0].has_point(e.position):
+						choose(h[1])
+						break
+		elif e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			zoom_at(target*(1.46 if e.button_index==MOUSE_BUTTON_WHEEL_UP else .685),e.position)
+		accept_event()
+	elif e is InputEventMouseMotion and pressed:
+		center=(center-e.relative/zoom).clamp(NORTH,NORTH+EXTENT)
+		queue_redraw()
+func choose(row):
+	picked=row
+	if row.has("station"):
+		app.byti.ways.select(row.station)
+		return
+	info.text=row.name+"\n"+row.get("info","")
+	if row.has("track"):
+		if row.has("resident"):app.rpg.data.resident=row.resident
+		if row.has("field"):app.wild.selected=row.field
+		if row.has("site"):app.tracker.selected=row.site
+		if row.has("quest"):app.rpg.chosen=row.quest
+		app.tracker.focus=row.track
+		app.tracker.clock=0.
+		info.text+="   ·   sleduji"
+		queue_redraw()
+
+func entry(name_key,pt,kind,scale_at,extra={}):
+	var d={"name":name_key,"at":[pt.x,pt.y],"kind":kind,"zoom":scale_at,"source":"fiction"}
+	d.merge(extra,true)
+	features.append(d)
+func prepare():
+	clip_contents=true
+	mouse_default_cursor_shape=Control.CURSOR_DRAG
+	var r=app.rpg
+	for key in r.defs:
+		if r.phase(key)==r.defs[key].steps.size() or not r.eligible(key):continue
+		var goal=r.goal(key)
+		var p=goal[3]+(app.ORIGIN if goal[2] else Vector2.ZERO)
+		entry(goal[0],p,"task",.06,{"track":"quest","quest":key,"info":goal[1],"available":r.phase(key)==0})
+	for key in ["flames","feathers"]:
+		if key=="flames" and app.byti.s.has("witness"):continue
+		if key=="feathers" and app.journey.feathers.size()>=4:continue
+		var g=app.tracker.quest(key)
+		var offer={"flames":app.byti.s.node.begins_with("plamen.") or app.byti.s.node=="ohen.intro","feathers":app.journey.phase==0 and app.journey.feathers.size()<4}
+		entry(g[0],g[3]+(app.ORIGIN if g[2] else Vector2.ZERO),"task",.06,{"track":key,"available":offer[key],"info":g[1]})
+	if app.in_village():
+		var sim=app.village.residents
+		for id in sim.people:
+			var task=r.resident_offer(sim,id)
+			if not task:continue
+			var goal=r.resident_goal(id)
+			var offer=not task.has("stage")
+			entry(sim.full(sim.people[id]),goal[3]+app.ORIGIN,"task",1.56 if offer else .29,{"resident":id,"track":"resident","info":goal[0],"available":offer})
+	entry("Trosky",Vector2.ZERO,"town",.045,{"source":"osm"})
+	for i in app.journey.SITES.size():
+		var s=app.journey.SITES[i]
+		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.23,{"track":"site","site":i,"info":s[1]})
+	for i in app.wild.PLACES.size():
+		var s=app.wild.PLACES[i]
+		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.41,{"track":"field","field":i,"info":s[1]})
+	for id in r.workshop.markers:
+		var s=r.workshop.markers[id]
+		entry(s.name,Vector2(s.at[0],s.at[1]),"site",.1,s)
+	for row in r.atlas.roads:cache_shape(roads,row,false)
+	for h in r.atlas.buildings:cache_shape(houses,h[1],true)
+	for h in app.geo.data.houses:
+		if h[1].size()==0:continue
+		var loc=Vector2(h[1][0][0],h[1][0][1])-app.ORIGIN
+		if absf(loc.x)>900 or absf(loc.y)>1350:cache_shape(houses,h[1],true)
+
+func cache_shape(store,row,closed):
+	var points=PackedVector2Array()
+	for p in row:points.append(Vector2(p[0],p[1]))
+	if not points:return
+	if closed:points.append(points[0])
+	var bounds=Rect2(points[0],Vector2.ZERO)
+	for p in points:bounds=bounds.expand(p)
+	store.append([bounds.grow(1.),points])
+func geometry(group,col,thick,view):
+	for item in group:
+		if item[0].intersects(view):
+			draw_polyline(item[1],col,thick/zoom,true)
+func label_point(row,occupied,box):
+	var limit=row.zoom
+	if zoom<limit:return
+	var x=project(Vector2(row.at[0],row.at[1]))
+	if not box.has_point(x):return
+	var kind=row.kind
+	var alpha=smoothstep(limit*.98,limit*1.17,zoom)
+	var fs={"active":16,"task":15,"town":17,"address":13}.get(kind,14)
+	var col=Color({"active":GOLD,"town":IVORY,"task":CYAN,"site":Color("d9b2fe"),"address":Color("f2cb9a")}.get(kind,Color("d4d8de")),alpha)
+	var text=row.name
+	if kind=="task" and zoom>.54:text+="   /   "+row.info.split("   ·   ")[0].left(19)
+	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).ceil()+Vector2(9,4)
+	var dot=Rect2(x-Vector2(9,9),Vector2(18,18))
+	var draw_mark=true
+	for b in occupied:
+		if dot.intersects(b):draw_mark=false;break
+	if draw_mark:
+		if kind in ["task","active"]:
+			draw_circle(x,9,Color("102638"))
+			draw_circle(x,9,col,false,1.35,true)
+			draw_string(font,x+Vector2(-4,5),"?" if row.get("available",false) else "◆",HORIZONTAL_ALIGNMENT_LEFT,-1,13,col)
+		else:draw_circle(x,3 if kind!="address" else 1.9,col)
+		occupied.append(dot)
+		hits.append([dot,row])
+	var jumps=[Vector2(11,-extent.y*.5),-extent-Vector2(11,-extent.y*.5),Vector2(-extent.x*.5,12),Vector2(-extent.x*.5,-extent.y-12)]
+	if kind in ["active","town","task"]:jumps.append_array([Vector2(14,26),Vector2(14,-48),Vector2(-extent.x-4,38),Vector2(-extent.x-4,-67),Vector2(3,64)])
+	for shift in jumps:
+		var b=Rect2((x+shift).floor(),extent)
+		if not box.encloses(b):continue
+		var free=true
+		for rect in occupied:
+			if rect.intersects(b):free=false;break
+		if not free:continue
+		occupied.append(b)
+		labels.append(b)
+		hits.append([b,row])
+		if kind in ["active","task"] or not draw_mark:draw_line(x,b.get_center(),Color(col,.68),1.2,true)
+		draw_rect(b,Color(.032,.065,.132,.9*alpha))
+		draw_string(font,b.position+Vector2(4,fs+1),text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,col)
+		return
+
+func _draw():
+	if app==null:return
+	labels.clear()
+	hits.clear()
+	var box=Rect2(Vector2.ZERO,size)
+	draw_rect(box,Color("080f1c"))
+	var tex=Rect2(project(NORTH),EXTENT*zoom)
+	draw_texture_rect(preload("res://echo/map/atlas.png"),tex,false,Color("abbbce"))
+	var view=Rect2(to_world(Vector2.ZERO),size/zoom)
+	draw_set_transform(project(Vector2.ZERO),0,Vector2.ONE*zoom)
+	if zoom>.34:geometry(roads,Color("d6c6a575"),clampf(zoom*1.2,.9,6.),view)
+	if zoom>.68:geometry(houses,Color("e2d4c180"),clampf(zoom*.37,1.,2.8),view)
+	draw_polyline(app.geo.route,GOLD,1.7/zoom,true)
+	draw_set_transform(Vector2.ZERO)
+	var p=project(app.point())
+	var busy=[Rect2(p-Vector2(10,10),Vector2(20,20)),Rect2(0,0,50,42),Rect2(0,size.y-52,166,52)]
+	var ways=app.byti.ways
+	for i in ways.stones.size():
+		var pt=project(ways.stones[i].p)
+		if not box.has_point(pt):continue
+		if pt.distance_to(p)<14:
+			var start=pt
+			pt+=Vector2(-19,-18)
+			draw_line(start,pt,GOLD,1.3,true)
+		var dot=Rect2(pt-Vector2(11,11),Vector2(22,22))
+		busy.append(dot)
+		hits.append([dot,{"station":i}])
+		draw_circle(pt,10.,Color("16142d"))
+		draw_circle(pt,10.,GOLD,false,1.5,true)
+		draw_string(font,pt+Vector2(-10,4),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,20,12,GOLD)
+	var current=app.tracker.quest(app.tracker.focus)
+	var pin=Vector2.INF
+	if current:
+		pin=current[3]+(app.ORIGIN if current[2] else Vector2.ZERO)
+		label_point({"name":current[1].left(33),"at":[pin.x,pin.y],"zoom":0.01,"kind":"active"},busy,box)
+		draw_circle(project(pin),13,GOLD,false,1.85,true)
+	for row in app.rpg.atlas.points:
+		if row.priority<90:break
+		label_point(row,busy,box)
+	for row in features:
+		if row.kind=="task" and Vector2(row.at[0],row.at[1])==pin:continue
+		label_point(row,busy,box)
+	for row in app.rpg.atlas.points:
+		if row.priority<90:label_point(row,busy,box)
+	draw_circle(p,8,CYAN,false,2.,true)
+	draw_circle(p,4,Color.WHITE)
+	var m=10.**floorf(log(128./zoom)/log(10.))
+	if m*zoom<56:m*=2.
+	draw_line(Vector2(17,size.y-13),Vector2(17+m*zoom,size.y-13),IVORY,2.)
+	draw_string(font,Vector2(16,size.y-21),str(roundi(m))+" m",HORIZONTAL_ALIGNMENT_LEFT,-1,14,IVORY)
+	draw_string(font,Vector2(16,28),"↑ S",HORIZONTAL_ALIGNMENT_LEFT,-1,16,IVORY)

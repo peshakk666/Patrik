@@ -1,0 +1,50 @@
+extends Node3D
+var suppress=false
+var voices={}
+var options
+var steps
+var ear=AudioListener3D.new()
+
+var zone="hrad"
+var mix_levels={}
+var fade=0.
+func setup(opts):
+	options=opts
+	add_child(ear)
+	ear.make_current()
+	for key in ["wind","birds","night","veil","fire","bell"]:
+		var src="res://assets/audio/" if key in ["wind","night","birds"] else "res://echo/sound/"
+		var stream=load(src+key+".wav").duplicate()
+		stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end=int(stream.get_length()*stream.mix_rate)
+		var a
+		if key in ["fire","bell"]:
+			a=AudioStreamPlayer3D.new()
+			a.position=Vector3.UP*1.1 if key=="fire" else Vector3(58,38,26)
+			a.unit_size=3 if key=="fire" else 45
+			a.max_distance=25 if key=="fire" else 220
+		else:a=AudioStreamPlayer.new()
+		add_child(a)
+		a.stream=stream
+		a.volume_db=-76
+		voices[key]=a
+		mix_levels[key]=0.
+		if DisplayServer.get_name()!="headless":a.play(4. if key=="bell" else 0.)
+	steps=preload("res://echo/footfalls.gd").new()
+	add_child(steps)
+
+func tick(dt,p,walk,mask):
+	ear.position=p+Vector3.UP
+	var xz=Vector2(p.x,p.z)
+	zone="hrad" if xz.length()<51 else ("skály" if xz.distance_to(Vector2(-72,-98))<46 else ("les" if mask.g>.22 else ("vesnice" if p.z< -2900 else "krajina")))
+	var values={"wind":.13 if zone=="les" else .075,"night":.087 if zone=="les" else .036,"birds":.018 if zone=="hrad" else .069,"fire":.61,"bell":.15,"veil":.28 if zone=="skály" else .175}
+	for key in voices:
+		var scale=(0. if suppress else options.music) if key=="veil" else (options.effects if key=="fire" else options.ambience)
+		mix_levels[key]=lerpf(mix_levels[key],values[key]*scale,minf(dt,1.))
+		voices[key].volume_db=linear_to_db(maxf(mix_levels[key],.0001))
+	var sample="rock" if zone=="hrad" or mask.r>.78 else ("leaf" if mask.r<.18 else "trail")
+	steps.advance(dt,walk,sample,options.effects)
+
+func _exit_tree():
+	for a in voices.values():a.stop()
+	if steps:steps.reset()

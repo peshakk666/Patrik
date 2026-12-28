@@ -1,0 +1,70 @@
+extends SceneTree
+var w
+var c
+var t
+var j
+var bad=0
+var checks=0
+func _initialize():run.call_deferred()
+func expect(ok,label):
+	checks+=1
+	if not ok:
+		bad+=1
+		printerr("FAIL "+label)
+func press(part):
+	for button in c.ui.get_children():
+		if button is Button and button.text.contains(part):
+			button.pressed.emit()
+			return
+	expect(false,"missing "+part)
+func travel():
+	await t.travel()
+	for k in 5:await physics_frame
+	c._process(.01)
+func speak():
+	expect(c.nearby()=="martin","Martin is within range")
+	c.interact()
+	press("Třetí tón")
+func run():
+	w=load("res://echo/elohim.tscn").instantiate()
+	root.add_child(w)
+	w.start("hearth")
+	c=w.chapter
+	t=w.tracker
+	j=w.journey
+	t.journal()
+	press("Martin")
+	press("Sledovat na kompasu")
+	expect(t.focus=="echo","pin")
+	await travel()
+	speak()
+	press("Beru")
+	expect(t.stage==0,"start")
+	t.tune(3)
+	expect(t.stage==0,"no remote activation")
+	for k in 3:
+		await travel()
+		var i=t.ORDER[k]
+		expect(j.nearby()==i,"at "+str(i))
+		expect(not get_nodes_in_group("mineral_"+str(k)).is_empty(),"crystals")
+		j.interact()
+		press("Rozeznít kámen")
+		expect(t.stage==k+1,"tuned")
+		press("Pokračovat")
+		w.load_path("pout")
+		expect(t.stage==k+1 and t.focus=="echo","load")
+	await travel()
+	speak()
+	press("Přidáme")
+	press("Uložit")
+	w.load_path("pout")
+	expect(t.stage==4 and t.ending==1 and w.memory.fragments.has("martin"),"final")
+	t.finish(0)
+	expect(t.ending==1,"cannot double finish")
+	w.start("hearth")
+	expect(t.stage==-1 and t.ending==-1,"new game")
+	print("TONE ",checks," checks, failed ",bad)
+	await w.drain_audio()
+	w.queue_free()
+	await create_timer(.2).timeout
+	quit(bad)

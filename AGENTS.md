@@ -1,0 +1,71 @@
+# Žernov
+
+Projekt používá Python 3 a GDScript pro Godot 4. Příkazy v README se spouštějí z adresáře s tímto souborem.
+
+- Zdrojem pravdy pro převod souřadnic je tools/geo.py. Výšky jsou v metrech Bpv. Udržujte společné vzorky na hranicích sektorů.
+- Zachovejte stabilní ID ČÚZK a OSM. Odhady patří do metadat budovy. Při změnách generátoru ověřte i starší soubory v lokální cache.
+- Ručně vytvořené scény patří do game/custom. Generátor pracuje pouze s výstupními adresáři a explicitně vybranými vstupy.
+- Před předáním spusťte Python testy a fyzikální test Godotu podle README. Syntetické vstupy mají místo v tests.
+- Velká zdrojová data a vygenerovanou mapu uchovávejte mimo Git. Změny formátu zaznamenejte v docs/rozhodnuti.md.
+
+## Obyvatelé
+Výchozí geografická a grafická verze je V8. Pěší graf se peče příkazem `python -m tools.village` po změně vstupů. Ruční obyvatele uchovávejte v game/custom/residents.json. Pro test dveří použijte izolovaný Godot user adresář a game/tests/smoke_npc.gd. Manuální i vygenerovaná jména jsou fiktivní.
+
+
+## Editor V10
+
+Změny definic validujte v game/npc/definitions.gd. Výchozí definice, lokální uživatelské úpravy a běhové pozice mají samostatný životní cyklus. Graf dialogu a formulář odpovědí sdílejí jediný koncept. Náhled používá stejný Person jako obec. Smoke test editoru spouštějte v izolovaném uživatelském adresáři s přepínačem `-- --npc-editor` a podruhé bez něj. Podrobnosti jsou v docs/V10-editor.md.
+
+
+## V11
+
+Vstup do vývojářského režimu spravuje game/npc/editor_entry.gd i při běžném spuštění. Testujte F8 s parametrem i bez něj. Podoba domu se vybírá podle stálého ID v game/assets/v11/house_style.gd. Po změně materiálů spusťte game/tests/smoke_houses.gd. Distribuce obsahuje importní nastavení nových textur kvůli mipmapám.
+
+## ELOHIM
+
+- Vstupem je game/echo/elohim.tscn. Původní world.tscn načítá main.gd ve stejném projektu. Nepřepisujte game/custom, data hráče ani starší soubory V11. Archiv původní V11 je návratový bod.
+- V krajině platí X = E − 516356, Z = 5596086 − N, Y = Bpv − 472. V11 má vlastní referenci. Při přechodu použijte ORIGIN. Změny rastru ověřte v tools/build.py a landscape.gd včetně měřítka, triangulace a švu.
+- Pro novou mapu používejte python tools/build.py. Necommitujte data/raw, .godot, build ani velké vygenerované rastry. Měňte verzi uložené pozice pouze s bezpečnou migrací. ID trosky.svedek.01 je vyhrazené.
+- Před vydáním zopakujte testy v docs/ELOHIM.md s izolovanými uživatelskými daty. Testy zapisují pozice. Ověřte CLI editoru, titulní scénu v grafice, mapu, dialog, průchod bránou, Windows export a licence. Neměřte výkon grafiky v headless režimu.
+
+## ELOHIM III
+- Příloha je archivovaná v predloha. Jediným vstupním projektem vydání je game/project.godot. Pro změny kapitoly upravujte game/flames. Herní save obsahuje memory.flames. Nezaměňujte pořadí zkoušek ani ID ve vydaných pozicích.
+- V režimu pilgrimage přidává npc/procession.gd duchy do stávající simulace. Vyhrazená řada duch-0001 a další má vlastní model i náhled, ale společnou navigaci, editor a perzistenci. Zachovejte ruční definice a nepřepisujte uživatelská data při testu.
+- Nové testy s odděleným user:// popisuje docs/ELOHIM-III.md. Při kontrole vstupu používejte vždy novou událost myši a počkejte na fyzikální snímek. Souřadnice kapitoly jsou lokální pro příslušnou scénu, převod mezi scénami používá ORIGIN.
+
+## Patrik, cesta za Elohim
+
+Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 Standard a exportní profil Windows Desktop. Výstup má dvojici Patrik.exe a Patrik.pck. Předlohy v predloha/ a predloha-patrik/ jsou archivní kopie.
+
+- Pilgrimage, plameny, běžné vztahy obyvatel a editor mají odlišné formáty uložení. Zachovejte pořadí čtyř per, pěti zkoušek, dvojic duší a deseti obřadů. Nové indexy přidávejte na konec nebo migrujte data.
+- Převod mezi mapami využívá echo/main.gd ORIGIN. Před přidáním kamene ke stezce ověřte mapu průchodu, navigační graf obce a sklon. Objekty obce vázejte na lokální výšku.
+- Ponechte v exportu flames/*.json, echo/map, generovaná data, obrázky, písmo, MP3 a note.wav. Zkontrolujte export přes --main-pack podle docs/Patrik.md. Zvukový test bez parametrů načítá dodanou skladbu. Parametr za -- slouží pouze pro cestu k náhradní MP3.
+- Testy zapisují pozice. Použijte oddělený profil. Při úpravě čtení porovnejte citace s vydáním Jan Lajner, ELOHIM 2026. Držte je oddělené od vlastních rozhovorů.
+
+## Patrik II • rozšíření RPG
+
+- Změny stavu hry provádějte přes game/rpg/core.gd. Paměť rpg a wilderness rozšiřujte aditivně. V game/wild/index.gd zachovejte pořadí mýtin. Index 28 je přechod do jeskyně. Propustnost a připravenou pozici spřežení zkoušejte v obou soustavách.
+- Balíček musí obsahovat rpg/*.json, wild, dabingový manifest a původní média. Respektujte ID replik, včetně číselných voleb. Po změně scénáře spusťte python tools/voices.py a porovnejte ID s minulou verzí. Nepřibalujte soukromé nahrávky a lokální modely bez ověření práv.
+- Hru zkoušejte s novým uživatelským adresářem. Testy mix, coop, fox a workshop přepisují data testovacího profilu. Před uvolněním Windows sestavení opakujte i nad výsledným balíkem. Nepřepisujte otevřený PCK. Zkontrolujte štítky atlasu se zapnutým rendererem.
+- Správu hudby ponechte v pilgrimage/music.gd. Ztišení, frontu a obnovu replik spravuje rpg/voice.gd. K otevírání atlasu a brašny používejte vstupní obsluhu v echo/main.gd, aby se stisk nezpracoval ve dvou vrstvách.
+
+## Patrik III • Jan a pouť
+- Postup a zdroje viz docs/Jan.md. Neupravujte ručně sestavené lines.json a rozhovory.json. Použijte scenar/, příběhová JSON a python tools/voices.py. Nové ID udržte stabilní a zachovejte archiv scenar/v2.json.
+- Texty q a e pocházejí z knihy. Úryvky s označením s odkazují na píseň. Úpravy herních vět nesmějí změnit označené zdroje. Nevkládejte celé soukromé PDF do balíku.
+- Ponechte jeden stav plamenů, jeden stav per a jeden záznam o kurníku. Uchovejte kompatibilitu starých pozic. Doprovod nesmí přidělit druhé pírko ani nechat Ornithus ožít.
+- Vedle dosavadních testů spusťte firetalk, chapter, patrik a coop. V coop vyzkoušejte i hodnoty proměnné prostředí BRANCH hand, door a edge. Pro každý test nastavte vlastní XDG_DATA_HOME v Linuxu.
+
+## Patrik IV • původní pravidla kampaně
+
+- Vstupem je game/echo/elohim.tscn. Předchozí pokyny pro III používejte jen pro nezměněné subsystémy. Hráčská cesta začíná u Jana v echo/main.gd na START. Zkratky v testovacích skriptech nesmějí být propojené s uživatelským rozhraním.
+- Scénář v scenar/pet/quest.json je předloha. Pro nové vydání vycházejte z editovaného game/byti/project.json a pracujte na kopii. Neměňte ID mluvčích, voleb a uzlů. Knižní citáty zachovejte. Nikdy nezaměňujte instrukce režie za dabing.
+- Stav hry mění byti/state.gd až po kontrole polohy, předmětů a revize v byti/controller.gd. Výbavu příběhu obnovujte z platných voleb. Ukládejte pouze ID v rpg.slots a množství v rpg.bag. Nová kampaň má předponu byti-.
+- Cestovní kameny používají délku stezky v UTM, kompas stejnou geometrii. Souřadnice obcí posouvejte právě jednou o ORIGIN. Podzemí má vlastní osu hloubky. Ověřte vždy první a poslední kámen, hranici světů a oba režimy kompasu.
+- Před vydáním postupujte podle docs/Patrik-IV.md. Pro každý test použijte samostatný profil. Do distribuce nepatří uživatelská data, lokální mezipaměť, vývojářské klíče, volné zdrojové rastry ani záznamy testů.
+
+## Patrik V • scénář 2
+
+- Pro kampaň má přednost scenar/pet/START.md. Výchozí konfigurace je defaults.json, upravitelná project.json ve stejné složce. game/byti/project.json sestavuje tools/byti.py. Pole ref vždy rozbal přes první výskyt. Ověř 90 scén, 146 voleb a 200 nahrávek včetně pěti rad.
+- Pro herní události volej State.apply_event po ověření hry v controller.gd. _step slouží pro tento přechod a obnovu. Překreslení UI a kroky S nesmí znovu spustit hlas scény. Změny ID a pořadí vyžadují migraci. Staré byti- pozice jsou pouze pro čtení. Ukládej do byti2-.
+- S01 až S03 ponech vypnuté. Zkušební úkoly patří do testů s vlastní složkou uživatele. Nepřipojuj dřívější plameny jako další cestu k postupu. Pouť peří a příběhy obyvatel zůstávají samostatné.
+- Spusť kontroly podle docs/Patrik-V.md. Před exportem ověř obnovu volby u vzdáleného objektu, návrat pro radu, alternativy scén 48 a 80 a průchod po epilogu.
