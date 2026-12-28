@@ -27,3 +27,9 @@ python tools/byti.py cesta/k/moje-upravy.json
 Nástroj zkontroluje vazby, vytvoří data pro hru, hlasový katalog, novou podobu editoru a dabingové listy. Bez argumentu znovu sestaví aktuální scenar/pet/project.json. Výchozí autorská data jsou v souboru scenar/pet/defaults.json. Výstupy patří do nového exportu, starší PCK se sám nezmění. Vlastní hlasové soubory lze také přiřadit v nastavení hry v editoru hlasů.
 
 Pro aktuální hlavní příběh používejte `Dabing-V`. Pracovní podklady jsou v `scenar/pet`. Dokumentace a návody dřívějších verzí v docs, zejména README-III.md, popisují tehdejší ovládání a alternativní začátky. Pro vydání V platí START.md.
+
+### Vývoj v Gitu
+
+Výchozí větev je `main`. Pro stažení hratelného balíčku na Windows x64 otevřete [vydání na GitHubu](https://github.com/peshakk666/Patrik/releases). Stáhněte soubor `Patrik-V-Windows-x64.zip` a rozbalte ho celý. Soubory `Patrik.exe` a `Patrik.pck` ponechte ve stejné složce.
+
+Pro práci se zdroji naklonujte tento repozitář a otevřete `game/project.godot`. Součástí vydání V jsou i data potřebná pro načtení krajiny bez připojení. Pro nové výpravy a úpravy mapy pracujte na samostatné větvi. Před sloučením zkontrolujte `git status` a spusťte [testy scénáře](docs/Patrik-V.md). Generovaná složka `.godot`, místní uložené pozice a soubory v `build` do repozitáře nepatří. Nově vzniklé soubory mapy přidávejte jednotlivě až po kontrole velikosti, umístění a licence.

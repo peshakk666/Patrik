@@ -15,3 +15,21 @@ build/
 game/echo/map/*.bin
 game/echo/map/*.png
 !game/echo/**/*.import
+
+# Původní neveřejné podklady a dabing starších verzí zůstávají lokální.
+/predloha/
+/predloha-patrik/
+/Dabing/
+/Dabing-IV/
+/scenar/pet/patrik-save.json
+/scenar/pet/patrik-save.json.tmp
+.env
+.env.*
+*.pem
+*.key
+*.save
+*.pck
+*.exe
+**/.godot/
+# Nastavení importu patří ke zdrojům i u nových assetů.
+!game/**/*.import
