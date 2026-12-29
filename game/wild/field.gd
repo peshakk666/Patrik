@@ -113,7 +113,7 @@ func wake():
 	v.avatar.rest=.96
 	app.loading=false
 	opening=true
-	app.tracker.focus="field"
+	app.tracker.select_goal("field")
 	selected=0
 	app.memory.fragments["whistle"]=INTRO
 	app.save_path("pout")

@@ -14,7 +14,9 @@ var sites=preload("res://byti/sites.gd").new()
 var record={}
 var token=0
 var mark
-var hidden=false
+var navigation=0
+var hidden:bool:
+	get:return navigation!=0
 var journal_open=false
 var last_point=Vector2.ZERO
 var pace=0.
@@ -41,19 +43,21 @@ func reset(memory):
 	record.erase("finished")
 	pending=record.get("pending","")
 	if not valid_pending(pending):pending=""
-	hidden=record.get("hidden",false)==true
+	navigation=clampi(int(record.get("navigation",1 if record.get("hidden",false)==true else 0)),0,2)
 	c.enabled=true
 	token+=1
 	journal_open=false
 	pulse.stop()
 	sites.invalidate()
 	project()
+	a.veil.reset()
 	ready_to_play=true
 	return true
 func sync():
 	if not ready_to_play:return
 	record.pending=pending
 	record.hidden=hidden
+	record.navigation=navigation
 	a.memory[KEY]=s.snapshot()
 	a.memory.observatory=record
 func project():
@@ -157,7 +161,7 @@ func advise():
 		c.close()
 	elif near(object()):show_scene()
 	else:
-		a.tracker.focus="flames"
+		a.tracker.suggest("flames")
 		c.close()
 		a.ui.note(s.db.objects[target()].label)
 func add_button(label,fn,sign=""):
@@ -255,7 +259,7 @@ func choose(id,stamp,rev,physical,kind):
 	if stamp!=token or rev!=s.revision or a.ui.section!="chapter" or not near(object()):return
 	if valid_pending(id):
 		pending=id
-		a.tracker.focus="flames"
+		a.tracker.suggest("flames")
 		a.tracker.clock=0.
 		token+=1
 		c.close()
@@ -280,7 +284,7 @@ func advance(id,rev,physical="",kind=""):
 	token+=1
 	pending=""
 	if id=="resume" and valid_pending(record.get("bookmark","")):pending=record.bookmark
-	if id.begins_with("accept") or id=="resume" or a.tracker.focus in ["","pin","stone"]:a.tracker.focus="flames"
+	if id.begins_with("accept") or id=="resume" or a.tracker.focus in ["","pin","stone"]:a.tracker.suggest("flames")
 	if id=="plant":record.planted_at=a.memory.time
 	if id=="sit" and from=="elohim.misto":
 		a.hero.position=sites.pos("fire.seat")+Vector3(.34,.16,.23)
@@ -310,28 +314,32 @@ func advance(id,rev,physical="",kind=""):
 	elif s.has("witness"):
 		show_scene()
 	else:a.ui.note("◆   "+s.db.objects[target()].label+"     ·     "+s.scene().goal)
-	if s.count()>old:a.ui.note("Plamen    ·    "+GIFTS[s.count()-1])
+	if s.count()>old:a.ui.note("✦    "+GIFTS[s.count()-1]+"     /     "+a.veil.TITLES[s.count()-1])
 	return true
 func journal():
 	journal_open=true
 	c.say("Deník poutníka","","book")
+	add_button("Patrikovo poznání",a.veil.knowledge,"✧")
+	if a.tracker.focus!="":add_button("Ukončit sledování cíle",a.tracker.track.bind(""))
 	a.ui.body_text(c.ui,"PĚT PLAMENŮ BYTÍ     /     %d z 5     ·     Pouť peří    %d ze 4"%[s.count(),a.journey.feathers.size()],a.ui.gold,16)
-	if not s.has("witness"):
+	if s.status(s.scene().chapter) in ["active","turnin"]:
 		add_button(title(),chapter_page,"!" if s.place()==State.FIRE and s.count()>0 else "◆")
-	else:add_button("Elohim    ·    Svědek",chapter_page,"✓")
+	elif s.has("witness"):add_button("Elohim    ·    Svědek",chapter_page,"✓")
 	var n=a.journey.feathers.size()
 	if a.journey.phase and n<4:add_button(a.journey.route.quests[n].name,a.tracker.details.bind("feathers"),"!" if a.journey.phase==2 else "◆")
 	add_button("Pouť peří    ·    Patrikovy ozvěny",a.journey.notes)
-	var phase_names={"active":"Na cestě","available":"K přijetí","turnin":"K odevzdání","done":"Dokončeno"}
+	var phase_names={"active":"Na cestě","turnin":"K odevzdání","done":"Dokončeno"}
 	for ch in s.db.main:
 		var phase=s.status(ch.id)
 		if phase in phase_names:a.ui.body_text(c.ui,phase_names[phase]+"    ·    "+ch.title,a.ui.gold if phase!="done" else a.ui.silver,16)
 	for q in s.db.side:
-		if q.enabled and side_state(q)>=-1:add_button(q.name,side_page.bind(q),"?" if side_state(q)==-1 else "✓" if side_state(q)>q.steps.size() else "◆")
+		if q.enabled and side_state(q)>=0:add_button(q.name,side_page.bind(q),"✓" if side_state(q)>q.steps.size() else "◆")
 	for id in r.defs:
-		if r.phase(id)!=0:add_button(r.defs[id].name+"    ·    "+r.status(id),r.journal.bind(id))
-	if a.in_village():add_button("Sousedské prosby",r.errands)
-	add_button("Sedm výprav    ·    Janův zápisník",c.fire.walks)
+		if r.phase(id)>0:add_button(r.defs[id].name+"    ·    "+r.status(id),r.journal.bind(id))
+	if a.in_village() and a.village.residents.quests:add_button("Sousedské prosby",r.errands)
+	for row in c.fire.book.walks:
+		var step=int(c.fire.m.walks.get(row[0],0))
+		if step>0:add_button(row[1],c.fire.walk.bind(row),"✓" if step==3 else "◆")
 	add_button("Krajina a setkání",a.wild.catalog)
 	add_button("Obřadní místa",a.journey.atlas)
 	add_button("Pohyb efektů    ·    "+("omezený" if record.get("reduced",false) else "plynulý"),reduce_motion)
@@ -359,10 +367,9 @@ func chapter_page():
 	add_button("Zpět do deníku",journal)
 func map_goal():
 	var g=compass()
-	a.tracker.focus="flames"
 	a.ui.atlas(g[3]+(a.ORIGIN if g[2] else Vector2.ZERO))
 func toggle():
-	a.tracker.focus="" if a.tracker.focus=="flames" else "flames"
+	a.tracker.select_goal("" if a.tracker.focus=="flames" else "flames")
 	a.tracker.clock=0.
 	a.tracker.goal_cache=[]
 	c.close()
@@ -403,6 +410,7 @@ func side_step(q,n,stamp,rev,dest):
 func use_target(stamp=-1,key=""):
 	if stamp!=-1 and (stamp!=token or key!=target()):return
 	if not near(target()):return
+	if not target().begins_with("npc."):a.veil.peck()
 	if pending!="":
 		var physical=key if key!="" else target()
 		advance(pending,s.revision,physical,s.event(pending).type)
@@ -418,45 +426,66 @@ func underground():
 		a.ui.note("Uvnitř něco klaplo. Po šesti dobách se zvuk opakuje.")
 func actions():
 	var opts=[]
-	if not s.has("witness") and near(target()):opts.append(["◆    "+s.db.objects[target()].label,use_target.bind(token,target())])
-	if ways.current()>=0:opts.append(["Cestovní kámen    ·    "+ways.stones[ways.current()].name,ways.menu])
+	if not s.has("witness") and near(target()):opts.append(["◆    "+s.db.objects[target()].label,use_target.bind(token,target()),point(target()),-.66])
+	var i_stone=ways.current()
+	if i_stone>=0:
+		var stone=ways.stones[i_stone]
+		opts.append(["Cestovní kámen    ·    "+stone.name,ways.menu,stone.p+stone.offset-(a.ORIGIN if a.in_village() else Vector2.ZERO)])
 	if near(CAMP):
-		if s.has("witness") or s.place()!=State.FIRE:opts.append(["Jan    ·    "+("U ohně" if s.has("witness") else "Požádat o radu"),advise])
-		opts.append(["Rozhovory u ohně",c.fire.greet if s.count()>0 else c.fire.hub])
-	if zone()=="hrad" and a.meditation_close():opts.append(["Usednout k ohni",a.meditate])
-	if near("npc.martin") and target()!="npc.martin":opts.append(["Martin    ·    Pozdravit",salute])
+		if s.has("witness") or s.place()!=State.FIRE:opts.append(["Jan    ·    "+("U ohně" if s.has("witness") else "Požádat o radu"),advise,point(CAMP),-.24])
+		opts.append(["Rozhovory u ohně",c.fire.greet if s.count()>0 else c.fire.hub,point(CAMP)])
+	if zone()=="hrad" and a.meditation_close():opts.append(["Usednout k ohni",a.meditate,Vector2.ZERO])
+	if near("npc.martin") and target()!="npc.martin":opts.append(["Martin    ·    Pozdravit",salute,point("npc.martin")])
 	if not r.inside() and c.last_scene==int(a.in_village()):
 		for i in 10:
 			if a.in_village()!=((i>>1) in [0,2,3]):continue
 			if here().distance_to(c.voice_at(i))<2.2:
 				var v=c.s.book.trials[i>>1].voices[i%2]
 				if i in [0,1,6,7] and s.place() in ["zernov.pond","sykorice.sad"]:continue
-				opts.append([v.name+"   ·   Zastavit se",meet.bind(i,v)])
-	if near("coop.latch") and (target()!="coop.latch" or s.has("gate")):opts.append(["Sejít do kurníku" if s.has("gate") else "Naslouchat západce",underground])
-	if r.inside() and r.cave.pt.y<=3.35:opts.append(["Odejít z jeskyně",r.exit_cave])
+				opts.append([v.name+"   ·   Zastavit se",meet.bind(i,v),c.voice_at(i)])
+	if near("coop.latch") and (target()!="coop.latch" or s.has("gate")):opts.append(["Sejít do kurníku" if s.has("gate") else "Naslouchat západce",underground,point("coop.latch")])
+	if r.inside() and r.cave.pt.y<=3.35:opts.append(["Odejít z jeskyně",r.exit_cave,Vector2(0,1)])
 	for q in s.db.side:
-		if q.enabled and side_state(q) in range(-1,q.steps.size()+1) and near(side_key(q)):opts.append([q.name,side_page.bind(q)])
+		if q.enabled and side_state(q) in range(-1,q.steps.size()+1) and near(side_key(q)):opts.append([q.name,side_page.bind(q),point(side_key(q))])
 	if not r.inside():
 		var j=a.journey.nearby()
-		if j!=-2:opts.append([a.journey.route.guide if j==-1 else a.journey.SITES[j][0],a.journey.interact])
+		if j!=-2:opts.append([a.journey.route.guide if j==-1 else a.journey.SITES[j][0],a.journey.interact,a.journey.HEARTH if j==-1 else a.journey.SITES[j][3]])
 		var w=a.wild.near
-		if w>=0 and w!=r.ENTRY:opts.append([a.wild.PLACES[w][0],a.wild.interact.bind(w)])
+		if w>=0 and w!=r.ENTRY:opts.append([a.wild.PLACES[w][0],a.wild.interact.bind(w),a.wild.PLACES[w][3]])
 		if a.in_village():
 			var sim=a.village.residents
 			if sim.neighbor_near()!="" or sim.entrance_near()!="":opts.append(["Obyvatelé a dveře",sim.menu.interact])
+	a.veil.layers.actions(opts)
+	if opts.size()>1:
+		var cam=a.get_viewport().get_camera_3d()
+		var look=-a.flat(cam.global_basis.z).normalized() if cam else Vector2.UP
+		var p=here()
+		for o in opts:
+			var delta=o[2]-p if o.size()>2 else Vector2.ZERO
+			o.append(delta.length()-.6*delta.normalized().dot(look)+(o[3] if o.size()>3 else 0.))
+		opts.sort_custom(func(x,y):return x[-1]<y[-1])
 	return opts
 func meet(i,v):
 	var memories=["U vrby bývá nejlepší světlo po dešti.","Včera jsem tu počítal kruhy na vodě. Zkus to, než se zvedne vítr.","Když skončí bubnování, projdu branou mezi skalami.","Jednou jsem tady slyšel, jak se pod sněhem probouzí potok.","Po sestře mi zůstal tenhle dopis. Chtěla bych si ho ještě jednou přečíst sama.","Pohlídám jí místo. Můžeš si zatím odpočinout vedle mě.","Nejstarší jabloň tu vysadil táta. Pamatuju, jak mi ukázal první pupen.","Vezmu polévku domů spodní pěšinou. Odtud ji sotva vidíš.","Hodiny už jsem dneska nenatáhl. Zajímalo mě, co se stane.","Když přijdeš za svítání, uvidíš z téhle strany obě věže."]
 	c.say(v.name,memories[i],"spirit")
+	if s.has("f3"):
+		if a.veil.memory.souls.get(v.id)=="quiet":a.ui.body_text(c.ui,"Zvedne k tobě oči. Už nemusíte nic říkat.",a.ui.gold,17)
+		c.option("Chceš mi ukázat, co si pamatuješ?",a.veil.layers.share.bind(i,v))
 	c.option("Chvíli počkat spolu",func():c.say(v.name,"Chvíli vedle sebe stojíte beze slov.","spirit");c.option("Odejít",c.close))
 	c.option("Rozloučit se",c.close)
 func salute():
 	c.say("Martin","Pojď blíž. Když budeš stát tamhle, uslyšíš jen činel. A ten už si o sobě myslí dost.","martin")
+	if s.has("f2"):
+		c.option("Co slyšíš v křemeni?",martin_echo)
 	c.option("Odejít",c.close)
-func interact():
+func martin_echo():
+	var heard=a.veil.memory.seen.has("quint")
+	c.say("Martin","Kvinta, přesně. Brácha ji vždycky trochu podladil. Když to zazní čistě, chybí mi ta jeho chyba." if heard else "Zkus zakokrhat u krystalu a hned se zaposlouchej. Já bych to zkusil sám, ale nechci tě připravit o práci.","martin")
+	c.option("Až to uslyším, budu myslet i na něj.",c.close)
+func interact(alternatives=false):
 	var opts=actions()
 	if not opts:return
-	if opts.size()==1:opts[0][1].call();return
+	if not alternatives or opts.size()==1:opts[0][1].call();return
 	c.say("Na dosah","","book")
 	for item in opts:add_button(item[0],pick.bind(item[1],token,s.revision))
 	add_button("Odejít",c.close)
@@ -469,7 +498,13 @@ func blocked():
 	var sim=a.village.residents
 	return a.village.target.visible or a.village.map_ui.expanded or sim.menu.panel.visible or (sim.editor and (sim.editor.panel.visible or is_instance_valid(sim.editor.picker)))
 func key_input(e):
-	if a.title or a.editing or not ready_to_play or blocked() or a.wild.riding():return false
+	if a.title or a.editing or not ready_to_play or blocked():return false
+	if e is InputEventKey and e.pressed and not e.echo and a.ui.section=="play" and e.keycode==KEY_T and not e.ctrl_pressed:
+		navigation=(navigation+1)%3
+		a.tracker.clock=0.
+		a.ui.note(["Navigace   ·   kompas a cíl","Navigace   ·   jen kompas","Navigace vypnuta"][navigation])
+		return true
+	if a.wild.riding():return false
 	if e is InputEventMouseButton and e.pressed and a.ui.section=="chapter" and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 		var parent=a.ui.card.get_parent()
 		if parent is ScrollContainer and parent.get_global_rect().has_point(e.position):return false
@@ -495,9 +530,10 @@ func key_input(e):
 			return true
 	if a.ui.section!="play":return false
 	journal_open=false
-	if k==KEY_E:interact();return true
+	if k==KEY_E:
+		interact(e.shift_pressed)
+		return true
 	if (k==KEY_J and not e.shift_pressed) or k==KEY_F2:journal();return true
-	if k==KEY_T and not e.ctrl_pressed:hidden=not hidden;return true
 	return false
 func _process(dt):
 	if a==null or not ready_to_play or a.loading or a.title or a.editing:return
@@ -517,8 +553,8 @@ func _process(dt):
 			if pulse.feet.size()>5:pulse.feet.pop_front()
 		pace=0.
 		last_point=p
-	if blocked() or a.wild.riding():a.ui.prompt.text="";return
+	if blocked() or a.wild.riding() or a.veil.meditation>0.:a.ui.prompt.text="";return
 	var opts=actions()
-	a.ui.prompt.text=("E   ·   "+opts[0][0]+("     +%d"%(opts.size()-1) if opts.size()>1 else "")) if opts else ""
-	if r.inside() and not opts:
+	a.ui.prompt.text=("E   ·   "+opts[0][0]+("     ·     Shift + E   další" if opts.size()>1 else "")) if opts else ""
+	if r.inside() and not opts and navigation==0 and a.tracker.focus=="flames":
 		a.ui.prompt.text="◇    "+s.db.objects[target()].label+"    ·    "+str(roundi(p.distance_to(point(target()))))+" m" if s.db.objects[target()].zone=="cave" else "Východ na jihu"

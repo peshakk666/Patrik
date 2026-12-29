@@ -130,9 +130,15 @@ func _process(dt):
 		return
 	if last_scene!=int(app.in_village()):build()
 	show()
+	for entry in wander:
+		var actor=entry[0]
+		var calm=app.veil.memory.souls.get(entry[2].id)=="quiet"
+		var pos=entry[1]
+		if calm:pos+=Vector3(.26,.0,.12)
+		actor.position=actor.position.move_toward(pos,dt*.26)
 	for n in voices:
 		var d=local_point()-app.flat(n.position)
-		n.pose(Vector3(d.x,0,d.y),0.,"TALKING" if near_id!="" and active_nodes.get(near_id)==n and app.ui.section=="chapter" else "IDLE",dt)
+		n.pose(Vector3(d.x,0,d.y),0.,"TALKING" if near_id!="" and active_nodes.get(near_id)==n and app.ui.section=="chapter" else "IDLE",dt*app.veil.scale_time())
 	if app.ui.section!="play":return
 	if app.in_village():
 		var v=app.village

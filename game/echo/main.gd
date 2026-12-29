@@ -3,7 +3,9 @@ const ORIGIN=Vector2(2644,-3864)
 const Forest=Vector2(-39.85,-80.57)
 const Arch=Vector2(-11,-10)
 const Exit=Vector2(1985.12,-2601.55)
-const START_OPTIONS={"atmosphere":3,"quality":1,"shadows":true,"glow":true,"fog":true,"radius":2,"density":1.,"music":.72,"effects":.87,"ambience":.73,"ui_volume":.54,"voice":1.,"master":1.,"policy":0,"duck":.15}
+var weather=preload("res://veil/weather_controller.gd").new()
+var veil=preload("res://veil/rooster_abilities.gd").new()
+const START_OPTIONS={"spirit_audio":.72,"toggle_sight":false,"sight_key":0,"slow":true,"sound_cues":true,"sight_quality":1,"jump_height":.71,"magic":.85,"grass":1.,"fauna":1,"leaf_quality":1,"water":1,"stone":1,"mist":1.,"shade":1,"weather":0,"atmosphere":3,"quality":1,"shadows":true,"glow":true,"fog":true,"radius":2,"density":1.,"music":.72,"effects":.87,"ambience":.73,"ui_volume":.54,"voice":1.,"master":1.,"policy":0,"duck":.15}
 var forge=preload("res://echo/forge.gd").new()
 var ruins=preload("res://echo/ruins.gd").new()
 var geo=preload("res://echo/landscape.gd").new()
@@ -50,6 +52,7 @@ var title_position=Vector3(-5.3,1.52,-1.7)
 var previous=Vector2.ZERO
 
 func _ready():
+	get_window().title="PATRIK, CESTA ZA ELOHIM VI    ·    SVĚT ZA ZÁVOJEM"
 	get_tree().auto_accept_quit=false
 	options.radius=cfg.stream_radius
 	options.density=cfg.density
@@ -105,12 +108,19 @@ func _ready():
 	voice.setup(self)
 	add_child(byti)
 	byti.setup(self)
+	add_child(veil)
+	veil.setup(self)
+	add_child(weather)
+	weather.setup(self)
 	apply(false)
 	home()
 	if OS.get_cmdline_user_args().has("--open-npc-editor") or OS.get_cmdline_user_args().has("--npc-editor"):
 		open_editor.call_deferred()
 
 func preset(i):
+	for key in ["sight_quality","fauna","leaf_quality","water","stone","shade"]:options[key]=i
+	options.grass=[.38,.88,1.2,1.55][i]
+	options.magic=[.46,.85,1.,1.24][i]
 	options.quality=i
 	options.radius=[1,2,3,4][i]
 	options.density=[.43,.88,1.13,1.51][i]
@@ -118,18 +128,29 @@ func preset(i):
 	options.glow=i>0
 
 func apply(persist=true):
+	for key in ["sight_quality","fauna","leaf_quality","water","stone","shade"]:options[key]=clampi(int(options[key]),0,3)
+	options.sight_key=clampi(int(options.sight_key),0,2)
+	options.jump_height=clampf(float(options.jump_height),.45,.85)
+	options.weather=clampi(int(options.weather),0,12)
+	for key in ["mist","magic","grass","spirit_audio"]:options[key]=clampf(float(options[key]),0.,1.65)
 	options.atmosphere=clampi(int(options.atmosphere),0,6)
 	options.quality=clampi(int(options.quality),0,3)
 	options.radius=clampi(int(options.radius),1,4)
 	options.density=clampf(float(options.density),.3,1.65)
 	env.apply(options)
-	if geo.radius!=options.radius or geo.density!=options.density:
+	env.sun.directional_shadow_max_distance=[28.,47.,69.,97.][options.shade]
+	env.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if options.shade<2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	get_viewport().positional_shadow_atlas_size=[512,1024,2048,4096][options.shade]
+	if geo.radius!=options.radius or geo.density!=options.density or geo.woods.grass_density!=options.grass or geo.woods.detail!=options.leaf_quality:
 		geo.clear_tiles()
+	geo.woods.grass_density=options.grass
+	geo.woods.detail=options.leaf_quality
+	weather.shower.amount=[260,570,940,1400][options.quality]
 	geo.density=options.density
 	geo.radius=options.radius
 	for n in ruins.embers:n.emitting=options.glow
 	for n in ruins.candles:n.visible=options.glow
-	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_2X,Viewport.MSAA_4X][options.quality]
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][options.quality]
 	if in_village():village_config()
 	if persist:
 		var out=FileAccess.open("user://ether.json",FileAccess.WRITE)
@@ -142,6 +163,8 @@ func village_config():
 	village.set_quality(clampi(options.quality,0,2))
 	village.weather.elohim_mix=options.ambience
 	village.sun.shadow_enabled=options.shadows
+	village.sun.directional_shadow_mode=env.sun.directional_shadow_mode
+	village.sun.directional_shadow_max_distance=env.sun.directional_shadow_max_distance
 	village.weather.environment.fog_enabled=options.fog
 	village.weather.environment.glow_enabled=options.glow
 	village.weather.environment.glow_intensity=.45
@@ -185,6 +208,7 @@ func enter_village(south=false):
 	old_world(Vector2(-154.314,212.097)+ORIGIN if south else null)
 
 func new_world():
+	veil.cancel()
 	voice.stop()
 	rpg.leave_cave()
 	wild.leave_map()
@@ -350,7 +374,7 @@ func at_fire():
 
 func _input(e):
 	if loading or rpg.workshop.visible or (voice.studio and voice.studio.visible):return
-	if byti.key_input(e):
+	if veil.key(e) or byti.key_input(e):
 		get_viewport().set_input_as_handled()
 		return
 	if rpg.inside() and e is InputEventMouse:
@@ -439,7 +463,7 @@ func _input(e):
 			"pause","dialog","rest","atlas":play()
 			"settings":apply();ui.back()
 			"paths","slots","music","controls":ui.back()
-			"sound":ui.settings()
+			"sound","veil_settings":ui.settings()
 		return
 	if k==KEY_M and ui.section=="atlas":
 		get_viewport().set_input_as_handled()
@@ -452,7 +476,7 @@ func _input(e):
 	if k==KEY_M:ui.atlas();return
 	if k==KEY_V:travel=not travel
 	if k==KEY_R and meditation_close():meditate()
-	elif k==KEY_L:options.atmosphere=(int(options.atmosphere)+1)%7;env.apply(options);ui.note(env.MODES[options.atmosphere])
+	elif k==KEY_L:options.atmosphere=(int(options.atmosphere)+1)%7;weather.forecast=0;weather.delay=120.;options.weather=0;env.apply(options);ui.note(env.MODES[options.atmosphere])
 
 func follow(dt):
 	var above=hero.position+Vector3.UP*.63
@@ -468,6 +492,7 @@ func follow(dt):
 		limit=clampf(camera.position.distance_to(hit.position)+.28,.08,32.45) if hit else .08
 	camera.near=limit
 	geo.woods.foliage.set_shader_parameter("observer",above)
+	for mat in geo.woods.bark:mat.set_shader_parameter("observer",above)
 
 func direction_to(p):
 	if p.x< -64. and p.distance_to(ruins.SHRINE)<10.:return Vector2(-62.,-97.65)
@@ -496,21 +521,21 @@ func move_to(delta):
 	var desired=p+delta
 	if not geo.inside(desired):return 0.
 	var next=ruins.surface(desired)
-	if absf(next-hero.position.y)>.36:return 0.
+	if next-hero.position.y>.36 or (not veil.flying and absf(next-hero.position.y)>.36):return 0.
 	var motion=Vector3(delta.x,0,delta.y)
 	var hit=hero.move_and_collide(motion)
 	if hit:hero.move_and_collide(hit.get_remainder().slide(hit.get_normal()))
 	var actual=flat(hero.position)
 	var y=ruins.surface(actual)
-	if absf(y-hero.position.y)>.39 or not geo.inside(actual):
+	if y-hero.position.y>.39 or (not veil.flying and absf(y-hero.position.y)>.39) or not geo.inside(actual):
 		hero.position=Vector3(p.x,hero.position.y,p.y)
 		return 0.
-	hero.position.y=y
+	hero.position.y=maxf(y,hero.position.y) if veil.flying else y
 	return actual.distance_to(p)
 
 func pilot(dt,p):
 	var turn=int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_Q))
-	yaw+=turn*dt*1.61
+	yaw+=turn*dt*(.52 if veil.meditation>0. else 1.61)
 	var x=int(Input.is_physical_key_pressed(KEY_D))-int(Input.is_physical_key_pressed(KEY_A))
 	var z=int(Input.is_physical_key_pressed(KEY_S))-int(Input.is_physical_key_pressed(KEY_W))
 	var dir=Vector2(x,z).normalized().rotated(-yaw)
@@ -520,11 +545,14 @@ func pilot(dt,p):
 		dir=p.direction_to(target)
 		if p.length()<2.4:travel=false;dir=Vector2.ZERO
 	var speed=6.9 if Input.is_physical_key_pressed(KEY_SHIFT) else 3.65
-	var distance=move_to(dir*speed*dt)
+	var direction=Vector3(dir.x,0,dir.y)
+	veil.castle_air(direction,dt)
+	var velocity=veil.motion(direction,speed,dt)
+	var distance=move_to(flat(velocity)*dt)
 	if distance<.001 and travel:
 		travel=false
 		ui.note("Cestu něco blokuje. Obejdi překážku a znovu stiskni V.")
-	avatar.animate(Vector3(dir.x,0,dir.y) if distance>.001 else Vector3.ZERO,speed,dt)
+	avatar.animate(velocity.normalized() if distance>.001 else Vector3.ZERO,distance/dt,dt)
 	follow(dt)
 	show_guide(p,target)
 	return distance
@@ -532,14 +560,14 @@ func pilot(dt,p):
 func show_guide(p,target):
 	for i in trail.size():
 		var n=trail[i]
-		n.visible=guide and p.length()>4.2 and (tracker.focus=="" or travel)
+		n.visible=guide and not byti.hidden and p.length()>4.2 and travel
 		if not n.visible:continue
 		var d=fmod(.6*i+elapsed*.49,7.2)
 		var at=p.move_toward(target,d)
 		n.visible=d>.59 and d<p.distance_to(target)
 		n.position=geo.ground(at.x,at.y)+Vector3.UP*(.24+.06*sin(d+elapsed))
 	ui.signpost.text=""
-	if guide and tracker.focus=="":
+	if guide and travel and not byti.hidden:
 		var where="T R O S K Y" if p.length()<49 else ("K R U H   T I C H A" if p.distance_to(ruins.SHRINE)<24 else "Č E S K Ý   R Á J")
 		ui.signpost.text=where+("    ·    k ohni %.0f m"%p.length() if p.length()>32 else "")
 
@@ -579,14 +607,15 @@ func _physics_process(dt):
 		if slow and not memory.fragments.has("circle"):
 			memory.fragments.circle="Na devět úderů srdce připadl jediný krok."
 			ui.note(memory.fragments.circle)
-		if memory.rain:env.environment.fog_density=.009+.0017*sin(elapsed*.41)
+
 	elif ui.section=="rest":
 		avatar.rest=lerpf(avatar.rest,1.,minf(1.,dt*4.))
 		avatar.animate(Vector3.ZERO,0.,dt)
 	var eye=camera.position if title else hero.position
-	ruins.tick(dt,eye)
+	ruins.tick(dt*veil.scale_time(),eye)
 	env.environment.fog_height=eye.y-5.
-	sound.tick(dt,eye,distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
+	sound.duck=veil.spirit.duck
+	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
 
 func _process(dt):
 	ui.tick(dt)
@@ -613,7 +642,11 @@ func save_path(slot):
 	var record={"version":1,"when":Time.get_datetime_string_from_system(false,true),"point":[p.x,p.y],"village":in_village(),"memory":memory,"yaw":yaw,"pitch":elevation_angle,"zoom":zoom,"sky":options.atmosphere}
 	slot="byti2-"+slot
 	var path="user://"+slot+".json"
-	if FileAccess.file_exists(path) and read_save(slot.trim_prefix("byti2-")).is_empty():return false
+	if FileAccess.file_exists(path):
+		var prior=read_save(slot.trim_prefix("byti2-"))
+		if prior.is_empty():return false
+		if not prior.memory.get("observatory",{}).has("veil") and not FileAccess.file_exists(path+".v5"):
+			if DirAccess.copy_absolute(path,path+".v5")!=OK:return false
 	var out=FileAccess.open(path+".new",FileAccess.WRITE)
 	if not out:return false
 	out.store_string(JSON.stringify(record))
@@ -650,6 +683,10 @@ func read_save(slot):
 	if not s.memory.decisions is Array or not s.memory.fragments is Dictionary or not s.memory.awareness is float or not s.memory.time is float:return {}
 	if not byti.State.new().restore(s.memory.get(byti.KEY)):return {}
 	var obs=s.memory.get("observatory",{})
+	if not obs is Dictionary or not obs.get("veil",{}) is Dictionary:return {}
+	var layer=obs.get("veil",{})
+	if not obs.get("navigation",0.) is float:return {}
+	if not layer.get("garden",{}) is Dictionary or not layer.get("garden",{}).get("bed",0.) is float:return {}
 	if not obs is Dictionary or not obs.get("side",{}) is Dictionary or not obs.get("side",{}).is_empty():return {}
 	return s
 
@@ -705,6 +742,7 @@ func leave():
 	get_tree().quit()
 
 func _notification(what):
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:veil.release()
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():leave()
 
 func _exit_tree():

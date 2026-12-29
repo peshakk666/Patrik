@@ -178,21 +178,35 @@ func tower(p,tall):
 
 func sanctuary():
 	for at in [[-58,-88,15],[-59,-102,12],[-82,-109,18],[-88,-95,15],[-83,-84,11],[-64,-114,22],[-54,-65,11],[-35,-58,10],[-24,-47,13]]:
-		crag(geo.ground(at[0],at[1])-Vector3.UP*5,4.7,at[2]+5,Gems.stone(f),rng.randf_range(-2.,2.))
+		var loc=geo.ground(at[0],at[1])
+		var lean=rng.randf_range(-2.,2.)
+		crag(loc-Vector3.UP*5,4.7,at[2]+5,Gems.stone(f),lean)
+		var summit=loc+Vector3(lean,at[2]-.96,0)
+		if at[2]%2:
+			for m in [[geo.woods.trunks[2],f.pbr("bark")],[geo.woods.types[2],geo.woods.foliage]]:
+				f.show_mesh(self,m[0],summit,Vector3(.67,.54,.67),m[1]).rotation.z=lean*.12
+		for i in 6:
+			var start=summit+Vector3.RIGHT.rotated(Vector3.UP,i)*.28
+			f.stem(self,start,start+Vector3(cos(i)*1.81,-2.36,sin(-i)*1.81),.072,f.pbr("bark"))
 	var center=geo.ground(SHRINE.x,SHRINE.y)
-	crag(geo.ground(-63,-94)-Vector3.UP*3,2.,10.,f.pbr("stone"))
-	crag(geo.ground(-63,-101)-Vector3.UP*3,2.,10.,f.pbr("stone"))
-	f.box(self,geo.ground(-63,-97)+Vector3.UP*5.7,Vector3(3,2.9,10.),f.pbr("stone"),true).rotation.x=.12
+	crag(geo.ground(-63,-94)-Vector3.UP*3,2.,10.,Gems.stone(f))
+	crag(geo.ground(-63,-101)-Vector3.UP*3,2.,10.,Gems.stone(f))
+	var lintel=geo.ground(-63,-97)+Vector3.UP*5.7
+	for i in range(-2,3):
+		var cap=lintel+Vector3(.19*sin(i),.34*cos(i),i*1.78)
+		f.ball(self,cap,Vector3(3.92+.19*cos(i),2.82,3.8),Gems.stone(f))
+		f.solid(self,cap,Vector3(3.1,2.42,2.31))
+		f.ball(self,cap+Vector3.UP*1.24,Vector3(2.53,.39,2.65),f.mat("57714b"))
 	for i in 9:
 		var a=(i+.5)*TAU/9
 		var p=geo.ground(SHRINE.x+5*cos(a),SHRINE.y+5*sin(a))
-		crag(p-Vector3.UP*.49,.79,3,f.pbr("stone"))
+		crag(p-Vector3.UP*.49,.79,3,Gems.stone(f))
 		f.ring(self,p+Vector3.UP*2.58,.263,.017,magic).rotation=Vector3(PI/2,-a,0)
 		for j in 4:
 			var q=geo.ground(p.x+rng.randf_range(.7,1.7),p.z+rng.randf_range(-1.,1.))
 			f.cyl(self,q+Vector3.UP*.16,.049,.39,f.mat("a1be99"))
 			f.ball(self,q+Vector3.UP*.33,Vector3(.34,.17,.34),magic)
-	f.light(self,center+Vector3.UP*2,"48c9b0",3.,11.)
+	f.light(self,center+Vector3.UP*2,"48c9b0",1.24,10.)
 	particles(self,center+Vector3.UP*2,magic,84,.05,Vector3(7,2,7),Vector3(.1,.04,.05),7.)
 
 func hearth():
@@ -252,7 +266,7 @@ func particles(parent,p,material,count,size,area,g,life):
 
 func tick(dt,eye):
 	elapsed+=dt
-	glow.light_energy=4.2+.47*sin(elapsed*17.)+.76*sin(elapsed*8.6)+.28*cos(elapsed*26.1)
+	glow.light_energy=3.68+.47*sin(elapsed*17.)+.76*sin(elapsed*8.6)+.28*cos(elapsed*26.1)
 	witness.tick(dt,eye)
 
 func grove():
@@ -267,7 +281,7 @@ func grove():
 		var k=row[2]
 		var s=rng.randf_range(.85,1.34)
 		var rot=rng.randf()*TAU
-		f.show_mesh(self,geo.woods.trunks[k],p-Vector3.UP*.3,Vector3.ONE*s,f.pbr("bark")).rotation.y=rot
+		f.show_mesh(self,geo.woods.trunks[k],p-Vector3.UP*.3,Vector3.ONE*s,geo.woods.bark[int(k==3)]).rotation.y=rot
 		if geo.woods.types[k]:f.show_mesh(self,geo.woods.types[k],p-Vector3.UP*.3,Vector3.ONE*s,geo.woods.foliage).rotation.y=rot
 		f.solid(self,p+Vector3.UP*2.,Vector3(.58*s,4.,.58*s),0.,true)
 		for j in 3:

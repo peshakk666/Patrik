@@ -219,7 +219,7 @@ func second(i):
 
 func begin():
 	phase=1
-	app.tracker.focus="feathers"
+	app.tracker.suggest("feathers")
 	ch.close()
 	app.ui.note("F2   ·   Deník pouti a kompas")
 
@@ -239,7 +239,7 @@ func accept():
 	app.byti.project()
 	phase=0
 	ch.close()
-	app.ui.note("Pero   %d / 4    ·    F2   Deník pouti"%feathers.size())
+	app.ui.note("Pero   %d / 4    ·    "%feathers.size()+app.veil.BONUS[feathers.size()-1])
 
 func notes():
 	var msg=""

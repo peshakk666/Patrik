@@ -1,4 +1,5 @@
 extends Node3D
+var duck=1.
 var suppress=false
 var voices={}
 var options
@@ -41,7 +42,7 @@ func tick(dt,p,walk,mask):
 	for key in voices:
 		var scale=(0. if suppress else options.music) if key=="veil" else (options.effects if key=="fire" else options.ambience)
 		mix_levels[key]=lerpf(mix_levels[key],values[key]*scale,minf(dt,1.))
-		voices[key].volume_db=linear_to_db(maxf(mix_levels[key],.0001))
+		voices[key].volume_db=linear_to_db(maxf(mix_levels[key]*duck,.0001))
 	var sample="rock" if zone=="hrad" or mask.r>.78 else ("leaf" if mask.r<.18 else "trail")
 	steps.advance(dt,walk,sample,options.effects)
 

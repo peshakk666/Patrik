@@ -2,6 +2,10 @@ shader_type sky;
 uniform vec3 horizon : source_color = vec3(.73,.49,.59);
 uniform vec3 zenith : source_color = vec3(.09,.08,.23);
 uniform vec3 lunar = vec3(.86,.53,-.075);
+uniform float moon_age;
+uniform float clouds_bias;
+uniform float reveal;
+uniform bool quiet;
 uniform float night = .8;
 float hash(vec2 p){return fract(sin(dot(mod(p,1024.),vec2(41.123,71.17)))*41258.54);}
 float noise(vec2 p){
@@ -14,12 +18,22 @@ void sky(){
  vec3 c=mix(horizon,zenith,smoothstep(0.,.86,pow(h,.69)));
  vec2 p=d.xz/(h+.15);
  float clouds=noise(p*vec2(2.,3.)+TIME*.004)*.54+.28*noise(p*6.-TIME*.007)+.18*noise(p*18.);
- c=mix(c,c*.38+zenith*.3,smoothstep(.4,.8,clouds)*.76);
+ c=mix(c,c*.38+zenith*.3,smoothstep(.4,.8,clouds+clouds_bias)*.76);
  vec2 s=p*110.;
  c+=vec3(.97,.79,.64)*night*step(.986,hash(floor(s)))*smoothstep(.13,0.,length(fract(s)-.5))*smoothstep(.07,.28,h);
  float aurora=exp(-abs(h-.59-.078*sin(p.y*4.+TIME*.18))*14.);
  c+=vec3(.014,.093,.074)*aurora*night*noise(p*vec2(5.,40.)+TIME*.07);
+ float band=abs(d.y-.48+.43*d.x-.19*d.z);
+ float nebula=exp(-band*band*35.)*noise(p*5.2)*noise(p*18.);
+ c+=mix(vec3(.10,.19,.21),vec3(.23,.14,.29),noise(p*3.1))*nebula*night;
+ if(!quiet){
+   float fly=fract(TIME/41.);
+   vec2 path=vec2(d.x+1.12-fly*29.,d.y-.78+fly*12.);
+   c+=vec3(.72,.86,1.)*night*exp(-abs(path.y+.414*path.x)*611.-abs(path.x)*17.)*step(.0,d.z);
+   c+=vec3(.6,.9,1.)*smoothstep(.034,0.,length(fract(s*1.52)-.5))*step(.985,hash(floor(s*1.52)))*(.5+.43*sin(TIME*1.7+s.x))*night;
+ }
+ c+=vec3(.05,.13,.084)*reveal*aurora;
  float moon=length(d-normalize(lunar));
- c+=vec3(.76,.83,1.)*(.024/(moon+.03)+smoothstep(.064,.061,moon)*(.55+noise(p*45.)*.68))*night;
+ c+=vec3(.76,.83,1.)*(.024/(moon+.03)+smoothstep(.064,.061,moon)*(.55+noise(p*45.)*.68)*smoothstep(.058,.063,length(d-normalize(lunar+vec3(.01,.012,.09+.041*cos(moon_age))))))*night;
  COLOR=mix(zenith*.46,c,smoothstep(-.19,.014,d.y));
 }

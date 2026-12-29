@@ -307,6 +307,7 @@ func _unhandled_input(event):
 				target.show()
 				target.grab_focus()
 			KEY_F:
+				if pilgrimage and not event.shift_pressed:return
 				if is_instance_valid(car):return
 				if camera_mode!=0:
 					camera_mode=2
@@ -324,9 +325,11 @@ func _unhandled_input(event):
 			KEY_G: toggle_car_pending=true
 			KEY_U:
 				if is_instance_valid(car):car.set_lights(not car.headlights_on)
-			KEY_X: reset_car_pending=true
+			KEY_X:
+				if not pilgrimage or car!=null:reset_car_pending=true
 			KEY_M: toggle_map()
-			KEY_N: map_ui.minimap_visible=not map_ui.minimap_visible
+			KEY_N:
+				if not pilgrimage or event.shift_pressed:map_ui.minimap_visible=not map_ui.minimap_visible
 			KEY_J: weather.next_season()
 			KEY_K:
 				if not pilgrimage:weather.next_weather()
@@ -417,10 +420,13 @@ func _physics_process(dt: float):
 	if reset_car_pending:
 		reset_car_pending=false
 		if is_instance_valid(car):car.reset_car()
-	weather.tick(dt,focus if free else player.position)
+	var campaign=pilgrimage and get_parent().has_method("in_village")
+	if campaign:
+		weather.scenery(get_parent(),dt)
+	weather.tick(dt*get_parent().veil.scale_time() if campaign else dt,focus if free else player.position)
 	life.update_flight(dt,weather.daylight,weather.season)
 	life.update_smoke(1.0+weather.wet*.9)
-	fauna.tick(dt,focus if free else player.position,player.position)
+	fauna.tick(dt*get_parent().veil.scale_time() if campaign else dt,focus if free else player.position,player.position)
 	if auto_quality:
 		quality_timer+=dt
 		if quality_timer>12.0:
@@ -453,14 +459,22 @@ func _physics_process(dt: float):
 			dir=Vector3.ZERO
 		player.velocity.x=dir.x*speed
 		player.velocity.z=dir.z*speed
-		if player.is_on_floor():
+		if pilgrimage and not free and get_parent().has_method("in_village"):
+			var motion:Vector3=get_parent().veil.village_motion(player,dir,speed,dt)
+			player.velocity.x=motion.x
+			player.velocity.z=motion.z
+		elif player.is_on_floor():
 			player.velocity.y=-.1
 			if pressed(KEY_SPACE) and not free: player.velocity.y=5.4
 		else: player.velocity.y-=18*dt
 		var previous:=player.position
 		player.move_and_slide()
 		if pilgrimage:avatar.air=not player.is_on_floor()
-		avatar.animate(dir,speed,dt)
+		if pilgrimage:
+			var actual:Vector3=player.position-previous
+			actual.y=0.
+			avatar.animate(actual.normalized(),actual.length()/dt,dt)
+		else:avatar.animate(dir,speed,dt)
 		if not terrain.inside(player.position): player.position=previous
 		if player.position.y<terrain.elevation(player.position)-4:
 			player.position.y=terrain.elevation(player.position)+1.4

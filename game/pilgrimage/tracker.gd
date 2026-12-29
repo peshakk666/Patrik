@@ -7,6 +7,7 @@ const MINERALS=["olivín","křišťál","ametyst"]
 var app
 var ch
 var j
+var stopped=false
 var focus="flames"
 var selected=0
 var stage=-1
@@ -36,6 +37,8 @@ func reset(data):
 	if not state is Dictionary:state={}
 	focus=str(state.get("focus","flames" if ch.enabled else ""))
 	if focus not in ["pin","stone","guide","flames","feathers","echo","site","voice","field","quest","resident",""]:focus=""
+	stopped=state.get("stopped",focus=="")==true
+	goal_cache=[]
 	selected_voice=clampi(int(state.get("voice",0)),0,9)
 	selected=clampi(int(state.get("site",0)),0,9)
 	stage=clampi(int(state.get("echo",-1)),-1,4)
@@ -43,7 +46,7 @@ func reset(data):
 	clock=0.
 
 func sync():
-	app.memory.tracker={"focus":focus,"voice":selected_voice,"site":selected,"echo":stage,"ending":ending}
+	app.memory.tracker={"stopped":stopped,"focus":focus,"voice":selected_voice,"site":selected,"echo":stage,"ending":ending}
 
 func quest(key):
 	match key:
@@ -86,9 +89,18 @@ func location(i,title):
 	var s=Site.SITES[i]
 	return [title,s[0],s[2],s[3],"E",i]
 
+func suggest(key):
+	if not stopped:select_goal(key)
+
+func select_goal(key):
+	stopped=key==""
+	focus=key
+	goal_cache=[]
+	clock=0.
+
 func track(key,site=-1):
 	if site>=0:selected=site
-	focus=key
+	select_goal(key)
 	if focus in ["echo","flames","voice"]:ch.enabled=true
 	clock=0.
 	ch.close()
@@ -114,7 +126,7 @@ func travel():
 func _process(dt):
 	if app==null:return
 	hide()
-	if app.title or app.editing or app.loading or app.ui.section!="play":return
+	if app.byti.navigation==2 or app.veil.meditation>0. or app.title or app.editing or app.loading or app.ui.section!="play":return
 	if app.in_village():
 		var v=app.village
 		if v.map_ui.expanded or v.target.visible or (v.car and not app.wild.riding()) or v.help or v.residents.menu.panel.visible or (v.residents.editor and v.residents.editor.panel.visible):return
@@ -127,7 +139,7 @@ func _process(dt):
 	if not cam:return
 	via=""
 	var diff
-	if app.rpg.inside():
+	if app.rpg.inside() and focus=="flames":
 		var b=app.byti
 		var id=b.target()
 		if b.s.db.objects[id].zone!="cave" or b.s.has("witness"):id="coop.exit"
@@ -138,7 +150,7 @@ func _process(dt):
 		meters=diff.length()
 		if absf(pos.y-cave.pt.y)>5.:
 			diff=app.flat(cave.at(cave.pt.y+signf(pos.y-cave.pt.y)*3.)-cave.at(cave.pt.y,b.here().x))
-	elif not goal_cache:
+	elif not goal_cache or app.rpg.inside():
 		goal_cache=["Kompas","Sever",app.in_village(),Vector2.ZERO,"",0]
 		diff=Vector2.UP
 		meters=INF

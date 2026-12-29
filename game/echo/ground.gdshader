@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
+uniform float rain;
+uniform int detail;
 uniform sampler2D cover : filter_linear,repeat_disable;
 uniform sampler2D leaf : source_color,filter_linear_mipmap;
 uniform sampler2D normal_leaf : hint_normal,filter_linear_mipmap;
@@ -39,9 +41,13 @@ void fragment(){
     float moss=smoothstep(.35,.76,growth*.7+vein.r*.3);
     soil*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
     soil+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-water)*(1.-path);
-    ALBEDO=mix(soil*.97,vec3(.038,.19,.22)+.04*sin(TIME+p.x*4.+sin(p.y)),water);
+    float wet=rain*smoothstep(.15,.83,vein.g*.4+growth*.8);
+    float rip=sin(TIME+p.x*4.+sin(p.y))*cos(p.y*6.-TIME*.72);
+    if(detail>0)rip+=.38*sin(p.x*23.+TIME*2.7+sin(p.y*12.));
+    vec3 stream=mix(vec3(.028,.136,.19),vec3(.22,.41,.42),.52+rip*.32);
+    ALBEDO=mix(soil*(.97-.29*wet),stream,water);
  float w=max(steep,path);
  NORMAL_MAP=mix(texture(normal_leaf,uv).rgb,texture(normal_rock,uv*.62).rgb,w);
  NORMAL_MAP_DEPTH=.68;
- ROUGHNESS=mix(mix(texture(rough_leaf,uv).r,texture(rough_rock,uv*.62).r,w),.14,water);
+ ROUGHNESS=mix(mix(texture(rough_leaf,uv).r,texture(rough_rock,uv*.62).r,w)*(1.-wet*.67),.14,water);
 }

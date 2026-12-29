@@ -228,7 +228,7 @@ func walk(row):
 func start_walk(k):
 	m.walks[k]=1
 	if k=="hora":
-		a.tracker.focus=""
+		a.tracker.select_goal("")
 		m.foot=false
 	if k=="velikost":
 		m.close=false

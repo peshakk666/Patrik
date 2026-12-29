@@ -149,19 +149,20 @@ func build(owner_node,s):
 
 func move(dir,dt,run):
 	var start=pt
-	pt+=Vector2(dir.x,-dir.z)*(6.1 if run else 3.55)*dt
+	var v=r.app.veil.cave_motion(dir,dt,6.1 if run else 3.55)
+	pt+=Vector2(v.x,-v.z)*dt
 	pt.y=clampf(pt.y,.4,39.)
 	pt.x=clampf(pt.x,mid(pt.y)-width(pt.y),mid(pt.y)+width(pt.y))
 	var walk=pt.distance_to(start)
 	hero.animate(dir if walk>.0001 else Vector3.ZERO,walk/maxf(dt,.001),dt)
 	steps.advance(dt,walk,"rock",r.app.options.effects)
 func refresh(dt):
-	hero.position=at(pt.y,pt.x-mid(pt.y))+Vector3.UP*.89
+	hero.position=at(pt.y,pt.x-mid(pt.y))+Vector3.UP*(.89+r.app.veil.cave_height)
 	lamp.position=hero.position+Vector3.UP*.92+Vector3.BACK*.53
 	cam.position=hero.position+Vector3(0,13,14).rotated(Vector3.UP,face)
 	cam.look_at(hero.position+Vector3.FORWARD*.85)
 	key.rotation.y+=dt
-	air.volume_db=linear_to_db(maxf(.0001,.24*r.app.options.ambience))
+	air.volume_db=linear_to_db(maxf(.0001,.24*r.app.options.ambience*r.app.veil.spirit.duck))
 	for j in ghost.size():
 		ghost[j].animate(Vector3.ZERO,0.,dt)
 		ghost[j].position.y=at(-ghost[j].position.z).y+.86+sin(clock+j)*.11

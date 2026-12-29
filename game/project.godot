@@ -1,5 +1,6 @@
 config_version=5
 [application]
+config/version="6.0.0"
 config/name="Patrik, cesta za Elohim"
 config/use_custom_user_dir=false
 run/main_scene="res://echo/elohim.tscn"
@@ -17,6 +18,10 @@ renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=1
 lights_and_shadows/directional_shadow/size=2048
 [shader_globals]
+vi_breath={
+"type": "float",
+"value": 0.0
+}
 v4_season={
 "type": "float",
 "value": 1.0

@@ -17,6 +17,7 @@ var density=1.
 var pending=[]
 var center=Vector2i(-200,-200)
 var width=1729
+var roof_mats={}
 var route=PackedVector2Array()
 
 func setup(factory,options):
@@ -138,7 +139,13 @@ func build_house(parent,h):
 	var top=high+maxf(2.8,h[4]*2.85)
 	var roof=f.surface()
 	var c=Vector3(center_pt.x,top+2.25,center_pt.y)
-	var tint=f.mat(["6b4749","493c4d","884e45","48404a"][str(h[0]).hash()%4])
+	var hue=["8c5657","594d64","97554a","5b5156"][str(h[0]).hash()%4]
+	if not roof_mats.has(hue):
+		var material=f.pbr("wall").duplicate()
+		material.uv1_scale=Vector3.ONE*.62
+		material.albedo_color=Color(hue)
+		roof_mats[hue]=material
+	var tint=roof_mats[hue]
 	tint.cull_mode=BaseMaterial3D.CULL_DISABLED
 	for i in poly.size():
 		var a=poly[i-1]
@@ -149,6 +156,11 @@ func build_house(parent,h):
 		var yaw=-d.angle()
 		f.box(parent,Vector3(mid.x,(top+low-1.)*.5,mid.y),Vector3(d.length()+.08,top-low+1.,.26),f.pbr("wall"),true,yaw)
 		if d.length()>3:
+			for z in [-.63,.63,0.]:
+				var c2=mid+d.normalized()*z
+				f.box(parent,Vector3(c2.x,high+1.6,c2.y),Vector3(.066,1.33,.36),f.pbr("bark"),false,yaw)
+			for y in [-.61,.14,.61]:
+				f.box(parent,Vector3(mid.x,high+1.6+y,mid.y),Vector3(1.34,.075,.36),f.pbr("bark"),false,yaw)
 			f.box(parent,Vector3(mid.x,high+1.6,mid.y),Vector3(1.,1.16,.31),f.mat("cb955f",.66),false,yaw)
 		f.tri(roof,Vector3(a.x,top,a.y),Vector3(b.x,top,b.y),c)
 	f.finish(parent,roof,tint)

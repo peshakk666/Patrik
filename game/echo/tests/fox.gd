@@ -42,6 +42,10 @@ func run():
 	await press(KEY_K)
 	check(a.riding() and a.team.foxes.size()==2 and not is_instance_valid(a.preview),"K")
 	if a.riding():
+		for i in [1,2,0]:
+			await press(KEY_T)
+			await process_frame
+			check(w.byti.navigation==i and w.tracker.visible==(i!=2),"T na spřežení "+str(i))
 		var p=a.team.position
 		var yaw=a.team.yaw
 		for i in 35:a.team.drive(1./60.,1.,.22,false,null)

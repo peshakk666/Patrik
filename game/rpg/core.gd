@@ -322,7 +322,7 @@ func resident_tags():
 		if not pin:
 			pin=tag(actor,"?")
 			pin.name="Nabidka"
-		pin.visible=distance<24. and app.ui.section=="play" and not sim.menu.panel.visible
+		pin.visible=not app.byti.hidden and distance<24. and app.ui.section=="play" and not sim.menu.panel.visible
 		pin.text={"active":"◆","return":"!"}.get(task.get("stage",""),"?")
 		pin.pixel_size=.007*clampf(1.-distance*.026,.43,1.)
 		pin.modulate=Color("f9ba66" if app.tracker.focus=="resident" and data.get("resident","")==id else "88dacf")
@@ -330,10 +330,14 @@ func resident_tags():
 func errands():
 	var sim=app.village.residents
 	ch.say("Zápisky z obcí","Úkol přijmeš u jeho zadavatele. Poloha obyvatel se v průběhu dne mění.","book")
-	for id in sim.people:
-		var task=resident_offer(sim,id)
-		if not task:continue
-		var state={"active":"na cestě","return":"k odevzdání"}.get(task.get("stage",""),"nabídka")
+	for id in sim.quests:
+		if id not in sim.people:continue
+		var task=sim.quests[id]
+		if task.get("stage")=="done":
+			app.ui.body_text(ch.ui,"✓    "+task.name+"    /    "+sim.full(sim.people[id]))
+			continue
+		if task.get("stage") not in ["active","return"]:continue
+		var state={"active":"na cestě","return":"k odevzdání"}.get(task.get("stage",""),"")
 		ch.option(task.name+"    /    "+sim.full(sim.people[id])+"    ·    "+state,resident_detail.bind(id))
 	ch.option("Deník",app.tracker.journal)
 func resident_detail(id):

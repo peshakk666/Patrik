@@ -96,7 +96,7 @@ func run():
 	await snap("Denik")
 	key(KEY_J)
 	key(KEY_E)
-	expect(btn("Jan u věčného ohně"),"E target")
+	expect(w.ui.section=="chapter","E directly addresses Jan")
 	expect(btn("Přisednout k ohni"),"E prologue")
 	key(KEY_ESCAPE)
 	expect(w.ui.section=="play","close")

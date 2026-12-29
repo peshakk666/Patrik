@@ -67,7 +67,7 @@ func choose(row):
 		if row.has("field"):app.wild.selected=row.field
 		if row.has("site"):app.tracker.selected=row.site
 		if row.has("quest"):app.rpg.chosen=row.quest
-		app.tracker.focus=row.track
+		app.tracker.select_goal(row.track)
 		app.tracker.clock=0.
 		info.text+="   ·   sleduji"
 		queue_redraw()

@@ -8,6 +8,7 @@ var f
 var root
 var mark
 var halo
+var sprouts=[]
 var wheel
 var rain
 var ornament
@@ -31,6 +32,7 @@ func invalidate():
 	phase=""
 	if is_instance_valid(root):root.free()
 	actors.clear()
+	sprouts.clear()
 	wheel=null
 	light=null
 	ornament=null
@@ -120,12 +122,12 @@ func rocks():
 	for i in [-1,0,1]:
 		var v=Vector3(i*.68,.49,-.71)
 		f.cyl(kit,v,.37,.55,f.mat("743944"))
-		f.cyl(kit,v+Vector3.UP*.29,.398,.048,f.mat("ecd1a4"))
+		f.cyl(kit,v+Vector3.UP*.29,.398,.048,f.mat("bb9779"))
 		for j in [-1,1]:f.ring(kit,v+Vector3.UP*.23*j,.376,.023,gold)
 		if i:
 			v.x*=1.33
 			f.stem(kit,v, v+Vector3.UP*.91,.026,rock)
-			f.cyl(kit,v+Vector3.UP*.92,.404,.027,gold).rotation.z=i*.21
+			f.cyl(kit,v+Vector3.UP*.92,.404,.027,f.mat("b98b42",.12)).rotation.z=i*.21
 	var p=group("rock.spiral")
 	for i in 38:
 		var v=Vector3(.18+i*.052,.04+i*.008,0).rotated(Vector3.UP,i*.32)
@@ -152,6 +154,15 @@ func pond():
 func garden():
 	var s=d.s
 	var fixed=s.has("checked")
+	if a.veil.memory.garden.has("bed"):
+		var channel=group("garden.drain")
+		f.box(channel,Vector3(-1.48,.083,.0),Vector3(3.1,.09,.26),water)
+		for j in 9:
+			var leaf=f.group(channel,Vector3(-j*.32-.4,.022,.28+sin(j)*.065))
+			f.cyl(leaf,Vector3.UP*.23,.021,.46,wood)
+			for k in [-1,1]:
+				f.ball(leaf,Vector3(k*.091,.32,.01),Vector3(.32,.092,.13),f.mat("97ba68")).rotation.z=.46*k
+			sprouts.append(leaf)
 	for i in 4:
 		var v=pos("garden.sill")+Vector3(i*2.7,0,-2.)
 		v=a.chapter.ground(a.flat(v))
@@ -236,6 +247,9 @@ func update(dt):
 	if phase!=d.zone():refresh()
 	if not is_instance_valid(root):return
 	clock+=dt
+	if sprouts:
+		var age=a.memory.time-float(a.veil.memory.garden.get("bed",0.))
+		for sprout in sprouts:sprout.scale=Vector3.ONE*clampf(.27+age/85.,.27,1.)
 	if is_instance_valid(rain):rain.position.y=pos("garden.path").y+fmod(-clock*6.,3.)
 	if is_instance_valid(wheel):wheel.rotation.z=-TAU*clock/5.
 	if is_instance_valid(ornament) and not d.record.get("reduced",false):ornament.rotation.y=clock*.53
@@ -249,7 +263,7 @@ func update(dt):
 	if phase!=d.s.db.objects[id].zone or d.s.has("witness") or d.hidden or a.ui.section!="play":return
 	halo.position=pos(id)
 	var dist=d.here().distance_to(d.point(id))
-	halo.visible=dist<38. and a.tracker.focus in ["flames",""]
+	halo.visible=dist<38. and a.tracker.focus=="flames"
 	mark.text="?" if d.s.node.begins_with("plamen.") or d.s.node=="ohen.intro" else "!" if d.s.node.ends_with("navrat") or d.s.node=="coop.return" else "◆"
 	mark.modulate=Color("f7c366" if mark.text!="◆" else "95e5f4")
 	mark.pixel_size=.0058*clampf(1.1-.017*dist,.5,1.)*(1. if d.record.get("reduced",false) else 1.+.055*sin(3.*clock))

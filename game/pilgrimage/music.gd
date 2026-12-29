@@ -62,7 +62,7 @@ func _process(dt):
 	var muted=app.in_village() and app.village.weather.muted
 	var level=.64
 	mix=move_toward(mix,level if active and not muted else 0.,dt*.65)
-	volume_db=linear_to_db(maxf(.0001,mix*float(app.options.music)*app.voice.duck))
+	volume_db=linear_to_db(maxf(.0001,mix*float(app.options.music)*app.voice.duck*sqrt(app.veil.spirit.duck)))
 	app.sound.suppress=active
 	if app.in_village():app.village.get_node("Atmosfera").suppress=active
 

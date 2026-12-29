@@ -69,3 +69,10 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Pro herní události volej State.apply_event po ověření hry v controller.gd. _step slouží pro tento přechod a obnovu. Překreslení UI a kroky S nesmí znovu spustit hlas scény. Změny ID a pořadí vyžadují migraci. Staré byti- pozice jsou pouze pro čtení. Ukládej do byti2-.
 - S01 až S03 ponech vypnuté. Zkušební úkoly patří do testů s vlastní složkou uživatele. Nepřipojuj dřívější plameny jako další cestu k postupu. Pouť peří a příběhy obyvatel zůstávají samostatné.
 - Spusť kontroly podle docs/Patrik-V.md. Před exportem ověř obnovu volby u vzdáleného objektu, návrat pro radu, alternativy scén 48 a 80 a průchod po epilogu.
+
+## Patrik VI • Svět za závojem
+
+- Zachovej jméno aplikace kvůli user://. Nové funkce připojuj k hlavní scéně echo/elohim.tscn. Přednost mají aktuální testy a postupy v docs/Patrik-VI.md. Při testech používej vlastní prázdnou složku XDG_DATA_HOME. Pro migraci smíš kopírovat jen syntetický výsledek staré testovací sady.
+- Plameny čti z byti/state.gd, pera z pilgrimage/journey.gd. Nepřidávej druhou sadu příznaků. Nové otisky přidávej ve veil/spiritual_objects.gd s trvalým klíčem, herní oblastí, místní polohou, úrovní, názvem a textem. Ve stavu observatory.veil ukládej výsledky akcí. Do pozice neukládej uzly, vstupy, přechodové ani fyzikální stavy.
+- Pro automatické doporučení používej tracker.suggest. select_goal je určen pro výslovný výběr. Režimy T musí obsluhovat stejně kompas i značky. Žádné volání cestovních testů z herního ovládání.
+- Zrak nesmí přepisovat Engine.time_scale, mluvené hlasy ani nastavení zvuku hráče. Ověř v Compatibility rendereru, při vypnutých efektech, s ovládáním držet i přepínat a v nové i obnovené hře.

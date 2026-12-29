@@ -47,7 +47,11 @@ static func make(f,parent,id,at,scale_=1.,count=1):
 				f.cyl(rod,Vector3.ZERO,.046,1.56,wood)
 				f.ball(rod,Vector3.UP*.78,Vector3(.134,.192,.134),bronze)
 				for k in 6:f.ring(rod,Vector3.UP*(-.68+.051*k),.05,.011,gold)
-		"letter":
+		"old_coin":
+			f.cyl(node,Vector3.ZERO,.6,.11,bronze).rotation.x=PI*.5
+			f.ring(node,Vector3.BACK*.066,.5,.031,gold).rotation.x=PI*.5
+			f.ball(node,Vector3.BACK*.076,Vector3(.27,.57,.047),gold).rotation.z=.39
+		"letter","mud_note":
 			var paper=f.mat("ebd196")
 			f.box(node,Vector3.ZERO,Vector3(1.13,.91,.08),paper)
 			for y in [-.43,.43]:f.cyl(node,Vector3.UP*y,.079,1.2,paper).rotation.z=PI*.5
@@ -55,7 +59,7 @@ static func make(f,parent,id,at,scale_=1.,count=1):
 			f.cyl(node,Vector3(.34,-.16,.093),.14,.065,f.mat("b63b40")).rotation.x=PI*.5
 			f.ball(node,Vector3(.34,-.16,.13),Vector3(.08,.14,.044),gold)
 			node.rotation.z=.16
-		"pip","acorn","seed","echo","apple":
+		"wind_seed","pip","acorn","seed","echo","apple":
 			var fruit=f.mat("e6643c" if id=="apple" else "bc6d34")
 			f.ball(node,Vector3.DOWN*.13,Vector3(.63 if id!="apple" else 1.,.94,.66),fruit)
 			f.stem(node,Vector3.UP*.18,Vector3(.14,.55,0),.033,wood)

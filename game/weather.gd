@@ -2,6 +2,32 @@ extends Node3D
 ## All time, weather and season effects run locally; no external assets required.
 const SEASONS=["Jaro","Léto","Podzim","Zima"]
 const WEATHER=["Jasno","Déšť","Bouřka","Údolní mlha"]
+# Override the picture independently of the clock driving villagers and quests.
+var override_mode:=-1
+var target_wet:=-1.
+var breeze:=-1.
+var sky_bias:=0.
+var veil_night:=-1.
+var veil_hue:=Color.WHITE
+var veil_weight:=0.
+var dusk_weight:=0.
+func scenery(w,dt:float):
+	var manual:int=6 if w.weather.forced() else w.options.weather
+	override_mode=2 if manual==7 else 1 if manual in [5,6] else 3 if manual in [3,4] else 0 if manual else -1
+	target_wet=w.weather.SKY[manual][0] if manual else -1.
+	quiet=w.veil.reduced()
+	breeze=w.veil.wind*(.25 if quiet else 1.)
+	sky_bias=move_toward(sky_bias,w.weather.SKY[manual][4] if manual in [1,2,8] else 0.,dt*.12)
+	var mode:int=w.weather.SKY[manual][3]
+	var grading:=mode>=0
+	veil_weight=move_toward(veil_weight,float(grading),dt*.27)
+	if grading:
+		var row=w.env.PALETTE[mode]
+		veil_hue=veil_hue.lerp(Color(row[0]),minf(1.,dt*1.35))
+		veil_night=move_toward(maxf(0.,veil_night),minf(row[6],1.),dt*.32)
+	dusk_weight=move_toward(dusk_weight,float(manual in [11,12]),dt*.43)
+
+var quiet:=false
 var hours:=9.5
 var day:=1
 var season:=1
@@ -123,25 +149,26 @@ func tick(dt:float,center:Vector3):
 	hours+=dt*24./1080.
 	cloud_offset=fposmod(cloud_offset+dt*(.0011+wet*.0024),100.0)
 	roll_day()
-	if auto_weather:
+	if override_mode>=0:weather=override_mode
+	elif auto_weather:
 		weather_timer-=dt
 		if weather_timer<=0.:
 			var roll:=rng.randf()
 			weather=0 if roll<.43 else (1 if roll<.73 else (2 if roll<.85 else 3))
 			weather_timer=rng.randf_range(75.,145.)
 			lightning_timer=rng.randf_range(3.,11.)
-	wet=move_toward(wet,1.0 if weather in [1,2] else 0.0,dt*.10)
+	wet=move_toward(wet,target_wet if target_wet>=0. else (1.0 if weather in [1,2] else 0.0),dt*.10)
 	flash=move_toward(flash,0.,dt*5.)
 	if weather==2:
 		lightning_timer-=dt
 		if lightning_timer<=0:
-			flash=2.9
+			flash=0.0 if quiet else 2.9
 			thunder_delay=rng.randf_range(.35,2.4)
 			lightning_timer=rng.randf_range(7.,19.)
 	if thunder_delay>=0.:
 		thunder_delay-=dt
 		if thunder_delay<0. and audio.has("thunder") and not muted:
-			audio.thunder.volume_db=-8
+			audio.thunder.volume_db=-8+linear_to_db(maxf(.0001,elohim_mix))
 			audio.thunder.play()
 	rain.position=center+Vector3.UP*18.
 	accumulator+=dt
@@ -156,9 +183,9 @@ func tick(dt:float,center:Vector3):
 func apply_environment():
 	if sun==null: return
 	var arc:=sin((hours-6.)*TAU/24.)
-	daylight=smoothstep(-.15,.22,arc)
+	daylight=lerpf(smoothstep(-.15,.22,arc),1.-maxf(0.,veil_night),veil_weight)
 	var twilight:=maxf(0.,1.-absf(arc)*3.2)*daylight
-	var overcast:float=[0.,.55,.82,.38][weather]
+	var overcast:float=clampf([0.,.55,.82,.38][weather]+sky_bias,0.,1.)
 	var sun_tint:=Color("#fff0ce").lerp(Color("#ffad6e"),twilight)
 	sun.rotation_degrees=Vector3(-maxf(arc*70.,.5),hours*15.-105.,0.)
 	sun.light_color=sun_tint.lerp(Color("#c7d5e0"),overcast*.6)
@@ -173,7 +200,7 @@ func apply_environment():
 	sky_material.set_shader_parameter("ground_color",Color("#25364a").lerp(Color("#7d9c67"),daylight))
 	sky_material.set_shader_parameter("cloud_light",cloud_light)
 	sky_material.set_shader_parameter("cloud_shadow",cloud_shadow)
-	sky_material.set_shader_parameter("cloud_cover",[.40,.76,.92,.60][weather])
+	sky_material.set_shader_parameter("cloud_cover",clampf([.40,.76,.92,.60][weather]+sky_bias,.12,.98))
 	sky_material.set_shader_parameter("cloud_offset",cloud_offset)
 	sky_material.set_shader_parameter("daylight",daylight)
 	sky_material.set_shader_parameter("sun_direction",sun.global_transform.basis.z.normalized())
@@ -195,7 +222,9 @@ func apply_environment():
 		sky_material.set_shader_parameter("sky_top",Color("302348").lerp(sky_day,daylight*.42))
 		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4))
 	RenderingServer.global_shader_parameter_set("v4_season",float(season))
-	RenderingServer.global_shader_parameter_set("v4_wind",[.55,.95,1.65,.32][weather])
+	if veil_weight>0.:
+		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4).lerp(veil_hue,veil_weight))
+	RenderingServer.global_shader_parameter_set("v4_wind",breeze if breeze>=0. else [.55,.95,1.65,.32][weather])
 	RenderingServer.global_shader_parameter_set("v4_wet",wet)
 	RenderingServer.global_shader_parameter_set("v4_dark",1.-daylight)
 	var snowy:=season==3 and weather==1
@@ -206,4 +235,5 @@ func apply_environment():
 		rain.initial_velocity_min=1.2 if snowy else 10.
 		rain.initial_velocity_max=2.8 if snowy else 15.
 		rain.lifetime=5. if snowy else 1.6
-	rain.emitting=weather in [1,2]
+	if not snowy:rain_mesh.material.albedo_color=Color(.62,.79,.87,wet*(.27 if quiet else .55))
+	rain.emitting=wet>.04

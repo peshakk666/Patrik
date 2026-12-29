@@ -6,7 +6,11 @@ static func build(f,parent,point,index):
 	var wood=f.pbr("bark")
 	var gold=f.mat("f3bb6c",1.3)
 	var green=f.mat("497d60",.12)
-	var pond=f.mat("326478",.29)
+	if not f.mats.has("tarn"):
+		var mat=ShaderMaterial.new()
+		mat.shader=preload("res://veil/tarn.gdshader")
+		f.mats.tarn=mat
+	var pond=f.mats.tarn
 	var moon=f.mat("90f8ea",.62)
 	match index:
 		0:
@@ -15,9 +19,15 @@ static func build(f,parent,point,index):
 			f.cyl(n,v-Vector3.UP*.13,1.36,.41,f.pbr("stone"))
 			f.cyl(n,v+Vector3.UP*.09,1.26,.026,pond)
 			f.ring(n,v+Vector3.UP*.095,1.27,.046,f.mat("b4864a"))
-			for r in [.17,.39,.66]:
+			for r in [.92,1.18]:
 				f.ring(n,v+Vector3.UP*.106,r,.008,moon)
-			f.ball(n,v+Vector3.UP*.103,Vector3(.09,.016,.68),gold)
+			for i in 35:
+				var pos=v+Vector3(1.36,0,0).rotated(Vector3.UP,2.399*i)
+				if i%4==0:f.ball(n,pos,Vector3(.39,.24,.31),f.pbr("stone"))
+				elif pos.z< -1.72:
+					var tip=pos+Vector3(.11,.47+.24*sin(i),.04)
+					f.stem(n,pos,tip,.015,green)
+					f.ball(n,tip,Vector3(.05,.19,.05),wood)
 			var a=Vector3(1.48,-.41,-1.75)
 			var b=Vector3(1.76,1.92,-1.49)
 			var c=Vector3(0,2.77,-1.49)

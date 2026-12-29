@@ -157,6 +157,10 @@ func menu():
 	sub.position=Vector2(0,202)
 	sub.size=Vector2(370,30)
 	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var edition=label(title,"VI     /     SVĚT ZA ZÁVOJEM",15,Color("98d6ca"))
+	edition.position=Vector2(0,231)
+	edition.size=Vector2(370,24)
+	edition.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	var list=VBoxContainer.new()
 	title.add_child(list)
 	list.position=Vector2(13,263)
@@ -188,7 +192,7 @@ func panel(page,title,w,h,top=0):
 	label(card,title,30,gold,true)
 
 func paths():
-	panel("paths","Pět plamenů bytí",740,310)
+	panel("paths","VI    /    Svět za závojem",740,310)
 	label(card,"Trosky    /    U věčného ohně",22,gold,true)
 	label(card,"Promluv s Janem. Na cestě hledej očíslované kameny.",18,silver)
 	btn(card,"Začít u ohně",app.start.bind("chapter")).grab_focus()
@@ -231,7 +235,7 @@ func options(text,values,selected,cb):
 	choose.item_selected.connect(cb)
 
 func settings():
-	panel("settings","Nastavení",712,596)
+	panel("settings","Nastavení",732,649)
 	var o=app.options
 	options("Kvalita",["Nízká","Střední","Vysoká","Ultra"],int(o.quality),func(i):app.preset(i);settings())
 	options("Atmosféra",app.env.MODES,int(o.atmosphere),func(i):o.atmosphere=i;app.env.apply(o))
@@ -253,6 +257,7 @@ func settings():
 		var key=pair[1]
 		check.button_pressed=o[key]
 		check.toggled.connect(func(v):o[key]=v;app.env.apply(o))
+	btn(card,"Svět za závojem    ·    schopnosti a krajina",veil_settings)
 	btn(card,"Zvuk",app.voice.menu)
 	btn(card,"Dílna    ·    úkoly, předměty a značky",app.rpg.workshop.open)
 	btn(card,"Hlasy a dabing    ·    editor",app.voice.studio.open)
@@ -426,6 +431,15 @@ func folio(page,title,who=""):
 		var portrait=preload("res://rpg/portrait.gd").new()
 		art.add_child(portrait)
 		portrait.setup(app.rpg)
+	elif who=="knowledge":
+		heading="S V Ě T    Z A    Z Á V O J E M       /       VI"
+		role="Plameny a pera"
+		var emblem=preload("res://veil/seal.gd").new()
+		emblem.flames=app.byti.s.count()
+		emblem.feathers=app.journey.feathers.size()
+		art.add_child(emblem)
+		emblem.position=Vector2(40,143)
+		emblem.size=Vector2(320,320)
 	elif who=="book":
 		heading="Z Á P I S N Í K    /    Č E S K Ý   R Á J"
 		role="Krajina vzpomínek"
@@ -483,17 +497,19 @@ func body_text(block,text,color=Color("eae5da"),font_size=21):
 
 func controls():
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-	panel("controls","Ovládání",1010,663)
+	panel("controls","Ovládání",1190,592)
 	for pair in [
-		["C E S T A","WASD   chůze     /     Shift   běh     /     mezerník   skok v obci"],
+		["C E S T A","WASD   chůze     /     Shift   běh     /     F   skok, podrž pro přelet"],
 		["Rozhlédnutí","Q, →   otočit     /     táhnout kolečkem   kamera     /     kolečko   zoom     /     Z   srovnat"],
-		["Příběh","E   jednat a potvrdit    /    W, S   odpovědi    /    J   deník    /    T   skrýt značku v krajině"],
+		["Příběh","E   jednat a potvrdit    /    W, S   odpovědi    /    J   deník    /    T   cíl a kompas, kompas, vypnout"],
+		["Vnímání",app.veil.binding()+"   zrak po prvním plameni     /     N   naslouchat     /     Page Down   meditace"],
+		["Patrik","C   zakokrhat     /     X   hrabat     /     E   klovnout u předmětu     /     Shift + E   další akce"],
 		["Výbava","I   brašna     /     F2   deník     /     Tab   cíl v atlasu     /     F5   uložit     /     F4   píseň"],
-		["Mapa","M   atlas     /     v atlasu táhnout myší, kolečko mění měřítko     /     N   minimapa obcí"],
+		["Mapa","M   atlas     /     v atlasu táhnout myší, kolečko mění měřítko     /     Shift + N   minimapa obcí"],
 		["Přechody","E nebo M u kamene   cestovat pěšky mezi kameny     /     V   následovat stezku k hradu"],
 		["S P Ř E Ž E N Í","K   přivolat a nasednout, v klidu sesednout     /     G   vůz v obci"],
 		["Jízda","W, S   vpřed a vzad     /     A, D   řídit     /     mezerník   brzda     /     U   světla     /     O   signál     /     X   srovnat"],
-		["O B C E","E   oslovit či zaklepat     /     F   volná kamera     /     R, C   výška     /     V   pohled"],
+		["O B C E","E   oslovit či zaklepat     /     Shift + F   volná kamera     /     R, C   výška     /     V   pohled"],
 		["Prostředí","Shift + J   období     /     Shift + K   počasí     /     P   automatika     /     L   čas     /     B   zvuk"],
 		["Vývoj","1 až 5   vrstvy     /     F6, F7   grafika     /     F8 nebo Ctrl + Shift + I   editor"],
 		["T R O S K Y","R   odpočinek u ohně     /     L   atmosféra     /     Esc   nabídka či zpět     /     H   ovládání"]]:
@@ -504,3 +520,38 @@ func controls():
 		text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	btn(card,"Zpět",back).grab_focus()
+
+func veil_settings(detail=false):
+	panel("veil_settings","Svět za závojem    /    "+("Krajina" if detail else "Vnímání"),792,566)
+	var o=app.options
+	if detail:
+		for pair in [["Kvalita vegetace","leaf_quality"],["Pískovec","stone"],["Kvalita vody","water"],["Dosah stínů","shade"],["Život v okolí","fauna"]]:
+			var key=pair[1]
+			options(pair[0],["Vypnuto" if key=="fauna" else "Nízká","Střední","Vysoká","Ultra"],o[key],func(i):o[key]=i)
+		options("Počasí",app.weather.LABELS,o.weather,func(i):o.weather=i)
+		for pair in [["Hustota trávy","grass"],["Hustota mlhy","mist"]]:veil_slider(pair[0],pair[1],1.65)
+		label(card,"Stíny, mlhu a záři zapneš v hlavní nabídce nastavení.",16,silver)
+	else:
+		options("Duchovní zrak",["Mezerník","Y","Zpětné lomítko"],o.sight_key,func(i):o.sight_key=i)
+		options("Režim",["Podržet","Přepínat"],int(o.toggle_sight),func(i):o.toggle_sight=i==1)
+		options("Čas v krajině",["Přirozený","Zpomalit na 75 %"],int(o.slow),func(i):o.slow=i==1)
+		options("Jemnost obrysů",["Bez obrysů","Střední","Vysoká","Ultra"],o.sight_quality,func(i):o.sight_quality=i)
+		options("Optické zvukové nápovědy",["Vypnout","Zapnout"],int(o.sound_cues),func(i):o.sound_cues=i==1)
+		veil_slider("Hlasitost duchovních zvuků","spirit_audio",1.)
+		veil_slider("Intenzita světla","magic",1.5)
+		veil_slider("Výška skoku v metrech","jump_height",.85,.45,.01)
+		label(card,"Omezení pohybu efektů najdeš také v deníku.",16,silver)
+	btn(card,"Schopnosti a zvuk" if detail else "Podrobnosti krajiny",veil_settings.bind(not detail))
+	btn(card,"Použít a vrátit se",func():app.apply();settings())
+
+func veil_slider(text,key,maximum,minimum=0.,step=.05):
+	var line=row(text)
+	var bar=HSlider.new()
+	line.add_child(bar)
+	bar.custom_minimum_size.x=238
+	bar.min_value=minimum
+	bar.max_value=maximum
+	bar.step=step
+	bar.value=app.options[key]
+	var value=label(line,"%.2f"%bar.value,17,gold)
+	bar.value_changed.connect(func(v):app.options[key]=v;value.text="%.2f"%v)

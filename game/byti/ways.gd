@@ -103,7 +103,7 @@ func depart(origin,i):
 		a.arrive(s.p if i!=0 else a.START)
 	if b.c.last_scene!=int(a.in_village()):b.c.build()
 	b.sites.refresh()
-	if a.tracker.focus=="stone" and int(b.record.get("stone",-1))==i:a.tracker.focus="flames"
+	if a.tracker.focus=="stone" and int(b.record.get("stone",-1))==i:a.tracker.select_goal("")
 	a.tracker.clock=0.
 	if current()!=i:
 		a.ui.note("Ke kameni se nepodařilo dojít.")

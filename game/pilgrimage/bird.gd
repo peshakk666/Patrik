@@ -14,6 +14,14 @@ var holy=false
 var peck=0.
 var spread=0.
 var rest=0.
+var eyes=[]
+var jaw
+var crow=0.
+var scratch=0.
+var listen=0.
+var landing=0.
+var wind=0.
+var glide=false
 
 func oval(parent,p,size,col,tilt=0.):
 	var n=f.ball(parent,p,size,f.mat(col))
@@ -65,9 +73,10 @@ func _ready():
 	oval(head,Vector3(0,-.119,-.148),Vector3(.113,.184,.094),comb,-.37)
 	var beak=f.show_mesh(head,f.unit_cone,Vector3(0,-.031,-.206),Vector3(.151,.181,.14),f.mat("ffb446"))
 	beak.rotation.x=-PI/2
+	jaw=oval(head,Vector3(0,-.061,-.19),Vector3(.126,.046,.183),"d88326")
 	for side in [-1,1]:
-		oval(head,Vector3(side*.127,.029,-.094),Vector3(.068,.063,.071),"28151d")
-		f.ball(head,Vector3(side*.146,.04,-.118),Vector3.ONE*.021,f.mat("fff1aa",1.3))
+		eyes.append(oval(head,Vector3(side*.127,.029,-.094),Vector3(.068,.063,.071),"28151d"))
+		eyes.append(f.ball(head,Vector3(side*.146,.04,-.118),Vector3.ONE*.021,f.mat("fff1aa",1.3)))
 	for j in 4:
 		oval(head,Vector3(0,.164,-.109+.081*j),Vector3(.081,.18+.097*sin(j*.91),.113),comb,.31+j*.11)
 	if holy:
@@ -81,17 +90,34 @@ func animate(dir:Vector3,speed:float,dt:float):
 	var walking=dir.length_squared()>.01
 	if walking:
 		rotation.y=lerp_angle(rotation.y,atan2(-dir.x,-dir.z),minf(1,dt*11))
-		phase+=dt*(16. if speed>5. else 11.)
+		phase+=dt*clampf(speed*4.05,3.,26.)
 	clock+=dt
 	peck=maxf(0,peck-dt)
 	var bend=sin(peck*PI/.6) if peck>0 else 0.
-	var swing=sin(phase) if walking else 0.
+	var swing=sin(phase) if walking and not air else 0.
+	var call=sin(PI*clampf(crow/1.82,0.,1.))
+	var rake=sin(PI*clampf(scratch/.96,0.,1.))
+	var flutter=.5+.5*sin(clock*19.)
+	var blink=clampf(absf(fmod(clock,4.27)-.16)*14.,.07,1.)
+	for eye in eyes:eye.scale.y=blink
+	jaw.rotation.x=-.48*call*(.66+.34*flutter)-.23*bend
+	jaw.position.y=-.061-.035*call
 	for i in 2:
 		var side=1-2*i
-		legs[i].rotation.x=lerpf(legs[i].rotation.x,swing*.67*side+rest*.99,1.-exp(-dt*17.))
-		wings[i].rotation.z=lerpf(wings[i].rotation.z,-side*((1.35+.32*sin(clock*16.)) if air else .06+absf(swing)*.11+spread),1.-exp(-dt*13.))
-	breast.position.y=.468+.010*sin(clock*3.1)+.054*absf(swing)-.187*rest
-	breast.rotation.x=-bend*1.04
-	head.position.z=-.293-.052*swing
-	head.rotation.x=.066*sin(clock*2.2)+swing*.14-bend*.38
-	tail.rotation.z=.047*sin(clock*2.)
+		var stride=side*swing*.68+rest*.99
+		if air:stride=.97
+		elif scratch>0. and i==1:stride+=rake*sin(scratch*TAU*3.125)*1.13
+		legs[i].rotation.x=lerpf(legs[i].rotation.x,stride,1.-exp(-dt*29.))
+		legs[i].position.y=.29+maxf(0.,cos(phase)*side)*absf(swing)*.072-.043*absf(swing)
+		var flap=(1.34+.42*flutter) if air and not glide else (1.52+.08*flutter if glide else .06+absf(swing)*.11+spread+call*1.35)
+		wings[i].rotation.z=lerpf(wings[i].rotation.z,-side*flap,1.-exp(-dt*13.))
+		wings[i].rotation.x=flap*.31
+	breast.position.y=.468+.010*sin(clock*3.1)+.042*absf(swing)-.187*rest-.07*landing+.051*call
+	breast.rotation.x=-bend*1.04+call*.31-.34*rake-.12*float(air)
+	head.position.z=-.293-.052*swing-.054*rake
+	head.rotation.x=.066*sin(clock*2.2)+swing*.14-bend*.38+call*.32-.22*rake
+	head.rotation.z=.48*listen
+	head.rotation.y=.27*listen+.11*sin(clock*.96)*(1.-absf(swing))
+	tail.rotation.z=.047*sin(clock*2.)+.057*wind*sin(clock*4.7)
+	tail.rotation.x=.11*absf(swing)+.17*call+.15*rake
+	landing=move_toward(landing,0.,dt*5.5)

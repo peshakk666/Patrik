@@ -1,5 +1,9 @@
 {
  "items": {
+  "old_coin": ["Měděný groš","unikát","◉","V místě, kde bývala hlava krále, je vyražené zrnko."],
+  "wind_seed": ["Semínko větru","unikát","♠","Lehčí než peří. Že by někdo zaséval vánek?"],
+  "mud_note": ["Lístek ze studny","listina","✧","Na rubu zůstalo pár slov. Když budeš volat dolů, počkej i na druhou odpověď."],
+  "glass_chip": ["Úlomek křemene","unikát","♦","Po přiložení k uchu je v něm slyšet vlastní tep."],
   "whistle": [
    "Stříbrná píšťalka",
    "unikát",
