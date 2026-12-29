@@ -1,0 +1,3 @@
+0147f6159d9a95acfb561ec2483ba725ce3d33e720c2da79be573e98c09c6189  Patrik-VII-Godot.zip
+f65261ddffe3475f8f643219e99f712eb91dc07cc29063881a4a9aadcddd4795  Patrik-VII-Snimky.zip
+cfa8fe1641fa93748d1b48ddf4a0e24a2f997806ec19a2d064d5e1daf2e64387  Patrik-VII-Windows-x64.zip
