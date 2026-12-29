@@ -253,7 +253,7 @@ func show_scene(after_listening=false):
 func rehearse():
 	if is_instance_valid(pulse.strip):pulse.start("three",pulse.strip,a.options.effects)
 func finish():
-	a.tracker.focus=""
+	if a.tracker.focus=="flames":a.tracker.focus=""
 	c.close()
 func choose(id,stamp,rev,physical,kind):
 	if stamp!=token or rev!=s.revision or a.ui.section!="chapter" or not near(object()):return
@@ -290,7 +290,7 @@ func advance(id,rev,physical="",kind=""):
 		a.hero.position=sites.pos("fire.seat")+Vector3(.34,.16,.23)
 		a.avatar.rotation.y=PI
 	if id=="welcome":
-		a.tracker.focus=""
+		if a.tracker.focus=="flames":a.tracker.focus=""
 		a.hero.position=Vector3(-.83,0,2.1)
 		a.follow(1.)
 	if id=="stop":pulse.stop()
@@ -317,36 +317,10 @@ func advance(id,rev,physical="",kind=""):
 	if s.count()>old:a.ui.note("✦    "+GIFTS[s.count()-1]+"     /     "+a.veil.TITLES[s.count()-1])
 	return true
 func journal():
-	journal_open=true
-	c.say("Deník poutníka","","book")
-	add_button("Patrikovo poznání",a.veil.knowledge,"✧")
-	if a.tracker.focus!="":add_button("Ukončit sledování cíle",a.tracker.track.bind(""))
-	a.ui.body_text(c.ui,"PĚT PLAMENŮ BYTÍ     /     %d z 5     ·     Pouť peří    %d ze 4"%[s.count(),a.journey.feathers.size()],a.ui.gold,16)
-	if s.status(s.scene().chapter) in ["active","turnin"]:
-		add_button(title(),chapter_page,"!" if s.place()==State.FIRE and s.count()>0 else "◆")
-	elif s.has("witness"):add_button("Elohim    ·    Svědek",chapter_page,"✓")
-	var n=a.journey.feathers.size()
-	if a.journey.phase and n<4:add_button(a.journey.route.quests[n].name,a.tracker.details.bind("feathers"),"!" if a.journey.phase==2 else "◆")
-	add_button("Pouť peří    ·    Patrikovy ozvěny",a.journey.notes)
-	var phase_names={"active":"Na cestě","turnin":"K odevzdání","done":"Dokončeno"}
-	for ch in s.db.main:
-		var phase=s.status(ch.id)
-		if phase in phase_names:a.ui.body_text(c.ui,phase_names[phase]+"    ·    "+ch.title,a.ui.gold if phase!="done" else a.ui.silver,16)
-	for q in s.db.side:
-		if q.enabled and side_state(q)>=0:add_button(q.name,side_page.bind(q),"✓" if side_state(q)>q.steps.size() else "◆")
-	for id in r.defs:
-		if r.phase(id)>0:add_button(r.defs[id].name+"    ·    "+r.status(id),r.journal.bind(id))
-	if a.in_village() and a.village.residents.quests:add_button("Sousedské prosby",r.errands)
-	for row in c.fire.book.walks:
-		var step=int(c.fire.m.walks.get(row[0],0))
-		if step>0:add_button(row[1],c.fire.walk.bind(row),"✓" if step==3 else "◆")
-	add_button("Krajina a setkání",a.wild.catalog)
-	add_button("Obřadní místa",a.journey.atlas)
-	add_button("Pohyb efektů    ·    "+("omezený" if record.get("reduced",false) else "plynulý"),reduce_motion)
-	add_button("Zavřít",c.close)
+	a.book.open(0)
 func reduce_motion():
 	record.reduced=not record.get("reduced",false)
-	journal()
+	a.book.open(4)
 func chapter_page():
 	c.say(title(),s.scene().goal,"book")
 	if not s.has("witness"):
@@ -456,6 +430,8 @@ func actions():
 			var sim=a.village.residents
 			if sim.neighbor_near()!="" or sim.entrance_near()!="":opts.append(["Obyvatelé a dveře",sim.menu.interact])
 	a.veil.layers.actions(opts)
+	a.ruins.maze.actions(opts)
+	a.ruins.castle.actions(opts)
 	if opts.size()>1:
 		var cam=a.get_viewport().get_camera_3d()
 		var look=-a.flat(cam.global_basis.z).normalized() if cam else Vector2.UP
@@ -464,6 +440,10 @@ func actions():
 			var delta=o[2]-p if o.size()>2 else Vector2.ZERO
 			o.append(delta.length()-.6*delta.normalized().dot(look)+(o[3] if o.size()>3 else 0.))
 		opts.sort_custom(func(x,y):return x[-1]<y[-1])
+		if picked:
+			var match_index=opts.find_custom(func(o):return o[0]==picked)
+			if match_index<0:picked=""
+			elif match_index>0:opts.push_front(opts.pop_at(match_index))
 	return opts
 func meet(i,v):
 	var memories=["U vrby bývá nejlepší světlo po dešti.","Včera jsem tu počítal kruhy na vodě. Zkus to, než se zvedne vítr.","Když skončí bubnování, projdu branou mezi skalami.","Jednou jsem tady slyšel, jak se pod sněhem probouzí potok.","Po sestře mi zůstal tenhle dopis. Chtěla bych si ho ještě jednou přečíst sama.","Pohlídám jí místo. Můžeš si zatím odpočinout vedle mě.","Nejstarší jabloň tu vysadil táta. Pamatuju, jak mi ukázal první pupen.","Vezmu polévku domů spodní pěšinou. Odtud ji sotva vidíš.","Hodiny už jsem dneska nenatáhl. Zajímalo mě, co se stane.","Když přijdeš za svítání, uvidíš z téhle strany obě věže."]
@@ -482,10 +462,16 @@ func martin_echo():
 	var heard=a.veil.memory.seen.has("quint")
 	c.say("Martin","Kvinta, přesně. Brácha ji vždycky trochu podladil. Když to zazní čistě, chybí mi ta jeho chyba." if heard else "Zkus zakokrhat u krystalu a hned se zaposlouchej. Já bych to zkusil sám, ale nechci tě připravit o práci.","martin")
 	c.option("Až to uslyším, budu myslet i na něj.",c.close)
+var picked=""
+func cycle_target():
+	var opts=actions()
+	if opts.is_empty():return
+	picked=opts[1%opts.size()][0]
+	age=0.
 func interact(alternatives=false):
 	var opts=actions()
 	if not opts:return
-	if not alternatives or opts.size()==1:opts[0][1].call();return
+	if not alternatives or opts.size()==1:picked="";opts[0][1].call();return
 	c.say("Na dosah","","book")
 	for item in opts:add_button(item[0],pick.bind(item[1],token,s.revision))
 	add_button("Odejít",c.close)
@@ -553,8 +539,16 @@ func _process(dt):
 			if pulse.feet.size()>5:pulse.feet.pop_front()
 		pace=0.
 		last_point=p
+	a.ui.chosen_mark.hide()
 	if blocked() or a.wild.riding() or a.veil.meditation>0.:a.ui.prompt.text="";return
 	var opts=actions()
-	a.ui.prompt.text=("E   ·   "+opts[0][0]+("     ·     Shift + E   další" if opts.size()>1 else "")) if opts else ""
+	if not opts:picked=""
+	if opts.size()>1 and opts[0][2] is Vector2 and zone()!="cave" and navigation!=2:
+		var at=c.ground(opts[0][2])+Vector3.UP*1.85
+		var cam=a.get_viewport().get_camera_3d()
+		if cam and not cam.is_position_behind(at):
+			a.ui.chosen_mark.position=cam.unproject_position(at)-Vector2(9,9)
+			a.ui.chosen_mark.show()
+	a.ui.prompt.text=("["+a.keys.key("use")+"]   "+opts[0][0]+("     ·     ["+a.keys.key("cycle")+"]  další" if opts.size()>1 else "")) if opts else ""
 	if r.inside() and not opts and navigation==0 and a.tracker.focus=="flames":
 		a.ui.prompt.text="◇    "+s.db.objects[target()].label+"    ·    "+str(roundi(p.distance_to(point(target()))))+" m" if s.db.objects[target()].zone=="cave" else "Východ na jihu"

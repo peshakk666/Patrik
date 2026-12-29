@@ -73,6 +73,7 @@ static func terrain_tile(land,parent,key):
 			if j%4==0:Gems.vein(parent,land.f,pos+Vector3.UP*(h*.95),i%3,r*1.52)
 
 static func clear_of_path(land,p,r):
+	if land.maze and land.maze.reserved(p,r+2.):return false
 	if reserved(p):return false
 	for s in SITES:
 		if not s[2] and s[3].distance_to(p)<6.+r*1.6:return false

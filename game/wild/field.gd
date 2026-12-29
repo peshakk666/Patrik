@@ -146,7 +146,7 @@ func call_team():
 			app.ui.note("Nejdřív se vrať k Patrikovi pěšky.")
 			return
 	if riding():
-		if absf(team.speed)>.72:app.ui.note("Zastav mezerníkem a potom stiskni K.");return
+		if absf(team.speed)>.72:app.ui.note("Zastav klávesou "+app.keys.key("brake")+" a potom stiskni "+app.keys.key("fox")+".");return
 		whistle()
 		pending=-1
 	else:
@@ -233,9 +233,9 @@ func transfer(p,destination_village):
 	pending=1
 
 func steer(dt):
-	var turn=int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_Q))
+	var turn=int(app.keys.held(KEY_RIGHT))-int(app.keys.held(KEY_Q))
 	app.yaw+=turn*dt*1.61
-	team.drive(dt,float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S)),float(Input.is_physical_key_pressed(KEY_A))-float(Input.is_physical_key_pressed(KEY_D)),Input.is_physical_key_pressed(KEY_SPACE),null)
+	team.drive(dt,float(app.keys.held(KEY_W))-float(app.keys.held(KEY_S)),float(app.keys.held(KEY_A))-float(app.keys.held(KEY_D)),app.keys.held(KEY_SPACE),null)
 	app.hero.position=team.position
 	app.follow(dt)
 
@@ -249,7 +249,7 @@ func consume(k):
 			KEY_O:whistle()
 			KEY_X:team.reset_car()
 			KEY_I,KEY_R,KEY_ENTER,KEY_KP_ENTER,KEY_F2,KEY_TAB,KEY_T,KEY_F8:
-				app.ui.note("Zastav mezerníkem a sesedni klávesou K.")
+				app.ui.note("Zastav klávesou "+app.keys.key("brake")+" a sesedni klávesou "+app.keys.key("fox")+".")
 			KEY_E,KEY_V:
 				if app.in_village():return false
 			_:return false
@@ -288,11 +288,11 @@ func _physics_process(dt):
 		timer=.24
 		stream()
 	if riding() and team.life<6.:
-		legend.text="W / S    jízda a couvání     •     A / D    směr     •     mezerník    brzda     •     K    sesednout     •     U    lucerny"
+		legend.text="%s / %s    jízda a couvání     •     %s / %s    směr     •     %s    brzda     •     %s    sesednout     •     U    lucerny" % ["up","down","left","right","brake","fox"].map(func(id):return app.keys.key(id))
 		legend.show()
 	elif opening and age<15.:
 		caption.text="První písknutí    /    Pod křídlem tě šimrá píšťalka. Obě lišky čekají na tebe."
-		legend.text="K    zapískat a nasednout      ·      E    prozkoumat jabloň      ·      F2    deník"
+		legend.text="%s    zapískat a nasednout      ·      %s    prozkoumat jabloň      ·      %s    deník" % [app.keys.key("fox"),app.keys.key("use"),app.keys.key("quests")]
 		caption.show()
 		legend.show()
 const VERBS=["Zavěsit přání","Rozezvučet struny","Nabrat vodu","Přiložit do ohně","Vstoupit do světla","Dotknout se podhoubí","Nastavit souhvězdí","Dokončit obřad"]

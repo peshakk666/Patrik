@@ -7,10 +7,11 @@ var signpost
 var toast
 var toast_time=0.
 var prompt
+var chosen_mark=TextureRect.new()
 var card
-var gold=Color("edc989")
-var cream=Color("f7ead7")
-var silver=Color("becbd8")
+var gold=Color("d8b66a")
+var cream=Color("ede7d8")
+var silver=Color("9ca5b5")
 var serif=preload("res://echo/art/title.ttf")
 var section=""
 var vista=true
@@ -36,6 +37,10 @@ func setup(owner_node):
 	signpost=floating(Vector2(0,0),Vector2(29,22),Vector2(790,46),17,gold)
 	toast=floating(Vector2(.5,0),Vector2(-370,78),Vector2(740,46),20,cream)
 	prompt=floating(Vector2(.5,1),Vector2(-430,-92),Vector2(860,54),18,cream)
+	add_child(chosen_mark)
+	chosen_mark.texture=preload("res://labyrinth/art.gd").icon("target","e7e4ba",18)
+	chosen_mark.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	chosen_mark.hide()
 	hint=floating(Vector2(0,1),Vector2(26,-42),Vector2(1250,32),14,silver)
 
 func anchor(n,at,bias,extent):
@@ -109,7 +114,10 @@ func btn(parent,text,action,large=false):
 	b.pressed.connect(action)
 	return b
 
+func _input(e):
+	if get_tree().paused and app.book.active>=0:app._input(e)
 func clear(next):
+	if next in ["play","menu","loading","pause"]:app.book.detach()
 	section=next
 	app.realm.visible=not (app.title and vista and next=="menu")
 	for c in host.get_children():
@@ -117,6 +125,7 @@ func clear(next):
 		c.queue_free()
 	signpost.visible=next=="play"
 	prompt.visible=next=="play"
+	chosen_mark.hide()
 	hint.visible=next=="play"
 	veil.visible=not app.in_village()
 	veil.material.set_shader_parameter("title",1. if next=="menu" else .05)
@@ -157,7 +166,7 @@ func menu():
 	sub.position=Vector2(0,202)
 	sub.size=Vector2(370,30)
 	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var edition=label(title,"VI     /     SVĚT ZA ZÁVOJEM",15,Color("98d6ca"))
+	var edition=label(title,"VII     /     LABYRINT VĚDOMÍ",15,Color("98d6ca"))
 	edition.position=Vector2(0,231)
 	edition.size=Vector2(370,24)
 	edition.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -182,6 +191,7 @@ func menu():
 
 func panel(page,title,w,h,top=0):
 	clear(page)
+	if app.book.active>=0:top+=27
 	var p=PanelContainer.new()
 	host.add_child(p)
 	p.add_theme_stylebox_override("panel",plate("0c1223f5",true))
@@ -192,7 +202,7 @@ func panel(page,title,w,h,top=0):
 	label(card,title,30,gold,true)
 
 func paths():
-	panel("paths","VI    /    Svět za závojem",740,310)
+	panel("paths","VII    /    Labyrint vědomí",740,310)
 	label(card,"Trosky    /    U věčného ohně",22,gold,true)
 	label(card,"Promluv s Janem. Na cestě hledej očíslované kameny.",18,silver)
 	btn(card,"Začít u ohně",app.start.bind("chapter")).grab_focus()
@@ -235,7 +245,7 @@ func options(text,values,selected,cb):
 	choose.item_selected.connect(cb)
 
 func settings():
-	panel("settings","Nastavení",732,649)
+	panel("settings","Nastavení",772,694)
 	var o=app.options
 	options("Kvalita",["Nízká","Střední","Vysoká","Ultra"],int(o.quality),func(i):app.preset(i);settings())
 	options("Atmosféra",app.env.MODES,int(o.atmosphere),func(i):o.atmosphere=i;app.env.apply(o))
@@ -258,12 +268,14 @@ func settings():
 		check.button_pressed=o[key]
 		check.toggled.connect(func(v):o[key]=v;app.env.apply(o))
 	btn(card,"Svět za závojem    ·    schopnosti a krajina",veil_settings)
+	btn(card,"Ovládání",controls)
 	btn(card,"Zvuk",app.voice.menu)
 	btn(card,"Dílna    ·    úkoly, předměty a značky",app.rpg.workshop.open)
 	btn(card,"Hlasy a dabing    ·    editor",app.voice.studio.open)
 	btn(card,"Použít a vrátit se",func():app.apply();back())
 
 func back():
+	if app.book.active>=0:app.apply();app.play();return
 	if app.title:menu()
 	else:pause_screen()
 
@@ -300,7 +312,7 @@ func atlas(center=null):
 	side.custom_minimum_size.x=344
 	side.add_theme_constant_override("separation",5)
 	label(side,"Země mezi věžemi",24,gold,true)
-	label(side,"◉   Patrik      ?   úkol      ◆   cíl\nZlatá   /   sledovaný cíl a stezka\nČísla   /   cestovní kameny po 500 m",16,silver)
+	label(side,"◉   Patrik      ?   úkol      ◆   cíl\nModrý cíl    /    zlatá stezka\nČísla   /   cestovní kameny po 500 m",16,silver)
 	var loc=app.point()
 	label(side,"UTM 33N     %.0f E   %.0f N"%[516356+loc.x,5596086-loc.y],14,silver)
 	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nKlikni na číslo kamene nebo na úkol.",16,gold)
@@ -313,15 +325,15 @@ func atlas(center=null):
 		if q:map.locate(q[3]+(app.ORIGIN if q[2] else Vector2.ZERO),2.6)
 		else:map.info.text="Vyber úkol v deníku nebo na mapě.")
 	if not app.wild.riding() and (not app.in_village() or app.village.car==null):
-		btn(side,"Deník a sledování cíle",app.journey.journal)
+		btn(side,"Deník a sledování cíle",app.book.open.bind(0))
 		if not app.in_village():
 			btn(side,"Skrýt světelnou stopu" if app.guide else "Ukázat světelnou stopu",func():app.guide=not app.guide;atlas())
-			btn(side,"Následovat světlo    ·    V",func():app.play();app.travel=true)
+			btn(side,"Následovat světlo    ·    "+app.keys.key("trail"),func():app.play();app.travel=true)
 			
 		else:btn(side,"Podrobná místní mapa",func():app.play();app.village.toggle_map())
 	if app.byti.ways.current()>=0:btn(side,"Cestovat mezi kameny",app.byti.ways.menu)
 	btn(side,"Vzpomínky",memories)
-	btn(side,"Zpět    ·    M",app.play)
+	btn(side,"Zpět    ·    "+app.keys.key("map"),app.play)
 	if center!=null:
 		map.center=center
 		map.zoom=2.3
@@ -341,7 +353,7 @@ func music_panel():
 	art.custom_minimum_size.y=164
 	card.add_child(art)
 	var status="Přetáhni do hry soubor MP3 nebo zvol nahrávku níže."
-	if a.stream:status=("Hraje" if a.active else "Pozastaveno")+"    /    In Nomine Patrik     ·     F4   přehrát nebo pozastavit"
+	if a.stream:status=("Hraje" if a.active else "Pozastaveno")+"    /    In Nomine Patrik     ·     "+app.keys.key("song")+"   přehrát nebo pozastavit"
 	label(card,status,17,silver)
 	if a.stream:
 		seeking=false
@@ -432,7 +444,7 @@ func folio(page,title,who=""):
 		art.add_child(portrait)
 		portrait.setup(app.rpg)
 	elif who=="knowledge":
-		heading="S V Ě T    Z A    Z Á V O J E M       /       VI"
+		heading="L A B Y R I N T    V Ě D O M Í       /       VII"
 		role="Plameny a pera"
 		var emblem=preload("res://veil/seal.gd").new()
 		emblem.flames=app.byti.s.count()
@@ -496,30 +508,7 @@ func body_text(block,text,color=Color("eae5da"),font_size=21):
 	return l
 
 func controls():
-	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-	panel("controls","Ovládání",1190,592)
-	for pair in [
-		["C E S T A","WASD   chůze     /     Shift   běh     /     F   skok, podrž pro přelet"],
-		["Rozhlédnutí","Q, →   otočit     /     táhnout kolečkem   kamera     /     kolečko   zoom     /     Z   srovnat"],
-		["Příběh","E   jednat a potvrdit    /    W, S   odpovědi    /    J   deník    /    T   cíl a kompas, kompas, vypnout"],
-		["Vnímání",app.veil.binding()+"   zrak po prvním plameni     /     N   naslouchat     /     Page Down   meditace"],
-		["Patrik","C   zakokrhat     /     X   hrabat     /     E   klovnout u předmětu     /     Shift + E   další akce"],
-		["Výbava","I   brašna     /     F2   deník     /     Tab   cíl v atlasu     /     F5   uložit     /     F4   píseň"],
-		["Mapa","M   atlas     /     v atlasu táhnout myší, kolečko mění měřítko     /     Shift + N   minimapa obcí"],
-		["Přechody","E nebo M u kamene   cestovat pěšky mezi kameny     /     V   následovat stezku k hradu"],
-		["S P Ř E Ž E N Í","K   přivolat a nasednout, v klidu sesednout     /     G   vůz v obci"],
-		["Jízda","W, S   vpřed a vzad     /     A, D   řídit     /     mezerník   brzda     /     U   světla     /     O   signál     /     X   srovnat"],
-		["O B C E","E   oslovit či zaklepat     /     Shift + F   volná kamera     /     R, C   výška     /     V   pohled"],
-		["Prostředí","Shift + J   období     /     Shift + K   počasí     /     P   automatika     /     L   čas     /     B   zvuk"],
-		["Vývoj","1 až 5   vrstvy     /     F6, F7   grafika     /     F8 nebo Ctrl + Shift + I   editor"],
-		["T R O S K Y","R   odpočinek u ohně     /     L   atmosféra     /     Esc   nabídka či zpět     /     H   ovládání"]]:
-		var line=HBoxContainer.new()
-		card.add_child(line)
-		label(line,pair[0],16,gold).custom_minimum_size.x=168
-		var text=label(line,pair[1],16,cream)
-		text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		text.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	btn(card,"Zpět",back).grab_focus()
+	app.book.controls()
 
 func veil_settings(detail=false):
 	panel("veil_settings","Svět za závojem    /    "+("Krajina" if detail else "Vnímání"),792,566)
@@ -532,7 +521,7 @@ func veil_settings(detail=false):
 		for pair in [["Hustota trávy","grass"],["Hustota mlhy","mist"]]:veil_slider(pair[0],pair[1],1.65)
 		label(card,"Stíny, mlhu a záři zapneš v hlavní nabídce nastavení.",16,silver)
 	else:
-		options("Duchovní zrak",["Mezerník","Y","Zpětné lomítko"],o.sight_key,func(i):o.sight_key=i)
+		btn(card,"Změnit ovládání    ·    "+app.keys.key("vision"),controls)
 		options("Režim",["Podržet","Přepínat"],int(o.toggle_sight),func(i):o.toggle_sight=i==1)
 		options("Čas v krajině",["Přirozený","Zpomalit na 75 %"],int(o.slow),func(i):o.slow=i==1)
 		options("Jemnost obrysů",["Bez obrysů","Střední","Vysoká","Ultra"],o.sight_quality,func(i):o.sight_quality=i)
@@ -540,7 +529,7 @@ func veil_settings(detail=false):
 		veil_slider("Hlasitost duchovních zvuků","spirit_audio",1.)
 		veil_slider("Intenzita světla","magic",1.5)
 		veil_slider("Výška skoku v metrech","jump_height",.85,.45,.01)
-		label(card,"Omezení pohybu efektů najdeš také v deníku.",16,silver)
+		label(card,"Omezení pohybu efektů najdeš v záložce Poznání.",16,silver)
 	btn(card,"Schopnosti a zvuk" if detail else "Podrobnosti krajiny",veil_settings.bind(not detail))
 	btn(card,"Použít a vrátit se",func():app.apply();settings())
 

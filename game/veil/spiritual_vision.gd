@@ -85,6 +85,10 @@ func listen():
 		text="Kov o kámen    ·    ●   ·   ●   ·   ●   ◇"
 		pitch=.55
 		sample="rock"
+	elif a.zone=="hrad" and w.ruins.maze.last in [5,7]:
+		if w.options.sound_cues:w.ui.note("Od skály se vrací tři hlasy    ·    nízký   ↑   vysoký   ↓   střední")
+		if w.ruins.maze.beats==0:w.ruins.maze.play_scale()
+		return
 	elif a.zone=="hrad" and b.here().distance_to(w.ruins.SHRINE)<29.:
 		sample="rock"
 		var nearest="rock.quartz"

@@ -34,6 +34,10 @@ void fragment(){
  vec3 soil=mix(base*dirt*(1.21-damp*.41),stone,steep);
  vec3 road=mix(vec3(.92,.74,.66),vec3(.59,.62,.68),smoothstep(.6,.95,mask.r));
  soil=mix(soil,stone*road,path);
+ float wilds=(1.-smoothstep(160.,225.,abs(p.x+230.)))*(1.-smoothstep(107.,159.,abs(p.y+199.)));
+ // Stress seams of stone and moss along the northern forest, preserving road masks.
+ vec3 wild_tint=mix(vec3(.30,.58,.47),vec3(.86,.81,.56),smoothstep(.19,.62,texture(lichen,p*.067).r));
+ soil=mix(soil,base*wild_tint,(1.-path)*(1.-steep)*wilds*.81);
  float water=smoothstep(.7,.82,mask.b);
  vec2 bank=world.xz;
     vec3 vein=texture(lichen,bank*.19).rgb;

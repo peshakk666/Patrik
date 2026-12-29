@@ -1,0 +1,41 @@
+# Ovládání VII
+
+Klávesa **H** otevře nastavení. Klikni na hlavní nebo druhou klávesu v řádku akce a stiskni novou. Esc zruší zadávání, Delete vymaže alternativu. Nabídka odmítne kolizi a vypíše obsazenou akci. Mezerník může sloužit pro skok pěšky a brzdu v sedle. Esc zůstává bezpečnou cestou zpět i při změně klávesy. Obnovou předvolby nahradíš vlastní klávesy. Běh a Duchovní zrak mají volby držet a přepínat.
+
+| Akce | Labyrint vědomí | Předvolba VI |
+|---|---|---|
+| Chůze, běh | WASD, Shift | WASD, Shift |
+| Skok, přidržení pro přelet | mezerník | F |
+| Použít, oslovit, klovnout, potvrdit | E | E |
+| Další blízký cíl | N | čárka |
+| Přehled možných interakcí | Shift + E | Shift + E |
+| Duchovní zrak po prvním plameni | Q | mezerník |
+| Zakokrhat, hrabat, naslouchat | F, X, C | C, X, N |
+| Meditace | R | Page Down |
+| Odpočinek u ohně | Page Down | R |
+| Spřežení, brzda | V, mezerník | K, mezerník |
+| Deník poutníka | Tab | středník |
+| Úkoly, mapa, inventář, schopnosti | J, M, I, K | J, M, I, F3 |
+| Úplná navigace, kompas, vypnuto | T | T |
+| Sledovaný cíl na mapě | zpětné lomítko | Tab |
+| Následovat světlo na stezce | G | V |
+| Otočit, obnovit kameru | ← a →, Z | Q a →, Z |
+| Přiblížit, oddálit | Page Up, End | =, − |
+| Další nálada oblohy nebo posun času v obci | L | L |
+| Pozastavit nebo pustit píseň | F4 | F4 |
+| Rychlé uložení | F5 | F5 |
+| Ovládání, zpět nebo pauza | H, Esc | H, Esc |
+
+V VII u ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém plameni R umožní meditaci na tomto místě. Page Down dál nabídne odpočinek. Mimo ohniště pohyb meditaci ukončí.
+
+### Myš a nabídky
+
+- Pohled otáčej tažením pravým tlačítkem, přibližuj kolečkem a obnov klikem prostředního tlačítka. V rozložení VI se pohled otáčí tažením prostředním tlačítkem. Citlivost i směr jdou změnit v H.
+- Na mapě táhni levým tlačítkem, kolečkem přibližuj k místu pod kurzorem. Klikni na bod pro detail nebo na číslo kamene pro cestu. Najít Patrika mapu vycentruje.
+- V inventáři předměty přetáhni nebo vyber Přesunout a klikni do druhé přihrádky. Při přesunu do obsazené přihrádky se obsah prohodí.
+- Odpověď v příběhovém dialogu vyber přes W/S, šipky nebo myš. E potvrzuje volbu. V deníku lze přepnout horní záložku kliknutím nebo šipkami, pokud právě neovládáš jiný prvek. Esc se vrací do předchozí úrovně. Další stisk zkratky otevřené záložky menu zavře.
+- Když se v nabídce zúží prostor, detail úkolu otevři výběrem položky. Na šířce od 1 400 obrazových bodů jsou současně viditelné tři sloupce.
+
+### Vývojářské nástroje
+
+F8 nebo Ctrl + Shift + I otevírá nástroje obyvatel. Nejprve sesedni. Při spuštění uvnitř editoru může Godot zachytit F8. V balíčku je i Spustit-NPC-editor.cmd. V obcích používá VII Alt + F pro volnou kameru, Alt + N pro minimapu, Alt + V pro režim kamery, Alt + G pro původní vozidlo, Alt + J pro sezónu a Alt + K pro počasí. V předvolbě VI zůstávají i původní varianty se Shiftem. F6/F7 jsou technické přepínače kvality obce a 1 až 5 přepínají vrstvy. Zkratky nástrojů a některé lokální funkce obcí jsou pevné.

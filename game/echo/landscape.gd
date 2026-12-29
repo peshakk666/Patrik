@@ -3,6 +3,7 @@ const ROOT="res://echo/map/"
 const TILE=96
 const STEP=3
 var f
+var maze
 var woods=preload("res://echo/woods.gd").new()
 var cfg
 var data
@@ -119,6 +120,7 @@ func build(k):
 	var land=f.show_mesh(n,mesh,Vector3.ZERO,Vector3.ONE,ground_mat)
 	land.create_trimesh_collision()
 	land.get_child(0).collision_layer=16
+	if maze:maze.build(n,k)
 	woods.plant(n,self,k,density,true)
 	preload("res://pilgrimage/sites.gd").terrain_tile(self,n,k)
 	for h in houses.get(k,[]):build_house(n,h)

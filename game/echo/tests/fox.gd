@@ -4,12 +4,13 @@ func _initialize():run.call_deferred()
 func check(ok,label):
 	print("PASS " if ok else "FAIL ",label)
 	if not ok:failed+=1
-func press(k,shift=false):
+func press(k,shift=false,alt=false):
 	for pressed in [true,false]:
 		var e=InputEventKey.new()
 		e.physical_keycode=k
 		e.keycode=k
 		e.shift_pressed=shift
+		e.alt_pressed=alt
 		e.pressed=pressed
 		Input.parse_input_event(e)
 		Input.flush_buffered_events()
@@ -17,6 +18,7 @@ func press(k,shift=false):
 func run():
 	var w=load("res://echo/elohim.tscn").instantiate()
 	root.add_child(w)
+	w.keys.layout(true)
 	await w.start("patrik")
 	for j in 5:await physics_frame
 	var a=w.wild
@@ -37,6 +39,16 @@ func run():
 		w.rpg.follow_resident(person)
 		check(w.tracker.quest(w.tracker.focus).size()==6,"sledování obyvatele")
 	w.play()
+	w.keys.layout(false)
+	await press(KEY_K,true)
+	check(w.book.active==3,"Shift při běhu neblokuje schopnosti")
+	await press(KEY_K)
+	var mini=w.village.map_ui.minimap_visible
+	await press(KEY_N,false,true)
+	check(w.village.map_ui.minimap_visible!=mini,"Alt+N otevře minimapu")
+	await press(KEY_N,false,true)
+	check(w.village.map_ui.minimap_visible==mini,"Alt+N obnoví minimapu")
+	w.keys.layout(true)
 	await press(KEY_K,true)
 	check(not a.riding(),"Shift+K")
 	await press(KEY_K)

@@ -92,7 +92,7 @@ func run():
 	w.preset(0);w.apply(false)
 	for i in 3:await physics_frame
 	key(KEY_J)
-	expect(w.ui.section=="chapter","J")
+	expect(w.ui.section=="codex" and w.book.active==0 and paused,"J")
 	await snap("Denik")
 	key(KEY_J)
 	key(KEY_E)

@@ -21,6 +21,7 @@ func snap(id):
 func run():
 	w=load("res://echo/elohim.tscn").instantiate()
 	root.add_child(w)
+	w.keys.layout(true)
 	w.ui.paths()
 	var buttons=w.ui.card.get_children().filter(func(x):return x is Button)
 	expect(buttons.size()==2,"single start and back")

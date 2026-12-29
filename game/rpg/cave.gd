@@ -179,7 +179,7 @@ func refresh(dt):
 func _physics_process(dt):
 	clock+=dt
 	if r.app.ui.section=="play":
-		var k=Input.is_physical_key_pressed
+		var k=r.app.keys.held
 		face+=float(int(k.call(KEY_RIGHT))-int(k.call(KEY_Q)))*dt
 		var dir=Vector3(int(k.call(KEY_D))-int(k.call(KEY_A)),0,int(k.call(KEY_S))-int(k.call(KEY_W))).normalized().rotated(Vector3.UP,face)
 		move(dir,dt,k.call(KEY_SHIFT))

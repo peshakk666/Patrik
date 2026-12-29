@@ -1,6 +1,8 @@
 extends Node3D
 var f
 var geo
+var castle=preload("res://labyrinth/castle.gd").new()
+var maze=preload("res://labyrinth/maze.gd").new()
 var rng=RandomNumberGenerator.new()
 var witness=preload("res://echo/witness.gd").new()
 var glow
@@ -20,9 +22,6 @@ func setup(factory,land):
 	rng.seed=48163828
 	magic=f.mat("56d9c2",2.)
 	shade=f.mat("d9a158",1.3)
-	for name_key in ["Baba","Panna"]:
-		var at=geo.data.marks[name_key]
-		tower(Vector3(at[0],0,at[1]),name_key=="Panna")
 	# Low northern wall with postern. Keep the crossing clear.
 	for row in [[-24,-10,-14,-10,5],[-8,-10,6,-10,4.7],[6,-10,24,-10,4.0],[-24,-10,-31,10,6],[-31,10,-16,11,4],[-16,11,5,11,3.8],[5,11,22,10,4],[22,10,37,8,7.2],[37,8,47,19,7],[24,-10,37,8,6]]:
 		wall(Vector2(row[0],row[1]),Vector2(row[2],row[3]),row[4])
@@ -77,6 +76,8 @@ func setup(factory,land):
 	particles(self,Vector3(0,2,0),magic,80,.021,Vector3(21,3,14),Vector3(.05,.024,0),9.)
 	
 func surface(p):
+	var h=castle.height_at(p)
+	if h!=null:return h
 	if absf(p.x+19)<1.56 and p.y>=.79 and p.y<6.99:return .152*clampf(floorf((p.y-.79)/.42)+1,1,15)
 	if absf(p.x+19)<2.5 and p.y>=6.96 and p.y<=9.74:return 2.28
 	return geo.altitude(p.x,p.y)
@@ -148,39 +149,11 @@ func crag(p,r,h,m,lean=0.):
 	var shape=rock.get_child(0).get_child(0).shape
 	shape.backface_collision=true
 
-func tower(p,tall):
-	var peak=49. if tall else 36.
-	crag(p-Vector3.UP*17,17 if tall else 20,peak+20.,f.pbr("rock"))
-	for j in 17:
-		var v=Vector3.RIGHT.rotated(Vector3.UP,TAU*j/17)
-		crag(p+v*rng.randf_range(9.,15.)-Vector3.UP*16,3.4,peak*rng.randf_range(.32,.92)+14.,f.pbr("rock"),-v.x*3.)
-		if j%3==0:Gems.vein(self,f,p+v*13.+Vector3.UP*(peak*.23),1 if tall else 2,7.)
-	var top=f.group(self,p+Vector3.UP*(peak-2.))
-	top.rotation.y=.37 if tall else -.22
-	var span=9. if tall else 13.
-	var h=16. if tall else 11.
-	var dark=f.mat("171626")
-	f.box(top,Vector3(0,h*.5,0),Vector3(span,h,9.5),f.pbr("wall"),true)
-	for s in [-1.,1.]:
-		Gems.knot(top,f,Vector3(0,h-6.1,s*4.99),1.75,shade if tall else magic)
-		for i in 3:
-			var x=(i-1)*span*.29
-			var pos=Vector3(x,h-2.65,s*4.77)
-			f.box(top,pos,Vector3(1.1,2.04,.2),dark)
-			f.box(top,pos+Vector3.UP*1.12,Vector3(1.45,.32,.38),f.pbr("stone"))
-			f.box(top,Vector3(s*(span/2+.02),h-3.5,(i-1)*2.93),Vector3(.16,2.1,.83),dark)
-		for j in 9:
-			f.box(top,Vector3((j-4)*span/9.,h,s*4.15),Vector3(span/9.,rng.randf_range(.4,2.6),1.25),f.pbr("wall"))
-	if not tall:
-		f.box(top,Vector3(0,h,.1),Vector3(span+1,.43,10.6),f.pbr("bark"))
-		for i in 20:f.box(top,Vector3(-6.+i*.63,h+.92,-5.1),Vector3(.08,1.84,.08),dark)
-		f.box(top,Vector3(0,h+1.84,-5.1),Vector3(span,.09,.08),dark)
-
 func sanctuary():
 	for at in [[-58,-88,15],[-59,-102,12],[-82,-109,18],[-88,-95,15],[-83,-84,11],[-64,-114,22],[-54,-65,11],[-35,-58,10],[-24,-47,13]]:
 		var loc=geo.ground(at[0],at[1])
 		var lean=rng.randf_range(-2.,2.)
-		crag(loc-Vector3.UP*5,4.7,at[2]+5,Gems.stone(f),lean)
+		crag(loc-Vector3.UP*5,4.7,at[2]+5,maze.stone.material,lean)
 		var summit=loc+Vector3(lean,at[2]-.96,0)
 		if at[2]%2:
 			for m in [[geo.woods.trunks[2],f.pbr("bark")],[geo.woods.types[2],geo.woods.foliage]]:
@@ -189,18 +162,18 @@ func sanctuary():
 			var start=summit+Vector3.RIGHT.rotated(Vector3.UP,i)*.28
 			f.stem(self,start,start+Vector3(cos(i)*1.81,-2.36,sin(-i)*1.81),.072,f.pbr("bark"))
 	var center=geo.ground(SHRINE.x,SHRINE.y)
-	crag(geo.ground(-63,-94)-Vector3.UP*3,2.,10.,Gems.stone(f))
-	crag(geo.ground(-63,-101)-Vector3.UP*3,2.,10.,Gems.stone(f))
+	crag(geo.ground(-63,-94)-Vector3.UP*3,2.,10.,maze.stone.material)
+	crag(geo.ground(-63,-101)-Vector3.UP*3,2.,10.,maze.stone.material)
 	var lintel=geo.ground(-63,-97)+Vector3.UP*5.7
 	for i in range(-2,3):
 		var cap=lintel+Vector3(.19*sin(i),.34*cos(i),i*1.78)
-		f.ball(self,cap,Vector3(3.92+.19*cos(i),2.82,3.8),Gems.stone(f))
+		f.ball(self,cap,Vector3(3.92+.19*cos(i),2.82,3.8),maze.stone.material)
 		f.solid(self,cap,Vector3(3.1,2.42,2.31))
 		f.ball(self,cap+Vector3.UP*1.24,Vector3(2.53,.39,2.65),f.mat("57714b"))
 	for i in 9:
 		var a=(i+.5)*TAU/9
 		var p=geo.ground(SHRINE.x+5*cos(a),SHRINE.y+5*sin(a))
-		crag(p-Vector3.UP*.49,.79,3,Gems.stone(f))
+		crag(p-Vector3.UP*.49,.79,3,maze.stone.material)
 		f.ring(self,p+Vector3.UP*2.58,.263,.017,magic).rotation=Vector3(PI/2,-a,0)
 		for j in 4:
 			var q=geo.ground(p.x+rng.randf_range(.7,1.7),p.z+rng.randf_range(-1.,1.))

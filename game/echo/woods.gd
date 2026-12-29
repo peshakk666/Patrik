@@ -14,6 +14,8 @@ var rng=RandomNumberGenerator.new()
 var trunks=[]
 var branches=[]
 var colour
+const SPECIES=["dub","smrk","borovice","bříza","buk","souš","prastarý dub","javor","lípa","modřín","vrba","olše","jabloň","hrušeň"]
+
 
 func setup(factory):
 	f=factory
@@ -28,7 +30,7 @@ func setup(factory):
 		mat.set_shader_parameter("birch",bright)
 		bark.append(mat)
 	for v in 2:
-		for k in 9:tree(k,v)
+		for k in SPECIES.size():tree(k,v)
 	var st=f.surface()
 	for j in 12:
 		var v=Vector3.RIGHT.rotated(Vector3.UP,j*2.4)
@@ -69,13 +71,13 @@ func setup(factory):
 		plants.append(st.commit())
 
 func crown(st,center,r,height,base,needle):
-	var around=7
+	var around=9
 	var prev=[]
 	for j in 4:
 		var row=[]
 		for i in around:
 			var theta=TAU*i/around
-			var radius=r*rng.randf_range(.74,1.22)*([.09,1,.62,.01] if needle else [.09,.96,.78,.045])[j]
+			var radius=r*rng.randf_range(.74,1.22)*([.27,1,.72,.01] if needle else [.09,.96,.78,.045])[j]
 			var v=Vector3(cos(theta)*radius,height*([-.1,.02,.4,1.] if needle else [-.4,-.14,.28,.56])[j]+rng.randf_range(-.11,.1)*height,sin(theta)*radius)
 			row.append(center+v)
 		if j>0:
@@ -101,13 +103,18 @@ func tree(k,variant):
 			for side in (3 if variant else 2):
 				var tip=stem+Vector3(2.15,1.36,0).rotated(Vector3.UP,j*1.87+side*TAU/(3 if variant else 2))
 				limb(wood,stem-Vector3.UP*.3,tip,.11,.025)
-				if k not in [1,2,5]:
-					var hue=[Color("315f39"),Color("164732"),Color("265840"),Color("adc65c"),Color("746a36"),Color.BLACK,Color("357e70"),Color("995835"),Color("4b6939")][k]
-					crown(st,tip,1.26 if k==3 else 2.03,4.2 if k==3 else 3.12,hue.darkened(.29+variant*.09),false)
+				if k==10:
+					for leaf in 3:
+						var tip2=tip+Vector3(.34*leaf,-1.8-.51*leaf,.4*leaf)
+						limb(wood,tip,tip2,.047,.01)
+						crown(st,tip2,.81,3.8,Color("487350").darkened(.35),false)
+				if k not in [1,2,5,9]:
+					var hue=[Color("315f39"),Color("164732"),Color("265840"),Color("adc65c"),Color("746a36"),Color.BLACK,Color("357e70"),Color("995835"),Color("4b6939"),Color.BLACK,Color("668a45"),Color("437041"),Color("78a440"),Color("78913e")][k]
+					crown(st,tip,1.26 if k in [3,11,13] else 2.03,4.2 if k in [3,13] else 3.12,hue.darkened(.29+variant*.09),false)
 		top=stem
-	if k in [1,2]:
-		for i in range(0 if k==1 else 3,5):
-			crown(st,Vector3(0,1.8+i*1.23,0),2.65-.31*i,3.45,Color(.025,.121,.092) if k==1 else Color(.039,.156,.118),true)
+	if k in [1,2,9]:
+		for i in range(0 if k in [1,9] else 3,6):
+			crown(st,Vector3(top.x*i/6.,1.8+i*1.11,top.z*i/6.),(2.16 if k==9 else 2.65)-.31*i,3.45,Color("525b27") if k==9 else Color(.025,.121,.092) if k==1 else Color(.039,.156,.118),true)
 	elif k!=5:crown(st,top,2.4,4.,Color(.137,.25,.13),false)
 	for j in 3:limb(wood,Vector3.UP*.8,Vector3(1.58,-.26,0).rotated(Vector3.UP,j*1.256),.28,.045)
 	trunks.append(wood.commit())
@@ -150,33 +157,41 @@ func plant(parent,geo,key,density,nearby):
 		if mask.r>.15 or mask.b>.72:continue
 		var canopy=.5+.24*sin(.093*x+.051*z)+.26*cos(.077*z-.013*x)
 		var prob=((.23+.36*canopy) if mask.g>.5 else (.007 if mask.b<.1 else .0003))*density
+		var maze_wood=x< -66 and x> -435 and z> -370 and z< -55
+		if maze_wood:prob=maxf(prob,(.145+.24*canopy)*density)
 		var roll=rng.randf()
 		var p=geo.ground(x,z)
 		var roll_type=rng.randi()
 		var high=p.y> -85. or mask.b>.31
 		var k=[1,1,2,2,5,6,8,4,0,3][roll_type%10] if high else [0,0,7,3,7,8,4,2,3,1][roll_type%10]
-		if detail>0 and roll_type%7<3:k+=9
-		var s=rng.randf_range(.66,1.57)*(1.55 if k%9==6 else .83 if k%9==3 else 1.)
+		if maze_wood:k=[1,1,2,2,3,7,9,4][roll_type%8]
+		elif mask.b>.22 and mask.b<.72:k=10+roll_type%2
+		elif mask.g<.5 and mask.b<.1:k=12+roll_type%2
+		elif high and roll_type%6==0:k=9
+		if detail>0 and roll_type%7<3:k+=SPECIES.size()
+		var s=rng.randf_range(.66,1.57)*(1.55 if k%SPECIES.size()==6 else .83 if k%SPECIES.size()==3 else 1.)
+		if k%SPECIES.size() in [12,13]:s*=.57
 		var basis=Basis(Vector3.UP,rng.randf()*TAU)
+		if geo.maze and geo.maze.reserved(Vector2(x,z)):continue
 		var t=Transform3D(basis.scaled(Vector3(s,s*(.84+.035*(roll_type%10)),s)),p-Vector3.UP*.14)
 		if roll<prob:
 			batches[k].append(t)
 			var col=CollisionShape3D.new()
 			col.shape=CylinderShape3D.new()
-			col.shape.radius=(.35 if k%9 in [0,6] else .21 if k%9==3 else .29)*s
+			col.shape.radius=(.35 if k%SPECIES.size() in [0,6] else .21 if k%SPECIES.size()==3 else .29)*s
 			col.shape.height=5.
 			stems.add_child(col)
 			col.position=p+Vector3.UP*2.
 		elif roll<prob+.49*grass_density:
 			t.origin.y+=.128
 			grass.append(t)
-			if detail>0 and mask.g>.31 and roll_type%5<=detail:
+			if detail>0 and (mask.g>.31 or maze_wood) and roll_type%5<=detail:
 				floor_batches[[0,0,1,1,1,2,2,3][(roll_type>>3)%8]].append(t)
 	for i in 4:
 		var low=f.batch(parent,plants[i],floor_batches[i],foliage,21.+detail*13.)
 		if low:low.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for k in types.size():
-		f.batch(parent,trunks[k],batches[k],bark[int(k%9==3)],82+detail*23)
+		f.batch(parent,trunks[k],batches[k],bark[int(k%SPECIES.size()==3)],82+detail*23)
 		if types[k]!=null:
 			var crown_batch=f.batch(parent,types[k],batches[k],foliage,82+detail*23)
 			if crown_batch and detail<2:crown_batch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

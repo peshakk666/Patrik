@@ -76,3 +76,10 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Plameny čti z byti/state.gd, pera z pilgrimage/journey.gd. Nepřidávej druhou sadu příznaků. Nové otisky přidávej ve veil/spiritual_objects.gd s trvalým klíčem, herní oblastí, místní polohou, úrovní, názvem a textem. Ve stavu observatory.veil ukládej výsledky akcí. Do pozice neukládej uzly, vstupy, přechodové ani fyzikální stavy.
 - Pro automatické doporučení používej tracker.suggest. select_goal je určen pro výslovný výběr. Režimy T musí obsluhovat stejně kompas i značky. Žádné volání cestovních testů z herního ovládání.
 - Zrak nesmí přepisovat Engine.time_scale, mluvené hlasy ani nastavení zvuku hráče. Ověř v Compatibility rendereru, při vypnutých efektech, s ovládáním držet i přepínat a v nové i obnovené hře.
+
+## Patrik VII • Labyrint vědomí
+
+- Vstupní scéna a jméno aplikace zůstávají stejné. Pro ovládání má přednost docs/OVLADANI.md. Běžné akce přidej do labyrinth/bindings.gd v obou rozloženích. Nápovědu získávej přes keys.key. Potvrzení nesmí zároveň spustit druhou akci.
+- Deník v labyrinth/logbook.gd je odvozený pohled. Při čtení historie nepouštěj vedlejší účinky, dabing ani nové přechody. Problém oprav u zdroje, pokud se objeví nepřijatý úkol nebo se bez hráče obnoví navigace.
+- V labyrinth/maze.gd neměň pořadí stávajících míst P a jejich indexy v záznamech stone_. Ověř nové průchody proti TRACKS, kolizím a výškám v castle.gd. Výhled se musí zavřít zpět do ortografické kamery. Vzdálené kulisy nejsou fyzický povrch.
+- Na Linuxu spusť bash tools/test_vii.sh. Pro export použij VI_PACK s absolutní cestou k PCK. Používej izolovaný profil i pro ruční měření. Výsledky a rozsah testů zapisuj do docs/TEST-REPORT.md. Předešlé návody zůstávají pro stará vydání.

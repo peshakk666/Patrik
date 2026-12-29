@@ -307,7 +307,7 @@ func _unhandled_input(event):
 				target.show()
 				target.grab_focus()
 			KEY_F:
-				if pilgrimage and not event.shift_pressed:return
+				if pilgrimage and not (event.alt_pressed or event.shift_pressed):return
 				if is_instance_valid(car):return
 				if camera_mode!=0:
 					camera_mode=2
@@ -329,7 +329,7 @@ func _unhandled_input(event):
 				if not pilgrimage or car!=null:reset_car_pending=true
 			KEY_M: toggle_map()
 			KEY_N:
-				if not pilgrimage or event.shift_pressed:map_ui.minimap_visible=not map_ui.minimap_visible
+				if not pilgrimage or event.alt_pressed or event.shift_pressed:map_ui.minimap_visible=not map_ui.minimap_visible
 			KEY_J: weather.next_season()
 			KEY_K:
 				if not pilgrimage:weather.next_weather()
@@ -353,7 +353,7 @@ func _unhandled_input(event):
 				if key=="Voda": terrain.material.set_shader_parameter("show_water",layers[key].visible)
 
 func pressed(key: Key) -> int:
-	return int(residents.following=="" and Input.is_physical_key_pressed(key) and not target.visible and not map_ui.expanded and not residents.menu.panel.visible and not (residents.editor and (residents.editor.panel.visible or is_instance_valid(residents.editor.picker))))
+	return int(residents.following=="" and (get_parent().keys.held(key) if pilgrimage and get_parent().has_method("in_village") else Input.is_physical_key_pressed(key)) and not target.visible and not map_ui.expanded and not residents.menu.panel.visible and not (residents.editor and (residents.editor.panel.visible or is_instance_valid(residents.editor.picker))))
 
 # Sweep a small sphere rather than allowing the orbit camera through roofs/fences.
 func chase_position(center:Vector3,desired:Vector3,dt:float)->Vector3:

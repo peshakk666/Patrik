@@ -48,6 +48,7 @@ func run():
 		return
 	w=load("res://echo/elohim.tscn").instantiate()
 	root.add_child(w)
+	w.keys.layout(true)
 	b=w.byti
 	a=w.veil
 	w.preset(0)
@@ -78,7 +79,7 @@ func run():
 		check(b.advance(id,b.s.revision,event.target,event.type),id)
 	b.journal()
 	var entries=""
-	for control in w.ui.card.get_children():
+	for control in w.ui.card.find_children("*","Control",true,false):
 		if control is Label or control is Button:entries+=control.text+"\n"
 	check(b.s.status("Q1")=="available" and not entries.contains(b.title()) and not entries.contains("K přijetí"),"no unaccepted Q1")
 	w.play()
@@ -147,13 +148,14 @@ func run():
 		step_sight(false)
 	check(a.layers.pool.size()==3 and a.layers.light_trails.size()==5,"pool no duplicates")
 	w.options.toggle_sight=true
-	w.options.sight_key=1
+	w.keys.bindings.vision=[KEY_Y,0]
+	w.keys.register()
 	key(KEY_Y)
 	key(KEY_Y,false)
 	check(a.vision_requested,"toggle binding")
 	key(KEY_Y)
 	check(not a.vision_requested,"toggle release")
-	w.options.sight_key=0
+	w.keys.layout(true)
 	key(KEY_PAGEDOWN)
 	check(a.meditation>0.,"meditation")
 	a.meditation=5.

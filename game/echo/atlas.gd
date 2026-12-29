@@ -84,13 +84,13 @@ func prepare():
 		if r.phase(key)==r.defs[key].steps.size() or not r.eligible(key):continue
 		var goal=r.goal(key)
 		var p=goal[3]+(app.ORIGIN if goal[2] else Vector2.ZERO)
-		entry(goal[0],p,"task",.06,{"track":"quest","quest":key,"info":goal[1],"available":r.phase(key)==0})
+		entry(goal[0],p,"task",.06,{"track":"quest","quest":key,"info":goal[1],"available":r.phase(key)==0,"turnin":r.phase(key)==r.defs[key].steps.size()-1})
 	for key in ["flames","feathers"]:
 		if key=="flames" and app.byti.s.has("witness"):continue
 		if key=="feathers" and app.journey.feathers.size()>=4:continue
 		var g=app.tracker.quest(key)
 		var offer={"flames":app.byti.s.node.begins_with("plamen.") or app.byti.s.node=="ohen.intro","feathers":app.journey.phase==0 and app.journey.feathers.size()<4}
-		entry(g[0],g[3]+(app.ORIGIN if g[2] else Vector2.ZERO),"task",.06,{"track":key,"available":offer[key],"info":g[1]})
+		entry(g[0],g[3]+(app.ORIGIN if g[2] else Vector2.ZERO),"task",.06,{"track":key,"available":offer[key],"info":g[1],"turnin":app.journey.phase==2 if key=="feathers" else app.byti.s.status(app.byti.s.scene().chapter)=="turnin"})
 	if app.in_village():
 		var sim=app.village.residents
 		for id in sim.people:
@@ -99,6 +99,12 @@ func prepare():
 			var goal=r.resident_goal(id)
 			var offer=not task.has("stage")
 			entry(sim.full(sim.people[id]),goal[3]+app.ORIGIN,"task",1.56 if offer else .29,{"resident":id,"track":"resident","info":goal[0],"available":offer})
+	var lab=app.ruins.maze
+	for i in lab.P.size():
+		if i==0 or app.byti.record.get("stone_"+str(i),false):
+			entry(lab.NAMES[i],lab.P[i],"site",.8,{"info":"Martinovy stuhy"})
+	for index in 2:
+		entry(["Baba","Aehrenthálská vyhlídka"][index],app.flat(app.ruins.castle.viewpoints[index]),"site",1.3,{"info":"Ochoz nad hradem"})
 	entry("Trosky",Vector2.ZERO,"town",.045,{"source":"osm"})
 	for i in app.journey.SITES.size():
 		var s=app.journey.SITES[i]
@@ -136,7 +142,9 @@ func label_point(row,occupied,box):
 	var kind=row.kind
 	var alpha=smoothstep(limit*.98,limit*1.17,zoom)
 	var fs={"active":16,"task":15,"town":17,"address":13}.get(kind,14)
-	var col=Color({"active":GOLD,"town":IVORY,"task":CYAN,"site":Color("d9b2fe"),"address":Color("f2cb9a")}.get(kind,Color("d4d8de")),alpha)
+	var col=Color({"active":Color("79c9ff"),"town":IVORY,"task":CYAN,"site":Color("d9b2fe"),"address":Color("f2cb9a")}.get(kind,Color("d4d8de")),alpha)
+	var sign="new" if row.get("available",false) else "return" if row.get("turnin",false) else "target"
+	if kind=="task" and sign!="target":col=Color(GOLD,alpha)
 	var text=row.name
 	if kind=="task" and zoom>.54:text+="   /   "+row.info.split("   ·   ")[0].left(19)
 	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).ceil()+Vector2(9,4)
@@ -148,7 +156,7 @@ func label_point(row,occupied,box):
 		if kind in ["task","active"]:
 			draw_circle(x,9,Color("102638"))
 			draw_circle(x,9,col,false,1.35,true)
-			draw_string(font,x+Vector2(-4,5),"?" if row.get("available",false) else "◆",HORIZONTAL_ALIGNMENT_LEFT,-1,13,col)
+			draw_texture(preload("res://labyrinth/art.gd").icon(sign,col.to_html(false),17),x-Vector2(8.5,8.5))
 		else:draw_circle(x,3 if kind!="address" else 1.9,col)
 		occupied.append(dot)
 		hits.append([dot,row])
@@ -204,7 +212,7 @@ func _draw():
 	if current:
 		pin=current[3]+(app.ORIGIN if current[2] else Vector2.ZERO)
 		label_point({"name":current[1].left(33),"at":[pin.x,pin.y],"zoom":0.01,"kind":"active"},busy,box)
-		draw_circle(project(pin),13,GOLD,false,1.85,true)
+		draw_circle(project(pin),13,Color("79c9ff"),false,1.85,true)
 	for row in app.rpg.atlas.points:
 		if row.priority<90:break
 		label_point(row,busy,box)

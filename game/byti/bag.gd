@@ -74,7 +74,7 @@ func draw():
 			if sim.bag[key]>0:stock.append(str(key)+" × "+str(int(sim.bag[key])))
 		ui.body_text(parent,"U obyvatel    ·    %d Kč    "%int(sim.wallet)+"    ".join(stock))
 	if r.app.byti.s.count():ui.body_text(parent,"Dary plamenů    ·    "+", ".join(r.app.byti.GIFTS.slice(0,r.app.byti.s.count())),ui.gold,17)
-	r.ch.option("Zavřít brašnu    ·    I",r.inventory)
+	r.ch.option("Zavřít brašnu    ·    "+r.app.keys.key("bag"),r.inventory)
 func relevant(key,node):
 	match key:
 		"scope":return node.begins_with("voda.")

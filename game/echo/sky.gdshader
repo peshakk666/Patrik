@@ -35,5 +35,18 @@ void sky(){
  c+=vec3(.05,.13,.084)*reveal*aurora;
  float moon=length(d-normalize(lunar));
  c+=vec3(.76,.83,1.)*(.024/(moon+.03)+smoothstep(.064,.061,moon)*(.55+noise(p*45.)*.68)*smoothstep(.058,.063,length(d-normalize(lunar+vec3(.01,.012,.09+.041*cos(moon_age))))))*night;
- COLOR=mix(zenith*.46,c,smoothstep(-.19,.014,d.y));
+ // Distant, layered ridges. Clouds fade into the horizon rather than stretching below it.
+ vec2 az=normalize(d.xz+vec2(.0001));
+ vec3 haze=mix(horizon,vec3(.23,.32,.49),.43);
+ c=mix(haze,c,smoothstep(-.01,.115,d.y));
+ for(int i=0;i<5;i++){
+   float k=float(i);
+   vec2 xy=az*(4.+k*1.6)+k*5.;
+   float ridge=.073-.061*k+.091*(noise(xy)-.5)+.043*(noise(xy*3.1)-.5);
+   ridge+=.018*noise(xy*11.)+.011*noise(xy*49.);
+   vec3 tint=mix(haze,vec3(.064,.103,.155),.28+k*.154);
+   tint+=.042*(noise(az*29.+d.y*4.)-.5);
+   c=mix(c,tint*(.93+.07*cos((ridge-d.y)*31.)),1.-smoothstep(ridge-.002,ridge+.001,d.y));
+ }
+ COLOR=c;
 }

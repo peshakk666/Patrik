@@ -1,0 +1,25 @@
+# Použité zdroje a licence VII
+
+### Nové textury
+
+[Poly Haven, Mossy Sandstone](https://polyhaven.com/a/mossy_sandstone) · [licence CC0](https://polyhaven.com/license) · [záznam dostupných souborů](https://api.polyhaven.com/files/mossy_sandstone). Použity jsou 1K JPEG ze serveru dl.polyhaven.org. Umístění v projektu je game/labyrinth. V cliff.gdshader slouží Diffuse.jpg jako barva, nor_gl.jpg jako OpenGL normála a arm.jpg pro ambientní zastínění a drsnost. Modrý kanál kovovosti není pro pískovec potřeba. Materiál využívá prostorové mapování, zabarvení vrstev a mech. Detail normály lze omezit kvalitou skal.
+
+Kontrolní součty SHA-256 zdrojových textur
+
+```
+61ccd3b5ec1f8d27ceee79bef9ced8064c7555570ea53d86ebac35fc337e2997  game/labyrinth/Diffuse.jpg
+0373da7ef37ddd35c130eae67e50694894d0a39b9f802c35abafa247ce3db613  game/labyrinth/arm.jpg
+67911c1de7fb7f5e2a98ec72ce7f77eaa15941a724e3ceeb2080966f7ebfcb3e  game/labyrinth/nor_gl.jpg
+```
+
+### Předlohy použité pro orientaci a proporce
+
+- NPÚ, [areál hradu Trosky](https://hrad-trosky.cz/cs/o-hradu/areal-hradu) a [historie a popis](https://www.hrad-trosky.cz/cs/o-hradu). Půdorys, vztah nádvoří, obě větve výstupu, rozlišení vyhlídky a Panny.
+- NPÚ, [exteriér hradu](https://www.hrad-trosky.cz/cs/fotogalerie/4962-exterier-hradu) a [nový ochoz na Babě](https://www.hrad-trosky.cz/cs/fotogalerie/119720-novy-ochoz-na-babe-2024). Hmoty věží, výhled na protější skálu, interpretace schodiště a zábradlí.
+- [Prachovské skály, galerie iTRAS](https://itras.cz/prachovske-skaly/galerie/). Odstupňované stěny, pukliny, úzké pěšiny a porost vrcholů.
+
+Fotografie a plán sloužily jako předloha. V herních souborech ani v balíčku snímků nejsou převzaté fotografie z těchto webů. Modely věží, skal, schodišť, přístřešku, stuh, variant stromů, shadery, komponenty rozhraní a vektorové ikony vznikly v projektu. Zvuky používají dosavadní herní nástroje a nahrávky.
+
+### Původní obsah
+
+Původní zdroje a jejich podmínky uvádějí [ELOHIM-ZDROJE.md](ELOHIM-ZDROJE.md), [zdroje.md](zdroje.md), [V11-domy.md](V11-domy.md) a FONT.txt. Platí mimo jiné uvedení přispěvatelů OpenStreetMap a zdrojů ČÚZK podle datových sad. Distribuce Godotu má přiložené GODOT-LICENSE.txt a GODOT-COPYRIGHT.txt. Licence nové textury se nevztahuje na hudbu, literární předlohu, portréty nebo scénář.

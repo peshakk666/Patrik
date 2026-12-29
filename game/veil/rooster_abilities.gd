@@ -134,9 +134,9 @@ func scale_time():
 func meditate_time():
 	return (1.45 if level()>=4 else 3.2) * (.7 if b.s.has("f5") else 1.)
 func binding():
-	return ["Mezerník","Y","Zpětné lomítko"][w.options.sight_key]
+	return w.keys.key("vision")
 func transform_key():
-	return [KEY_SPACE,KEY_Y,KEY_BACKSLASH][w.options.sight_key]
+	return KEY_SPACE
 func key(e):
 	if not e is InputEventKey or e.echo:return false
 	var k=e.keycode if e.keycode!=0 else e.physical_keycode
@@ -183,7 +183,11 @@ func crow_now():
 	cooldown=4.2
 	w.travel=false
 	var p=floor_at()
-	var stone=w.rpg.inside() or (not w.in_village() and b.here().distance_to(w.ruins.SHRINE)<34.)
+	var rock_area=b.zone()=="hrad" and w.ruins.maze.last in [5,7]
+	if rock_area:
+		resonance=7. if level()>=2 else 4.
+		w.ruins.maze.play_scale()
+	var stone=rock_area or w.rpg.inside() or (not w.in_village() and b.here().distance_to(w.ruins.SHRINE)<34.)
 	var forest=not w.in_village() and w.sound.zone=="les"
 	call_sound.position=p+Vector3.UP
 	call_sound.volume_db=linear_to_db(maxf(.00001,w.options.effects*(.76 if level()>=2 else .57)))
@@ -337,10 +341,10 @@ func knowledge():
 	var ui=w.ui
 	var text=ui.body_text
 	text.call(c.ui,"PLAMENY    %d / 5      ·      PERA    %d / 4"%[b.s.count(),level()],ui.gold,17)
-	text.call(c.ui,"F    skok a krátký přelet při podržení     ·     C    zakokrhat\nX    hrabat v měkké půdě     ·     E    zkoumat a klovnout\nN    naslouchat     ·     Page Down    usednout, pohybem vstát",ui.cream,18)
+	text.call(c.ui,"%s    skok a krátký přelet při podržení     ·     %s    zakokrhat\n%s    hrabat v měkké půdě     ·     %s    zkoumat a klovnout\n%s    naslouchat     ·     %s    usednout, pohybem vstát" % ["jump","crow","dig","use","listen","sit"].map(func(id):return w.keys.key(id)),ui.cream,18)
 	if b.s.has("f1"):
 		var key=binding()
-		text.call(c.ui,key+"    Duchovní zrak    /    "+("přepnout" if w.options.toggle_sight else "podržet")+"    ·    E    vnímat otisk",Color("95e9dd"),18)
+		text.call(c.ui,key+"    Duchovní zrak    /    "+("přepnout" if w.options.toggle_sight else "podržet")+"    ·    "+w.keys.key("use")+"    vnímat otisk",Color("95e9dd"),18)
 	else:text.call(c.ui,"První plamen ti dovolí spatřit otisky míst.",ui.silver,17)
 	for i in b.s.count():text.call(c.ui,"✧    "+TITLES[i],ui.gold,18)
 	for i in level():text.call(c.ui,"◇    "+BONUS[i],Color("95e9dd"),18)
@@ -348,7 +352,7 @@ func knowledge():
 	if b.s.has("f2"):text.call(c.ui,"Zavolej u Martinových krystalů a potom podrž N.",ui.silver,17)
 	if b.s.has("f3"):text.call(c.ui,"Zeptej se duší na jejich vzpomínku. Ne každá je připravená.",ui.silver,17)
 	if b.s.has("f4"):text.call(c.ui,"Zkus znovu najít náhon v Sýkořicích.",ui.silver,17)
-	if b.s.has("f5"):text.call(c.ui,"Sedni si tam, kde tvá pouť začala. Chvíli počkej a stiskni E.",ui.silver,17)
+	if b.s.has("f5"):text.call(c.ui,"Sedni si tam, kde tvá pouť začala. Chvíli počkej a stiskni "+w.keys.key("use")+".",ui.silver,17)
 	text.call(c.ui,"OTISKY MÍST    /    "+str(memory.seen.size()),ui.gold,16)
 	for id in memory.seen:
 		var extra={"quint":"Kvinta v křemeni","still":"Nádech u ohně","air":"Průvan","ear":"Tep ve kameni"}

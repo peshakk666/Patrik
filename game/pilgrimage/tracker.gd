@@ -21,6 +21,8 @@ var bearing=0.
 var meters=0.
 var via=""
 var selected_voice=0
+var last_title=""
+var reveal=1.
 
 func setup(owner):
 	app=owner
@@ -90,7 +92,7 @@ func location(i,title):
 	return [title,s[0],s[2],s[3],"E",i]
 
 func suggest(key):
-	if not stopped:select_goal(key)
+	if not stopped and focus in ["",key]:select_goal(key)
 
 func select_goal(key):
 	stopped=key==""
@@ -131,10 +133,17 @@ func _process(dt):
 		var v=app.village
 		if v.map_ui.expanded or v.target.visible or (v.car and not app.wild.riding()) or v.help or v.residents.menu.panel.visible or (v.residents.editor and v.residents.editor.panel.visible):return
 	show()
+	if reveal<1.:
+		reveal=minf(1.,reveal+dt*4.)
+		modulate.a=.4+.6*reveal
 	clock-=dt
 	if clock>0.:return
 	clock=.10
 	goal_cache=quest(focus)
+	if goal_cache and last_title!=goal_cache[0]+goal_cache[1]:
+		last_title=goal_cache[0]+goal_cache[1]
+		reveal=1. if app.byti.record.get("reduced",false) else 0.
+		modulate.a=.4+.6*reveal
 	var cam=app.get_viewport().get_camera_3d()
 	if not cam:return
 	via=""
@@ -170,8 +179,10 @@ func _draw():
 	var gold=Color("f1c783")
 	var teal=Color("91e9d8")
 	var font=ThemeDB.fallback_font
-	draw_rect(Rect2(0,0,368,115),Color("0c1222eb"))
-	draw_line(Vector2.ZERO,Vector2(368,0),Color(gold,.68),1.3)
+	var compact=app.byti.navigation==1
+	if not compact:draw_rect(Rect2(0,0,368,115),Color("101522df"))
+	else:draw_circle(Vector2(38,57),32,Color("101522dc"))
+	if not compact:draw_line(Vector2.ZERO,Vector2(368,0),Color(gold,.68),1.3)
 	var c=Vector2(38,57)
 	draw_arc(c,23,0,TAU,48,Color(gold,.6),1.,true)
 	for i in 8:
@@ -182,7 +193,9 @@ func _draw():
 	if meters>3. or goal_cache[2]!=app.in_village():
 		draw_colored_polygon(PackedVector2Array([c+d*17,c-d*10+n*7,c-d*5,c-d*10-n*7]),teal)
 	else:draw_circle(c,7,teal)
-	draw_string(font,Vector2(77,27),goal_cache[0].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,280,12 if goal_cache[0].length()>30 else 14,gold)
+	if compact:return
+	draw_texture(preload("res://labyrinth/art.gd").icon("feather" if focus=="feathers" else "flame" if focus=="flames" else "target","e8c373",20),Vector2(72,10))
+	draw_string(font,Vector2(100,27),goal_cache[0].to_upper(),HORIZONTAL_ALIGNMENT_LEFT,260,12 if goal_cache[0].length()>30 else 14,gold)
 	draw_string(font,Vector2(77,56),goal_cache[1],HORIZONTAL_ALIGNMENT_LEFT,280,17,Color("fff3dc"))
 	draw_string(font,Vector2(77,88),"S    /    bez cíle" if is_inf(meters) else "%d m    %s"%[roundi(meters),via],HORIZONTAL_ALIGNMENT_LEFT,286,14,teal)
 

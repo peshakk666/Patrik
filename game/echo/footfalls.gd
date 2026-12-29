@@ -8,7 +8,11 @@ var still=0.
 var rng=RandomNumberGenerator.new()
 var last=-1
 var timer=0.
+var echoing=false
+var echo=AudioStreamPlayer.new()
+var decay=0.
 func _ready():
+	add_child(echo)
 	for kind in ["leaf","rock","trail"]:
 		clips[kind]=[]
 		for i in 4:clips[kind].append(load("res://echo/sound/"+kind+str(i)+".wav"))
@@ -18,6 +22,8 @@ func _ready():
 		channels.append(channel)
 
 func reset():
+	decay=0.
+	echo.stop()
 	still=0.
 	stride=0.
 	timer=0.
@@ -25,6 +31,9 @@ func reset():
 
 func advance(dt,meters,kind,gain):
 	timer+=dt
+	if decay>0.:
+		decay-=dt
+		if decay<=0. and echoing:echo.play()
 	if meters<=.001 or meters>maxf(.65,dt*10.):
 		still+=dt
 		if still>.21:stride=0.
@@ -45,3 +54,8 @@ func advance(dt,meters,kind,gain):
 	a.pitch_scale=rng.randf_range(.966,1.034)
 	a.volume_db=linear_to_db(gain*clampf(.092+pace*.012,.086,.173))+rng.randf_range(-1.,1.)
 	a.play()
+	if echoing:
+		echo.stream=a.stream
+		echo.volume_db=a.volume_db-11.
+		echo.pitch_scale=a.pitch_scale*.94
+		decay=.147

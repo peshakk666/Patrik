@@ -3,6 +3,8 @@ const ORIGIN=Vector2(2644,-3864)
 const Forest=Vector2(-39.85,-80.57)
 const Arch=Vector2(-11,-10)
 const Exit=Vector2(1985.12,-2601.55)
+var keys=preload("res://labyrinth/bindings.gd").new()
+var book=preload("res://labyrinth/menu.gd").new()
 var weather=preload("res://veil/weather_controller.gd").new()
 var veil=preload("res://veil/rooster_abilities.gd").new()
 const START_OPTIONS={"spirit_audio":.72,"toggle_sight":false,"sight_key":0,"slow":true,"sound_cues":true,"sight_quality":1,"jump_height":.71,"magic":.85,"grass":1.,"fauna":1,"leaf_quality":1,"water":1,"stone":1,"mist":1.,"shade":1,"weather":0,"atmosphere":3,"quality":1,"shadows":true,"glow":true,"fog":true,"radius":2,"density":1.,"music":.72,"effects":.87,"ambience":.73,"ui_volume":.54,"voice":1.,"master":1.,"policy":0,"duck":.15}
@@ -52,7 +54,7 @@ var title_position=Vector3(-5.3,1.52,-1.7)
 var previous=Vector2.ZERO
 
 func _ready():
-	get_window().title="PATRIK, CESTA ZA ELOHIM VI    ·    SVĚT ZA ZÁVOJEM"
+	get_window().title="PATRIK, CESTA ZA ELOHIM VII    ·    LABYRINT VĚDOMÍ"
 	get_tree().auto_accept_quit=false
 	options.radius=cfg.stream_radius
 	options.density=cfg.density
@@ -70,6 +72,11 @@ func _ready():
 	geo.setup(forge,cfg)
 	realm.add_child(ruins)
 	ruins.setup(forge,geo)
+	ruins.add_child(ruins.maze)
+	ruins.maze.setup(self,geo)
+	ruins.add_child(ruins.castle)
+	ruins.castle.setup(self,ruins)
+	ruins.castle.install_cutaways(ruins)
 	realm.add_child(sound)
 	sound.setup(options)
 	realm.add_child(hero)
@@ -80,7 +87,7 @@ func _ready():
 	c.shape.radius=.31
 	c.position.y=.52
 	hero.add_child(c)
-	hero.collision_mask=1
+	hero.collision_mask=5
 	hero.collision_layer=2
 	avatar.position.y=.89
 
@@ -92,6 +99,8 @@ func _ready():
 		trail.append(mote)
 	add_child(ui)
 	ui.setup(self)
+	keys.setup(self)
+	book.setup(self)
 	add_child(chapter)
 	chapter.setup(self)
 	add_child(journey)
@@ -106,6 +115,8 @@ func _ready():
 	rpg.setup(self)
 	add_child(voice)
 	voice.setup(self)
+	voice.studio.process_mode=Node.PROCESS_MODE_ALWAYS
+	rpg.workshop.process_mode=Node.PROCESS_MODE_ALWAYS
 	add_child(byti)
 	byti.setup(self)
 	add_child(veil)
@@ -138,6 +149,7 @@ func apply(persist=true):
 	options.radius=clampi(int(options.radius),1,4)
 	options.density=clampf(float(options.density),.3,1.65)
 	env.apply(options)
+	ruins.maze.stone.material.set_shader_parameter("close_up",options.stone>0)
 	env.sun.directional_shadow_max_distance=[28.,47.,69.,97.][options.shade]
 	env.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if options.shade<2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	get_viewport().positional_shadow_atlas_size=[512,1024,2048,4096][options.shade]
@@ -239,7 +251,9 @@ func home():
 	hero.hide()
 	hero.position=Vector3(0,-800,0)
 	geo.update(Vector3.ZERO)
+	ruins.castle.focus(hero.position)
 	geo.woods.foliage.set_shader_parameter("observer",hero.position)
+	ruins.maze.stone.material.set_shader_parameter("observer",hero.position)
 	camera.projection=Camera3D.PROJECTION_PERSPECTIVE
 	camera.near=.075
 	camera.fov=65
@@ -284,17 +298,17 @@ func start(place):
 		chapter.enabled=true
 		chapter.sync()
 		arrive(START)
-		ui.note("E   oslovit Jana     ·     M   mapa cestovních kamenů")
+		ui.note(keys.key("use")+"   oslovit Jana     ·     "+keys.key("map")+"   mapa cestovních kamenů")
 		return
 	if place=="road":
 		arrive(geo.route[0])
-		ui.note("Žernov   ·   V následuje pěšinu k hradu. M otevře mapu.")
+		ui.note("Žernov   ·   "+keys.key("trail")+" následuje pěšinu k hradu. "+keys.key("map")+" otevře mapu.")
 		return
 	if place in ["village","south"]:
 		enter_village(place=="south")
 		return
 	arrive(Vector2(cfg.forest_start[0],cfg.forest_start[1]) if place=="forest" else ruins.SHRINE)
-	ui.note("Mezi dvěma věžemi hoří oheň.  ·  M otevře mapu.")
+	ui.note("Mezi dvěma věžemi hoří oheň.  ·  "+keys.key("map")+" otevře mapu.")
 
 func arrive(p):
 	new_world()
@@ -367,6 +381,7 @@ func reflect():
 	memory.fragments.ember="Za zavřenými víčky padá do trávy první sníh."
 	options.atmosphere=6 if int(memory.awareness)%2==1 else 3
 	env.apply(options)
+	ruins.maze.stone.material.set_shader_parameter("close_up",options.stone>0)
 	ui.note("Vzpomínka   ·   "+memory.fragments.ember)
 
 func at_fire():
@@ -374,124 +389,70 @@ func at_fire():
 
 func _input(e):
 	if loading or rpg.workshop.visible or (voice.studio and voice.studio.visible):return
-	if veil.key(e) or byti.key_input(e):
+	if keys.dispatch(e):
 		get_viewport().set_input_as_handled()
 		return
-	if rpg.inside() and e is InputEventMouse:
-		if ui.section=="play":
-			if e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_MIDDLE:rpg.cave.face-=e.relative.x*.004
-			if e is InputEventMouseButton and e.pressed:
-				if e.button_index==MOUSE_BUTTON_WHEEL_UP:rpg.cave.cam.size=maxf(6.,rpg.cave.cam.size*.91)
-				if e.button_index==MOUSE_BUTTON_WHEEL_DOWN:rpg.cave.cam.size=minf(14.,rpg.cave.cam.size*1.1)
-		return
-	if not in_village() and ui.section=="play" and e is InputEventMouseMotion and e.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
-		yaw=wrapf(yaw-e.relative.x*.004,-PI,PI)
-		elevation_angle=clampf(elevation_angle+e.relative.y*.004,.29,1.4)
-		sight_clock=0.
+	if book.active>=0:return
+	if ui.section=="chapter" and e is InputEventMouseButton and byti.key_input(e):
 		get_viewport().set_input_as_handled()
 		return
-	if e is InputEventMouseButton and e.pressed and ui.section=="play" and not in_village():
-		if e.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=maxf(5.,zoom*.87)
-		if e.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=minf(54.,zoom*1.14)
 	if not e is InputEventKey or not e.pressed or e.echo:return
-	var k=e.keycode
-	if music.picker and music.picker.visible:return
-	if k==KEY_F4 and not e.alt_pressed:
-		music.toggle()
+	if e.keycode==KEY_F8 or e.physical_keycode==KEY_F8 or (e.ctrl_pressed and e.shift_pressed and e.keycode==KEY_I):
+		if wild.riding():ui.note("Před úpravou obyvatel sesedni klávesou "+keys.key("fox")+".")
+		elif not in_village():open_editor.call_deferred()
+		else:return
 		get_viewport().set_input_as_handled()
-		return
-	if ui.section=="chapter":
-		if rpg.inventory_open and k in [KEY_I,KEY_ESCAPE]:
-			rpg.inventory()
-			get_viewport().set_input_as_handled()
-			return
-		if k==KEY_ESCAPE:chapter.close();get_viewport().set_input_as_handled()
-		return
-	if rpg.inside() and k!=KEY_ESCAPE:
-		if ui.section=="play":
-			match k:
-				KEY_I:rpg.inventory()
-				KEY_F5:manual_save()
-				KEY_M:ui.note("Podzemí    /    Východ je na jihu. Q a šipka vpravo otáčejí kamerou.")
-		get_viewport().set_input_as_handled()
-		return
-	if wild.riding() and ui.section=="play" and (k==KEY_F8 or e.physical_keycode==KEY_F8):
-		ui.note("Před úpravou obyvatel sesedni klávesou K.")
-		get_viewport().set_input_as_handled()
-		return
-	if not in_village() and (k==KEY_F8 or e.physical_keycode==KEY_F8 or (e.ctrl_pressed and e.shift_pressed and k==KEY_I)):
-		get_viewport().set_input_as_handled()
-		open_editor.call_deferred()
-		return
-	if in_village():
-		var sim=village.residents
-		if sim.menu.panel.visible or (sim.editor and (sim.editor.panel.visible or is_instance_valid(sim.editor.picker))) or village.target.visible or village.map_ui.expanded:return
-	if ui.section=="play" and not editing:
-		if k==KEY_I and not e.ctrl_pressed:
-			rpg.inventory()
-			get_viewport().set_input_as_handled()
-			return
-		if k==KEY_M:
-			ui.atlas()
-			get_viewport().set_input_as_handled()
-			return
-		if k==KEY_H:
+func reset_view():
+	if rpg.inside():rpg.cave.face=0.;rpg.cave.cam.size=10.
+	elif in_village():
+		village.yaw=-.48
+		village.iso_pitch=.82
+		village.zoom=16.
+		village.pitch=.25
+	else:elevation_angle=PI/4.;yaw=-1.24;zoom=12.;sight_clock=0.
+func zoom_step(closer):
+	var factor=.88 if closer else 1.14
+	if rpg.inside():rpg.cave.cam.size=clampf(rpg.cave.cam.size*factor,6.,14.)
+	elif in_village():village.zoom=clampf(village.zoom*factor,5.,65.)
+	else:zoom=clampf(zoom*factor,5.,54.)
+func turn_view(diff):
+	if rpg.inside():rpg.cave.face-=diff.x
+	elif in_village():village.orbit_camera(diff/.003)
+	else:
+		yaw=wrapf(yaw-diff.x,-PI,PI)
+		elevation_angle=clampf(elevation_angle+diff.y,.29,1.4)
+		sight_clock=0.
+func back_screen():
+	match ui.section:
+		"play":
 			if in_village():village.process_mode=Node.PROCESS_MODE_DISABLED
-			ui.controls()
-			get_viewport().set_input_as_handled()
-			return
-		if k==KEY_K and e.shift_pressed and in_village():
-			village.weather.next_weather()
-			get_viewport().set_input_as_handled()
-			return
-		if wild.consume(k if k!=KEY_NONE else e.physical_keycode):
-			get_viewport().set_input_as_handled()
-			return
-	if ui.section=="play" and (not in_village() or village.car==null):
-		if k==KEY_TAB and tracker.focus!="":
-			get_viewport().set_input_as_handled()
-			var q=tracker.quest(tracker.focus)
-			if q:ui.atlas(q[3]+(ORIGIN if q[2] else Vector2.ZERO))
-			return
-	if k==KEY_ESCAPE:
-		get_viewport().set_input_as_handled()
-		match ui.section:
-			"play":
-				if in_village():village.process_mode=Node.PROCESS_MODE_DISABLED
-				Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-				ui.pause_screen()
-			"pause","dialog","rest","atlas":play()
-			"settings":apply();ui.back()
-			"paths","slots","music","controls":ui.back()
-			"sound","veil_settings":ui.settings()
-		return
-	if k==KEY_M and ui.section=="atlas":
-		get_viewport().set_input_as_handled()
-		play()
-		return
-	if ui.section!="play":return
-	if k==KEY_F5:manual_save()
-	if in_village():return
-	if k==KEY_Z:elevation_angle=PI/4.;yaw=-1.24;zoom=12.;sight_clock=0.
-	if k==KEY_M:ui.atlas();return
-	if k==KEY_V:travel=not travel
-	if k==KEY_R and meditation_close():meditate()
-	elif k==KEY_L:options.atmosphere=(int(options.atmosphere)+1)%7;weather.forecast=0;weather.delay=120.;options.weather=0;env.apply(options);ui.note(env.MODES[options.atmosphere])
+			Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+			ui.pause_screen()
+		"pause","dialog","rest","atlas","tones":play()
+		"vista":ruins.castle.resume()
+		"chapter":chapter.close()
+		"settings":apply();ui.back()
+		"paths","slots","music","controls":ui.back()
+		"sound","veil_settings":ui.settings()
+		"codex":book.back()
 
 func follow(dt):
 	var above=hero.position+Vector3.UP*.63
 	camera.size=lerpf(camera.size,zoom,minf(1,dt*9))
 	camera.position=above+Vector3(0,sin(elevation_angle),cos(elevation_angle)).rotated(Vector3.UP,yaw)*34.
 	camera.look_at(above)
-	# Clip walls between the orthographic eye and the tracked avatar.
-	sight_clock-=dt
-	if sight_clock<=0:
-		sight_clock=.07
-		var ray=PhysicsRayQueryParameters3D.create(above,camera.position,1)
-		var hit=get_world_3d().direct_space_state.intersect_ray(ray)
-		limit=clampf(camera.position.distance_to(hit.position)+.28,.08,32.45) if hit else .08
-	camera.near=limit
+	ruins.castle.focus(above)
+	camera.near=.08
+	if above.length_squared()>135.*135.:
+		sight_clock-=dt
+		if sight_clock<=0:
+			sight_clock=.07
+			var ray=PhysicsRayQueryParameters3D.create(above,camera.position,1)
+			var hit=get_world_3d().direct_space_state.intersect_ray(ray)
+			limit=clampf(camera.position.distance_to(hit.position)+.28,.08,32.45) if hit else .08
+		camera.near=limit
 	geo.woods.foliage.set_shader_parameter("observer",above)
+	ruins.maze.stone.material.set_shader_parameter("observer",above)
 	for mat in geo.woods.bark:mat.set_shader_parameter("observer",above)
 
 func direction_to(p):
@@ -534,24 +495,24 @@ func move_to(delta):
 	return actual.distance_to(p)
 
 func pilot(dt,p):
-	var turn=int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_Q))
+	var turn=int(keys.held(KEY_RIGHT))-int(keys.held(KEY_Q))
 	yaw+=turn*dt*(.52 if veil.meditation>0. else 1.61)
-	var x=int(Input.is_physical_key_pressed(KEY_D))-int(Input.is_physical_key_pressed(KEY_A))
-	var z=int(Input.is_physical_key_pressed(KEY_S))-int(Input.is_physical_key_pressed(KEY_W))
+	var x=int(keys.held(KEY_D))-int(keys.held(KEY_A))
+	var z=int(keys.held(KEY_S))-int(keys.held(KEY_W))
 	var dir=Vector2(x,z).normalized().rotated(-yaw)
 	if dir!=Vector2.ZERO:travel=false
 	var target=direction_to(p)
 	if travel:
 		dir=p.direction_to(target)
 		if p.length()<2.4:travel=false;dir=Vector2.ZERO
-	var speed=6.9 if Input.is_physical_key_pressed(KEY_SHIFT) else 3.65
+	var speed=6.9 if keys.held(KEY_SHIFT) else 3.65
 	var direction=Vector3(dir.x,0,dir.y)
 	veil.castle_air(direction,dt)
 	var velocity=veil.motion(direction,speed,dt)
 	var distance=move_to(flat(velocity)*dt)
 	if distance<.001 and travel:
 		travel=false
-		ui.note("Cestu něco blokuje. Obejdi překážku a znovu stiskni V.")
+		ui.note("Cestu něco blokuje. Obejdi překážku a znovu stiskni "+keys.key("trail")+".")
 	avatar.animate(velocity.normalized() if distance>.001 else Vector3.ZERO,distance/dt,dt)
 	follow(dt)
 	show_guide(p,target)
@@ -585,7 +546,7 @@ func _physics_process(dt):
 		if ui.section=="play" and (wild.riding() or not is_instance_valid(village.car)) and point().y> -2570. and absf(point().x-1970.)<80:
 			if wild.riding():wild.transfer(point(),false)
 			else:arrive(point())
-			ui.note("Za vsí    ·    V   následovat pěšinu    ·    M   atlas")
+			ui.note("Za vsí    ·    "+keys.key("trail")+"   následovat pěšinu    ·    "+keys.key("map")+"   atlas")
 		return
 	elapsed+=dt
 	var distance=0.
@@ -602,6 +563,7 @@ func _physics_process(dt):
 		geo.update(hero.position)
 		if wild.riding():wild.steer(dt)
 		else:distance=pilot(dt,p)
+		ruins.maze.tick(flat(hero.position),dt)
 		var slow=p.distance_to(ruins.SHRINE)<13.
 		memory.time+=dt*(.19 if slow else 1.)
 		if slow and not memory.fragments.has("circle"):
@@ -612,8 +574,12 @@ func _physics_process(dt):
 		avatar.rest=lerpf(avatar.rest,1.,minf(1.,dt*4.))
 		avatar.animate(Vector3.ZERO,0.,dt)
 	var eye=camera.position if title else hero.position
+	ruins.castle.tick(dt)
 	ruins.tick(dt*veil.scale_time(),eye)
-	env.environment.fog_height=eye.y-5.
+	var panorama=ui.section=="vista" or title
+	env.environment.fog_height=eye.y-5. if not panorama else -65.
+	env.environment.fog_height_density=.002 if panorama else .018
+	if panorama:env.environment.fog_density=.0022*options.mist
 	sound.duck=veil.spirit.duck
 	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
 
@@ -717,11 +683,16 @@ func load_path(slot):
 	zoom=s.zoom
 	options.atmosphere=int(s.sky)
 	env.apply(options)
+	ruins.maze.stone.material.set_shader_parameter("close_up",options.stone>0)
 	var p=Vector2(s.point[0],s.point[1])
 	if s.village:
 		new_world()
 		old_world(p)
-	else:arrive(p)
+	else:
+		arrive(p)
+		if not rpg.data.get("underground",false) and (p.length()<95 or ruins.maze.reserved(p,400.)):
+			geo.update(hero.position,true)
+			ruins.castle.secure(p)
 	if rpg.data.get("underground",false) and not in_village():rpg.enter(true)
 	elif wild.state.get("hitched",false)==true:
 		wild.pending=1
@@ -742,7 +713,7 @@ func leave():
 	get_tree().quit()
 
 func _notification(what):
-	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:veil.release()
+	if what==NOTIFICATION_APPLICATION_FOCUS_OUT:veil.release();keys.running=false
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():leave()
 
 func _exit_tree():
