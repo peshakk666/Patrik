@@ -155,9 +155,27 @@ func route():
 		var bark=f.pbr("bark")
 		for dx in [-3.,0.,3.]:
 			var base=g.floor_at(end+Vector3(dx,0,-dx*.5))
-			var tip=base+Vector3(.22,1.05,.05)
-			f.stem(self,base,tip,.24,bark)
-			f.stem(self,tip,tip+Vector3(-.5,.4,0),.09,bark)
+			var tip=base+Vector3(.18,1.05+dx*.055,.05)
+			f.stem(self,base-Vector3.UP*.13,tip,.22,bark)
+			f.solid(self,base+Vector3.UP*.49,Vector3(.43,1.08,.43),0,true)
+			for i in 5:
+				var spread=Vector3.RIGHT.rotated(Vector3.UP,2.4*i+dx)
+				var root=g.floor_at(base+spread*(.64+.07*i))
+				f.stem(self,base+Vector3.UP*.24,root,.087,bark)
+				f.ball(self,root,Vector3(.68,.24,.63),f.mat("496540"))
+				if i>=3:continue
+				var joint=tip+spread*.48+Vector3.UP*(.24+.06*i)
+				var twig=joint+spread*.33+Vector3.UP*(.5+.11*i)
+				f.stem(self,tip-Vector3.UP*.25,joint,.106,bark)
+				f.stem(self,joint,twig,.053,bark)
+				f.stem(self,joint,joint+Vector3.UP*.43-spread*.14,.028,bark)
+				for k in 4:
+					var v=base+spread*(.91+.2*k)+Vector3.RIGHT*.15*k
+					var bulb=g.floor_at(v)+Vector3.UP*(.17+.1*sin(k))
+					f.stem(self,g.floor_at(v),bulb,.012,f.mat("74995d"))
+					f.ball(self,bulb,Vector3.ONE*.065,rim)
+				if dx!=0.:
+					f.ball(self,twig,Vector3(.087,.15,.087),f.mat("adda73",.27))
 			if dx==0 and n>=2:
 				f.ring(self,tip,.25,.034,rim)
 				var shoot=tip+Vector3(.12,.73,0)
@@ -184,9 +202,17 @@ func route():
 	if g.spirits:guide(0.)
 
 func guide(dt):
-	if guide_end==Vector3.ZERO or not g.spirits:return
+	if not g.spirits:return false
 	var r=g.a.app.rpg
 	var who=g.spirits[0]
+	if guide_end==Vector3.ZERO:
+		var home=Vector3.BACK.rotated(Vector3.UP,.98)*2.92
+		var towards=home-Vector3(who.position.x,0,who.position.z)
+		if towards.length_squared()<.001:return false
+		if g.a.app.ui.section=="play":
+			who.position=g.floor_at(who.position+towards.limit_length(dt*2.7))+Vector3.UP*.96
+		who.pose(towards,1.,"WALKING",dt)
+		return true
 	var t=clampf(float(r.data.choices.get("escort",0)),0.,1.)
 	var p=guide_start.lerp(guide_end,t)
 	var d=g.a.at()-g.a.PLACES[32][3]
@@ -196,3 +222,4 @@ func guide(dt):
 		r.data.choices.escort=t
 	who.position=g.floor_at(guide_start.lerp(guide_end,t))+Vector3.UP*.96
 	who.pose(span,1.,"WALKING",dt)
+	return true

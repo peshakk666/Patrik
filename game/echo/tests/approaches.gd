@@ -72,8 +72,12 @@ func run():
 		if i==32:
 			for choice in ["roots","stream"]:
 				w.rpg.data.choices.spring=choice
+				w.rpg.data.log.returnflow=1
+				a.active[32].refresh()
 				if not await leg(w.rpg.echoes.destination(),2.7) or not await leg(spot[3],4.7):ok=false
 			w.rpg.data.choices.erase("spring")
+			w.rpg.data.log.erase("returnflow")
+			a.active[32].refresh()
 		if not ok or not await leg(first,1.35):
 			err+=1
 			printerr("BLOCKED ",i," ",first," -> ",spot[3]," at ",here())

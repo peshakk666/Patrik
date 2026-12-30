@@ -5,9 +5,12 @@ const MINT=Color("83ebd3")
 const INK=Color("0c1220")
 var leg={}
 var cave
+var exit_pos
 
 func setup(w,preview):
 	cave=w.rpg.cave
+	var threshold=w.byti.point("coop.exit")
+	exit_pos=Vector2(cave.mid(threshold.y)+threshold.x,threshold.y)
 	name="CavePlan"
 	custom_minimum_size=Vector2(490,576)
 	var ui=w.ui
@@ -46,8 +49,8 @@ func _draw():
 		poly.append(screen(Vector2(cave.mid(t)+cave.width(t),t)))
 	draw_colored_polygon(poly,Color("263f4c"))
 	draw_polyline(poly,Color("5f8c94"),2,true)
-	var exit=screen(Vector2(0,2))
-	draw_rect(Rect2(exit-Vector2.ONE*6,Vector2.ONE*12),Color.WHITE,false,2)
+	var exit=screen(exit_pos)
+	draw_arc(exit,8.,0,TAU,5,Color.WHITE,2,true)
 	draw_string(ThemeDB.fallback_font,exit+Vector2(55,7),"Východ",HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color.WHITE)
 	if leg:
 		var p=screen(leg.marker)
@@ -57,6 +60,6 @@ func _draw():
 			var offset=lerpf(cave.pt.x-cave.mid(cave.pt.y),leg.goal[3].x,i/40.)
 			path.append(screen(Vector2(cave.mid(t)+clampf(offset,-cave.width(t),cave.width(t)),t)))
 		draw_polyline(path,GOLD,2,true)
-		draw_arc(p,13.,0,TAU,4,GOLD,3,true)
+		draw_arc(p,14.,0,TAU,5,GOLD,3,true)
 	draw_circle(screen(cave.pt),8,INK)
 	draw_circle(screen(cave.pt),5.5,MINT)

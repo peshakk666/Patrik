@@ -152,7 +152,7 @@ func roots():
 	return r.data.choices.get("spring")=="roots"
 
 func destination():
-	return w.wild.PLACES[32][3]+(Vector2(14,11) if roots() else Vector2(-13,10))
+	return w.wild.PLACES[32][3]+(Vector2(6,15) if roots() else Vector2(-13,10))
 
 func instruction(k):
 	if k==1 and not roots():return "Sleduj mokré stopy a vytáhni Necachovu botu z bláta"
@@ -181,7 +181,7 @@ func find():
 		return
 	w.wild.active[32].refresh()
 	w.wild.note(2)
-	ch.say("Cestou zpátky",("Pod kůrou staré plané jabloně je pořád zeleno. Necach zasune roub do zářezu a ováže jej pruhem látky. Zkus se sem někdy vrátit." if roots() else "V botě se mrská pulec. Vyliješ ho do vody a podáš botu Necachovi. Zpátky ke kruhu vedou dvě řady stejných otisků.")+"\n\nU ohně na Troskách čeká Jan.","book")
+	ch.say("Cestou zpátky",("Pod kůrou staré plané jabloně je pořád zeleno. Necach zasune roub do zářezu a ováže jej pruhem látky. Zkus se sem někdy vrátit." if roots() else "V botě se mrská pulec. Vyliješ ho do vody a necháš botu na břehu. Zpátky ke kruhu vedou dvě řady stejných otisků.")+"\n\nU ohně na Troskách čeká Jan.","book")
 	ch.option("Zpět na cestu",ch.close)
 
 func tell():
