@@ -1,6 +1,12 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
+**[Stáhnout hru pro Windows 10 a 11 x64 (128 MiB)](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Windows-x64.zip)** · [Vydání v8.0.0](https://github.com/peshakk666/Patrik/releases/tag/v8.0.0)
+
+Rozbal celý ZIP a spusť **Patrik/Patrik.exe**. Vedle hry nech soubor `Patrik.pck`. Při přechodu ze starší verze si nejprve [zálohuj uložené pozice](START.md).
+
+[Projekt pro Godot](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Godot.zip) · [57 snímků a porovnání verzí](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Snimky.zip) · [Dabingové scénáře](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Dabing.zip) · [Všechny soubory a kontrolní součty](https://github.com/peshakk666/Patrik/tree/downloads-v8)
+
 [První kroky a ovládání](START.md) · [Verze VIII](docs/Patrik-VIII.md) · [Verze VII](docs/Patrik-VII.md) · [Testy](docs/TEST-REPORT.md) · [Ovládání](docs/OVLADANI.md) · [Labyrint](docs/LABYRINT.md) · [Deník](docs/QUESTY.md) · [Licence](docs/ASSETS-LICENSES.md) · [Pět plamenů a dabing](docs/Patrik-V.md) · [Zdroje krajiny](docs/ELOHIM-ZDROJE.md)
 
 Otevřete `game/project.godot` v Godotu **4.7.2 Standard**. Po dokončení importu spusťte projekt F5. Hlavní scéna `res://echo/elohim.tscn` propojuje Trosky, venkovní stezku, obce a jeskyni. Samostatná scéna `world.tscn` zůstává pracovní scénou obcí. Hratelná mapa i hudba jsou součástí projektu. K běžnému hraní není třeba instalovat Python ani kontaktovat mapové služby.
@@ -36,6 +42,6 @@ Pro aktuální hlavní příběh používejte `Dabing-V`. Pracovní podklady jso
 
 ### Vývoj v Gitu
 
-Balíček `Patrik-VIII-Windows-x64.zip` rozbalte celý. Soubory `Patrik.exe` a `Patrik.pck` ponechte ve stejné složce. Zdroje VIII jsou na samostatné pracovní větvi `ozveny-viii`.
+Zdrojový kód vydání VIII najdete pod [značkou v8.0.0](https://github.com/peshakk666/Patrik/tree/v8.0.0). Archivy pro stažení jsou ve větvi `downloads-v8` a velké ZIP soubory používají Git LFS.
 
 Pro práci se zdroji naklonujte tento repozitář a otevřete `game/project.godot`. Součástí vydání VIII jsou i data potřebná pro načtení krajiny bez připojení. Pro nové výpravy a úpravy mapy pracujte na samostatné větvi. Před sloučením zkontrolujte `git status` a spusťte na Linuxu `bash tools/test_viii.sh` podle [zprávy o testech](docs/TEST-REPORT.md). Generovaná složka `.godot`, místní uložené pozice a soubory v `build` do repozitáře nepatří. Nově vzniklé soubory mapy přidávejte jednotlivě až po kontrole velikosti, umístění a licence.
