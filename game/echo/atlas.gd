@@ -294,7 +294,7 @@ func _draw():
 	if zoom>.68:geometry(houses,Color("e2d4c180"),clampf(zoom*.37,1.,2.8),view)
 	draw_polyline(app.geo.route,GOLD,1.7/zoom,true)
 	draw_set_transform(Vector2.ZERO)
-	var p=project(app.point())
+	var p=project(app.byti.point("coop.latch") if app.rpg.inside() else app.point())
 	var busy=[Rect2(p-Vector2(10,10),Vector2(20,20)),Rect2(0,0,50,42),Rect2(0,size.y-52,166,52)]
 	var ways=app.byti.ways
 	for i in (ways.stones.size() if enabled(3) else 0):

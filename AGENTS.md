@@ -90,3 +90,9 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Obě nové výpravy používají rpg/content.json, rpg/core.gd a rpg/echoes.gd. Přechody potvrzuj přes event se správným místem a předmětem. Nepřidávej druhého Martina. Při změnách migrace ověř uložené verze 1 i 2 bez přístupu k profilu hráče.
 - Nové repliky upravuj v scenar/ozveny.json. Zachovej klíče kraj.* při regeneraci katalogu a oddělené listy Dabing-VIII. Needituj ručně odvozený katalog hlasů.
 - Spusť bash tools/test_viii.sh. Úplná sada obsahuje i VII. Ověř obě větve BRANCH a při výměně PCK zopakuj dotčené sady s absolutní cestou v VI_PACK. Na přenos mezi verzemi použij bash tools/qa_viii/migrate.sh stary.pck novy.pck. Před měřením vypni ostatní vykreslovací testy.
+
+### Oprava 8.0.1
+
+- Při úpravě hlavního menu, mapy, vstupů a uložení spusť také `bash tools/test_viii.sh playability`. Je součástí úplné sady. Používej výhradně nový testovací profil. Test záměrně vytváří neplatné soubory.
+- Simulaci v pauze a nápovědě zastavuje `interface.suspend`, klávesy do světa přeposílá vrstva UI a při návratu obnoví běh `book.detach`. Ověř Enter, Esc, H i změny záložek.
+- Neměň název složky user://. Záloha patří ke konkrétnímu slotu. Nikdy automaticky nenahrazuj neznámou verzi. Vstup do podzemí vykresluj v souřadnicích povrchu, navigaci uvnitř v lokálním prostoru.

@@ -106,7 +106,9 @@ func title():
 	return s.db.main[int(s.scene().chapter.substr(1))].title
 func compass():
 	var id=target()
-	if s.db.objects[id].zone=="cave" and not r.inside():id="coop.latch"
+	# The atlas always projects surface coordinates. The tracker computes
+	# its own cave-local heading once underground.
+	if s.db.objects[id].zone=="cave":id="coop.latch"
 	return [title(),s.db.objects[id].label,s.db.objects[id].zone=="obec",point(id),"E",-8]
 # Used only by the automated path suite, never bound to an input.
 func travel(id=""):
@@ -489,6 +491,24 @@ func blocked():
 	if not a.in_village():return false
 	var sim=a.village.residents
 	return a.village.target.visible or a.village.map_ui.expanded or sim.menu.panel.visible or (sim.editor and (sim.editor.panel.visible or is_instance_valid(sim.editor.picker)))
+func confirm_visible(choice):
+	# A long speech and its options share the same scrolling folio. A blind
+	# confirmation must never commit a decision below (or above) the viewport.
+	var panel=a.ui.card.get_parent()
+	if panel is ScrollContainer:
+		var y=choice.global_position.y-panel.global_position.y
+		var bottom=y+choice.size.y
+		if choice.size.y<=0.:return
+		if y< -1. or bottom>panel.size.y+1.:
+			if y>=0. and choice.size.y>panel.size.y and y<1.:
+				choice.pressed.emit()
+				return
+			var step=maxi(1,int(panel.size.y)-60)
+			if y< -1.:panel.scroll_vertical-=mini(step,ceili(-y))
+			else:panel.scroll_vertical+=mini(step,ceili(y))
+			return
+	choice.pressed.emit()
+
 func key_input(e):
 	if a.title or a.editing or not ready_to_play or blocked():return false
 	if e is InputEventKey and e.pressed and not e.echo and a.ui.section=="play" and e.keycode==KEY_T and not e.ctrl_pressed:
@@ -517,8 +537,11 @@ func key_input(e):
 			if list:
 				var pos=list.find(a.get_viewport().gui_get_focus_owner())
 				if k==KEY_E:
-					list[maxi(pos,0)].pressed.emit()
-				else:list[posmod(pos+(-1 if k in [KEY_W,KEY_UP] else 1),list.size())].grab_focus()
+					confirm_visible(list[maxi(pos,0)])
+				else:
+					var direction=-1 if k in [KEY_W,KEY_UP] else 1
+					if pos==-1 and direction==-1:pos=0
+					list[posmod(pos+direction,list.size())].grab_focus()
 			return true
 	if a.ui.section!="play":return false
 	journal_open=false

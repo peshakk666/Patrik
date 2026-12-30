@@ -37,6 +37,10 @@ func _input(event):
 	var alternate:bool = event.ctrl_pressed and event.shift_pressed and (event.keycode == KEY_I or event.physical_keycode == KEY_I)
 	if f8 or alternate:
 		get_viewport().set_input_as_handled()
+		var app=village.world.get_parent()
+		if village.world.pilgrimage and app.has_method("in_village") and app.wild.riding():
+			app.ui.note("Před úpravou obyvatel sesedni klávesou "+app.keys.key("fox")+".")
+			return
 		toggle()
 
 func toggle():

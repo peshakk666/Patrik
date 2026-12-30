@@ -99,6 +99,7 @@ func route(q):
 	if q.route=="resident":return w.rpg.resident_goal(q.target)
 	if q.route=="pin":
 		var key=b.side_key(b.s.side_by_id(q.target))
+		if b.s.db.objects[key].zone=="cave":key="coop.latch"
 		return [q.title,q.goal,b.s.db.objects[key].zone=="obec",b.point(key)]
 	return w.tracker.quest(q.route)
 func toggle(q):

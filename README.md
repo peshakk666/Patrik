@@ -1,6 +1,8 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
+**Lokální oprava 8.0.1** přidává obnovu ze zálohy u ohně, opravuje pauzu, volbu odpovědí a ovládání cestovních kamenů. V jeskyni se editor obyvatel bezpečně odmítne otevřít. Podrobnosti jsou v [protokolu testů](docs/TEST-REPORT.md). Odkazy na GitHub níže nadále vedou na vydání 8.0.0.
+
 **[Stáhnout hru pro Windows 10 a 11 x64 (128 MiB)](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Windows-x64.zip)** · [Vydání v8.0.0](https://github.com/peshakk666/Patrik/releases/tag/v8.0.0)
 
 Rozbal celý ZIP a spusť **Patrik/Patrik.exe**. Vedle hry nech soubor `Patrik.pck`. Při přechodu ze starší verze si nejprve [zálohuj uložené pozice](START.md).

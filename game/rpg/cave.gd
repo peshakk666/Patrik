@@ -27,7 +27,7 @@ func at(t,x=0.):
 func width(t):
 	return 2.24+smoothstep(25.,33.,t)*3.6+1.97*exp(-pow((t-13.)/4.,2.))
 func snapshot():
-	return {"x":pt.x,"depth":pt.y,"escort":escort,"yaw":face}
+	return {"x":pt.x,"depth":pt.y,"escort":escort,"yaw":face,"zoom":cam.size}
 func build(owner_node,s):
 	r=owner_node
 	f=r.app.forge
@@ -53,7 +53,7 @@ func build(owner_node,s):
 	add_child(cam)
 	cam.projection=Camera3D.PROJECTION_ORTHOGONAL
 	cam.current=true
-	cam.size=10.4
+	cam.size=clampf(float(s.get("zoom",10.4)),6.,14.)
 	var brass=f.mat("e5a56a",.42)
 	var gleam=f.mat("80ffd9",2.1)
 	var dark=f.mat("2b1d30")

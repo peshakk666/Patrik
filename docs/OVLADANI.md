@@ -30,10 +30,13 @@ U ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém
 
 ### Myš a nabídky
 
+- Esc při chůzi nebo H zastaví simulaci. V pauze lze uložit a vrátit se do hlavní nabídky. U nového rozhovoru šipka nahoru nebo W vybere poslední odpověď, šipka dolů nebo S první. Stejné klávesy vybírají možnosti u cestovního kamene. Potvrď klávesou pro použití, standardně E.
+- V Platónově kurníku ukazuje mapa povrchový vchod. K jednotlivým místům v jeskyni tě vede kompas. Editor obyvatel je dostupný až venku.
+
 - Pohled otáčej tažením pravým tlačítkem, přibližuj kolečkem a obnov klikem prostředního tlačítka. V rozložení VI se pohled otáčí tažením prostředním tlačítkem. Citlivost i směr jdou změnit v H.
 - Na mapě táhni levým tlačítkem, kolečkem přibližuj k místu pod kurzorem. Klikni na bod pro detail nebo na číslo kamene pro cestu. Najít Patrika mapu vycentruje.
 - V inventáři předměty přetáhni nebo vyber Přesunout a klikni do druhé přihrádky. Při přesunu do obsazené přihrádky se obsah prohodí.
-- Odpověď v příběhovém dialogu vyber přes W/S, šipky nebo myš. E potvrzuje volbu. V deníku lze přepnout horní záložku kliknutím nebo šipkami, pokud právě neovládáš jiný prvek. Esc se vrací do předchozí úrovně. Další stisk zkratky otevřené záložky menu zavře.
+- Odpověď v příběhovém dialogu vyber přes W/S, šipky nebo myš. Pokud odpověď zatím není vidět, E nejdřív posune text. Viditelnou odpověď E potvrdí. V deníku lze přepnout horní záložku kliknutím nebo šipkami, pokud právě neovládáš jiný prvek. Esc se vrací do předchozí úrovně. Další stisk zkratky otevřené záložky menu zavře.
 - Když se v nabídce zúží prostor, detail úkolu otevři výběrem položky. Na šířce od 1 400 obrazových bodů jsou současně viditelné tři sloupce.
 
 ### Průzkum v VIII

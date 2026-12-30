@@ -115,7 +115,17 @@ func btn(parent,text,action,large=false):
 	return b
 
 func _input(e):
-	if get_tree().paused and app.book.active>=0:app._input(e)
+	if get_tree().paused and (pause_mode or app.book.active>=0):app._input(e)
+
+func suspend():
+	app.veil.release()
+	app.keys.running=false
+	pause_mode=true
+	get_tree().paused=true
+
+func _process(dt):
+	tick(dt)
+
 func clear(next):
 	if next in ["play","menu","loading","pause"]:app.book.detach()
 	section=next
@@ -182,7 +192,7 @@ func menu():
 	btn(list,"Ovládání",controls,true)
 	btn(list,"Nastavení",settings,true)
 	btn(list,"Opustit hru",app.leave,true)
-	fresh.grab_focus()
+	(fresh if cont.disabled else cont).grab_focus()
 	var copy=label(host,"© ČÚZK   ·   © OpenStreetMap contributors   ·   Poly Haven",13,silver)
 	anchor(copy,Vector2(0,1),Vector2(34,-37),Vector2(540,26))
 	var dev=btn(host,"Editor obyvatel   ·   Ctrl + Shift + I",app.open_editor)
@@ -205,27 +215,42 @@ func paths():
 	panel("paths","VIII    /    Ozvěny krajiny",740,310)
 	label(card,"Trosky    /    U věčného ohně",22,gold,true)
 	label(card,"Promluv s Janem. Na cestě hledej očíslované kameny.",18,silver)
-	btn(card,"Začít u ohně",app.start.bind("chapter")).grab_focus()
-	btn(card,"Zpět",menu)
+	var existing=app.has_save()
+	if existing:label(card,"Nové ukládání postupně nahradí poslední cestu i její zálohu.",17,gold)
+	var begin=btn(card,"Začít u ohně",app.start.bind("chapter"))
+	var cancel=btn(card,"Zpět",menu)
+	(cancel if existing else begin).grab_focus()
 
 func pause_screen():
 	panel("pause","Na okamžik",600,555)
+	suspend()
 	btn(card,"Pokračovat",app.play).grab_focus()
-	if not app.rpg.inside() and not app.wild.riding() and (not app.in_village() or app.village.car==null):btn(card,"Deník a místa obřadů   ·   F2",app.journey.journal)
-	btn(card,"Píseň pouti   ·   F4",music_panel)
+	if not app.rpg.inside() and not app.wild.riding() and (not app.in_village() or app.village.car==null):btn(card,"Deník poutníka",app.journey.journal)
+	btn(card,"Píseň pouti   ·   "+app.keys.key("song"),music_panel)
 	btn(card,"Uložit cestu",app.manual_save)
 	btn(card,"Načíst hru",slots)
 	btn(card,"Ovládání",controls)
 	btn(card,"Nastavení",settings)
 	if not app.wild.riding() and not app.rpg.inside():btn(card,"Editor obyvatel",app.open_editor)
-	btn(card,"Hlavní menu",app.home)
+	btn(card,"Uložit a vrátit se do hlavní nabídky",return_home)
 	btn(card,"Opustit hru",app.leave)
+
+func return_home():
+	if app.save_path("pout"):
+		app.home()
+		return
+	panel("save_failed","Cestu se nepodařilo uložit",720,270)
+	label(card,"Zkontroluj volné místo na disku a stav uložených cest.",18,silver)
+	btn(card,"Zpět do hry",app.play).grab_focus()
+	btn(card,"Vrátit se do hlavní nabídky bez uložení",app.home)
 
 func slots():
 	panel("slots","Uložené cesty",660,450)
-	for pair in [["pout","Poslední cesta"],["ohen","Vzpomínka u ohně"],["pout.bak","Předchozí cesta"]]:
+	for pair in [["pout","Poslední cesta"],["ohen","Vzpomínka u ohně"],["pout.bak","Předchozí cesta"],["ohen.bak","Předchozí vzpomínka u ohně"]]:
 		var save=app.read_save(pair[0])
-		var b=btn(card,pair[1]+("    ·    "+save.when if not save.is_empty() else "    ·    prázdné"),app.load_path.bind(pair[0]))
+		var desc="nelze načíst" if FileAccess.file_exists(app.Saves.source(pair[0])) else "prázdné"
+		if not save.is_empty():desc=save.when
+		var b=btn(card,pair[1]+"    ·    "+desc,app.load_path.bind(pair[0]))
 		b.disabled=save.is_empty()
 	btn(card,"Zpět",back).grab_focus()
 
@@ -317,6 +342,7 @@ func atlas(center=null):
 	side.custom_minimum_size.x=330
 	side.add_theme_constant_override("separation",5)
 	label(side,"Země mezi věžemi",24,gold,true)
+	if app.rpg.inside():label(side,"Jsi v podzemí. Mapa ukazuje vchod.",16,gold)
 	label(side,"?   nabídka    ✓   hotovo    ◇   průzkum\nModrý kruh   /   sledovaný cíl",16,silver)
 	var grid=GridContainer.new()
 	side.add_child(grid)
@@ -329,7 +355,7 @@ func atlas(center=null):
 		sw.button_pressed=map.enabled(i)
 		sw.toggled.connect(map.toggle.bind(i))
 		map.filters.append(sw)
-	var loc=app.point()
+	var loc=app.byti.point("coop.latch") if app.rpg.inside() else app.point()
 	label(side,"UTM 33N     %.0f E   %.0f N"%[516356+loc.x,5596086-loc.y],14,silver)
 	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nKlikni na číslo kamene nebo na úkol.",16,gold)
 	map.info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -346,11 +372,11 @@ func atlas(center=null):
 		else:map.info.text="Vyber úkol v deníku nebo na mapě.")
 	if not app.wild.riding() and (not app.in_village() or app.village.car==null):
 		btn(side,"Deník a sledování cíle",app.book.open.bind(0))
-		if not app.in_village():
+		if not app.in_village() and not app.rpg.inside():
 			btn(side,"Skrýt světelnou stopu" if app.guide else "Ukázat světelnou stopu",func():app.guide=not app.guide;atlas())
 			btn(side,"Následovat světlo    ·    "+app.keys.key("trail"),func():app.play();app.travel=true)
 			
-		else:btn(side,"Podrobná místní mapa",func():app.play();app.village.toggle_map())
+		elif app.in_village():btn(side,"Podrobná místní mapa",func():app.play();app.village.toggle_map())
 	if app.byti.ways.current()>=0:btn(side,"Cestovat mezi kameny",app.byti.ways.menu)
 	btn(side,"Vzpomínky",memories)
 	btn(side,"Zpět    ·    "+app.keys.key("map"),app.play)
@@ -512,7 +538,10 @@ func folio(page,title,who=""):
 	card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	card.add_theme_constant_override("separation",9)
 	scroll.add_child(card)
-	var bottom=label(frame,"Kolečko   ·   posun                                           Esc   ·   zavřít",14,Color("9caabf"))
+	var help="Kolečko  ·  posun                    Esc  ·  zavřít"
+	if page=="chapter" and app.book.active<0 and who!="bag":
+		help="Kolečko  ·  posun        "+app.keys.key("use")+"  ·  číst dál / potvrdit        ↑ ↓  ·  výběr        Esc  ·  zpět"
+	var bottom=label(frame,help,15,Color("b1c2d5"))
 	bottom.position=Vector2(446,589)
 	var border=preload("res://pilgrimage/border.gd").new()
 	border.tone=tint
@@ -528,6 +557,7 @@ func body_text(block,text,color=Color("eae5da"),font_size=21):
 	return l
 
 func controls():
+	if section=="play":suspend()
 	app.book.controls()
 
 func veil_settings(detail=false):

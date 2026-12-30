@@ -1,11 +1,15 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
+**Oprava 8.0.1** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
 **Přecházíš z VI nebo VII?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
 
 ### První procházka
+
+Kdykoli během chůze otevři pauzu klávesou **Esc**. Volba **Uložit a vrátit se do hlavní nabídky** zapíše postup před návratem. Ve volbě **Načíst hru** jsou dostupné poslední i předchozí záznamy cesty a ohně. Pokud chybí hlavní záznam nebo ho nelze přečíst, hra při pokračování zohlední příslušnou zálohu.
 
 1. Vyber **Nová cesta → Začít u ohně**. Patrik stojí na druhém nádvoří Trosek. Oslov Jana klávesou **E**. Jestli je vybraný jiný cíl, stiskni **N**. Shift + E otevře nabídku v dosahu.
 2. Po přijetí úkolu otevři **J**, vyber kapitolu a stiskni Sledovat úkol nebo Ukázat na mapě. Když zatím žádnou výpravu nepřijmeš, prázdný deník je v pořádku. **T** přepíná navigaci, kompas a ticho.

@@ -50,7 +50,8 @@ func detach():
 		tabbar.hide()
 		tabbar.queue_free()
 	tabbar=null
-	if active>=0:w.get_tree().paused=false
+	if active>=0 or u.pause_mode:w.get_tree().paused=false
+	u.pause_mode=false
 	active=-1
 	capture=""
 	recalling=false
@@ -124,6 +125,7 @@ func close():
 func open(i,at=null):
 	if w.title or w.editing or w.loading:return
 	if active==6 and i!=6:w.apply()
+	if i!=1:map_return=false
 	if active!=i:detail=false;recalling=false
 	capture=""
 	w.veil.release()
@@ -248,16 +250,15 @@ func track(q):
 	ledger.toggle(q)
 	quests()
 func show_destination(q):
-	map_return=true
 	map_goal(ledger.route(q))
 func map_goal(goal=null):
-	if active==0:map_return=true
 	if goal==null:goal=w.tracker.quest(w.tracker.focus)
 	if not goal:return u.note("Zatím nesleduješ žádný cíl.")
 	if w.rpg.inside():
 		if active>=0:w.play()
 		u.note("Východ z kurníku je na jihu. Cíl v podzemí ukazuje kompas.")
 		return
+	if active==0:map_return=true
 	open(1,goal[3]+(w.ORIGIN if goal[2] else Vector2.ZERO))
 func pick_skill(i):
 	skill=i
@@ -446,9 +447,15 @@ func handle(id,k):
 	if k in [KEY_LEFT,KEY_RIGHT] and not w.get_viewport().gui_get_focus_owner() is HSlider:
 		open(posmod(active+(1 if k==KEY_RIGHT else -1),7))
 		return true
+	if active==1 and u.section=="chapter" and (id in ["up","down"] or k in [KEY_UP,KEY_DOWN]):
+		var event=InputEventKey.new()
+		event.pressed=true
+		event.keycode=KEY_UP if id=="up" or k==KEY_UP else KEY_DOWN
+		return w.byti.key_input(event)
 	if id=="use":
 		var z=w.get_viewport().gui_get_focus_owner()
-		if z is CheckBox and not z.disabled:z.button_pressed=not z.button_pressed
+		if z is OptionButton and not z.disabled:z.show_popup()
+		elif z is CheckBox and not z.disabled:z.button_pressed=not z.button_pressed
 		elif z is Button and not z.disabled:z.pressed.emit()
 		return true
 	if id in ["up","down"]:

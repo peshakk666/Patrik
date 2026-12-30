@@ -92,6 +92,14 @@ func held(code):
 	return Input.is_physical_key_pressed(code)
 func delta(v):
 	return v*.004*sensitivity*(-1. if invert else 1.)
+func release_key(e):
+	# A held action can outlive a modifier, a modal window or a mount change.
+	var code=e.keycode if e.keycode else e.physical_keycode
+	if not code:return
+	if code in bindings.jump:w.veil.held=false
+	if code in bindings.listen:w.veil.listening=false
+	if code in bindings.vision and not w.options.toggle_sight:w.veil.vision_requested=false
+
 func dispatch(e):
 	if w.editing or w.loading or w.byti.blocked() or (w.music.picker and w.music.picker.visible):return false
 	if w.book.capture!="" and e is InputEventKey:
@@ -107,7 +115,7 @@ func dispatch(e):
 		if e is InputEventMouseMotion and e.button_mask & (MOUSE_BUTTON_MASK_MIDDLE if legacy else MOUSE_BUTTON_MASK_RIGHT):
 			w.turn_view(delta(e.relative))
 			return true
-	if not e is InputEventKey or e.ctrl_pressed:return false
+	if not e is InputEventKey or not e.pressed or e.ctrl_pressed:return false
 	var k=e.keycode if e.keycode else e.physical_keycode
 	if (e.alt_pressed or (legacy and e.shift_pressed)) and w.in_village() and k in [KEY_F,KEY_N,KEY_J,KEY_K,KEY_G,KEY_V] and play:
 		if k==KEY_K:
@@ -116,11 +124,6 @@ func dispatch(e):
 		return false
 	if e.alt_pressed and e.pressed:return false
 	var id=match_key(e)
-	if not e.pressed:
-		if id=="jump":w.veil.held=false
-		if id=="listen":w.veil.listening=false
-		if id=="vision" and not w.options.toggle_sight:w.veil.vision_requested=false
-		return false
 	if e.echo:return id!="" and (play or w.book.active>=0)
 	if k==KEY_ESCAPE:id="back"
 	if id=="song":w.music.toggle();return true

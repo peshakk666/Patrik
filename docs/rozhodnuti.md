@@ -69,3 +69,9 @@ Venkovní lokace používají převod předchozí hry, kurník je samostatně se
 
 ## Patrik III
 Rozhovory u ohně doplňují stávající kapitoly. Cesta.gd dál rozhoduje o podmínkách a dokončení plamene. Pohled na tůň, zvukové srovnání, naslouchání a změny v sadu obsluhuje zkousky.gd. Stav pokusů, osobní odpovědi a výpravy patří do memory.jan. Zákrok v komnatě po závěru je součástí rpg.choices a nemění původních jedenáct fází. Dabing využívá původní frontu. Kniha a píseň mají samostatné odkazy, aby i při úpravě hry zůstal dohledatelný původ věty. Podrobnosti viz Jan.md.
+
+## Patrik VIII · obnova cesty 8.0.1
+
+Soubor světa zůstává ve formátu 1. Volitelný údaj `serial` rozliší dva zápisy v téže sekundě. Pohled na obec je v `village_view`, měřítko jeskyně v `memory.rpg.cave.zoom`. Příběh dál ověřuje přehrání historie v `byti/state.gd`. Pomocný modul `echo/save_files.gd` před výměnou kontroluje obsah nového souboru a zachovává dvojici pozic pro každý druh uložení. Nečitelný soubor lze bezpečně odsunout po obnově jeho zálohy. Záznam s vyšší neznámou verzí se nezmění.
+
+Scénu pozastavuje i běžná nabídka přes Esc. Ovládání v pauze přebírá vrstva rozhraní a hudební přehrávač zůstává dostupný. Vnější atlas promítá podzemní cíle na vstup do kurníku. Kompas pod zemí vychází z místního tvaru chodby.

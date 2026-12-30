@@ -1,3 +1,65 @@
+# Patrik VIII · Ozvěny krajiny · oprava 8.0.1
+
+Výchozí revize byla `2931493`. Zkoušky proběhly v Godotu 4.7.2 Standard na Linuxu, vždy s oddělenými testovacími profily. Pro grafickou kontrolu jsem použil scénu `echo/elohim.tscn`, režim Compatibility a softwarový ovladač Mesa llvmpipe při rozlišení 1280 × 720. Klávesy a kliknutí dostávala přímo hra přes události Godotu.
+
+## Co se hráči mění
+
+| Situace | Zjištění a oprava |
+|---|---|
+| Jan nabízí první plamen | Po stisku E šlo přijmout první možnost skrytou pod okrajem dlouhé promluvy. E teď posune čtení s přesahem několika řádků. Teprve viditelnou odpověď lze potvrdit. |
+| Odpovědi a cestovní kameny | Nahoru ve chvíli, kdy ještě nic nebylo vybráno, přeskočilo poslední odpověď. U kamene se klávesnice přesunula na lištu záložek. W/S a šipky teď vybírají mezi možnostmi. |
+| Naslouchání a pohyb | Při uvolnění C se stisknutým Ctrl mohl zůstat Patrik zpomalený. Uvolnění držených akcí se zpracuje před filtrováním zkratek. Platí také pro přelet a držený duchovní zrak. |
+| Pauza a přehled ovládání | Pod otevřenou nabídkou běžel čas okolního světa. Esc a H v běžné hře zastaví simulaci. Rozhraní, přehrávač hudby a návrat do hry zůstávají aktivní. |
+| Deník a mapa | Po náhledu úkolu, přechodu do inventáře a novém otevření atlasu vracel Esc hráče k dávno zavřenému detailu. Návrat se teď váže pouze na právě otevřený náhled. Nová hra už neoznačí počáteční cíl současně za sledovaný a zastavený. |
+| Platónův kurník | Místní souřadnice jeskyně se zakreslovaly k Troskám. Povrchová mapa ukazuje vchod, podzemní kompas používá cíl v jeskyni. Nabídka automatické chůze venkovní cestou v podzemí zmizela. |
+| Editor obyvatel | F8 v jeskyni vyvolalo chybu Godotu při opakovaném odpojení venkovní scény. Editor se v podzemí neotevře a hra vysvětlí proč. V obci je třeba nejprve sesednout ze spřežení. |
+| Obnova kamery | Záznam ukládá přiblížení v jeskyni a samostatný pohled v obci. Stará uložení mohou tyto údaje vynechat. |
+| Návrat do nabídky | Tlačítko v pauze nyní před návratem uloží postup. Při chybě zápisu nabídne návrat do hry nebo výslovný odchod bez uložení. Po spuštění má při existujícím postupu přednost Pokračovat. |
+| Načasování ukládání | Nová hra, načtení a úspěšné uložení zahájí celý interval automatického ukládání. Při dvou uloženích v téže sekundě určuje pořadí přesnější čas. |
+
+## Zálohy a ochrana postupu
+
+V nabídce Načíst hru jsou čtyři položky. Obě hlavní pozice mají vlastní předchozí verzi. Pokračovat porovná čitelné hlavní pozice a při chybě konkrétního souboru zkusí jeho zálohu. Hra rozlišuje prázdné a nečitelné pozice.
+
+Nový zápis se před výměnou kontroluje po bajtech. Po načtení zálohy dané pozice lze nahradit soubor s porušenou syntaxí JSON. Původní bajty zůstanou v souboru s příponou `.invalid-…` a dobrá záloha se zachová. Čitelný JSON s nepodporovaným formátem se automaticky nepřepisuje. V takovém případě nejprve zkopíruj celou složku uložených her a otevři soubor v odpovídající verzi hry. Pro případ poškození disku dál doporučuji samostatnou kopii složky uložených her.
+
+## Provedené zkoušky
+
+- Výchozí test hratelnosti zaznamenal 22 neúspěšných kontrol. Počet kontrol zahrnuje i různé následky stejné chyby. Po opravách a rozšíření testu prošlo všech 52 kontrol. Samostatná zkouška Jana prošla 12 kontrolami.
+- Během úprav prošla úplná sada `bash tools/test_viii.sh` s 19 scénami. Graf pokryl 900 průchodů v 90 scénách, bez vynechané hrany. Hlavní větve 0, 1 a 2 prošly 350, 348 a 342 kontrolami. Zkoušky příběhu používají také řízené přesuny na místa děje.
+- Samostatný průchod `passage` ušel souvisle 6 551,99 m bez zablokování. Lokální `footpaths` prověřil 37 objektů na úsecích celkem 722,43 m. Labyrint prošel 3 145,41 m. Zkoušky zahrnuly všech 14 kamenů, 52 míst v krajině, spřežení, 12 cyklů změn oblastí a 36 otevření rozhraní.
+- Po poslední úpravě čtení dialogů byly opakovány dotčené zkoušky. Samostatný test `ripples` prošel 50 kontrolami.
+- Python prošel 61 testy. Skripty `test.mjs`, `integration.test.mjs` a `web.test.mjs` ve složce `scenar/pet` skončily úspěšně.
+- V exportovaném PCK jsem při grafické zkoušce založil novou hru, vybral poslední odpověď a vrátil se na první. Přes nabídku plamenů jsem dočetl Janův text, přijal výpravu a otevřel deník. Následoval výběr kamene myší na mapě, ovládání jeho nabídky klávesnicí, zrušení, pauza, uložení, přehled pozic a návrat do hry. Všech osm kontrol prošlo. Zkontroloval jsem snímky z reálného vykreslení.
+- Mezi vydaným PCK verze VII a opraveným PCK proběhla příprava se sedmi kontrolami a obnova se 40 kontrolami. Oheň, schody, skály, obec i jeskyně vykázaly po obnově nulovou odchylku polohy. Zkouška zahrnovala stav úkolů, navigaci, pět plamenů a opakovaný zápis.
+- Na konečném PCK znovu prošly sady `playability` (52 kontrol), `ripples` (50), `codex` (72), `cartography` (tři přiblížení) a `export_check` (otevření editoru, 88 definic NPC, návrat do hry). Grafická zkouška zachytila celkem deset snímků. Kontrolní součet SHA-256 herního balíčku je `f6f0f634217172ccb00d0e09a6a4684ed7f518c1f6f0f91377c63f83d1007a52`.
+
+## Jak zopakovat kontrolu
+
+V kořeni projektu na Linuxu spusť následující příkazy. Testy vytvářejí vlastní profily. Test hratelnosti v nich úmyslně poškozuje testovací soubory. Nikdy mu nepředávej svůj herní profil.
+
+```bash
+bash tools/test_viii.sh
+BRANCH=1 bash tools/test_viii.sh byti
+BRANCH=2 bash tools/test_viii.sh byti
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+```
+
+Pro rychlou kontrolu po změně nabídek použij `bash tools/test_viii.sh playability`. Při ověřování exportu nastav `VI_PACK` na absolutní cestu k Patrik.pck. Pro grafickou zkoušku s funkčním displejem a snímky použij prázdný profil.
+
+```bash
+profile=$(mktemp -d)
+VI_ISOLATED=yes XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" DEST="$profile" \
+  godot --path game --resolution 1280x720 --audio-driver Dummy --script "$PWD/tools/qa_viii/keyboard.gd"
+```
+
+## Hranice ověření
+
+Windows export je 64bitový. Na Linuxu jsem spustil jeho herní balíček v Godotu. Nativní běh Patrik.exe, zachytávání F8 systémem Windows, zásahy antiviru a chování při fyzickém selhání disku zůstávají neověřené. Při vykreslování ovladač nepodporoval změnu vertikální synchronizace. Zkouška použila zvukový ovladač Dummy, takže nehodnotí poslechem výsledný mix. Testovací počítač neumožňuje odhadovat výkon na hráčské grafické kartě. Průchody negarantují bezchybnost každého zákoutí ani každého vlastního obsahu z editoru.
+
+---
+
 # Ověření verze VIII • Ozvěny krajiny
 
 Výchozí stav byl čistý `main` na revizi `578ef0e` s označením v7.0.0. Práce probíhala ve větvi `ozveny-viii`. Výchozí export VII i upravený projekt prošly 16 původními sadami. Zkoušky používaly dočasné profily a syntetické cesty. Níže zůstává samostatný protokol VII.

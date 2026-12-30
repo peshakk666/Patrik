@@ -43,6 +43,8 @@ var editing=false
 var returning=Vector2.ZERO
 var guide=true
 var from_menu=false
+const Saves=preload("res://echo/save_files.gd")
+var recovered_slot=""
 var save_timer=0.
 var trail=[]
 var travel=false
@@ -107,6 +109,7 @@ func _ready():
 	journey.setup(self)
 	ui.add_child(tracker)
 	tracker.setup(self)
+	music.process_mode=Node.PROCESS_MODE_ALWAYS
 	add_child(music)
 	music.setup(self)
 	add_child(wild)
@@ -274,6 +277,10 @@ const START=Vector2(.02,2.38)
 func start(place):
 	if not OS.get_cmdline_args().has("--script"):place="chapter"
 	new_world()
+	save_timer=0.
+	recovered_slot=""
+	keys.running=false
+	reset_view()
 	reset_memory()
 	wild.reset(memory)
 	rpg.reset(memory)
@@ -281,20 +288,19 @@ func start(place):
 	journey.reset(memory)
 	tracker.reset(memory)
 	byti.reset(memory)
-	tracker.focus="flames"
+	tracker.select_goal("flames")
 	title=false
 	if place=="patrik":
 		chapter.enabled=true
 		await wild.wake()
 		return
 	if place=="hearth":
-		tracker.focus="feathers"
+		tracker.select_goal("feathers")
 		chapter.enabled=true
 		chapter.sync()
 		journey.go(-1)
 		return
 	if place=="chapter":
-		tracker.focus="flames"
 		chapter.enabled=true
 		chapter.sync()
 		arrive(START)
@@ -342,6 +348,10 @@ func play():
 
 func open_editor():
 	if editing or loading:return
+	if rpg.inside():
+		ui.note("Editor obyvatel lze otevřít po návratu z jeskyně.")
+		return
+	if ui.section not in ["menu","play","pause"]:return
 	if not in_village() and DisplayServer.get_name()!="headless":
 		loading=true
 		ui.panel("loading","Otevírám editor obyvatel…",656,140)
@@ -388,6 +398,7 @@ func at_fire():
 	if save_path("ohen"):ui.note("Vzpomínka se otiskla do kamene.")
 
 func _input(e):
+	if e is InputEventKey and not e.pressed:keys.release_key(e)
 	if loading or rpg.workshop.visible or (voice.studio and voice.studio.visible):return
 	if keys.dispatch(e):
 		get_viewport().set_input_as_handled()
@@ -399,7 +410,7 @@ func _input(e):
 	if not e is InputEventKey or not e.pressed or e.echo:return
 	if e.keycode==KEY_F8 or e.physical_keycode==KEY_F8 or (e.ctrl_pressed and e.shift_pressed and e.keycode==KEY_I):
 		if wild.riding():ui.note("Před úpravou obyvatel sesedni klávesou "+keys.key("fox")+".")
-		elif not in_village():open_editor.call_deferred()
+		elif not in_village() or ui.section=="pause":open_editor.call_deferred()
 		else:return
 		get_viewport().set_input_as_handled()
 func reset_view():
@@ -428,7 +439,7 @@ func back_screen():
 			if in_village():village.process_mode=Node.PROCESS_MODE_DISABLED
 			Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 			ui.pause_screen()
-		"pause","dialog","rest","atlas","tones":play()
+		"pause","dialog","rest","atlas","tones","save_failed":play()
 		"vista":ruins.castle.resume()
 		"chapter":chapter.close()
 		"settings":apply();ui.back()
@@ -584,7 +595,6 @@ func _physics_process(dt):
 	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
 
 func _process(dt):
-	ui.tick(dt)
 	if ui.section=="play" and not editing:
 		save_timer+=dt
 		if save_timer>95.:
@@ -606,28 +616,17 @@ func save_path(slot):
 	wild.sync()
 	rpg.sync()
 	var record={"version":1,"when":Time.get_datetime_string_from_system(false,true),"point":[p.x,p.y],"village":in_village(),"memory":memory,"yaw":yaw,"pitch":elevation_angle,"zoom":zoom,"sky":options.atmosphere}
-	slot="byti2-"+slot
-	var path="user://"+slot+".json"
-	if FileAccess.file_exists(path):
-		var prior=read_save(slot.trim_prefix("byti2-"))
-		if prior.is_empty():return false
-		if not prior.memory.get("observatory",{}).has("veil") and not FileAccess.file_exists(path+".v5"):
-			if DirAccess.copy_absolute(path,path+".v5")!=OK:return false
-	var out=FileAccess.open(path+".new",FileAccess.WRITE)
-	if not out:return false
-	out.store_string(JSON.stringify(record))
-	out.close()
-	var folder=DirAccess.open("user://")
-	if FileAccess.file_exists(path):
-		if folder.rename(slot+".json",slot+".bak.json")!=OK:return false
-	if folder.rename(slot+".json.new",slot+".json")!=OK:
-		folder.rename(slot+".bak.json",slot+".json")
-		return false
+	record.serial=int(Time.get_unix_time_from_system()*1000000.)
+	if in_village():
+		record.village_view={"yaw":village.yaw,"iso_pitch":village.iso_pitch,"pitch":village.pitch,"zoom":village.zoom,"mode":village.camera_mode}
+	var prior=read_save(slot) if FileAccess.file_exists(Saves.filename(slot)) else {}
+	if not Saves.write(slot,record,prior,recovered_slot==slot):return false
+	if recovered_slot==slot:recovered_slot=""
+	save_timer=0.
 	return true
 
 func read_save(slot):
-	var path="user://byti2-"+slot+".json"
-	if not FileAccess.file_exists(path):path="user://byti-"+slot+".json"
+	var path=Saves.source(slot)
 	if not FileAccess.file_exists(path):return {}
 	var parser=JSON.new()
 	if parser.parse(FileAccess.get_file_as_string(path))!=OK:return {}
@@ -648,19 +647,22 @@ func read_save(slot):
 		if not s.memory.has(k):return {}
 	if not s.memory.decisions is Array or not s.memory.fragments is Dictionary or not s.memory.awareness is float or not s.memory.time is float:return {}
 	if not byti.State.new().restore(s.memory.get(byti.KEY)):return {}
-	var obs=s.memory.get("observatory",{})
-	if not obs is Dictionary or not obs.get("veil",{}) is Dictionary:return {}
-	var layer=obs.get("veil",{})
-	if not obs.get("navigation",0.) is float:return {}
-	if not layer.get("garden",{}) is Dictionary or not layer.get("garden",{}).get("bed",0.) is float:return {}
-	if not obs is Dictionary or not obs.get("side",{}) is Dictionary or not obs.get("side",{}).is_empty():return {}
+	if not Saves.valid_extensions(s):return {}
 	return s
 
 func latest():
-	var a=read_save("pout")
-	var b=read_save("ohen")
-	if a.is_empty():return "ohen" if not b.is_empty() else "pout.bak"
-	return "ohen" if not b.is_empty() and b.when>a.when else "pout"
+	var newest={}
+	var result="pout"
+	for slot in ["pout","ohen"]:
+		var candidate=read_save(slot)
+		if candidate.is_empty():
+			slot+=".bak"
+			candidate=read_save(slot)
+		if candidate.is_empty():continue
+		if newest.is_empty() or candidate.when>newest.when or (candidate.when==newest.when and candidate.get("serial",0)>newest.get("serial",0)):
+			newest=candidate
+			result=slot
+	return result
 
 func has_save():
 	return not read_save(latest()).is_empty()
@@ -671,6 +673,11 @@ func resume_path():
 func load_path(slot):
 	var s=read_save(slot)
 	if s.is_empty():ui.note("Tuto cestu se nepodařilo načíst.");return
+	save_timer=0.
+	keys.running=false
+	recovered_slot=""
+	if slot.ends_with(".bak") and Saves.unreadable(slot.trim_suffix(".bak")):
+		recovered_slot=slot.trim_suffix(".bak")
 	rpg.reset(s.memory)
 	wild.reset(s.memory)
 	memory=s.memory
@@ -688,6 +695,14 @@ func load_path(slot):
 	if s.village:
 		new_world()
 		old_world(p)
+		var view=s.get("village_view",{})
+		if view:
+			village.yaw=view.get("yaw",village.yaw)
+			village.iso_pitch=clampf(view.get("iso_pitch",village.iso_pitch),.12,1.43)
+			village.pitch=clampf(view.get("pitch",village.pitch),-1.30,1.34)
+			village.zoom=clampf(view.get("zoom",village.zoom),5.,135.)
+			village.set_camera_mode(clampi(int(view.get("mode",0)),0,2))
+			village.move_camera(1.)
 	else:
 		arrive(p)
 		if not rpg.data.get("underground",false) and (p.length()<95 or ruins.maze.reserved(p,400.)):
@@ -699,6 +714,8 @@ func load_path(slot):
 		wild.pending_angle=float(wild.state.get("angle",0.))
 	elif wild.state.get("intro",false) and not wild.state.get("called",false) and in_village() and wild.at().distance_to(wild.PLACES[0][3])<10.:
 		wild.opening=true
+
+	if slot.ends_with(".bak"):ui.note("Načtena záložní cesta    ·    "+s.when)
 
 var closing=false
 func leave():

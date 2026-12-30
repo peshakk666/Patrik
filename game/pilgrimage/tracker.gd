@@ -69,7 +69,7 @@ func quest(key):
 					name_key=q.name
 					break
 			if id not in b.s.db.objects:return []
-			if b.s.db.objects[id].zone=="cave" and not app.rpg.inside():id="coop.latch"
+			if b.s.db.objects[id].zone=="cave":id="coop.latch"
 			return [name_key,b.s.db.objects[id].label,b.s.db.objects[id].zone=="obec",b.point(id),"E",-9]
 		"resident":return app.rpg.resident_goal(app.rpg.data.get("resident",""))
 		"quest":return app.rpg.goal(app.rpg.chosen)
