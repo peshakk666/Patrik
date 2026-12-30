@@ -1,7 +1,7 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
-**Oprava 8.0.1** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 8.0.2** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
@@ -23,6 +23,10 @@ Kdykoli během chůze otevři pauzu klávesou **Esc**. Volba **Uložit a vrátit
 - **Žízeň kořenů** začíná u Jabloně dvou ocasů v Sýkořicích. Úkol přijmi až u stromu. Pak hledej studánku podle liščích stop. Pokud jsi tu už byl, zkus nabrat vodu znovu. Před rozhodnutím můžeš u jabloně prozkoumat listí klávesou X.
 - **Martin a poslední doba** navazuje na hádanku v Jeskyni posledního tónu v labyrintu. Vrať se pozdravit Martina v kruhu a přijmi jeho pozvání. U Loutny severního větru pod Troskami zakokrhej klávesou F. Takt si můžeš přečíst a odpovědět bez časového limitu.
 - **M** otevře Atlas poutníka. Vpravo vypni jednotlivé vrstvy nebo otevři Seznam značek. Prohlídka bodu nechá aktuální trasu beze změny. Modrý kroužek patří sledovanému cíli.
+
+- Po rozhodnutí o vodě v Sýkořicích se vrať do Kruhu před bouří a oslov Necacha. Nabídne výpravu **Cestou zpátky**, i když jste spolu už mluvili. U Jana se mezi akcemi přepíná klávesou **N**. Vybranou akci potvrď **E**.
+- V Platónově kurníku otevře **M** plán chodby. Když je cíl venku, ukáže nejdřív východ. Pokud jsi navigaci vypnul, v deníku **J** si můžeš zobrazit jednorázový náhled.
+- Na jabloni můžeš zavěsit přání a u loutny rozeznít struny i po splnění příslušného úkolu. Místa už dokončená ve starší verzi zůstávají uzavřená pro opakované získání předmětu.
 
 ### Co si zapamatovat
 

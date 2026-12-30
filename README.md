@@ -1,13 +1,13 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
-**Lokální oprava 8.0.1** přidává obnovu ze zálohy u ohně, opravuje pauzu, volbu odpovědí a ovládání cestovních kamenů. V jeskyni se editor obyvatel bezpečně odmítne otevřít. Podrobnosti jsou v [protokolu testů](docs/TEST-REPORT.md). Odkazy na GitHub níže nadále vedou na vydání 8.0.0.
+**Verze 8.0.2 · Cestou zpátky** přidává výpravu s Necachem, plán Platónova kurníku a dva nové zvuky bubnu. Zahrnuje opravy pauzy, výběru odpovědí a obnovy uložení z 8.0.1. [Co se změnilo a jak jsme to testovali](docs/TEST-REPORT.md)
 
-**[Stáhnout hru pro Windows 10 a 11 x64 (128 MiB)](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Windows-x64.zip)** · [Vydání v8.0.0](https://github.com/peshakk666/Patrik/releases/tag/v8.0.0)
+**[Stáhnout hru pro Windows 10 a 11 x64 · 8.0.2](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v802/Patrik-VIII-8.0.2-Windows-x64.zip)** · [Vydání v8.0.2](https://github.com/peshakk666/Patrik/releases/tag/v8.0.2)
 
 Rozbal celý ZIP a spusť **Patrik/Patrik.exe**. Vedle hry nech soubor `Patrik.pck`. Při přechodu ze starší verze si nejprve [zálohuj uložené pozice](START.md).
 
-[Projekt pro Godot](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Godot.zip) · [57 snímků a porovnání verzí](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Snimky.zip) · [Dabingové scénáře](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v8/Patrik-VIII-Dabing.zip) · [Všechny soubory a kontrolní součty](https://github.com/peshakk666/Patrik/tree/downloads-v8)
+[Projekt pro Godot](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v802/Patrik-VIII-8.0.2-Godot.zip) · [Snímky ze hry](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v802/Patrik-VIII-8.0.2-Snimky.zip) · [Dabingové scénáře](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v802/Patrik-VIII-8.0.2-Dabing.zip) · [Všechny soubory a kontrolní součty](https://github.com/peshakk666/Patrik/tree/downloads-v802) · [Ukázka Martinova bubnu bez hlasu](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v802/Buben.wav)
 
 [První kroky a ovládání](START.md) · [Verze VIII](docs/Patrik-VIII.md) · [Verze VII](docs/Patrik-VII.md) · [Testy](docs/TEST-REPORT.md) · [Ovládání](docs/OVLADANI.md) · [Labyrint](docs/LABYRINT.md) · [Deník](docs/QUESTY.md) · [Licence](docs/ASSETS-LICENSES.md) · [Pět plamenů a dabing](docs/Patrik-V.md) · [Zdroje krajiny](docs/ELOHIM-ZDROJE.md)
 

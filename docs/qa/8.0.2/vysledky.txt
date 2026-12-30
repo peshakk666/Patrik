@@ -1,0 +1,258 @@
+Godot 4.7.2 - PCK d8247bd9c7509cdd0ec39a177d6e9aa739863b436619431d722a1189d5ec4b95
+tools/test_viii.sh exit 0
+
+[graph]
+GRAPH 900 paths, 90 scenes, 0 edges missed, 0 errors.
+
+[codex]
+CYCLE 36 nodes 4137 memory 385157364
+CODEX 72 checks, 0 errors
+
+[labyrinth]
+TRAIL -1 (-40.0, -81.0) landmark 0
+LABYRINTH 30020 steps 3145.41197550483m, 0 failures
+
+[cycles_vii]
+CYCLE 1 nodes 4240 mem 952879588 orphans 31777.0
+CYCLE 2 nodes 4240 mem 956541928 orphans 31777.0
+CYCLE 3 nodes 4240 mem 965212924 orphans 33020.0
+CYCLE 4 nodes 4240 mem 966108564 orphans 33020.0
+CYCLE 5 nodes 4240 mem 966608076 orphans 33020.0
+CYCLE 6 nodes 4240 mem 966749352 orphans 33020.0
+CYCLE 7 nodes 4240 mem 967098936 orphans 33020.0
+CYCLE 8 nodes 4240 mem 967292296 orphans 33020.0
+CYCLE 9 nodes 4240 mem 963549988 orphans 31777.0
+CYCLE 10 nodes 4240 mem 963687220 orphans 31777.0
+CYCLE 11 nodes 4240 mem 964015512 orphans 31777.0
+CYCLE 12 nodes 4240 mem 967615052 orphans 33020.0
+CYCLES VII failures 0
+
+[smoke]
+Kontakt ohniště (-1.405165, 0.0, 0.0)
+ELOHIM 16 checks, 0 failures
+
+[footpaths]
+FOOT npc.chick (-165.001, 183.5526) 722m
+FOOTPATHS 37 objects, 9631 steps, 722.434222146869m, 0 failures
+
+[passage]
+fire (-1.405107, 0.0, 0.0)
+fire (-1.40525, 0.0, 0.0)
+
+[veil]
+SOIL mud_note (62.0, -755.0) true
+VEIL 105 checks, 0 failures
+
+[ways]
+STONE 1 (222.174, -286.1671) 1
+STONE 2 (598.7156, -485.5761) 2
+STONE 3 (943.1662, -654.3608) 3
+STONE 4 (1023.683, -1064.276) 4
+STONE 5 (1401.549, -1238.118) 5
+STONE 6 (1693.398, -1550.374) 6
+STONE 7 (1858.506, -1958.34) 7
+STONE 8 (1901.663, -2381.083) 8
+STONE 9 (2036.436, -2823.739) 9
+STONE 10 (2302.672, -3048.796) 10
+STONE 11 (2455.057, -3505.074) 11
+STONE 12 (2650.51, -3958.116) 12
+STONE 13 (2763.467, -4432.363) 13
+WAYS 85 checks, 0 errors
+
+[fox]
+PASS probuzení a dvojice lišek
+PASS mapa obce
+PASS zavření mapy obce
+PASS obyvatel s nabídkou
+PASS sledování obyvatele
+PASS Shift při běhu neblokuje schopnosti
+PASS Alt+N otevře minimapu
+PASS Alt+N obnoví minimapu
+PASS Shift+K
+PASS K
+PASS T na spřežení 1
+PASS T na spřežení 2
+PASS T na spřežení 0
+PASS jízda a zatáčení
+PASS nelze vystoupit za jízdy
+PASS brzda
+PASS couvání
+PASS sesednutí v obci
+PASS spřežení • kompas bez skoku Y
+PASS přechod do lesa
+PASS kompas v sedle za vsí
+PASS obnova v sedle
+PASS sesednutí v lese
+
+[byti]
+TEST elohim.svedek  hrad (1.36, 2.33)
+BYTI 0 350 checks, 0 failures
+
+[patrik]
+3 Borový hřeben above ground 0.00000061035155 rocks 29
+PATRIK checks 101 failures 0
+
+[glades]
+glade 10
+glades 52 max loaded 3 saved 52 meetings 23 water 6 spring true
+
+[editor_byti]
+S01, S02 and saves errors = 0
+
+[mix]
+PASS sliders
+PASS persist
+PASS reset
+PASS studio
+PASS edit
+PASS canonical audio
+PASS preserve originals
+PASS bulk import
+PASS replace
+PASS audition
+PASS duck
+PASS hold
+PASS restore
+PASS pause
+PASS resume
+PASS unchanged
+PASS redraw without restarting
+PASS change scene
+PASS unvoiced
+PASS scan loose VIII takes
+PASS speech before drum
+PASS silent effects, visual beat
+PASS drum 0
+PASS drum 1
+PASS drum 2
+PASS drum 3
+PASS drum 4
+PASS drum 5
+PASS drum 6
+PASS drum 7
+PASS drum 8
+PASS drum 9
+PASS drum 10
+PASS drum 11
+PASS matching accents
+PASS interruption clears pending beat
+PASS no speech, immediate beat
+MIX checks=37 errors=0
+
+[export_check]
+After return: play, routes 300 terrain 13 tiles
+Výsledky v /dev/shm/patrik82/patrik-vi.cgIu4BEV
+
+[ripples]
+RIPPLES 50 checks, 0 errors
+
+[cartography]
+Map level 0.081 labels 6 objects 20
+Map level 2.0 labels 6 objects 20
+Map level 6.2 labels 6 objects 20
+FAILED 0
+
+[playability]
+PLAYABILITY 52 checks, 0 errors
+
+[returns]
+RETURNS 127 checks, 0 errors
+
+[approaches]
+APPROACH 19 (2077.5, -2742.0) 22.5 m
+APPROACH 24 (1774.5, -1872.0) 20.2 m
+APPROACH 27 (1600.5, -1300.5) 23.7 m
+APPROACH 29 (1099.5, -1275.0) 14.8 m
+APPROACH 30 (1012.5, -1038.0) 15.9 m
+APPROACH 32 (934.5, -727.5) 14.2 m
+APPROACH 14 (2773.5, -4320.0) 13.5 m
+APPROACH 15 (2476.5, -3603.0) 14.8 m
+APPROACH 16 (2164.5, -2926.5) 13.6 m
+APPROACH 17 (1966.5, -2892.0) 14.8 m
+APPROACH 18 (2047.5, -2811.0) 35.1 m
+APPROACH 20 (1975.5, -2593.5) 35.6 m
+APPROACH 21 (1893.0, -2394.0) 16.2 m
+APPROACH 22 (1831.5, -2175.0) 18.1 m
+APPROACH 23 (1831.5, -2004.0) 13.5 m
+APPROACH 25 (1723.5, -1753.5) 20.9 m
+APPROACH 26 (1692.0, -1560.0) 27.7 m
+APPROACH 28 (1344.0, -1242.0) 15.3 m
+APPROACH 31 (960.0, -960.0) 16.2 m
+APPROACH 33 (946.5, -657.0) 14.8 m
+APPROACH 34 (901.5, -594.0) 14.8 m
+APPROACH 35 (799.5, -514.5) 14.2 m
+APPROACH 36 (676.5, -546.0) 15.7 m
+APPROACH 37 (597.0, -484.5) 34.2 m
+APPROACH 38 (562.5, -415.5) 18.1 m
+APPROACH 39 (208.5, -291.0) 15.1 m
+APPROACH 40 (354.0, -300.0) 87.4 m
+APPROACH 41 (730.5, -412.5) 58.4 m
+APPROACH 42 (-321.0, -405.0) 90.0 m
+APPROACH 43 (-207.0, -994.5) 83.6 m
+APPROACH 44 (717.0, -1474.5) 137.7 m
+APPROACH 45 (1297.5, -2332.5) 20.0 m
+APPROACH 46 (3091.5, -3720.0) 15.7 m
+APPROACH 47 (2476.5, -2955.0) 32.8 m
+APPROACH 48 (3241.5, -4974.0) 26.7 m
+APPROACH 49 (1564.5, -3862.5) 69.1 m
+APPROACH 50 (-391.5, 100.5) 35.6 m
+APPROACH 51 (2631.0, -5208.0) 45.0 m
+APPROACH 0 (-164.3, 245.8) 20.8 m
+APPROACH 1 (-124.5, 131.6) 18.5 m
+APPROACH 2 (-169.3, 267.6) 21.0 m
+APPROACH 3 (-158.8, 248.2) 19.9 m
+APPROACH 4 (6.299999, -786.5) 35.0 m
+APPROACH 5 (49.6, -740.4) 38.5 m
+APPROACH 6 (-145.6, -694.5) 45.5 m
+APPROACH 7 (154.0, -663.2) 14.1 m
+APPROACH 8 (129.2, -471.6) 8.0 m
+APPROACH 9 (-1.5, -502.0) 175.0 m
+APPROACH 10 (268.1, 99.7) 22.2 m
+APPROACH 11 (154.1, 831.7) 22.2 m
+APPROACH 12 (359.3, -1000.8) 15.9 m
+APPROACH 13 (-103.9, 1048.8) 17.2 m
+ACCESS 52 sites, 52 rides, 2905.91933087585 m, 0 errors
+
+[branch1]
+BYTI 1 348 checks, 0 failures
+ok
+
+[branch2]
+BYTI 2 342 checks, 0 failures
+ok
+
+[migration]
+MIGRATION 7 checks, 0 errors
+oheň diff 0.0 phase 0
+schody diff 0.0 phase 0
+skály diff 0.0 phase 0
+obec diff 0.0 phase 2
+jeskyně diff 0.0 phase 3
+MIGRATION 40 checks, 0 errors
+
+[keys]
+01 play -1 pos (0.02, 2.38) focus <Object#null> paused false
+02 chapter -1 pos (0.02, 2.38) focus ›     Pokračovat později paused false
+03 chapter -1 pos (0.02, 2.38) focus <Object#null> paused false
+03a chapter -1 pos (0.02, 2.38) focus <Object#null> paused false
+04 codex 0 pos (0.02, 2.38) focus Všechny aktivní   ·   1 paused true
+05 atlas 1 pos (0.02, 2.38) focus <Object#null> paused true
+06 chapter 1 pos (0.02, 2.38) focus ›     Cestovat od kamene Nádvoří paused true
+07 pause -1 pos (0.02, 2.38) focus Pokračovat paused true
+08 pause -1 pos (0.02, 2.38) focus Uložit cestu paused true
+09 slots -1 pos (0.02, 2.38) focus Zpět paused true
+RENDERED QA 8 checks, 0 errors
+
+[look]
+VIEWS 10 checks, 0 errors
+
+[python-final]
+.............................................................
+----------------------------------------------------------------------
+Ran 61 tests in 10.976s
+OK
+
+[node-final]
+900 průchodů, 90 scén, neprošlé volby []
+OK · Q0–Q6 a tři dočasné úkoly, obnova, rady, revize, odměny, volná hra
+OK · offline HTML, obousměrné návraty, obnova, staré callbacky, výpadek úložiště, epilog

@@ -96,3 +96,8 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Při úpravě hlavního menu, mapy, vstupů a uložení spusť také `bash tools/test_viii.sh playability`. Je součástí úplné sady. Používej výhradně nový testovací profil. Test záměrně vytváří neplatné soubory.
 - Simulaci v pauze a nápovědě zastavuje `interface.suspend`, klávesy do světa přeposílá vrstva UI a při návratu obnoví běh `book.detach`. Ověř Enter, Esc, H i změny záložek.
 - Neměň název složky user://. Záloha patří ke konkrétnímu slotu. Nikdy automaticky nenahrazuj neznámou verzi. Vstup do podzemí vykresluj v souřadnicích povrchu, navigaci uvnitř v lokálním prostoru.
+
+## Patrik VIII 8.0.2
+- `wilderness.claimed` ukládá samostatné předměty. Starou pozici bez tohoto klíče inicializuj kopií `found`, nikdy z množství v brašně. Setkání 32-2 nech opakovatelné a odměnu jednorázovou.
+- Podzemní navigaci počítej přes `tracker.cave_leg`. Zachovej náhled deníku bez změny zaměření kompasu.
+- Nové testy `returns` a `approaches` jsou součástí úplné sady VIII. Pro ukázku bubnu použij `DRUM_DEMO=/tmp/Buben.wav bash tools/test_viii.sh mix`. AudioStreamWAV musí zůstat v PCM bez komprese.

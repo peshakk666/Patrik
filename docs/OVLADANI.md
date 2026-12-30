@@ -31,7 +31,7 @@ U ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém
 ### Myš a nabídky
 
 - Esc při chůzi nebo H zastaví simulaci. V pauze lze uložit a vrátit se do hlavní nabídky. U nového rozhovoru šipka nahoru nebo W vybere poslední odpověď, šipka dolů nebo S první. Stejné klávesy vybírají možnosti u cestovního kamene. Potvrď klávesou pro použití, standardně E.
-- V Platónově kurníku ukazuje mapa povrchový vchod. K jednotlivým místům v jeskyni tě vede kompas. Editor obyvatel je dostupný až venku.
+- V Platónově kurníku otevře M plán chodby. K cíli venku tě kompas nejdřív dovede k východu. Při vypnuté navigaci zůstávají na plánu jen Patrik a východ. Náhled z J nemění výběr sledovaného úkolu. Editor obyvatel je dostupný až venku.
 
 - Pohled otáčej tažením pravým tlačítkem, přibližuj kolečkem a obnov klikem prostředního tlačítka. V rozložení VI se pohled otáčí tažením prostředním tlačítkem. Citlivost i směr jdou změnit v H.
 - Na mapě táhni levým tlačítkem, kolečkem přibližuj k místu pod kurzorem. Klikni na bod pro detail nebo na číslo kamene pro cestu. Najít Patrika mapu vycentruje.

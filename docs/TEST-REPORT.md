@@ -1,3 +1,37 @@
+# Patrik VIII · Ozvěny krajiny · vydání 8.0.2
+
+| Ověřená část | Hodnota |
+|---|---|
+| Kód hry a data při sestavení | [`f55e0a9bf359f1fb85e5d712fba8ff8a639c2b5f`](https://github.com/peshakk666/Patrik/commit/f55e0a9bf359f1fb85e5d712fba8ff8a639c2b5f) |
+| Godot | 4.7.2 Standard, Compatibility, Windows Desktop x86-64 |
+| Patrik.pck · SHA-256 | `d8247bd9c7509cdd0ec39a177d6e9aa739863b436619431d722a1189d5ec4b95` |
+| Patrik.exe · SHA-256 | `180cfa09e8087425effe204a78bace28d9485b3e7abcda4fc2c97f9dc783b578` |
+
+Po sestavení se mění dokumentace a pomocný test mimo adresář hry. PCK byl spuštěn v Godotu pod Linuxem. Grafické kontroly proběhly přes Mesa llvmpipe s výstupem 1280 × 720 a zvukovým ovladačem Dummy. Všechny pozice byly syntetické v oddělených profilech.
+
+## Výsledky nad vydávaným PCK
+
+- Úplná sada `VI_PACK="$PWD/build/Patrik.pck" bash tools/test_viii.sh` dokončila 21 scén s návratovým kódem 0. [Výpis kontrol a jednotlivých přístupů](qa/8.0.2/vysledky.txt).
+- Graf pokryl 900 průchodů v 90 scénách bez vynechané hrany. Hlavní varianta prošla 350 kontrolami. Samostatně proběhly `BRANCH=1` s 348 a `BRANCH=2` s 342 kontrolami. Pouť peří prošla 101 kontrolami.
+- `returns` zahrnuje 127 kontrol. Před rozhodnutím o vodě i po něm proběhlo setkání u kruhu, obě větve výpravy a ověření jednorázových odměn po načtení. Test posílá E, N a Enter do hry a vybírá odpovědi v zobrazené nabídce. Ověřuje i dvě pořadí jabloně a loutny. K přípravě situací a postupu doprovodu test přemisťuje postavu. Skutečnou chůzi ověřuje jiná sada.
+- `approaches` začíná na blízkém vzorku cesty podle terénní masky. Prvních šest zastávek má ID 19, 24, 27, 29, 30 a 32. Od všech 52 nástupních bodů Patrik došel do interakčního dosahu a vrátil se. U 32 prošel obě odbočky. Po návratu vždy přivolal lišky, krátce se rozjel, zabrzdil a sesedl. Jde o oddělené úseky, mezi nimi se nastavuje nový začátek. Naměřeno `ACCESS 52 sites, 52 rides, 2905.91933087585 m, 0 errors`.
+- Souvislá hlavní stezka měří 6 551,99 m bez blokace. Labyrint a schody pokryly 3 145,41 m, pěší test dalších 37 příběhových objektů 722,43 m. Cestovní kameny prošly 85 kontrolami. Dvanáct změn předvoleb a návratů skončilo pokaždé se 4 240 uzly ve stromu. Zkouška nevylučuje veškeré úniky paměti.
+- Přenos přes `tools/qa_viii/migrate.sh` dokončil 7 kontrol při zápisu ve VII a 40 při načtení v 8.0.2. U ohně, na schodech, ve skalách, v obci a v jeskyni byla odchylka polohy XZ 0 m.
+- `playability` ověřuje ovládání a zálohu pozic včetně přerušeného zápisu. Grafická zkouška `keyboard.gd` prošla 8 kontrolami od hlavního menu přes přijetí cíle až po návrat z pauzy. `lookouts.gd` zvládl 10 kontrol včetně nového plánu chodby, výhledů, nabídky Necacha a sadu. Po vizuální kontrole jsme přesunuli pahýly mimo cestu a upravili přechod na vzdálený reliéf. Finální snímky jsme znovu prohlédli.
+- Zvukový test má 37 kontrol. Místo hlasu používá krátký signál ve zkušebním profilu. Ověřuje import, přerušení, chybějící nahrávku, ztišení hudby a tichý režim efektů. Oba šestidobé úseky mají shodné špičky a prázdnou šestou dobu. Ukázka `Buben.wav` odpovídá datům samotného finálního PCK. Má délku 10,04 s a špičku −4,2 dBFS. Vydání nepřidává nahrané hlasy.
+- Samostatně prošly integrace obyvatel a editor obyvatel s 5 kontrolami v běžném režimu a 65 kontrolami s přepínačem `--npc-editor`.
+- V projektu prošlo 61 testů Pythonu a tři testy Node.js ve složce `scenar/pet`. Tyto testy běží nad zdroji.
+
+## Výkon a meze ověření
+
+[Časy přechodů, zkouška světel, počasí a výhledů](qa/8.0.2/vykon.md) rozlišují průběžné grafické měření a samostatné porovnání 8.0.1 s finálním exportem. V testu přes hranici sektoru klesl medián nejsilnějšího záseku přípravy krajiny z 92,7 na 31,9 ms. Na stejném místě může stále nastat znatelné škubnutí.
+
+Provedený export nedokládá nativní spuštění EXE ve Windows 10 nebo 11. Chybí poslech na skutečném zařízení, měření na samostatné GPU v 1080p a dvě pozorování prvních patnácti minut s lidmi bez nápovědy. [Samostatný kontrolní list](qa/8.0.2/pc.md).
+
+Starší pozice nemají záznam o oddělené odměně. Pokud už měly místo dokončené, migrace jej označí za vybrané. Tím zabrání opakovanému získání i po spotřebování předmětu. Dříve propadlou odměnu neumí zpětně určit.
+
+---
+
 # Patrik VIII · Ozvěny krajiny · oprava 8.0.1
 
 Výchozí revize byla `2931493`. Zkoušky proběhly v Godotu 4.7.2 Standard na Linuxu, vždy s oddělenými testovacími profily. Pro grafickou kontrolu jsem použil scénu `echo/elohim.tscn`, režim Compatibility a softwarový ovladač Mesa llvmpipe při rozlišení 1280 × 720. Klávesy a kliknutí dostávala přímo hra přes události Godotu.

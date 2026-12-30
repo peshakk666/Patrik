@@ -29,3 +29,7 @@ Původní zdroje a jejich podmínky uvádějí [ELOHIM-ZDROJE.md](ELOHIM-ZDROJE.
 Nová geometrie, barvení povrchů, optický dvojník ve studánce, stopy, hudební odpověď loutny a zvuk kapky vznikají za běhu v Godotu. Hra znovu využívá původní materiály a mapová data včetně Mossy Sandstone uvedeného výše. Do VIII nepřibyla žádná další převzatá textura, fotografie, model ani nahrávka. Nových 13 replik jsou původní texty hry. Dabingové listy neslouží jako zdroj citací knihy.
 
 Výtvarné reference pro proporce a členění jsou [fotogalerie hradu Trosky](https://www.hrad-trosky.cz/cs/fotogalerie), [Prachovské skály](https://itras.cz/prachovske-skaly/galerie/) a [Hruboskalsko](https://itras.cz/hruboskalsko/galerie/). Fotografie nejsou součástí distribuce. Detaily hradu a nové odbočky jsou výtvarnou interpretací.
+
+### VIII 8.0.2 · Martinův buben
+
+Soubory `game/byti/drum_center.wav` a `drum_edge.wav` jsou původní syntézou rezonancí blány, nárazu paličky a šumu. Reprodukuje je `python tools/qa_viii/drum.py` se standardní knihovnou Pythonu. Neobsahují externí vzorky ani hlas. Importuj jako 24 kHz mono PCM 16 bitů bez komprese. Rytmus skládá `game/byti/pulse.gd`.

@@ -1,0 +1,57 @@
+# VIII pre-release, Compatibility, llvmpipe 960x540, Low. BUILD timings in microseconds. BENCH and CROSS mean, p95, max in ms.
+DISPLAY llvmpipe (LLVM 19.1.7, 256 bits) (960, 540) lights 10 particles 9
+BENCH base [144.3035625, 182.539, 190.315]
+BENCH no_lights [116.1993125, 165.248, 170.547]
+BENCH hearth_only [140.246375, 184.691, 192.587]
+BENCH shadows_on [209.90175, 276.271, 284.551]
+BENCH no_particles [140.68371875, 170.814, 171.089]
+BENCH base_again [149.8761875, 187.544, 189.016]
+BUILD 0 (-39.85, -80.57) 182025 [[2709, 2732, 994, 16724, 18190], [2580, 2764, 13, 10249, 26546], [2550, 2597, 564, 21833, 19294], [2710, 2740, 2945, 26242, 1009], [2718, 2771, 14, 10223, 22]]
+BENCH forest0 [154.0268125, 214.645, 287.551]
+BUILD 0 (0.02, 2.38) 86620 [[3042, 2834, 21, 9875, 26], [3155, 3313, 20, 10739, 1017], [2890, 2791, 14, 11172, 22], [3800, 2777, 14, 11363, 463], [2996, 2834, 14, 11041, 26]]
+BUILD 1 (-39.85, -80.57) 205791 [[2731, 2885, 172, 15912, 19839], [2735, 2660, 14, 10660, 31561], [2936, 2857, 238, 22210, 24672], [3743, 4492, 639, 30915, 1982], [3030, 4889, 15, 13626, 25]]
+BENCH forest1 [157.632, 221.482, 265.153]
+BUILD 1 (0.02, 2.38) 91720 [[5966, 7418, 25, 11349, 27], [2788, 2811, 13, 10472, 894], [4725, 2981, 15, 10433, 20], [2778, 2737, 12, 10193, 385], [2652, 2662, 11, 9937, 22]]
+BUILD 2 (-39.85, -80.57) 183893 [[2584, 2775, 151, 17806, 20181], [3023, 2658, 14, 12648, 31004], [2723, 2626, 302, 17268, 19080], [2742, 2523, 443, 26227, 716], [2806, 2733, 15, 10441, 54]]
+BENCH forest2 [155.059625, 183.519, 184.979]
+BUILD 2 (0.02, 2.38) 95879 [[4197, 2961, 21, 12026, 78], [2735, 2892, 22, 10177, 1181], [2702, 2722, 23, 11486, 30], [2872, 2991, 24, 11069, 519], [6227, 2918, 22, 15548, 29]]
+CROSS 0 fox=false back=false [91.4543913043478, 108.627, 176.597] (0, -1) -> (0, -2)
+CROSS 0 fox=false back=true [96.7407826086957, 128.812, 149.737] (0, -2) -> (0, -1)
+CROSS 0 fox=true back=false [116.465434782609, 153.61, 160.868] (0, -1) -> (0, -2)
+CROSS 0 fox=true back=true [118.117673913043, 159.11, 191.102] (0, -2) -> (0, -1)
+CROSS 1 fox=false back=false [91.5120869565218, 128.737, 162.034] (0, -1) -> (0, -2)
+CROSS 1 fox=false back=true [146.261086956522, 192.038, 324.254] (0, -2) -> (0, -1)
+CROSS 1 fox=true back=false [127.252195652174, 178.589, 229.096] (0, -1) -> (0, -2)
+CROSS 1 fox=true back=true [165.176847826087, 228.483, 247.943] (0, -2) -> (0, -1)
+CROSS 2 fox=false back=false [90.6922391304348, 115.898, 166.609] (0, -1) -> (0, -2)
+CROSS 2 fox=false back=true [82.6176086956522, 103.169, 117.167] (0, -2) -> (0, -1)
+CROSS 2 fox=true back=false [124.320956521739, 212.834, 280.392] (0, -1) -> (0, -2)
+CROSS 2 fox=true back=true [108.615130434783, 157.021, 180.291] (0, -2) -> (0, -1)
+# PCK 8.0.1, streaming.gd, max and total in milliseconds
+BOUNDARY 0 max 153.738 total 153.759 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 1 max 74.877 total 74.895 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 2 max 120.112 total 120.127 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 3 max 71.469 total 71.483 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 4 max 109.665 total 109.681 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 5 max 60.905 total 60.922 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 6 max 121.379 total 121.394 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 7 max 65.452 total 65.463 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 8 max 116.213 total 116.226 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 9 max 70.589 total 70.603 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 10 max 122.888 total 122.901 tiles [9, 9, 9, 9, 9, 9]
+BOUNDARY 11 max 75.709 total 75.724 tiles [9, 9, 9, 9, 9, 9]
+SAFETY 0
+# PCK 8.0.2, streaming.gd, max and total in milliseconds
+BOUNDARY 0 max 57.03 total 111.487 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 1 max 22.278 total 57.31 tiles [9, 9, 9, 7, 8, 9]
+BOUNDARY 2 max 61.885 total 127.541 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 3 max 26.553 total 76.227 tiles [9, 9, 9, 7, 8, 9]
+BOUNDARY 4 max 60.567 total 123.064 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 5 max 26.01 total 75.405 tiles [9, 9, 9, 7, 8, 9]
+BOUNDARY 6 max 40.928 total 105.949 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 7 max 14.963 total 43.824 tiles [9, 9, 9, 7, 8, 9]
+BOUNDARY 8 max 37.244 total 79.721 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 9 max 19.901 total 50.39 tiles [9, 9, 9, 7, 8, 9]
+BOUNDARY 10 max 60.251 total 128.641 tiles [9, 9, 7, 8, 9, 9]
+BOUNDARY 11 max 26.193 total 75.608 tiles [9, 9, 9, 7, 8, 9]
+SAFETY 0
