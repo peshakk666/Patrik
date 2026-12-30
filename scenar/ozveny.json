@@ -1,0 +1,15 @@
+{
+ "jan.roots":["Jan","Kdybys v té vodě neviděl sám sebe, všiml by sis, kam teče? Já jsem tam kdysi zasadil jabloň. Až od tebe se dovídám, že pod ní měly lišky napajedlo.","zamyšlení","Po zalití stromu. Sám Jan si něčeho nevšiml."],
+ "jan.stream":["Jan","Šel jsem se podívat na jablka a našel jsem lišku. Pila tak dlouho, až mi došlo, jak dlouho asi žíznila. Jak tě napadlo hledat pod tím listím?","údiv","Po obnově stroužky. Dej Patrikovi prostor."],
+ "martin.invite":["Martin","V Jeskyni posledního tónu jsi slyšel, co vrátí kámen. Mám pod Troskami loutnu, na kterou hraje vítr. Nezkusíme to celé znovu pod širákem?","zvědavost","V kruhu po rozluštění ozvěny."],
+ "martin.wind":["Martin","U Loutny severního větru začneš ty. Pořádně zakokrhej. Já se přidám a pak už je to na nás třech. Počítám i vítr.","radost","Domluva před zkouškou."],
+ "martin.drum":["Martin","Dvakrát ti to zahraju. Na konci se mi vždycky rozběhne pravá ruka. Zkus se zaposlouchat, kdo se tam ještě hlásí.","soustředění","Patrik zakokrhal. Krátce, pod řečí začíná buben."],
+ "martin.miss":["Martin","Přesně. Takhle to vždycky přetluču taky. Pět úderů máme. Na šestou dobu se podívej, co dělají struny.","pobavení","Po pokusu přidat úder. Bez výčitky."],
+ "martin.last":["Martin","Slyšels? Poprvé v životě jsem dal sólo počasí. A teď mu trochu závidím, jak umí skončit.","tiché nadšení","Šestá doba zůstala volná. Ztišit u druhé věty."],
+ "binah.stone":["Binah","Přeměřuju tu hranici. Děda vždycky říkal, že odtud začíná cizí les. Z druhé strany říkal jeho soused totéž. Čí je tedy tahle pěšina?","nejistota","U mezníku zastaví poutníka."],
+ "chesed.leaf":["Chesed","Chodím sem, když nechci, aby někdo poznal podle stínu, že jsem doma. Mohl bys mě dnes kousek doprovodit? Stačí tady počkat, než se rozední.","ostych","Místo beze stínu. O souhlas žádá ona."],
+ "necach.rain":["Necach","Hlídám za bouřky stará koryta. Tamhle v sadu se voda znovu rozběhla. Vzala s sebou i jednu mou botu. Kdybys ji viděl…","vděk","Kruh před bouří po obnově toku."],
+ "necach.tree":["Necach","Nesu z tvé jabloně roub. Na druhé straně kopce taky býval sad. Tam už snad dojde i ten déšť.","naděje","Kruh před bouří po zalití."],
+ "necach.cloud":["Necach","Hledám, kudy dřív tekla voda. Počkej tu se mnou do první kapky. Pak to uvidíš sám.","očekávání","Kruh před bouří před rozhodnutím."],
+ "hod.grove":["Hod","Sešli jsme se kvůli jedné borovici. Prý zpívá hlasem mého bratra. Zatím slyším jenom kosa. Je zvláštní, jak mě to těší.","úleva","Lesní sněm. Nechat kosa doznít."]
+}

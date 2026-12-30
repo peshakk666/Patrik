@@ -82,7 +82,7 @@ func build(field,i,meeting):
 				base=Vector3(0,.86,.27)
 			2:
 				f.cyl(self,Vector3.DOWN*.06,1.14,.94,f.pbr("wall"),true)
-				f.cyl(self,Vector3.UP*.42,1.,.045,f.mat("239893",.58))
+				f.cyl(self,Vector3.UP*.42,1.,.045,f.mat("216a74",.23) if i==2 else f.mat("239893",.58))
 				for j in 3:f.ring(self,Vector3.UP*.46,.21+j*.29,.011,light)
 				base=Vector3.UP*1.18
 			3:
@@ -139,6 +139,15 @@ func build(field,i,meeting):
 			spirits.append(soul)
 		f.ring(self,Vector3.UP*.14,2.9,.016,light)
 	if a.state.found.has(str(i)):awaken()
+	refresh()
+
+var motif
+func refresh():
+	if id not in [0,2,19,24,27,29,30,31,32]:return
+	if is_instance_valid(motif):motif.free()
+	motif=preload("res://wild/motif.gd").new()
+	add_child(motif)
+	motif.build(self)
 
 func hearth():
 	for j in 11:

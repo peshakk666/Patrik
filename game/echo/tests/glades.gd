@@ -17,6 +17,7 @@ func run():
 			continue
 		if i!=28:
 			a.interact(i)
+			if i==0:w.rpg.echoes.accept_spring()
 			if a.rolls[i]:a.resolve(i,a.rolls[i])
 			a.resolve(i,0)
 			w.play()
@@ -28,7 +29,7 @@ func run():
 	await a.go_to_pin()
 	a.stream()
 	w.rpg.spring()
-	var ok=w.rpg.phase("spring")==2 and w.rpg.count_item("seed")==1 and w.rpg.count_item("water")==6
+	var ok=w.rpg.phase("spring")==3 and a.state.found.size()==52 and a.state.visits.size()==52 and w.rpg.count_item("seed")==1 and w.rpg.count_item("water")==6
 	print("glades ",hits," max loaded ",max_loaded," saved ",a.state.found.size()," meetings ",a.state.meetings.size()," water ",w.rpg.count_item("water")," spring ",ok)
 	await w.drain_audio()
 	w.queue_free()

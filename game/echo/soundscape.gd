@@ -39,10 +39,15 @@ func tick(dt,p,walk,mask):
 	var xz=Vector2(p.x,p.z)
 	zone="hrad" if xz.length()<51 else ("skály" if xz.distance_to(Vector2(-72,-98))<46 else ("les" if mask.g>.22 else ("vesnice" if p.z< -2900 else "krajina")))
 	var values={"wind":.13 if zone=="les" else .075,"night":.087 if zone=="les" else .036,"birds":.018 if zone=="hrad" else .069,"fire":.61,"bell":.15,"veil":.28 if zone=="skály" else .175}
-	if p.y>9. and xz.length()<65.:values.wind=.25
+	if p.y>9. and xz.length()<65.:
+		values.wind=.19+.12*smoothstep(9.,42.,p.y)
+		values.bell*=.68
+	elif zone=="hrad":
+		values.wind=.048
+		values.fire=.48
 	if xz.distance_to(Vector2(-40,-81))<16:values.wind=.22
 	if xz.distance_to(Vector2(-204,-123))<24:values.veil=.45
-	steps.echoing=(absf(xz.x+11)<2. and absf(xz.y+10)<3.) or xz.distance_to(Vector2(22,-16))<3. or xz.distance_to(Vector2(-204,-123))<19.
+	steps.echoing=(absf(xz.y+16.)<3. and absf(xz.x)<22.) or (absf(xz.x+11)<2. and absf(xz.y+10)<3.) or xz.distance_to(Vector2(22,-16))<3. or xz.distance_to(Vector2(-204,-123))<19.
 	for key in voices:
 		var scale=(0. if suppress else options.music) if key=="veil" else (options.effects if key=="fire" else options.ambience)
 		mix_levels[key]=lerpf(mix_levels[key],values[key]*scale,minf(dt,1.))

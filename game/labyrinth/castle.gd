@@ -57,6 +57,7 @@ func setup(app,ruin):
 	platform(point,Vector2(7.5,6.1))
 	viewpoints.append(point)
 	rail(point+Vector3(-3.6,0,2.9),point+Vector3(3.6,0,2.9))
+	preload("res://labyrinth/court.gd").new().build(self)
 	for placements in [[timber,board],[metal,iron],[cuts,stone]]:
 		# Group into culling cells, including the remote overlook.
 		var groups={}
@@ -99,6 +100,7 @@ func shell(a,b,height):
 			if i==1:f.show_mesh(self,geo.woods.herb,q+Vector3.UP*(h+.27),Vector3.ONE,geo.woods.foliage)
 
 func mount(p,tall):
+	var saved_seed=rng.state
 	var peak=47. if tall else 31.
 	var span=8.9 if tall else 13.4
 	var mat=f.pbr("rock").duplicate()
@@ -113,17 +115,23 @@ func mount(p,tall):
 		var h=peak-(maxf(0.,band-.5)*(39. if tall else 26.))*rng.randf_range(.8,1.51)
 		var r=rng.randf_range(2.3,3.8)
 		var last=[]
-		for level in [0.,.56,.86,.97,1.]:
+		for level in [0.,.56,.725,.736,.77,.86,.953,.97,1.]:
 			var row=[]
 			var origin=center+d*band*(1.-level)*3.9
 			origin.y=lerpf(-24.,h,level)
 			for k in 6:
-				var pos=origin+Vector3.RIGHT.rotated(Vector3.UP,TAU*k/6+a)*(r*(.73 if level==1. else 1.))
+				var radius=1.-.062*cos(j*.53+k*1.79)
+				if level==.736 or level==.953:radius-=.068
+				if level==1.:radius*=.69+.14*sin(j+k)
+				var pos=origin+Vector3.RIGHT.rotated(Vector3.UP,TAU*k/6+a)*(r*radius)
+				pos.y+=sin(a+k*2.4)*level*.38
 				if level==1.:pos.y+=rng.randf_range(-.47,.47)
 				row.append(pos)
 			if last:
 				for k in 6:
-					var hue=Color.WHITE.darkened(rng.randf_range(.04,.31))
+					var seam=.34 if level in [.736,.953] else 0.
+					var hue=Color("eae8ed").darkened(.13+.09*cos(j+k)+seam)
+					if level>.97 and j%6==0:hue=Color("878e61")
 					f.tri(st,last[k],last[k-1],row[k],hue)
 					f.tri(st,row[k],last[k-1],row[k-1],hue)
 			last=row
@@ -132,6 +140,7 @@ func mount(p,tall):
 	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
 	var outcrop=f.finish(self,st,mat,true)
 	outcrop.get_child(0).get_child(0).shape.backface_collision=true
+	rng.state=saved_seed
 	var root=f.group(self,p+Vector3.UP*(peak-1.))
 	root.rotation.y=.27 if tall else -.044
 	var height=15.5 if tall else 12.
@@ -226,6 +235,10 @@ func tick(dt):
 		signals[j].rotation.y+=dt
 func actions(opts):
 	if w.byti.zone()!="hrad":return
+	for path in [BABA,EAST]:
+		if w.hero.position.distance_to(path[0])<2.8:
+			var text="Baba    ·    vystoupej po západním schodišti" if path==BABA else "Aehrenthálská vyhlídka    ·    východní schody pod Pannou"
+			opts.append(["Číst směrovku",w.ui.note.bind(text),w.flat(path[0]),1.])
 	for i in viewpoints.size():
 		var p=viewpoints[i]
 		if p.distance_to(w.hero.position)<2.45:

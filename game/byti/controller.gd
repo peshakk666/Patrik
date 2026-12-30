@@ -384,6 +384,7 @@ func side_step(q,n,stamp,rev,dest):
 func use_target(stamp=-1,key=""):
 	if stamp!=-1 and (stamp!=token or key!=target()):return
 	if not near(target()):return
+	if target()=="coop.latch":a.wild.latch()
 	if not target().begins_with("npc."):a.veil.peck()
 	if pending!="":
 		var physical=key if key!="" else target()
@@ -394,6 +395,7 @@ func handle_fire():
 	else:c.fire.hub()
 func underground():
 	if not near("coop.latch"):return
+	a.wild.latch()
 	if s.has("gate"):r.enter()
 	else:
 		pulse.start("latch",a.ui.prompt,a.options.effects)
@@ -409,7 +411,8 @@ func actions():
 		if s.has("witness") or s.place()!=State.FIRE:opts.append(["Jan    ·    "+("U ohně" if s.has("witness") else "Požádat o radu"),advise,point(CAMP),-.24])
 		opts.append(["Rozhovory u ohně",c.fire.greet if s.count()>0 else c.fire.hub,point(CAMP)])
 	if zone()=="hrad" and a.meditation_close():opts.append(["Usednout k ohni",a.meditate,Vector2.ZERO])
-	if near("npc.martin") and target()!="npc.martin":opts.append(["Martin    ·    Pozdravit",salute,point("npc.martin")])
+	if near(CAMP) and r.phase("spring")==3:opts.append(["Jan    ·    Voda v sadu",r.echoes.jan,point(CAMP)])
+	if near("npc.martin") and not r.echoes.away() and (target()!="npc.martin" or r.echoes.can_offer()):opts.append(["Martin    ·    Pozdravit",salute,point("npc.martin")])
 	if not r.inside() and c.last_scene==int(a.in_village()):
 		for i in 10:
 			if a.in_village()!=((i>>1) in [0,2,3]):continue
@@ -425,7 +428,7 @@ func actions():
 		var j=a.journey.nearby()
 		if j!=-2:opts.append([a.journey.route.guide if j==-1 else a.journey.SITES[j][0],a.journey.interact,a.journey.HEARTH if j==-1 else a.journey.SITES[j][3]])
 		var w=a.wild.near
-		if w>=0 and w!=r.ENTRY:opts.append([a.wild.PLACES[w][0],a.wild.interact.bind(w),a.wild.PLACES[w][3]])
+		if w>=0 and w!=r.ENTRY and a.wild.within(w):opts.append([r.echoes.prompt(w),a.wild.interact.bind(w),a.wild.PLACES[w][3]])
 		if a.in_village():
 			var sim=a.village.residents
 			if sim.neighbor_near()!="" or sim.entrance_near()!="":opts.append(["Obyvatelé a dveře",sim.menu.interact])
@@ -443,7 +446,7 @@ func actions():
 		if picked:
 			var match_index=opts.find_custom(func(o):return o[0]==picked)
 			if match_index<0:picked=""
-			elif match_index>0:opts.push_front(opts.pop_at(match_index))
+			elif match_index>0:opts=opts.slice(match_index)+opts.slice(0,match_index)
 	return opts
 func meet(i,v):
 	var memories=["U vrby bývá nejlepší světlo po dešti.","Včera jsem tu počítal kruhy na vodě. Zkus to, než se zvedne vítr.","Když skončí bubnování, projdu branou mezi skalami.","Jednou jsem tady slyšel, jak se pod sněhem probouzí potok.","Po sestře mi zůstal tenhle dopis. Chtěla bych si ho ještě jednou přečíst sama.","Pohlídám jí místo. Můžeš si zatím odpočinout vedle mě.","Nejstarší jabloň tu vysadil táta. Pamatuju, jak mi ukázal první pupen.","Vezmu polévku domů spodní pěšinou. Odtud ji sotva vidíš.","Hodiny už jsem dneska nenatáhl. Zajímalo mě, co se stane.","Když přijdeš za svítání, uvidíš z téhle strany obě věže."]
@@ -454,7 +457,10 @@ func meet(i,v):
 	c.option("Chvíli počkat spolu",func():c.say(v.name,"Chvíli vedle sebe stojíte beze slov.","spirit");c.option("Odejít",c.close))
 	c.option("Rozloučit se",c.close)
 func salute():
+	if not near("npc.martin") or r.echoes.away():return
 	c.say("Martin","Pojď blíž. Když budeš stát tamhle, uslyšíš jen činel. A ten už si o sobě myslí dost.","martin")
+	if r.phase("lastbeat")==0 and r.echoes.can_offer():c.option("Martin a poslední doba",r.echoes.invite)
+	elif r.phase("lastbeat") in [1,2]:c.option("Kde se sejdeme?",r.echoes.directions)
 	if s.has("f2"):
 		c.option("Co slyšíš v křemeni?",martin_echo)
 	c.option("Odejít",c.close)

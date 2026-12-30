@@ -26,7 +26,11 @@ const TRACKS=[
 	[P[4],Vector2(-401,-163),Vector2(-434,-136)],
 	[P[1],Vector2(-80,-211),Vector2(-101,-265),Vector2(-67,-354)],
 	[P[5],Vector2(-227,-196),P[3]],
-	[P[1],Vector2(-78,-126),Vector2(-72,-118),Vector2(-72,-104),P[8]]]
+	[P[1],Vector2(-78,-126),Vector2(-72,-118),Vector2(-72,-104),P[8]],
+	[P[1],Vector2(-113,-157),Vector2(-123,-155)],
+	[P[3],Vector2(-289,-245),Vector2(-297,-243)]]
+const SPURS=["Na mechovém prahu","Okno do borovic"]
+
 var geo
 var w
 var f
@@ -87,6 +91,14 @@ func setup(app,land):
 		centers.append(p)
 		total+=1
 		if total>=255:break
+	for i in SPURS.size():
+		var end=TRACKS[12+i][-1]
+		var at=geo.ground(end.x,end.y)
+		for j in 3:
+			var v=geo.ground(end.x-2.8,end.y+j-1.)
+			f.ball(self,v,Vector3(1.37,.67,1.11),f.pbr("stone"))
+			f.show_mesh(self,geo.woods.plants[1],v+Vector3.UP*.29,Vector3.ONE,geo.woods.foliage)
+		f.ring(self,at+Vector3.UP*.06,.84,.014,glint)
 	for i in P.size():landmark(i,geo.ground(P[i].x,P[i].y))
 func add_at(table,p,row):
 	var key=geo.tile(p)
@@ -115,6 +127,44 @@ func landmark(i,p):
 	var rock=f.pbr("stone")
 	var n=f.group(self)
 	n.name="Mistni_znameni_"+str(i)
+	if i in [2,5,7,8]:
+		var steps=[]
+		var ribbons_near=[]
+		for j in 24:
+			var t=TAU*j/24.
+			var v=geo.ground(p.x+cos(t)*3.1,p.z+sin(t)*3.1)
+			if i in [8,5]:
+				steps.append(Transform3D(Basis(Vector3.UP,-t).scaled_local(Vector3(.34,.087,.66)),v))
+			elif i==2 and j<9:
+				for side in [-1,1]:
+					var anchor=geo.ground(p.x+side*.88,p.z+j*1.14-5)
+					steps.append(Transform3D(Basis(Vector3.UP,t).scaled_local(Vector3(.38,.17,.3)),anchor))
+			elif i==7:
+				var entry=P[7].lerp(TRACKS[7][-2],j/24.)
+				var drop=geo.ground(entry.x+1.6,entry.y)
+				ribbons_near.append(Transform3D(Basis.from_scale(Vector3(.18,.28,.18)),drop+Vector3.UP*.25))
+		if i==8:
+			for side in [-1,1]:
+				var foot=geo.ground(p.x+side*3.54,p.z+.46)
+				f.stem(n,foot,foot+Vector3.UP*2.84,.041,wood)
+				for k in 6:
+					var v=foot+Vector3(side*.115*k,2.38-.12*cos(k),0.)
+					ribbons_near.append(Transform3D(Basis(Vector3.BACK,side*(.22+.041*k)).scaled_local(Vector3(.091,.65+.12*sin(k),.035)),v))
+			for j in 19:
+				var t=PI*j/18.
+				ribbons_near.append(Transform3D(Basis(Vector3.BACK,t).scaled_local(Vector3(.065,.55,.033)),p+Vector3(3.55*cos(t),2.81-.8*sin(t),.46)))
+		if i==5:
+			var rays=ShaderMaterial.new()
+			rays.shader=preload("res://echo/ray.gdshader")
+			for j in 3:
+				var sheet=QuadMesh.new()
+				sheet.size=Vector2(1.83+j*.7,21.)
+				var beam=f.show_mesh(n,sheet,p+Vector3(1.+j*2.,9.,-3.),Vector3.ONE,rays)
+				beam.rotation.z=.36
+				beam.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				beam.visibility_range_end=56
+		f.batch(n,f.unit_box,steps,rock,56)
+		f.batch(n,f.unit_ball if i==7 else f.unit_box,ribbons_near,glint if i==7 else rose,78)
 	if i==0:
 		for d in [-1,1]:
 			var q=p+Vector3(8*d,0,-4*d)
@@ -207,7 +257,16 @@ func tick(p,dt):
 	if last in [5,7]:
 		for j in resonance.size():
 			resonance[j].light_energy=lerpf(resonance[j].light_energy,1.+(.5+.5*sin(clock*4-j*2))*(4. if w.veil.resonance>0 or w.veil.spirit.effect>.25 else 1.),minf(1.,dt*5.))
+func pause_at(i):
+	w.byti.record["spur_"+str(i)]=true
+	w.ui.note(["Pod mechem je studený kámen. Tady se kroky mění v šepot.","Když se vítr opře do borovic, zaslechneš v korunách stejný tón jako v kameni."][i])
+	w.veil.spirit.chime(w.hero.position,.61+.15*i)
+
 func actions(opts):
+	if w.byti.zone()=="hrad":
+		for i in SPURS.size():
+			var end=TRACKS[12+i][-1]
+			if w.byti.here().distance_to(end)<2.6:opts.append([SPURS[i]+"   ·   Zastavit se",pause_at.bind(i),end])
 	if last!=-1 and w.byti.zone()=="hrad" and w.byti.here().distance_to(P[last])<=3.5:
 		opts.append([NAMES[last]+"   ·   "+("Rozeznít" if last in [5,7] else "Rozhlédnout se"),explore.bind(last),P[last],.58])
 func explore(i):
@@ -221,7 +280,11 @@ func explore(i):
 	if i==5:play_scale()
 	else:w.veil.spirit.chime(w.hero.position,.61+i*.078)
 	if i==6:w.veil.meditation=8.
-	w.ui.note(LORE[i])
+	var hint=LORE[i]
+	if i==1 and not w.byti.record.get("spur_0",false):hint+="   Za západní stuhou je měkký mech."
+	if i==3 and not w.byti.record.get("stone_7",false):hint+="   Modré kapky na severu vedou do Jeskyně posledního tónu."
+	if i==7 and not w.rpg.phase("lastbeat"):hint+="   Zeptej se Martina v kruhu ticha."
+	w.ui.note(hint)
 func answer(j):
 	w.play()
 	if j==2:

@@ -43,3 +43,9 @@ Při srovnání s fotografiemi NPÚ sleduj hlavně asymetrii siluety, vysokou š
 - Z 26 sdílených forem v stacks.gd slouží dvě pro těsné průchody a překryvy. Řezy po obvodu vytvářejí pukliny a převisy. Statické kolize skal na vrstvě 4 používají tatáž data jako viditelná síť. Martinův původní kruh používá vlastní starší geometrii se sdíleným novým materiálem.
 - Základních 255 věží se přiděluje sektorům o straně 96 m. Zvlášť jsou sestavena rozcestí, malá místa a scénické detaily. Volná pásma kolem tras kontrolují skály i lesní porost. Vyšší dohlednost zvyšuje nároky na konstrukci sektorů.
 - V castle.gd jsou trasy BABA a EAST, plošiny, osvětlení, průhled zdivem a obnova uvázlé pozice. Foothills doplňuje v panoramatu zjednodušený reliéf po 12 m a vzdálené koruny. Pozadí nemá kolize. Daleké vrstvy za reliéfem jsou kreslené shaderem.
+
+### Ozvěny krajiny
+
+Za Bránou zapomnění najdeš dvě krátké odbočky. Z Údolí stínů vystup na **Mechový práh** a z Lesa kamenných věží dojdi k **Oknu do borovic**. Na konci se zastav pomocí E. Cestou zpátky se drž růžových stuh. Záznam odemkne popisek v Atlasu. Do Jeskyně posledního tónu vedou skleněné kapky. Není to vchod do Platónova kurníku. Vrať se k Martinovi, až v jeskyni zahraješ pořadí z Katedrály ozvěn.
+
+Prvních devět míst má stále stejné indexy. Odbočky mají vlastní zápisy `spur_0` a `spur_1`, trasy 12 a 13. Nové vrstvení a výkroje vrcholů v `stacks.gd` vstupují do stejné geometrie pro vykreslování a kolize. Dlažba, překlady, ostění a další drobná výzdoba hradu jsou v `court.gd`. Průchozí profil schodů vychází z původních drah BABA a EAST.

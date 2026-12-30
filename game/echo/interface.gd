@@ -166,7 +166,7 @@ func menu():
 	sub.position=Vector2(0,202)
 	sub.size=Vector2(370,30)
 	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var edition=label(title,"VII     /     LABYRINT VĚDOMÍ",15,Color("98d6ca"))
+	var edition=label(title,"VIII     /     OZVĚNY KRAJINY",15,Color("98d6ca"))
 	edition.position=Vector2(0,231)
 	edition.size=Vector2(370,24)
 	edition.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -202,7 +202,7 @@ func panel(page,title,w,h,top=0):
 	label(card,title,30,gold,true)
 
 func paths():
-	panel("paths","VII    /    Labyrint vědomí",740,310)
+	panel("paths","VIII    /    Ozvěny krajiny",740,310)
 	label(card,"Trosky    /    U věčného ohně",22,gold,true)
 	label(card,"Promluv s Janem. Na cestě hledej očíslované kameny.",18,silver)
 	btn(card,"Začít u ohně",app.start.bind("chapter")).grab_focus()
@@ -308,18 +308,38 @@ func atlas(center=null):
 	map.app=app
 	map.prepare()
 	var side=VBoxContainer.new()
-	both.add_child(side)
-	side.custom_minimum_size.x=344
+	var scroller=ScrollContainer.new()
+	both.add_child(scroller)
+	scroller.custom_minimum_size=Vector2(355,584)
+	scroller.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	scroller.follow_focus=true
+	scroller.add_child(side)
+	side.custom_minimum_size.x=330
 	side.add_theme_constant_override("separation",5)
 	label(side,"Země mezi věžemi",24,gold,true)
-	label(side,"◉   Patrik      ?   úkol      ◆   cíl\nModrý cíl    /    zlatá stezka\nČísla   /   cestovní kameny po 500 m",16,silver)
+	label(side,"?   nabídka    ✓   hotovo    ◇   průzkum\nModrý kruh   /   sledovaný cíl",16,silver)
+	var grid=GridContainer.new()
+	side.add_child(grid)
+	grid.columns=2
+	for i in 4:
+		var sw=CheckBox.new()
+		grid.add_child(sw)
+		sw.add_theme_font_size_override("font_size",15)
+		sw.text=map.LAYERS[i]
+		sw.button_pressed=map.enabled(i)
+		sw.toggled.connect(map.toggle.bind(i))
+		map.filters.append(sw)
 	var loc=app.point()
 	label(side,"UTM 33N     %.0f E   %.0f N"%[516356+loc.x,5596086-loc.y],14,silver)
 	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nKlikni na číslo kamene nebo na úkol.",16,gold)
 	map.info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	map.info.custom_minimum_size=Vector2(324,64)
+	map.info.custom_minimum_size=Vector2(316,64)
+	map.details=VBoxContainer.new()
+	side.add_child(map.details)
+	if app.book.map_return:btn(side,"Zpět k výpravě",app.book.back)
+	btn(side,"Seznam značek",map.browse)
 	btn(side,"Najít Patrika",func():map.locate(loc,2.4))
-	btn(side,"Celá krajina",func():map.locate(map.NORTH+map.EXTENT*.5,.081))
+	btn(side,"Celá krajina a všechny vrstvy",map.reset_view)
 	btn(side,"Sledovaný cíl",func():
 		var q=app.tracker.quest(app.tracker.focus)
 		if q:map.locate(q[3]+(app.ORIGIN if q[2] else Vector2.ZERO),2.6)
@@ -444,7 +464,7 @@ func folio(page,title,who=""):
 		art.add_child(portrait)
 		portrait.setup(app.rpg)
 	elif who=="knowledge":
-		heading="L A B Y R I N T    V Ě D O M Í       /       VII"
+		heading="O Z V Ě N Y    K R A J I N Y       /       VIII"
 		role="Plameny a pera"
 		var emblem=preload("res://veil/seal.gd").new()
 		emblem.flames=app.byti.s.count()

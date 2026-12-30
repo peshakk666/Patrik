@@ -1,9 +1,9 @@
-# PATRIK, CESTA ZA ELOHIM VII
-## LABYRINT VĚDOMÍ
+# PATRIK, CESTA ZA ELOHIM VIII
+## OZVĚNY KRAJINY
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
-**Přecházíš z VI?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
+**Přecházíš z VI nebo VII?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
 
 ### První procházka
 
@@ -14,10 +14,16 @@
 5. U zajímavých míst použij E. V Katedrále ozvěn sleduj tóny a světla. Záznamy si můžeš znovu přečíst pod **Tab → Poznání → Výpravy ve skalách**.
 6. Na cestu do Žernova použij očíslovaný kámen na mapě **M**. Rychlá cesta funguje mezi kameny, pěšky a v jejich blízkosti. Pro jízdu krajinou přivolej lišky klávesou **V**. Před sesednutím zastav mezerníkem.
 
+### Dvě nové výpravy
+
+- **Žízeň kořenů** začíná u Jabloně dvou ocasů v Sýkořicích. Úkol přijmi až u stromu. Pak hledej studánku podle liščích stop. Pokud jsi tu už byl, zkus nabrat vodu znovu. Před rozhodnutím můžeš u jabloně prozkoumat listí klávesou X.
+- **Martin a poslední doba** navazuje na hádanku v Jeskyni posledního tónu v labyrintu. Vrať se pozdravit Martina v kruhu a přijmi jeho pozvání. U Loutny severního větru pod Troskami zakokrhej klávesou F. Takt si můžeš přečíst a odpovědět bez časového limitu.
+- **M** otevře Atlas poutníka. Vpravo vypni jednotlivé vrstvy nebo otevři Seznam značek. Prohlídka bodu nechá aktuální trasu beze změny. Modrý kroužek patří sledovanému cíli.
+
 ### Co si zapamatovat
 
 **WASD** pohyb, **Shift** běh, **mezerník** skok a při podržení krátký přelet. **F** kokrhání, **C** naslouchání, **X** hrabání. Po prvním plameni funguje **Q** pro Duchovní zrak. **R** je meditace nebo odpočinek u ohně. Po pátém plameni se u prvního kroku opět posaď pomocí R.
 
 **Tab** otevře sedm záložek. **I** inventář, **K** schopnosti, **H** ovládání, **Esc** zpět nebo pauza, **F5** uložit. Táhni pravým tlačítkem pro otáčení, použij kolečko pro zoom a stiskni prostřední tlačítko pro obnovení pohledu.
 
-Podrobnosti jsou v docs/OVLADANI.md, docs/LABYRINT.md a docs/QUESTY.md. Omezení a skutečně provedené zkoušky najdeš v docs/TEST-REPORT.md. Hra má české titulky, hudbu a zvukové efekty. Nahrávky hlasů se doplňují podle scénáře.
+Podrobnosti jsou v docs/Patrik-VIII.md, docs/OVLADANI.md, docs/LABYRINT.md a docs/QUESTY.md. Omezení a skutečně provedené zkoušky najdeš v docs/TEST-REPORT.md. Hra má české titulky, hudbu a zvukové efekty. Nahrávky hlasů se doplňují podle scénáře.

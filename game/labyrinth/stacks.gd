@@ -36,11 +36,18 @@ func sculpt(k):
 		for i in 20:
 			var a=TAU*i/20.
 			var ridge=.09*cos(a*3.+k)+.048*sin(7*a+j*.19+k)-(.18 if i==crack else 0.)
-			var w=r*(widths[j]+ridge+cos(k+a)*.105*t)
-			var dx=w*signf(cos(a))*pow(absf(cos(a)),.74)+lean*r*t
+			# Joint planes align vertically. Wind hollows the softer beds below the ledges.
+			var joint=pow(maxf(0.,cos(a*3.+k*.87+.3*t)),12.)
+			var hollow=joint*(.09+.13*(1.-absf(.46-t)))+.055*sin(k*1.21+t*17.+a)
+			if k in [24,25]:hollow*=.32
+			var w=r*maxf(.235,widths[j]+ridge+cos(k+a)*.105*t-hollow)
+			var dx=w*signf(cos(a))*pow(absf(cos(a)),.56+.105*(k%5))+lean*r*t
 			if mouth:dx=clampf(dx,-2.36,2.36)
-			var dz=w*signf(sin(a))*pow(absf(sin(a)),.78)*stretch
+			var dz=w*signf(sin(a))*pow(absf(sin(a)),.56+.09*((k+3)%5))*stretch
 			var y=t*height+minf(r*.12,height*.09)*(.56*sin(a*2.+k+t)+.38*cos(5.*a+.24*j))
+			if k<24:
+				y-=smoothstep(.76,1.,t)*r*(.47+.41*cos(a*2.+k))
+				if j in [3,4,5]:dx*=.88+.06*sin(k)
 			row.append(Vector3(dx,y,dz))
 		if j>0:
 			for i in 20:
@@ -49,7 +56,7 @@ func sculpt(k):
 				f.tri(st,last[i-1],row[i],row[i-1],c)
 		last=row
 	for i in 20:
-		f.tri(st,last[i-1],last[i],Vector3(0,height+.24,0),tint)
+		f.tri(st,last[i-1],last[i],Vector3(lean*r,height+.24,0),tint)
 	return st.commit()
 
 func place(n,pos,kind,rot):

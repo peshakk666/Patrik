@@ -1,3 +1,90 @@
+# Ověření verze VIII • Ozvěny krajiny
+
+Výchozí stav byl čistý `main` na revizi `578ef0e` s označením v7.0.0. Práce probíhala ve větvi `ozveny-viii`. Výchozí export VII i upravený projekt prošly 16 původními sadami. Zkoušky používaly dočasné profily a syntetické cesty. Níže zůstává samostatný protokol VII.
+
+### Nalezené chyby a opakované zkoušky
+
+| Příznak | Příčina | Zásah a kontrola |
+|---|---|---|
+| Po 52 návštěvách bylo zapsáno jen 51 dokončených akcí. | Speciální obsluha vchodu do kurníku obcházela zápis v krajině. | Obsluha skutečné západky zapisuje bod 28 v dosahu. Otevření pořád vyžaduje příběhovou podmínku. glades dosáhl 52/52, ripples ověřil zamčenou bránu, byti průchod a doprovod. |
+| Setkání mohlo nahradit hlavní akci místa nebo se po návratu změnit. | Prostor a událost sdílely stav dokončení, los se držel v načteném sektoru. | Objevení, návštěva, dokončení, los a setkání mají vlastní záznamy. ripples opakuje stejné setkání a glades provádí i hlavní interakci. |
+| Žízeň kořenů šla dokončit s vodou odjinud. Předčasné prozkoumání studánky komplikovalo pozdější odběr. | Kontrola obecné zásoby nerozlišovala původ a jednorázovou odměnu lokality. | Vlastní kapka ze zastávky 2, opakovatelný odběr při ztrátě a jednorázový výsledek. ripples prověřil obě volby, nesprávnou vodu, obnovu a návrat za Janem. |
+| Při obnovení pozice u stromu se vracel úvodní pokyn. | Pouhá existence vybrané značky byla vyhodnocena jako probuzení. | Výslovný stav úvodu místo výběru bodu. Ověřeno přes ripples a fox. |
+| Prohlížení Atlasu měnilo trasu a přepnutí jiné vrstvy mazalo otevřený detail. | Kliknutí rovnou vybíralo cíl, invalidace detailu byla společná pro všechny filtry. | Samostatná volba sledování a kontrola viditelnosti vybrané položky. cartography, ripples, codex. Původní očekávání automatického sledování v testu nahradily kontroly náhledu, zapnutí a vypnutí. |
+| N střídalo pouze první dvojici akcí, starý detail u ohně uváděl pevnou klávesu. | Výběr se opakovaně posouval na začátek seznamu a část textu obcházela vazby. | Rotace seznamu od výběru a popisek z aktuální vazby. Kontrola přes vstupní události v jan.gd a codex. |
+| Při sledování venkovního cíle v podzemí neseděl směr. | Souřadnice různých prostorů se používaly současně. | Při výpravě ven vede podzemní úsek k východu. Původní cíle v kurníku mají přednost. Kontrola přechodů v byti a footpaths, samostatný vizuální průchod se všemi souběhy zbývá. |
+| Sesednutí mohlo přehlédnout překážku. | Dotaz na bezpečný bod používal jen jednu vrstvu kolizí. | Maska zahrnuje i skály. fox ověřil jízdu, brzdění, návrat v sedle a sesednutí v obci i lese. |
+| Světla loutny při dialogu nereagovala na úder. | Kód efektu se zastavoval mimo volný pohyb. | Lampy čtou takt i během dialogu. ripples zkontroloval zesílení na druhé době i klid na šesté. |
+| Zlaté jablko zakrývala koruna. Z dálky se odlišovaly okraje terénu. | Plod byl uvnitř koruny, panorama bylo hrubší než bližší terén. | Delší větev, nižší plod a podrobnější reliéf v jádru panoramatu. Snímky jabloně, obou ochozů a dvě zvláštní vzdálené kamery. U vzdálených kontrolních kamer je stále patrný rozdíl zbarvení. |
+| Test katalogu odmítl nové texty, první souhrnný běh nedokončil poslední dvě sady. | Kontrola počítala s jediným zdrojem textu. Během prvního běhu se upravil právě čtený obalový skript. | Test vyžaduje přesnou shodu s novou předlohou i výstupem a nadále kontroluje původní ID. 61 testů Pythonu prošlo. Běhy Godotu se zopakovaly s výslovnými seznamy sad. |
+
+### Rozsah a výsledky
+
+- Dva běhy nad exportem VIII před poslední grafickou opravou pokryly všech 18 scén. Druhý export obsahuje ještě synchronizaci světel loutny, dynamickou klávesu v detailu a omezení výpočtů vodní hladiny na vodní plochy. Nad vydávaným PCK byly zopakovány ripples, glades, cartography, mix a export_check. Audit načetl obě výškové sady, půdorysy, hlavní scénu, písmo, atlas, materiály, čtyři shadery, scénář, katalog, hudbu a zvukové prostředky. V souboru je uvedena verze 8.0.0.
+- graph prozkoumal 900 cest v 90 scénách, bez vynechané hrany. byti ve výchozí větvi kontroluje 350 podmínek. Varianty BRANCH=1 a BRANCH=2 ze zdrojového projektu ověřily 348 a 342 podmínek. Graf ověřuje dostupnost větvení, nezastupuje všechny kombinace voleb v 3D světě. patrik provedl 101 kontrol, veil 105, ways 85 se 14 kameny, smoke 16, mix 19.
+- ripples ve vydávaném balíčku provedl 50 kontrol včetně nechtěného opakování E, nepřijetí, obnovy stavu a neslyšitelného taktu. U loutny se ověřil přesun jediné postavy, návrat do kruhu, odchod, chybná volba, opakování a jedna odměna. glades zaznamenal 52 dokončených akcí, nejvýše tři aktivní zastávky najednou a šest obyčejných vod. K místům se tento test přesouvá přímo. Počet náhodných setkání se mezi novými hrami liší.
+- passage prošel souvisle 6 551,99 m bez blokace. footpaths ověřil 37 objektů na místních úsecích celkem 722,43 m během 9 631 kroků. labyrinth prošel 3 145,41 m ve 30 020 krocích, včetně vyhlídek a obou odboček. Na těchto úsecích se používá pohyb postavy s kolizemi. Nejde o ruční procházku přes všech 52 zastávek.
+- codex provedl 72 kontrol včetně klávesnice, historie, pozastavení, návratu z mapy a 36 otevření rozhraní. Počet uzlů v cyklech 12, 24 a 36 byl 4 137. Logické velikosti oken byly 1280 × 720, 1366 × 768, 1600 × 900, 1920 × 1080 a 2560 × 1440. Graficky byl Atlas zkoušen i v 1280 × 720 při měřítkách 0,081, 2 a 6,2. Vykreslilo se 6, 9 a 11 nekolidujících popisků. Headless režim nereprodukuje přepočet vykreslení, proto tato čísla pocházejí z grafického běhu.
+- cycles_vii provedl 12 změn počasí, předvoleb, cestování mezi oblastmi, použití zraku a obnovy. Po návratu vždy 4 240 uzlů. Statická paměť Godotu v cyklech 4 a 12 dosáhla 966,5 a 967,3 MB, počet nepřipojených uzlů v těchto dvou vzorcích 33 020. Počty kolísaly podle načteného obsahu. Jde o krátkou sérii, sama nevylučuje dlouhodobý únik.
+- Přenos mezi skutečnými balíčky VII a VIII v odděleném profilu prošel sedmi kontrolami při přípravě a 40 při načtení a opětovném uložení. Oheň, západní schody, skály, obec a podzemí měly nulovou odchylku v rovině XZ. Kontrola zahrnovala 5 plamenů, vypnutou navigaci, zásoby, chybějící, rozehranou i dokončenou Žízeň kořenů.
+- Python 61 testů bez chyb. test.mjs, integration.test.mjs a web.test.mjs skončily s kódem 0. Starší kontroly smoke_npc, smoke_editor, smoke_houses a dodatečné zkoušky editoru a dat skončily bez chyby. export_check otevřel editor s 88 definicemi, vrátil hru z obce do menu a načetl herní oblast.
+- Na vydávaném PCK test jan.gd provedl 12 kontrol. Přes události kláves ověřil střídání blízkých cílů, první rozhovor, odložení nabídky, přijetí přes E, deník, náhled v Atlasu, návrat, sledování a nové načtení. Test přesunul fokus na příslušnou odpověď před potvrzením. Prohlížeč porovnání byl ověřen v Chromiu přes místní server. Zkontrolováno přepínání sad, dekódování všech 57 snímků, posuvník a šířka na telefonu. Přímé otevření místního HTML zabránilo nastavení testovacího prohlížeče.
+
+### Srovnání výkonu VII → VIII
+
+Linux Debian 13, AMD EPYC 9V74, limit 2 CPU a 8 GB RAM, virtuální displej, Godot 4.7.2 Standard, GL Compatibility a OpenGL 4.5 na Mesa llvmpipe 25.0.7, LLVM 19.1.7. Grafiku počítal procesor. Obě verze běžely postupně na stejném logickém CPU bez souběžných herních testů. Rozlišení 960 × 540, nízká předvolba, zvuk Dummy. Po třech snímcích pro ustálení následuje 24 intervalů mezi dokončenými snímky v každém místě. P95 je 23. hodnota po vzestupném seřazení. Paměť uvádí Godot přes get_static_memory_usage v desetinných MB. Čas přechodu pokrývá synchronní přemístění a aktualizaci sektoru, bez následného vykreslení.
+
+| Místo | Průměr ms | P95 ms | Maximum ms | Paměť MB | Přechod ms | FPS |
+|---|---:|---:|---:|---:|---:|---:|
+| Oheň | 419,4 → 484,2 | 527,9 → 590,8 | 551,3 → 612,8 | 289,8 → 294,4 | 1 → 0 | 2,38 → 2,07 |
+| Les | 488,0 → 501,7 | 544,6 → 603,8 | 565,1 → 640,4 | 297,0 → 301,7 | 320 → 435 | 2,05 → 1,99 |
+| Martinův kruh | 430,8 → 419,5 | 521,4 → 503,1 | 542,3 → 567,1 | 298,8 → 303,3 | 122 → 102 | 2,32 → 2,38 |
+| Krajina | 503,3 → 294,9 | 1 349,1 → 355,5 | 1 962,4 → 407,6 | 297,9 → 302,4 | 163 → 134 | 1,99 → 3,39 |
+
+Start po zavolání hlavní scény trval 8 769 a 8 795 ms. U ohně narostl počet vykreslovacích volání z 516 na 520 a počet primitiv ze 137 326 na 143 204. Výzdoba využívá sdílené dávky. Levnější varianta pískovce vynechává výpočet jemné kresby, povrch sdílí vzorek mechu a vlnění se počítá pouze na vodě. Přesto zůstává u ohně vyšší průměrná doba snímku a v lese delší špička při vstupu do sektoru. Přesný vliv jednotlivých efektů bude potřeba ověřit na GPU.
+
+V druhé sérii při souběhu s bezobrazovým testem činil průměr v krajině 288,6 → 402,3 ms. Opačný výsledek izolované série je ovlivněn téměř dvousekundovým zásekem ve VII. Krátká měření na tomto stroji nestačí pro závěr o zrychlení. V archivu snímků obsahuje složka Mereni surové výsledky obou sérií. Soubory solo jsou izolované běhy a check jsou souběžné běhy.
+
+### Jak zkoušky zopakovat
+
+V kořeni zdrojového projektu na Linuxu spusť následující příkazy. První příkaz předpokládá čistý importní profil. Pro poslední řádek použij vlastní cestu k balíčku VII. Skripty vytvářejí izolované profily.
+
+```bash
+godot --headless --path game --import
+bash tools/test_viii.sh
+BRANCH=1 bash tools/test_viii.sh byti
+BRANCH=2 bash tools/test_viii.sh byti
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+mkdir -p build
+godot --headless --path game --export-release "Windows Desktop" ../build/Patrik.exe
+VI_PACK="$PWD/build/Patrik.pck" bash tools/test_viii.sh ripples glades cartography mix export_check
+bash tools/qa_viii/migrate.sh /cesta/k/VII/Patrik.pck build/Patrik.pck
+```
+
+Doplňkové zkoušky spouštěj v samostatném shellu z kořene projektu. Pro vykreslování je potřebný grafický displej. Zkušební skripty přemisťují postavu a zapisují syntetické pozice, proto jsou omezené na zvláštní prostředí.
+
+```bash
+export VI_ISOLATED=yes XDG_DATA_HOME="$(mktemp -d)" XDG_CONFIG_HOME="$(mktemp -d)"
+export DEST="$(mktemp -d)"
+cd game
+godot --headless --main-pack ../build/Patrik.pck --script "$PWD/../tools/qa_viii/audit.gd"
+godot --headless --main-pack ../build/Patrik.pck --script "$PWD/../tools/qa_viii/jan.gd"
+godot --audio-driver Dummy --resolution 960x540 --main-pack ../build/Patrik.pck --script "$PWD/echo/tests/bench_viii.gd"
+godot --audio-driver Dummy --resolution 960x540 --main-pack ../build/Patrik.pck --script "$PWD/../tools/qa_viii/camera.gd"
+export DEST="$(mktemp -d)"
+godot --audio-driver Dummy --resolution 1280x720 --main-pack ../build/Patrik.pck --script "$PWD/../tools/qa_viii/show.gd"
+```
+
+### Distribuce a neověřené části
+
+- Cílem je Windows Desktop x86-64. Kontrola ověřila formát PE32+ a samostatný PCK v Godotu pod Linuxem. Windows ani Wine zde nebyly k dispozici. Zbývá nativní spuštění Patrik.exe na Windows 10 a 11, poslech přes skutečný zvukový výstup, ověření grafiky na GPU, čitelnosti na různých monitorech a delší hraní člověkem.
+- Ovladač virtuálního displeje odmítl změnu V-Sync. Godot při některých grafických bězích znovu zkompiloval shader po výpadku čtení cache. Chyba překladu shaderů se neobjevila. Při výchozím testu veil ve VII hlásil Godot při ukončení dvě instance ObjectDB. Opakování veil na vydávaném VIII s přepínačem `--verbose` prošlo 105 kontrolami bez stejného varování. Příčina původního hlášení není prokázána.
+- Srovnávací snímky používají stejné pozice, kamery a předvolby. Pohyb částic a počasí mohou být v jiné fázi. Dvě vzdálené kamery slouží kontrole siluety. Páry pocházejí z VII a kontrolního sestavení VIII před závěrečnou úpravou pulzu, nápovědy a výpočtu vlnění. Deset snímků nových výprav pochází z vydávaného PCK. Žádné cizí fotografie nepředstavují záběry ze hry.
+- Všechny nové repliky mají titulky a záznamy pro nahrávání. Nové lidské hlasy nejsou součástí tohoto vydání. Zeměpisná kostra zůstala zachována, hrad a odbočky mají autorskou podobu. Jednotlivé druhy akcí a dopravy se testovaly samostatně, všechny kombinace způsobu dopravy, počasí, pozice a volby na každém místě pokryté nejsou.
+
+---
+
 # Ověření verze VII
 
 ### Výchozí stav a prostředí

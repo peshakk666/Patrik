@@ -101,8 +101,11 @@ func tree(k,variant):
 		stem=a
 		if j>=1:
 			for side in (3 if variant else 2):
-				var tip=stem+Vector3(2.15,1.36,0).rotated(Vector3.UP,j*1.87+side*TAU/(3 if variant else 2))
+				var tip=stem+Vector3(1.99+.39*sin(k*2.+side+j),1.15+.45*cos(j+side+k*3.),0).rotated(Vector3.UP,j*1.87+side*TAU/(3 if variant else 2))
 				limb(wood,stem-Vector3.UP*.3,tip,.11,.025)
+				if k in [0,4,5,6,7,12,13] and side==0:
+					var off=stem.lerp(tip,.64)
+					limb(wood,off,off+Vector3(.58,.43+.17*j,-.47),.068,.011)
 				if k==10:
 					for leaf in 3:
 						var tip2=tip+Vector3(.34*leaf,-1.8-.51*leaf,.4*leaf)
@@ -142,6 +145,11 @@ func plant(parent,geo,key,density,nearby):
 	var batches=[]
 	for i in types.size():batches.append([])
 	var floor_batches=[[],[],[],[]]
+	var scree=[]
+	var mulch=[]
+	var clearings=[]
+	for s in preload("res://wild/index.gd").PLACES:
+		if not s[2] and geo.tile(s[3])==key:clearings.append(s[3])
 	var grass=[]
 	var stems=StaticBody3D.new()
 	parent.add_child(stems)
@@ -174,7 +182,13 @@ func plant(parent,geo,key,density,nearby):
 		var basis=Basis(Vector3.UP,rng.randf()*TAU)
 		if geo.maze and geo.maze.reserved(Vector2(x,z)):continue
 		var t=Transform3D(basis.scaled(Vector3(s,s*(.84+.035*(roll_type%10)),s)),p-Vector3.UP*.14)
+		var keep_clear=false
+		for center in clearings:
+			if Vector2(x,z).distance_squared_to(center)<36.:keep_clear=true;break
+		if keep_clear:continue
 		if roll<prob:
+			# Age from the same spatial draw. Keep the collision radius and trunk foot stable.
+			t.basis.y*=.9+.23*canopy
 			batches[k].append(t)
 			var col=CollisionShape3D.new()
 			col.shape=CylinderShape3D.new()
@@ -186,7 +200,20 @@ func plant(parent,geo,key,density,nearby):
 			t.origin.y+=.128
 			grass.append(t)
 			if detail>0 and (mask.g>.31 or maze_wood) and roll_type%5<=detail:
-				floor_batches[[0,0,1,1,1,2,2,3][(roll_type>>3)%8]].append(t)
+				var slope=absf(geo.altitude(x+.9,z)-p.y)
+				var moist=mask.b>.18 or p.y< -98.
+				var family=[0,0,1,1,1,2,2,3][(roll_type>>3)%8]
+				if moist and family==2:family=1
+				floor_batches[family].append(t)
+				if slope>.22:scree.append(Transform3D(basis.scaled_local(Vector3(.84,.49,.78)),p))
+				elif canopy>.32:
+					for j in 4:
+						var at=geo.ground(x+.41*sin(j),z+.53*cos(i+j))
+						mulch.append(Transform3D(Basis(Vector3.UP,1.73*j).scaled_local(Vector3(.17,.032,.094)),at+Vector3.UP*.017))
+	if detail>0:
+		f.batch(parent,f.unit_ball,scree,f.pbr("stone"),29.)
+		var leaves=f.batch(parent,f.unit_box,mulch,f.mat("996039"),22.)
+		if leaves:leaves.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i in 4:
 		var low=f.batch(parent,plants[i],floor_batches[i],foliage,21.+detail*13.)
 		if low:low.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

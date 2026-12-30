@@ -56,21 +56,104 @@ func _gui_input(e):
 	elif e is InputEventMouseMotion and pressed:
 		center=(center-e.relative/zoom).clamp(NORTH,NORTH+EXTENT)
 		queue_redraw()
-func choose(row):
-	picked=row
-	if row.has("station"):
-		app.byti.ways.select(row.station)
-		return
-	info.text=row.name+"\n"+row.get("info","")
-	if row.has("track"):
+const LAYERS=["Úkoly","Průzkum","Obřady","Cestovní kameny"]
+var details
+var filters=[]
+func visible_marker(row):
+	if row.kind=="active":return enabled({"stone":3,"field":1,"site":2}.get(app.tracker.focus,0))
+	if row.kind=="task":return enabled(0)
+	if row.kind=="site":return enabled(2 if row.has("site") else 1)
+	return true
+
+func enabled(i):
+	return app.byti.record.get("atlas_layers",{}).get(str(i),true)
+
+func toggle(on,i):
+	if not app.byti.record.has("atlas_layers"):app.byti.record.atlas_layers={}
+	app.byti.record.atlas_layers[str(i)]=on
+	if not picked or not visible_marker(picked):clear_detail()
+	queue_redraw()
+
+func reset_view():
+	clear_detail()
+	for i in filters.size():
+		filters[i].set_pressed_no_signal(true)
+		toggle(true,i)
+	locate(NORTH+EXTENT*.5,.081)
+
+func clear_detail():
+	picked={}
+	if not is_instance_valid(details):return
+	for node in details.get_children():
+		details.remove_child(node)
+		node.queue_free()
+	info.text="Vyber značku. Táhni pro posun, kolečkem přibliž."
+
+func selected_route(row):
+	if row.kind=="active":return true
+	if not row.has("track") or app.tracker.focus!=row.track:return false
+	if row.has("field"):return app.wild.selected==row.field
+	if row.has("quest"):return app.rpg.chosen==row.quest
+	if row.has("resident"):return app.rpg.data.get("resident","")==row.resident
+	if row.has("site"):return app.tracker.selected==row.site
+	return true
+
+func follow(row):
+	if selected_route(row):app.tracker.select_goal("")
+	else:
 		if row.has("resident"):app.rpg.data.resident=row.resident
 		if row.has("field"):app.wild.selected=row.field
 		if row.has("site"):app.tracker.selected=row.site
 		if row.has("quest"):app.rpg.chosen=row.quest
 		app.tracker.select_goal(row.track)
-		app.tracker.clock=0.
-		info.text+="   ·   sleduji"
-		queue_redraw()
+	if row.kind=="active":clear_detail()
+	else:choose(row)
+	queue_redraw()
+
+func browse():
+	clear_detail()
+	info.text="Značky v zapnutých vrstvách. Vyber místo pro podrobnosti."
+	for row in features:
+		if row.kind=="town" or not visible_marker(row):continue
+		var b=app.ui.btn(details,row.name,choose.bind(row))
+		b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if enabled(3):
+		for i in app.byti.ways.stones.size():
+			var b=app.ui.btn(details,app.byti.ways.stones[i].name,app.byti.ways.select.bind(i))
+			b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if details.get_child_count():details.get_child(0).grab_focus()
+
+func point(row):
+	return Vector2(row.at[0],row.at[1])
+
+func choose(row):
+	if row.has("station"):
+		app.byti.ways.select(row.station)
+		return
+	clear_detail()
+	picked=row
+	var pos=point(row)
+	var stage=""
+	if row.kind=="task":
+		stage="Dokončeno" if row.get("done") else "Nabídka" if row.get("available") else "K odevzdání" if row.get("turnin") else "Na cestě"
+	if row.has("field"):stage=["Dosud neobjeveno","Objeveno","Navštíveno","Dokončeno"][app.wild.progress(row.field)]
+	if selected_route(row):stage+="   ·   Sleduješ"
+	info.text=row.name+"    ·    %d m"%roundi(pos.distance_to(app.point()))+"\n"+stage+"\n"+str(row.get("info",""))
+	if not is_instance_valid(details):return
+	details.get_parent().get_parent().set_deferred("scroll_vertical",0)
+	if not row.get("done") and (row.has("track") or row.kind=="active"):
+		app.ui.btn(details,"Přestat sledovat" if selected_route(row) else "Sledovat",follow.bind(row))
+	app.ui.btn(details,"Přiblížit místo",locate.bind(pos,4.))
+	details.get_child(0).grab_focus()
+	var header=false
+	for other in features:
+		if other==row or not visible_marker(other) or other.zoom>zoom or pos.distance_to(point(other))*zoom>19.:continue
+		if not header:
+			app.ui.label(details,"NA STEJNÉM MÍSTĚ",14,CYAN)
+			header=true
+		var b=app.ui.btn(details,other.name,choose.bind(other))
+		b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	queue_redraw()
 
 func entry(name_key,pt,kind,scale_at,extra={}):
 	var d={"name":name_key,"at":[pt.x,pt.y],"kind":kind,"zoom":scale_at,"source":"fiction"}
@@ -81,13 +164,17 @@ func prepare():
 	mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var r=app.rpg
 	for key in r.defs:
-		if r.phase(key)==r.defs[key].steps.size() or not r.eligible(key):continue
+		if r.phase(key)<0 or (r.phase(key)==0 and not r.eligible(key)):continue
 		var goal=r.goal(key)
 		var p=goal[3]+(app.ORIGIN if goal[2] else Vector2.ZERO)
-		entry(goal[0],p,"task",.06,{"track":"quest","quest":key,"info":goal[1],"available":r.phase(key)==0,"turnin":r.phase(key)==r.defs[key].steps.size()-1})
+		entry(goal[0],p,"task",.06,{"track":"quest","quest":key,"info":goal[1],"done":r.phase(key)==r.defs[key].steps.size(),"available":r.phase(key)==0,"turnin":r.phase(key)==r.defs[key].steps.size()-1})
 	for key in ["flames","feathers"]:
-		if key=="flames" and app.byti.s.has("witness"):continue
-		if key=="feathers" and app.journey.feathers.size()>=4:continue
+		if key=="flames" and app.byti.s.has("witness"):
+			entry("Pět plamenů bytí",app.byti.point(app.byti.CAMP),"task",.15,{"done":true,"info":"Jan u věčného ohně"})
+			continue
+		if key=="feathers" and app.journey.feathers.size()>=4:
+			entry("Pouť peří",app.journey.HEARTH,"task",.15,{"done":true,"info":"Svatý kohout"})
+			continue
 		var g=app.tracker.quest(key)
 		var offer={"flames":app.byti.s.node.begins_with("plamen.") or app.byti.s.node=="ohen.intro","feathers":app.journey.phase==0 and app.journey.feathers.size()<4}
 		entry(g[0],g[3]+(app.ORIGIN if g[2] else Vector2.ZERO),"task",.06,{"track":key,"available":offer[key],"info":g[1],"turnin":app.journey.phase==2 if key=="feathers" else app.byti.s.status(app.byti.s.scene().chapter)=="turnin"})
@@ -103,6 +190,8 @@ func prepare():
 	for i in lab.P.size():
 		if i==0 or app.byti.record.get("stone_"+str(i),false):
 			entry(lab.NAMES[i],lab.P[i],"site",.8,{"info":"Martinovy stuhy"})
+	for i in lab.SPURS.size():
+		if app.byti.record.get("spur_"+str(i),false):entry(lab.SPURS[i],lab.TRACKS[i+12][-1],"site",1.,{"info":"Zastavení ve skalách"})
 	for index in 2:
 		entry(["Baba","Aehrenthálská vyhlídka"][index],app.flat(app.ruins.castle.viewpoints[index]),"site",1.3,{"info":"Ochoz nad hradem"})
 	entry("Trosky",Vector2.ZERO,"town",.045,{"source":"osm"})
@@ -110,8 +199,9 @@ func prepare():
 		var s=app.journey.SITES[i]
 		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.23,{"track":"site","site":i,"info":s[1]})
 	for i in app.wild.PLACES.size():
+		if not app.wild.revealed(i):continue
 		var s=app.wild.PLACES[i]
-		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.41,{"track":"field","field":i,"info":s[1]})
+		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.41,{"track":"field","field":i,"info":s[1]+("   ·   "+app.wild.stories[i][0] if app.wild.progress(i)>0 else "")})
 	for id in r.workshop.markers:
 		var s=r.workshop.markers[id]
 		entry(s.name,Vector2(s.at[0],s.at[1]),"site",.1,s)
@@ -135,6 +225,7 @@ func geometry(group,col,thick,view):
 		if item[0].intersects(view):
 			draw_polyline(item[1],col,thick/zoom,true)
 func label_point(row,occupied,box):
+	if not visible_marker(row):return
 	var limit=row.zoom
 	if zoom<limit:return
 	var x=project(Vector2(row.at[0],row.at[1]))
@@ -145,6 +236,9 @@ func label_point(row,occupied,box):
 	var col=Color({"active":Color("79c9ff"),"town":IVORY,"task":CYAN,"site":Color("d9b2fe"),"address":Color("f2cb9a")}.get(kind,Color("d4d8de")),alpha)
 	var sign="new" if row.get("available",false) else "return" if row.get("turnin",false) else "target"
 	if kind=="task" and sign!="target":col=Color(GOLD,alpha)
+	if row.get("done"):
+		sign="done"
+		col=Color("89ad85")
 	var text=row.name
 	if kind=="task" and zoom>.54:text+="   /   "+row.info.split("   ·   ")[0].left(19)
 	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).ceil()+Vector2(9,4)
@@ -157,6 +251,15 @@ func label_point(row,occupied,box):
 			draw_circle(x,9,Color("102638"))
 			draw_circle(x,9,col,false,1.35,true)
 			draw_texture(preload("res://labyrinth/art.gd").icon(sign,col.to_html(false),17),x-Vector2(8.5,8.5))
+		elif row.has("field"):
+			var n=app.wild.progress(row.field)
+			var hue=Color(["9286a6","e9b574","d59bfb","87dab7"][n])
+			var shape=PackedVector2Array([x+Vector2.UP*7,x+Vector2.RIGHT*6,x+Vector2.DOWN*7,x+Vector2.LEFT*6,x+Vector2.UP*7])
+			if n==3:draw_colored_polygon(shape.slice(0,4),hue)
+			else:
+				draw_polyline(shape,hue,1.6,true)
+				if n==2:draw_circle(x,2,hue)
+				if n==1:draw_line(x+Vector2.LEFT*5,x+Vector2.RIGHT*5,hue)
 		else:draw_circle(x,3 if kind!="address" else 1.9,col)
 		occupied.append(dot)
 		hits.append([dot,row])
@@ -194,7 +297,7 @@ func _draw():
 	var p=project(app.point())
 	var busy=[Rect2(p-Vector2(10,10),Vector2(20,20)),Rect2(0,0,50,42),Rect2(0,size.y-52,166,52)]
 	var ways=app.byti.ways
-	for i in ways.stones.size():
+	for i in (ways.stones.size() if enabled(3) else 0):
 		var pt=project(ways.stones[i].p)
 		if not box.has_point(pt):continue
 		if pt.distance_to(p)<14:
@@ -209,7 +312,7 @@ func _draw():
 		draw_string(font,pt+Vector2(-10,4),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,20,12,GOLD)
 	var current=app.tracker.quest(app.tracker.focus)
 	var pin=Vector2.INF
-	if current:
+	if current and (enabled(3) if app.tracker.focus=="stone" else enabled(1) if app.tracker.focus=="field" else enabled(2) if app.tracker.focus=="site" else enabled(0)):
 		pin=current[3]+(app.ORIGIN if current[2] else Vector2.ZERO)
 		label_point({"name":current[1].left(33),"at":[pin.x,pin.y],"zoom":0.01,"kind":"active"},busy,box)
 		draw_circle(project(pin),13,Color("79c9ff"),false,1.85,true)
@@ -217,7 +320,7 @@ func _draw():
 		if row.priority<90:break
 		label_point(row,busy,box)
 	for row in features:
-		if row.kind=="task" and Vector2(row.at[0],row.at[1])==pin:continue
+		if row.kind=="task" and selected_route(row) and point(row)==pin:continue
 		label_point(row,busy,box)
 	for row in app.rpg.atlas.points:
 		if row.priority<90:label_point(row,busy,box)

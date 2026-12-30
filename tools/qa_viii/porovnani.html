@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozvěny krajiny • Srovnání verzí</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5e9ef;background:radial-gradient(ellipse at 15% 0,#223545,transparent 58%),#0c101b;font:16px/1.55 system-ui;min-height:100vh}
+main{width:min(1100px,94%);margin:auto;padding:35px 0}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,b{font-size:12px;letter-spacing:.18em;color:#e5bf7c;text-transform:uppercase}
+h1{font:normal clamp(32px,5vw,57px)/1.1 Georgia,serif;color:#f9e7bc;margin:8px 0 22px}
+p{color:#bdcada;margin:8px 0 18px;font-size:15px}
+button,select{cursor:pointer;background:#162034;color:#ffebbf;font:inherit;border:1px solid #596375;border-radius:4px;padding:8px 12px}
+button:hover,select:hover{border-color:#e5bf7c}nav{justify-content:flex-start;padding:12px 0}
+figure{margin:8px 0;position:relative;overflow:hidden;border:1px solid #957b55;aspect-ratio:16/9;background:#080b14}
+img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;user-select:none;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--pos))}
+#rule{position:absolute;inset:0 auto 0 var(--pos);width:2px;background:#ffe7a7;box-shadow:0 0 8px #030510}
+#rule:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#12202f;border-radius:50%;border:1px solid #ffdfa3;color:#ffdfa3;padding:3px 8px}
+b{position:absolute;top:10px;padding:4px 12px;background:#0a101fe3;border-radius:3px;letter-spacing:.06em}
+#left{left:10px}#right{right:10px}input{width:100%;accent-color:#e8bc78;margin:15px 0}a{color:#88dacd}
+#count{margin-left:auto;color:#b5c7d7}footer{margin-top:16px;border-top:1px solid #425167;padding-top:12px}
+[hidden]{display:none}figure{touch-action:pan-y}select{max-width:70vw}
+</style>
+<main>
+<header><div><small>Patrik, cesta za Elohim &nbsp; / &nbsp; VIII</small><h1>Ozvěny krajiny</h1></div>
+<select id="group" aria-label="Sada snímků"><option>Srovnání VII a VIII</option><option>Nové výpravy</option><option>Atlas a nabídky</option></select></header>
+<nav><button id="prev" aria-label="Předchozí snímek">←</button><select id="scene" aria-label="Snímek"></select><button id="next" aria-label="Další snímek">→</button><span id="count"></span></nav>
+<figure id="box" style="--pos:50%"><img id="before" alt="Verze VII"><img id="after" alt="Verze VIII"><i id="rule"></i><b id="left">VII</b><b id="right">VIII</b></figure>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Poloha dělicí čáry">
+<p id="info"></p>
+<footer><small>Godot 4.7.2 &nbsp; / &nbsp; GL Compatibility</small><a id="open" target="_blank" rel="noopener">Otevřít snímek VIII v plné velikosti</a></footer>
+</main>
+<script>
+const groups=[
+{ohen:"U věčného ohně",prvni:"První nádvoří",druhe:"Druhé nádvoří",noc:"Noční Trosky",baba:"Pohled z Baby",panna:"Pohled zpod Panny","trosky-1":"Severní silueta",trosky1:"Jižní silueta",les:"Lesní stezka",mys:"Myší průchod",katedrala:"Katedrála ozvěn",kapka:"Jeskyně posledního tónu",martin:"Martinův kruh",krajina:"Cesta mezi stromy",misto31:"Loutna severního větru",misto28:"Rada mlčenlivých",kurnik:"Platónův kurník",misto2:"Studánka liščích stop",misto0:"Sýkořice",misto4:"Žernov",menu:"Hlavní nabídka"},
+{vyprava:"Žízeň kořenů",kapka:"Odraz v hladině",jablon:"Zalité kořeny",potok:"Otevřená stroužka",nabidka:"Martinovo pozvání",loutna:"Pod Troskami",puls:"Poslední doba",rytmus:"Po odpovědi",atlas:"Náhled místa",seznam:"Seznam značek"},
+{MenuII:"Hlavní nabídka",Ovladani:"Nastavení kláves",Atlas0:"Celá krajina",Atlas1:"Obec",Atlas2:"Detail"}];
+const el=id=>document.getElementById(id), select=el('scene'), group=el('group'), split=el('split'), box=el('box');
+function slide(){box.style.setProperty('--pos',(group.selectedIndex?0:split.value)+'%')}
+function paint(){
+ const g=group.selectedIndex,id=select.value;
+ for(const k of ['before','left','split','rule'])el(k).hidden=!!g;
+ if(!g)el('before').src='VII/'+id+'.png';
+ const path=['VIII','Vypravy','Atlas'][g]+'/'+id+'.png';
+ el('after').src=el('open').href=path;
+ el('count').textContent=(select.selectedIndex+1)+' / '+select.length;
+ el('info').textContent=g? 'Snímek z herního enginu v rozlišení 1280 × 720.': 'Posunutím dělicí čáry porovnej stejné místo. Vlevo je Labyrint vědomí, vpravo Ozvěny krajiny. Nízká předvolba, 960 × 540. Částice a pohyb postav se mohou lišit.';
+ if(id.startsWith('trosky'))el('info').textContent+=' Vzdálená kontrolní kamera mimo běžnou trasu ukazuje i okraje načítaných sektorů.';
+ slide();
+}
+function reset(){select.replaceChildren(...Object.entries(groups[group.selectedIndex]).map(([id,name])=>new Option(name,id)));paint()}
+group.onchange=reset; select.onchange=paint;split.oninput=slide;
+for(const [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{select.selectedIndex=(select.selectedIndex+d+select.length)%select.length;paint()};
+function move(e){const rect=box.getBoundingClientRect();split.value=100*(e.clientX-rect.left)/rect.width;slide()}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);move(e)};box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))move(e)};
+reset()
+</script>
+</html>

@@ -60,6 +60,8 @@ def compile_data(config,pdf=True):
             row.update(previous='',context=row['scene'])
         if row["link"] and row["id"] in old:
             row["link"]='|'.join(t if t.startswith('@') or t in lines else '@scéna' for t in row["link"].split('|'))
+    from ozveny import extend
+    extend(lines,ROOT,pdf)
     write(game/'rpg/lines.json',lines)
     import runpy
     pages=runpy.run_path(str(src/'web.py'))['render'](config)

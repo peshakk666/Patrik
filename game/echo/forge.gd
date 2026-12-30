@@ -54,8 +54,8 @@ func pbr(key):
 	m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
 	m.uv1_triplanar=true
 	m.uv1_world_triplanar=true
-	m.uv1_scale=Vector3.ONE*{"wall":.27,"rock":.18,"stone":.23,"bark":.45,"dirt":.33}[key]
-	m.albedo_color=Color({"wall":"dfd6cc","stone":"c0c3ca","rock":"9192a4","bark":"978780","dirt":"b3babc"}[key])
+	m.uv1_scale=Vector3.ONE*{"wall":.354,"rock":.18,"stone":.23,"bark":.45,"dirt":.33}[key]
+	m.albedo_color=Color({"wall":"efe0ca","stone":"c0c3ca","rock":"9192a4","bark":"978780","dirt":"b3babc"}[key])
 	m.cull_mode=BaseMaterial3D.CULL_DISABLED
 	mats[key]=m
 	return m

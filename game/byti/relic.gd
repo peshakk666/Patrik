@@ -69,8 +69,8 @@ static func make(f,parent,id,at,scale_=1.,count=1):
 				for i in 7:
 					var v=Vector3(0,.19-i*.095,.33-.02*(i-3)**2)
 					f.ball(node,v,Vector3.ONE*.048,gold)
-		"water","dust":
-			f.ball(node,Vector3.DOWN*.17,Vector3(.91,.97,.91),f.mat("4bcdda" if id=="water" else "efa960",.48))
+		"water","fox_drop","dust":
+			f.ball(node,Vector3.DOWN*.17,Vector3(.91,.97,.91),f.mat("4bcdda" if id in ["water","fox_drop"] else "efa960",.48))
 			f.cyl(node,Vector3.UP*.36,.19,.33,silver)
 			f.cyl(node,Vector3.UP*.57,.17,.126,wood)
 			f.ring(node,Vector3.UP*.47,.2,.04,gold)

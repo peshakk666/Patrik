@@ -251,6 +251,7 @@ func show_destination(q):
 	map_return=true
 	map_goal(ledger.route(q))
 func map_goal(goal=null):
+	if active==0:map_return=true
 	if goal==null:goal=w.tracker.quest(w.tracker.focus)
 	if not goal:return u.note("Zatím nesleduješ žádný cíl.")
 	if w.rpg.inside():
@@ -301,6 +302,7 @@ func skills():
 		if skill==0:binding="  ".join(["up","left","down","right"].map(func(id):return w.keys.key(id)))
 		heading(right,binding+"    ·    Od začátku pouti",17,JADE)
 		heading(right,d[2],18)
+		heading(right,["Obejdi jabloň a sleduj liščí stopy.","Rozběhni se na otevřené louce.","Přeskoč nízký kořen.","Přeleť krátký příkop.","Snes se z kamenné římsy.","U severní loutny odpověz Martinovi.","U jabloně odhrň listí.","Zkus západku u Rady mlčenlivých.","Zaposlouchej se v Katedrále ozvěn.","Usedni u Jana před svítáním."][skill],16,JADE)
 		var adv={4:2,5:1,6:0,9:3}.get(skill,-1)
 		if adv>=0 and count>adv:heading(right,GIFTS[adv],16,JADE)
 		if skill==2:heading(right,"Nastavená výška    %.2f m"%w.options.jump_height,16,GREY)
@@ -312,6 +314,7 @@ func skills():
 		heading(right,w.veil.BONUS[skill-15],23,GOLD,true)
 		heading(right,"Pouť peří    /    pero %d"%(skill-14),16,JADE)
 		heading(right,GIFTS[skill-15],18)
+		heading(right,w.keys.key(["dig","crow","jump","sit"][skill-15])+"    ·    "+["Zkus hlínu pod starým stromem.","Zavolej u krystalů.","Snes se z nízké skály.","Ztiš se u pramene."][skill-15],16,JADE)
 	heading(right,"POSVÁTNÁ PERA     ·     %d / 4"%count,15,JADE)
 	sigil(right,false)
 	for j in 4:
@@ -325,6 +328,8 @@ func insights():
 	button(v,"Patrikovy ozvěny",w.journey.notes,"feather")
 	button(v,"Krajina a setkání",w.wild.catalog,"map")
 	button(v,"Obřadní místa",w.journey.atlas,"star")
+	if w.rpg.phase("spring")==3:heading(v,w.rpg.echoes.outcome(),17,JADE)
+	if w.rpg.phase("lastbeat")==3:heading(v,"Poslední doba   ·   Nechal jsem místo větru. Loutna mi teď odpovídá sama.",17,JADE)
 	button(v,"Výpravy ve skalách",w.ruins.maze.notes,"sound")
 	button(v,"Omezit pohyb efektů     ·     "+("ano" if w.byti.record.get("reduced",false) else "ne"),w.byti.reduce_motion,"eye")
 	var text=column(panel)
@@ -373,7 +378,7 @@ func bindings():
 	field.set_deferred("scroll_vertical",scroll)
 	var opts=column(panel,493)
 	heading(opts,"Rozložení kláves",23,GOLD,true)
-	button(opts,"Výchozí   ·   Labyrint vědomí",preset.bind(false),"star")
+	button(opts,"Výchozí   ·   Ozvěny krajiny",preset.bind(false),"star")
 	button(opts,"Původní   ·   Svět za závojem",preset.bind(true),"feather")
 	heading(opts,note if note else "Druhou klávesu můžeš přiřadit i na numerické klávesnici.",16,JADE)
 	button(opts,"Běh    /    "+("přepnout" if w.keys.toggle_run else "držet"),switch.bind("run"))
@@ -443,7 +448,8 @@ func handle(id,k):
 		return true
 	if id=="use":
 		var z=w.get_viewport().gui_get_focus_owner()
-		if z is Button and not z.disabled:z.pressed.emit()
+		if z is CheckBox and not z.disabled:z.button_pressed=not z.button_pressed
+		elif z is Button and not z.disabled:z.pressed.emit()
 		return true
 	if id in ["up","down"]:
 		var z=w.get_viewport().gui_get_focus_owner()

@@ -8,25 +8,28 @@ func setup(land):
 	var rng=RandomNumberGenerator.new()
 	rng.seed=86427
 	var ridges=[]
-	for j in 121:
-		for i in 121:
-			var x=(i-60)*12
-			var z=(j-60)*12
+	# Match the 3 m DMR under the towers. Share the outermost vertex of each strip.
+	var axis=range(-720,-144,12)+range(-144,144,3)+range(144,721,12)
+	var stride=axis.size()
+	for j in stride:
+		for i in stride:
+			var x=axis[i]
+			var z=axis[j]
 			var p=land.ground(x,z)
-			verts.append(p-Vector3.UP*5.)
+			verts.append(p-Vector3.UP*lerpf(.24,4.,smoothstep(144.,252.,maxi(absi(x),absi(z)))))
 			var soil=land.soil.get_pixelv(land.pixel(x,z))
 			var light=clampf(.62+(land.altitude(x,z-12)-p.y)/16.,.3,1.)
 			colors.append(Color("607658").lerp(Color("214139"),soil.g)*light)
 			normal.append(Vector3.UP)
 			# Only render the distant canopy in the three perspective views.
-			if soil.g>.5 and x*x+z*z>180*180 and x*x+z*z<590*590:
+			if x%12==0 and z%12==0 and (soil.g>.36 or (p.y< -26. and rng.randf()<.19)) and x*x+z*z>124*124 and x*x+z*z<541*541:
 				for k in 3:
 					var height=rng.randf_range(10.,23.)
 					var crown=p+Vector3(rng.randf_range(-6.,6.),height*.5-6.,rng.randf_range(-6.,6.))
 					ridges.append(Transform3D(Basis.from_scale(Vector3(8.,height,8.)),crown))
-			if i<120 and j<120:
-				var k=i+121*j
-				idx.append_array(PackedInt32Array([k,k+1,k+121,k+1,k+122,k+121]))
+			if i<stride-1 and j<stride-1:
+				var k=i+stride*j
+				idx.append_array(PackedInt32Array([k,k+1,k+stride,k+1,k+stride+1,k+stride]))
 	var arrays=[]
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX]=verts
@@ -52,8 +55,9 @@ func setup(land):
 		var fringe=MultiMeshInstance3D.new()
 		fringe.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		fringe.multimesh=mm
-		var leaf=StandardMaterial3D.new()
-		leaf.albedo_color=Color("2e4541")
+		var leaf=ShaderMaterial.new()
+		leaf.shader=preload("res://labyrinth/panorama.gdshader")
+		leaf.set_shader_parameter("crown",true)
 		fringe.material_override=leaf
 		add_child(fringe)
 	hide()

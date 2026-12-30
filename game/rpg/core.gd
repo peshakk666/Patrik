@@ -1,6 +1,7 @@
 extends Node
 var app
 var ch
+var echoes=preload("res://rpg/echoes.gd").new()
 var workshop=preload("res://rpg/workshop.gd").new()
 var cave
 var data={}
@@ -12,6 +13,7 @@ func setup(world):
 	ch=app.chapter
 	atlas=JSON.parse_string(FileAccess.get_file_as_string("res://rpg/atlas.json"))
 	setup_content()
+	echoes.setup(self)
 	add_child(workshop)
 	workshop.init(self)
 func inside():
@@ -43,7 +45,16 @@ func reset(memory):
 	if not data is Dictionary:data={}
 	for k in ["bag","log","choices"]:
 		if not data.get(k) is Dictionary:data[k]={}
-	data.version=1
+	# VII used phase 1 for any water and phase 2 for a finished tree.
+	if int(data.get("version",1))<2:
+		if phase("spring")==2:
+			data.log.spring=3
+			data.choices.spring="roots"
+		elif phase("spring")==1 and count_item("water")>0 and memory.get("wilderness",{}).get("found",{}).get("2",false):
+			gain("fox_drop",1)
+			data.log.spring=2
+	data.version=2
+	if phase("spring")==2 and not count_item("fox_drop"):data.log.spring=1
 	chosen=data.get("chosen","spring")
 	if chosen not in defs:chosen="spring"
 	gain("whistle",1)
@@ -80,6 +91,7 @@ func take(key,n,quest=false):
 	return true
 
 func eligible(key):
+	if key=="lastbeat" and phase(key)==0:return echoes.can_offer()
 	var d=defs[key]
 	return (not d.has("after") or phase(d.after)==defs[d.after].steps.size()) and (not d.has("requires") or count_item(d.requires)>0)
 
@@ -92,6 +104,7 @@ func status(key):
 	return "Přijatý" if n==1 else "Probíhá"
 
 func event(key,action):
+	if key in ["spring","lastbeat"] and not echoes.permits(key,action):return false
 	var d=defs[key]
 	var n=phase(key)
 	if n<0 or n>=d.steps.size() or (n==0 and not eligible(key)):return false
@@ -104,7 +117,7 @@ func event(key,action):
 	data.log[key]=n+1
 	if n+1==d.steps.size():
 		for item in d.reward:gain(item,int(d.reward[item]))
-		if chosen==key and app.tracker.focus=="quest":app.tracker.focus=""
+		if chosen==key and app.tracker.focus=="quest":app.tracker.select_goal("")
 		app.ui.note("Dokončeno   ·   "+d.name)
 	app.tracker.clock=0.
 	mark_timer=0.
@@ -114,6 +127,7 @@ func goal(key):
 	var d=defs[key]
 	var k=clampi(phase(key),0,d.steps.size()-1)
 	var step=d.steps[k]
+	if key=="lastbeat" and k==0:return [d.name,step[1],false,ch.MARTIN,"E",-2]
 	var place=app.wild.PLACES[int(step[2])]
 	return [d.name,step[1],place[2],place[3],"Enter",-6]
 
@@ -126,9 +140,12 @@ func travel():
 	app.wild.stream()
 
 func focus(key,mode):
+	if mode==2:
+		app.book.map_goal(goal(key))
+		return
 	chosen=key
 	app.tracker.track("quest")
-	if mode==2:app.ui.atlas(goal(key)[3]+(app.ORIGIN if goal(key)[2] else Vector2.ZERO))
+
 
 func journal(key):
 	var d=defs[key]
@@ -168,11 +185,7 @@ func donate(key):
 	show_bag()
 
 func spring():
-	if not event("spring","give"):return
-	app.wild.active[0].awaken()
-	app.wild.note(3)
-	ch.say("Žízeň kořenů","V prasklině se protáhla dvě zelená ouška. Tak odtud se líhnou lišky.\n\nDo brašny   ·   Zrnko rána","book")
-	ch.option("Pokračovat",ch.close)
+	echoes.water("roots")
 
 func make_hen(parent):
 	var v=preload("res://pilgrimage/bird.gd").new()
@@ -215,6 +228,8 @@ func tag(node,text):
 func enter(restore=false):
 	if inside() or app.in_village():return
 	if not app.byti.s.has("gate"):return
+	if not restore and not app.byti.near("coop.latch"):return
+	if not restore:app.wild.latch()
 	app.wild.leave_map()
 	app.remove_child(app.realm)
 	ch.hide()
@@ -260,6 +275,28 @@ func _process(dt):
 	mark_timer-=dt
 	if mark_timer>0:return
 	mark_timer=.22
+	if not inside():
+		for key in ["spring","lastbeat"]:
+			var n=phase(key)
+			var previous=markers.get(key)
+			if is_instance_valid(previous):previous.hide()
+			var site=0 if key=="spring" and n!=1 else 2 if key=="spring" else 31
+			var actor=ch.active_nodes.get("martin") if key=="lastbeat" and n==0 else app.wild.active.get(site)
+			if not is_instance_valid(actor):continue
+			var tag_name="Ozvena_"+key
+			var label=actor.get_node_or_null(tag_name)
+			if n>=defs[key].steps.size() or not eligible(key) or n<0:
+				if label:label.hide()
+				continue
+			if not label:
+				label=tag(actor,"?")
+				label.name=tag_name
+				label.position.y=2.37 if actor==ch.active_nodes.get("martin") else 2.67
+			markers[key]=label
+			label.text=["?","◆","!"][n]
+			label.visible=not app.byti.hidden and app.ui.section=="play" and app.wild.at().distance_to(app.flat(actor.position))<26.
+			label.pixel_size=.0035
+			label.modulate=Color("78c6ff" if app.tracker.focus=="quest" and chosen==key else "f4c985")
 	if app.in_village():
 		resident_tags()
 		if app.tracker.focus=="resident" and not resident_goal(data.get("resident","")):app.tracker.focus=""

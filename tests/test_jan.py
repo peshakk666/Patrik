@@ -62,9 +62,19 @@ class TestJan(unittest.TestCase):
             if v['previous']: self.assertIn(v['previous'],L)
             if v['dialog'] in graph:
                 self.assertTrue(all(t in L or t in graph for t in v['link'].split(', ') if t))
+            elif k.startswith('kraj.'):
+                row = read('scenar/ozveny.json')[k[5:]]
+                self.assertEqual(row, [v[x] for x in ('name','text','emotion','note')])
+                self.assertEqual(v['audio'], 'vo/'+k+'.wav')
+                self.assertEqual(v['link'], '@volba')
+                self.assertFalse(v['page'])
+                self.assertNotIn(k,read_iii)
             elif not k.startswith('jan.hint.'):
                 self.assertIn(k,read_iii)
                 for x in v['link'].split('|'):self.assertTrue(x.startswith('@') or x in L,(k,x))
+        extra = {k:v for k,v in L.items() if k.startswith('kraj.')}
+        self.assertEqual(set(extra), {'kraj.'+key for key in read('scenar/ozveny.json')})
+        self.assertEqual(extra, read('Dabing-VIII/repliky.json'))
         retired={k for k in L if k.startswith(('ton.','plamen.vjem.','hlas.otazka','coop.wall'))}
         self.assertFalse(retired)
     def test_coop_paths(self):

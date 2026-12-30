@@ -27,29 +27,43 @@ void fragment(){
  float patch=texture(leaf,p*.016).g;
  base=mix(base,texture(leaf,vec2(-uv.y,uv.x)*.66).rgb,smoothstep(.03,.24,patch)*.65);
  float steep=smoothstep(.095,.38,incline);
- float path=smoothstep(.13,.5,mask.r);
+ vec3 vein=texture(lichen,p*.19).rgb;
+ float edge=vein.r;
+ float lane=mask.r+.12*(edge-.48);
+ float path=smoothstep(.075,.52,lane);
  vec3 dirt=mix(vec3(.74,.87,.61),vec3(.47,.91,.66),mask.g);
  dirt=mix(dirt,vec3(1.47,1.18,.65),smoothstep(.15,.31,mask.b));
  vec3 stone=texture(rock,uv*.62).rgb;
  vec3 soil=mix(base*dirt*(1.21-damp*.41),stone,steep);
  vec3 road=mix(vec3(.92,.74,.66),vec3(.59,.62,.68),smoothstep(.6,.95,mask.r));
- soil=mix(soil,stone*road,path);
+ float wheels=smoothstep(.24,.39,lane)*(1.-smoothstep(.51,.68,lane));
+ vec3 dust=mix(base*vec3(1.55,1.18,.74),stone*road,smoothstep(.16,.76,lane));
+ soil=mix(soil,dust*(1.-.25*wheels),path);
+ // Foot-worn lime and gravel below the ramparts.
+ float court=(1.-smoothstep(20.,27.,abs(p.x)))*(1.-smoothstep(11.,16.,abs(p.y+5.)+edge*2.));
+ soil=mix(soil,mix(base,stone,.42+.27*edge)*vec3(1.24,1.03,.83),court*.78);
  float wilds=(1.-smoothstep(160.,225.,abs(p.x+230.)))*(1.-smoothstep(107.,159.,abs(p.y+199.)));
  // Stress seams of stone and moss along the northern forest, preserving road masks.
  vec3 wild_tint=mix(vec3(.30,.58,.47),vec3(.86,.81,.56),smoothstep(.19,.62,texture(lichen,p*.067).r));
  soil=mix(soil,base*wild_tint,(1.-path)*(1.-steep)*wilds*.81);
  float water=smoothstep(.7,.82,mask.b);
  vec2 bank=world.xz;
-    vec3 vein=texture(lichen,bank*.19).rgb;
     float growth=texture(lichen,bank*.029+vein.g*.022).r;
     float moss=smoothstep(.35,.76,growth*.7+vein.r*.3);
     soil*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
     soil+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-water)*(1.-path);
     float wet=rain*smoothstep(.15,.83,vein.g*.4+growth*.8);
-    float rip=sin(TIME+p.x*4.+sin(p.y))*cos(p.y*6.-TIME*.72);
-    if(detail>0)rip+=.38*sin(p.x*23.+TIME*2.7+sin(p.y*12.));
-    vec3 stream=mix(vec3(.028,.136,.19),vec3(.22,.41,.42),.52+rip*.32);
-    ALBEDO=mix(soil*(.97-.29*wet),stream,water);
+    vec3 surface=soil*(.97-.29*wet);
+    if(water>0.){
+        float rip=sin(TIME+p.x*4.+sin(p.y))*cos(p.y*6.-TIME*.72);
+        if(detail>0)rip+=.38*sin(p.x*23.+TIME*2.7+sin(p.y*12.));
+        vec3 stream=mix(vec3(.028,.136,.19),vec3(.22,.41,.42),.52+rip*.32);
+        float shelf=smoothstep(.57,.74,mask.b)*(1.-smoothstep(.74,.93,mask.b));
+        stream=mix(stream,vec3(.27,.44,.32),shelf*.64);
+        stream+=vec3(.44,.53,.51)*smoothstep(.84,1.2,rip)*edge;
+        surface=mix(surface,stream,water);
+    }
+    ALBEDO=surface;
  float w=max(steep,path);
  NORMAL_MAP=mix(texture(normal_leaf,uv).rgb,texture(normal_rock,uv*.62).rgb,w);
  NORMAL_MAP_DEPTH=.68;

@@ -70,7 +70,7 @@ func setup(factory,land):
 	var grass=[]
 	for i in 640:
 		var p=Vector3(rng.randf_range(-17.,18.),0,rng.randf_range(-9.,9.))
-		if p.length()<2.45 or (p.x<0 and absf(p.z)<1.9) or absf(p.x+11)<1.6:continue
+		if p.length()<3.65 or absf(p.z+minf(3.,absf(p.x)*(.22 if p.x<0 else .106)))<1.38 or (p.x<0 and absf(p.z)<1.9) or absf(p.x+11)<1.6:continue
 		grass.append(Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*rng.randf_range(.54,1.42)),p))
 	f.batch(self,geo.woods.herb,grass,geo.woods.foliage,110)
 	particles(self,Vector3(0,2,0),magic,80,.021,Vector3(21,3,14),Vector3(.05,.024,0),9.)
@@ -116,6 +116,17 @@ func gate(pos,yaw=0.):
 	for i in 15:
 		var a=PI*(i+.5)/15.
 		f.box(n,Vector3(cos(a)*2.11,2.9+sin(a)*2.11,0),Vector3(1.,.55,2.42),f.pbr("stone")).rotation.z=a
+	var voussoirs=[]
+	for d in [-1,1]:
+		for j in 17:
+			var t=PI*(j+.5)/17
+			var offset=Vector3(cos(t)*2.12,2.9+sin(t)*2.12,d*1.22)
+			var size=Vector3(.48 if j!=8 else .73,.363,.19)
+			voussoirs.append(Transform3D(Basis(Vector3.BACK,t).scaled_local(size),offset))
+		for j in 7:
+			for s in [-1,1]:
+				voussoirs.append(Transform3D(Basis().scaled(Vector3(.47,.37,.18)),Vector3(s*1.91,j*.41+.2,d*1.25)))
+	f.batch(n,f.unit_box,voussoirs,f.pbr("stone"),84)
 	f.box(n,Vector3(0,5.57,0),Vector3(6.42,1.17,2.21),f.pbr("wall"))
 	for s in [-1,1]:f.ring(n,Vector3(0,5.78,s*1.13),.44,.021,shade).rotation.x=PI/2
 	for side in [-1,1]:
@@ -203,7 +214,7 @@ func hearth():
 		var n=f.show_mesh(self,q,Vector3(0,q.size.y*.5+.09,0),Vector3.ONE,flames)
 		n.rotation.y=PI*i/4
 		n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	glow=f.light(self,Vector3(0,1.3,0),"ff8b38",6.,11.)
+	glow=f.light(self,Vector3(0,1.3,0),"ffa45e",6.,13.)
 	particles(self,Vector3.UP*.94,f.mat("ff9c36",3.9),145,.029,Vector3(.51,.21,.51),Vector3(.06,.68,.085),2.8)
 	var smoke=f.mat("584d65")
 	smoke.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA

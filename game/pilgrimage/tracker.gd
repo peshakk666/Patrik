@@ -148,13 +148,13 @@ func _process(dt):
 	if not cam:return
 	via=""
 	var diff
-	if app.rpg.inside() and focus=="flames":
+	if app.rpg.inside() and (focus=="flames" or goal_cache):
 		var b=app.byti
 		var id=b.target()
-		if b.s.db.objects[id].zone!="cave" or b.s.has("witness"):id="coop.exit"
+		if focus!="flames" or b.s.db.objects[id].zone!="cave" or b.s.has("witness"):id="coop.exit"
 		var pos=b.point(id)
 		var cave=app.rpg.cave
-		goal_cache=[b.title(),b.s.db.objects[id].label,false,pos,"E",-8]
+		goal_cache=[b.title() if focus=="flames" else goal_cache[0],b.s.db.objects[id].label,false,pos,"E",-8]
 		diff=app.flat(cave.at(pos.y,pos.x)-cave.at(cave.pt.y,b.here().x))
 		meters=diff.length()
 		if absf(pos.y-cave.pt.y)>5.:
@@ -222,14 +222,14 @@ func details(key):
 			face="rooster"
 			message="Čtyři pera jsou tvoje." if j.feathers.size()==4 else ("Přijmi další úkol u ohně." if j.phase==0 else (j.route.quests[j.feathers.size()].start if j.phase==1 else "Řekni Strážci, jak ses rozhodl."))
 		"flames":
-			message="Vrať se k Janovi pro závěrečnou otázku." if ch.s.current().is_empty() else ("Jan čeká u ohně. Promluv s ním klávesou C." if not ch.s.active else ("Sdílej s Janem své rozhodnutí." if ch.s.chosen>=0 else ch.s.current().question))
+			message="Vrať se k Janovi pro závěrečnou otázku." if ch.s.current().is_empty() else ("Jan čeká u ohně. Promluv s ním klávesou "+app.keys.key("use")+"." if not ch.s.active else ("Sdílej s Janem své rozhodnutí." if ch.s.chosen>=0 else ch.s.current().question))
 		"voice":
 			var s=ch.s.book.trials[selected_voice>>1].voices[selected_voice%2]
 			message=s.role+"   /   "+s.life
 			face="spirit"
 		_:message=Site.SITES[q[5]][1]+"   ·   "+Site.SITES[q[5]][5];face="book"
 	ch.say(q[0],message,face)
-	app.ui.body_text(ch.ui,q[1]+"    /    "+q[4]+"   jednat u cíle",app.ui.gold,18)
+	app.ui.body_text(ch.ui,q[1]+"    /    "+app.keys.key("use")+"   jednat u cíle",app.ui.gold,18)
 	ch.option("Sledovat na kompasu",track.bind(key))
 	ch.option("Zpět do deníku",journal)
 	ch.option("Zavřít",ch.close)

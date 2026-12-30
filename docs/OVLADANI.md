@@ -1,8 +1,8 @@
-# Ovládání VII
+# Ovládání VIII
 
 Klávesa **H** otevře nastavení. Klikni na hlavní nebo druhou klávesu v řádku akce a stiskni novou. Esc zruší zadávání, Delete vymaže alternativu. Nabídka odmítne kolizi a vypíše obsazenou akci. Mezerník může sloužit pro skok pěšky a brzdu v sedle. Esc zůstává bezpečnou cestou zpět i při změně klávesy. Obnovou předvolby nahradíš vlastní klávesy. Běh a Duchovní zrak mají volby držet a přepínat.
 
-| Akce | Labyrint vědomí | Předvolba VI |
+| Akce | Ozvěny krajiny | Předvolba VI |
 |---|---|---|
 | Chůze, běh | WASD, Shift | WASD, Shift |
 | Skok, přidržení pro přelet | mezerník | F |
@@ -26,7 +26,7 @@ Klávesa **H** otevře nastavení. Klikni na hlavní nebo druhou klávesu v řá
 | Rychlé uložení | F5 | F5 |
 | Ovládání, zpět nebo pauza | H, Esc | H, Esc |
 
-V VII u ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém plameni R umožní meditaci na tomto místě. Page Down dál nabídne odpočinek. Mimo ohniště pohyb meditaci ukončí.
+U ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém plameni R umožní meditaci na tomto místě. Page Down dál nabídne odpočinek. Mimo ohniště pohyb meditaci ukončí.
 
 ### Myš a nabídky
 
@@ -35,6 +35,13 @@ V VII u ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po p
 - V inventáři předměty přetáhni nebo vyber Přesunout a klikni do druhé přihrádky. Při přesunu do obsazené přihrádky se obsah prohodí.
 - Odpověď v příběhovém dialogu vyber přes W/S, šipky nebo myš. E potvrzuje volbu. V deníku lze přepnout horní záložku kliknutím nebo šipkami, pokud právě neovládáš jiný prvek. Esc se vrací do předchozí úrovně. Další stisk zkratky otevřené záložky menu zavře.
 - Když se v nabídce zúží prostor, detail úkolu otevři výběrem položky. Na šířce od 1 400 obrazových bodů jsou současně viditelné tři sloupce.
+
+### Průzkum v VIII
+
+1. **M** otevře Atlas. Vrstvy Úkoly, Průzkum, Obřady a Cestovní kameny lze zapínat jednotlivě. Tlačítko **Celá krajina a všechny vrstvy** obnoví přehled. Přiblížení k Patrikovi ani k místu nemění vybranou trasu.
+2. Vyber značku nebo otevři **Seznam značek**. Šipkami nahoru a dolů přejdi na položku, potvrď přes **E**. Jsou-li vedle sebe další cíle, v detailu hledej oddíl **Na stejném místě**. **Sledovat** nebo **Přestat sledovat** změní výběr. Režim **T** zůstane zachovaný.
+3. **J** otevře přijaté úkoly. U úkolu zvol **Ukázat na mapě** a pak **Esc** pro návrat. **K** ukáže skutečně nastavené klávesy schopností.
+4. U Jabloně dvou ocasů použij **X** nebo prohlídku listí v dialogu. U loutny použij **F** v rozložení VIII nebo **C** v předvolbě VI. Odpověď na takt vyber jako běžnou dialogovou volbu. Rychlost stisku nerozhoduje.
 
 ### Vývojářské nástroje
 

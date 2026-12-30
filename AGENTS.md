@@ -83,3 +83,10 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Deník v labyrinth/logbook.gd je odvozený pohled. Při čtení historie nepouštěj vedlejší účinky, dabing ani nové přechody. Problém oprav u zdroje, pokud se objeví nepřijatý úkol nebo se bez hráče obnoví navigace.
 - V labyrinth/maze.gd neměň pořadí stávajících míst P a jejich indexy v záznamech stone_. Ověř nové průchody proti TRACKS, kolizím a výškám v castle.gd. Výhled se musí zavřít zpět do ortografické kamery. Vzdálené kulisy nejsou fyzický povrch.
 - Na Linuxu spusť bash tools/test_vii.sh. Pro export použij VI_PACK s absolutní cestou k PCK. Používej izolovaný profil i pro ruční měření. Výsledky a rozsah testů zapisuj do docs/TEST-REPORT.md. Předešlé návody zůstávají pro stará vydání.
+
+## Patrik VIII • Ozvěny krajiny
+
+- Zachovej pořadí wild/index.gd a vazbu na odpovídající řádek wild/stories.json. V poli 28 vede interakce přes západku. Pole 0, 2 a 31 používají scénické detaily v wild/motif.gd. Rozlišuj seen, visits, found a meetings. Návštěva není odměna a setkání nesmí spotřebovat základní akci místa.
+- Obě nové výpravy používají rpg/content.json, rpg/core.gd a rpg/echoes.gd. Přechody potvrzuj přes event se správným místem a předmětem. Nepřidávej druhého Martina. Při změnách migrace ověř uložené verze 1 i 2 bez přístupu k profilu hráče.
+- Nové repliky upravuj v scenar/ozveny.json. Zachovej klíče kraj.* při regeneraci katalogu a oddělené listy Dabing-VIII. Needituj ručně odvozený katalog hlasů.
+- Spusť bash tools/test_viii.sh. Úplná sada obsahuje i VII. Ověř obě větve BRANCH a při výměně PCK zopakuj dotčené sady s absolutní cestou v VI_PACK. Na přenos mezi verzemi použij bash tools/qa_viii/migrate.sh stary.pck novy.pck. Před měřením vypni ostatní vykreslovací testy.

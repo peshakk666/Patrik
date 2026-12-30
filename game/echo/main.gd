@@ -54,7 +54,7 @@ var title_position=Vector3(-5.3,1.52,-1.7)
 var previous=Vector2.ZERO
 
 func _ready():
-	get_window().title="PATRIK, CESTA ZA ELOHIM VII    ·    LABYRINT VĚDOMÍ"
+	get_window().title="PATRIK, CESTA ZA ELOHIM VIII    ·    OZVĚNY KRAJINY"
 	get_tree().auto_accept_quit=false
 	options.radius=cfg.stream_radius
 	options.density=cfg.density
@@ -697,7 +697,7 @@ func load_path(slot):
 	elif wild.state.get("hitched",false)==true:
 		wild.pending=1
 		wild.pending_angle=float(wild.state.get("angle",0.))
-	elif wild.state.has("pin") and not wild.state.get("called",false) and in_village() and wild.at().distance_to(wild.PLACES[0][3])<10.:
+	elif wild.state.get("intro",false) and not wild.state.get("called",false) and in_village() and wild.at().distance_to(wild.PLACES[0][3])<10.:
 		wild.opening=true
 
 var closing=false

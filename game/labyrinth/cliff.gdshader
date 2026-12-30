@@ -28,7 +28,11 @@ void fragment(){
 	float moss=smoothstep(.35,.91,n.y+.16*sin(p.z+3.*p.x)+.14*sin(7.*p.z+p.y));
 	vec2 uv=vec2(p.x+p.z,p.y+p.z*w.y);
 	vec3 arm=texture(pores,uv).rgb;
-	vec3 hue=mix(vec3(1.38,1.24,1.16),vec3(.39,.65,.38),moss);
+	float shell=close_up ? sin(p.y*58.+2.7*sin(p.z*3.+p.x)+tex.g*4.) : 0.;
+	float reef=sin(3.41*p.y+.45*sin(p.x*3.)+arm.r);
+	vec3 chalk=mix(vec3(1.55,1.22,.91),vec3(1.92,1.74,1.42),.52+.46*reef);
+	chalk*=1.+.059*shell-.17*smoothstep(.88,1.,shell)*smoothstep(.36,.83,band);
+	vec3 hue=mix(chalk,vec3(.39,.65,.38),moss);
 	ALBEDO=tex*hue*(1.+.085*band-.16*smoothstep(.92,1.,band))*COLOR.rgb;
 	EMISSION=vec3(.011,.013,.022)*(.56+.44*tex.r);
 	ROUGHNESS=clamp(arm.g,.56,1.);

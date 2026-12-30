@@ -179,6 +179,7 @@ func key(e):
 	return true
 
 func crow_now():
+	w.rpg.echoes.call_lute()
 	crow=1.82
 	cooldown=4.2
 	w.travel=false
@@ -231,6 +232,7 @@ func dig():
 	scar_time=6.
 	dirt.position=p
 	if not reduced():dirt.restart()
+	if w.rpg.echoes.dig():return
 	for item in FINDS:
 		if item[0]!=b.zone() or memory.found.has(item[2]):continue
 		if b.here().distance_to(item[1])< (5. if level()>0 else 3.):

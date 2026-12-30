@@ -1,14 +1,34 @@
 {
  "items": {
-  "old_coin": ["Měděný groš","unikát","◉","V místě, kde bývala hlava krále, je vyražené zrnko."],
-  "wind_seed": ["Semínko větru","unikát","♠","Lehčí než peří. Že by někdo zaséval vánek?"],
-  "mud_note": ["Lístek ze studny","listina","✧","Na rubu zůstalo pár slov. Když budeš volat dolů, počkej i na druhou odpověď."],
-  "glass_chip": ["Úlomek křemene","unikát","♦","Po přiložení k uchu je v něm slyšet vlastní tep."],
+  "old_coin": [
+   "Měděný groš",
+   "unikát",
+   "◉",
+   "V místě, kde bývala hlava krále, je vyražené zrnko."
+  ],
+  "wind_seed": [
+   "Semínko větru",
+   "unikát",
+   "♠",
+   "Lehčí než peří. Že by někdo zaséval vánek?"
+  ],
+  "mud_note": [
+   "Lístek ze studny",
+   "listina",
+   "✧",
+   "Na rubu zůstalo pár slov. Když budeš volat dolů, počkej i na druhou odpověď."
+  ],
+  "glass_chip": [
+   "Úlomek křemene",
+   "unikát",
+   "♦",
+   "Po přiložení k uchu je v něm slyšet vlastní tep."
+  ],
   "whistle": [
    "Stříbrná píšťalka",
    "unikát",
    "♪",
-   "Dvě noty, čtyři uši. Na kovu stojí tvé jméno. Na volném místě zapískej klávesou K."
+   "Dvě noty, čtyři uši. Přivolej lišky na volném místě."
   ],
   "apple": [
    "Plod přání",
@@ -32,7 +52,7 @@
    "Kapka ze studánky",
    "úkol",
    "◊",
-   "Nese odraz světla. Můžeš ji dovézt k jabloni v Sýkořicích."
+   "Chladná kapka z krajiny. U jabloně potřebuješ vodu s Patrikovým odrazem ze Studánky liščích stop."
   ],
   "echo": [
    "Zrno ozvěny",
@@ -105,31 +125,67 @@
    "unikát",
    "✦",
    "Dar Strážce úsvitu za čtvrtou zastavení Pouti peří. V deníku najdeš svou volbu i její ozvěnu."
+  ],
+  "fox_drop": [
+   "Kapka liščích stop",
+   "unikát",
+   "◊",
+   "V drobné hladině cupitá tvůj odraz. Vrať ji k Jabloni dvou ocasů v Sýkořicích."
   ]
  },
  "quests": {
   "spring": {
    "name": "Žízeň kořenů",
    "category": "Vedlejší • doručení",
-   "story": "Pod jabloní v Sýkořicích praská suchá země. Kousek na jih leží Studánka liščích stop.",
+   "story": "Studánka, která si pamatuje. U Jabloně dvou ocasů pukla zem. O dvacet kroků jižněji už po hladině utíká malý kohout.",
    "reward": {
     "seed": 1
    },
    "steps": [
     [
-     "water",
-     "Naber kapku ve studánce",
+     "accept",
+     "Prohlédni si Jabloň dvou ocasů",
+     0
+    ],
+    [
+     "draw",
+     "Naber kapku ve Studánce liščích stop",
      2
     ],
     [
      "give",
-     "Zalij kořeny u jabloně",
+     "Rozhodni o vodě u jabloně",
      0,
      {
-      "water": 1
+      "fox_drop": 1
      }
     ]
    ]
+  },
+  "lastbeat": {
+   "name": "Martin a poslední doba",
+   "category": "Vedlejší • naslouchání",
+   "story": "V Jeskyni posledního tónu zůstalo po třetím tónu volné místo. Martin chce zjistit, co se do něj vejde pod širým nebem.",
+   "steps": [
+    [
+     "accept",
+     "Oslov Martina v kruhu ticha",
+     31
+    ],
+    [
+     "call",
+     "Zakokrhej u Loutny severního větru",
+     31
+    ],
+    [
+     "pause",
+     "Dohraj s Martinem poslední takt",
+     31
+    ]
+   ],
+   "reward": {
+    "echo": 1
+   }
   }
  }
 }

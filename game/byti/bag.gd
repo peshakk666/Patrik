@@ -63,7 +63,7 @@ func draw():
 				if relevant(selected,b.s.node) and b.near(b.target()):
 					r.ch.option("Pokračovat u předmětu    ·    "+b.s.db.objects[b.target()].label,use_here.bind(selected,b.s.revision))
 				else:r.ch.option("Sledovat další krok výpravy",r.app.tracker.track.bind("flames"))
-			if selected=="water" and r.phase("spring")==1:r.ch.option("Najít žíznivou jabloň",r.focus.bind("spring",0))
+			if selected=="fox_drop" and r.phase("spring")==2:r.ch.option("Najít žíznivou jabloň",r.focus.bind("spring",0))
 			if selected=="whistle" and not r.inside() and (not r.app.in_village() or r.app.village.car==null):
 				r.ch.option("Zapískat na lišky",whistle)
 		if it.type=="běžný":r.ch.option("Zanechat jeden kus jako dar krajině",r.donate.bind(selected))

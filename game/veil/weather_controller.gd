@@ -136,9 +136,12 @@ func _process(dt):
 	var h=sky[0].lerp(Color("58bdb9"),sight*.49)
 	var z=sky[1].lerp(Color("30215c"),sight*.65)
 	env.fog_density=sky[5]*fog*w.options.mist*(1.+.45*sight+.48*near_rocks)
-	env.fog_light_color=h.lerp(z,.52)
+	var sunset=(1.-smoothstep(28.,80.,w.point().length()))*float(w.options.atmosphere in [2,3])
+	var hollow=clampf(-w.hero.position.y/106.,0.,1.)*float(w.options.atmosphere==0)
+	env.fog_density*=1.+hollow*.33
+	env.fog_light_color=h.lerp(z,.49).lerp(Color("daad8a"),.24*sunset).lerp(Color("7aa8c3"),.19*near_rocks)
 	env.ambient_light_color=sky[2].lerp(Color("a0bce2"),sight*.6)
-	w.env.sun.light_color=sky[3]
+	w.env.sun.light_color=sky[3].lerp(Color("ffb578"),sunset*.39).lerp(Color("8ebdf5"),near_rocks*.25)
 	w.env.sun.light_energy=sky[4]*(1.-rain*.38)+flash
 	var mat=w.env.sky_mat
 	mat.set_shader_parameter("night",sky[6]+.15*sight)

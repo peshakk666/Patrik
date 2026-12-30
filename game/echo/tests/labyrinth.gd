@@ -81,7 +81,7 @@ func run():
 	var forest=[hub,Vector2(-11,-16),Vector2(-6,-55),Vector2(-21,-74),maze.P[0]]
 	if not err and await trace(forest):
 		for j in [0,-11, # return by opened shortcut
-			2,3,8,-8,4,10,7,-7,-10,5,-5,6,9,-9,-1]:
+			12,-12,2,13,-13,3,8,-8,4,10,7,-7,-10,5,-5,6,9,-9,-1]:
 			var ok=await trace(maze.TRACKS[absi(j)],j<0)
 			maze.tick(pt(),.1)
 			print("TRAIL ",j," ",pt()," landmark ",maze.last)
@@ -89,6 +89,12 @@ func run():
 			if j==0:
 				expect(b.record.get("ribbon",false),"shortcut")
 				await physics_frame
+			if j>=12:
+				var opts=[]
+				maze.actions(opts)
+				expect(opts.size()>0,"spur "+str(j))
+				if opts:opts[0][1].call()
+				expect(b.record.get("spur_"+str(j-12),false),"memory")
 			if j==7:
 				maze.explore(7)
 				maze.answer(2)

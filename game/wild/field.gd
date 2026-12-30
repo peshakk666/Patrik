@@ -45,8 +45,17 @@ func reset(memory):
 	chance.randomize()
 	state=memory.get("wilderness",{})
 	if not state is Dictionary:state={}
-	for key in ["found","meetings"]:
+	for key in ["found","meetings","seen","visits","events"]:
 		if not state.get(key) is Dictionary:state[key]={}
+	for key in state.found:
+		state.seen[key]=true
+		state.visits[key]=true
+	for key in state.meetings:
+		var pair=key.split("-")
+		if pair.size()==2:
+			state.events[pair[0]]=int(pair[1])
+			state.seen[pair[0]]=true
+			state.visits[pair[0]]=true
 	selected=clampi(int(state.get("pin",0)),0,PLACES.size()-1)
 	pending=0
 	cooldown=0.
@@ -56,6 +65,7 @@ func reset(memory):
 
 func sync():
 	state.pin=selected
+	state.intro=opening and age<15.
 	state.hitched=riding()
 	if riding():state.angle=team.yaw
 	app.memory.wilderness=state
@@ -217,7 +227,7 @@ func dismiss():
 		v.toggle_car_pending=false
 	else:
 		p.position=Vector3(q.x,team.level(q),q.z)
-		p.collision_mask=1
+		p.collision_mask=1|4
 		app.avatar.show()
 		app.zoom=old_zoom
 	team.free()
@@ -296,8 +306,28 @@ func _physics_process(dt):
 		caption.show()
 		legend.show()
 const VERBS=["Zavěsit přání","Rozezvučet struny","Nabrat vodu","Přiložit do ohně","Vstoupit do světla","Dotknout se podhoubí","Nastavit souhvězdí","Dokončit obřad"]
-const REPLIES=["Na nejnižší větvi přibylo zlaté jablko. Na slupce máš otisk svého křídla.","Vítr zadrnčel o poslední strunu. Tentokrát ses trefil do tónu.","Hladina se zavlnila. V odrazu už jdeš o pár kroků napřed.","Pod popelem zůstal teplý uhlík. Vzduch voní po dřevě a letní bouřce.","Na chvíli jsi viděl louku před sto lety. Stejná pěšina, docela jiné stopy.","Jeden klobouk zablikal a další mu odpověděl. Světlo pod zemí běží až do vsi.","Poslední hvězda zapadla do důlku. Nad lesem zakokrhal někdo jiný.","Kameny se rozezpívaly tak hluboko, že tě z toho lechtají pařáty."]
+var stories=JSON.parse_string(FileAccess.get_file_as_string("res://wild/stories.json"))
+func within(i):
+	return i>=0 and i<PLACES.size() and not app.rpg.inside() and not riding() and app.in_village()==PLACES[i][2] and at().distance_to(PLACES[i][3])<=5.45
+
+func progress(i):
+	var key=str(i)
+	return 3 if key in state.found else 2 if key in state.visits else 1 if key in state.seen else 0
+
+func revealed(i):
+	return i<40 or progress(i)>0
+
+func mark(i):
+	state.seen[str(i)]=true
+	state.visits[str(i)]=true
+	state.found[str(i)]=true
+	if active.has(i):active[i].awaken()
+
+func latch():
+	if not app.rpg.inside() and app.byti.near("coop.latch") and not riding() and progress(28)<3:mark(28)
+
 func stream():
+	app.rpg.echoes.musician()
 	var p=at()
 	near=-1
 	var closest=5.45
@@ -314,7 +344,11 @@ func stream():
 			if i in [3,11,17,29,34,45,51]:
 				event=1 if i==3 or chance.randf()<.69 else 2
 			elif i!=28 and s[4] in [4,7,5,0] and i!=0:
-				event=2 if i in [14,25] or chance.randf()<.48 else 0
+				event=2 if i in [14,25,32,41] or chance.randf()<.48 else 0
+			var key=str(i)
+			state.seen[key]=true
+			event=int(state.events.get(key,event))
+			state.events[key]=event
 			var node=preload("res://wild/glade.gd").new()
 			var parent=app.village if app.in_village() else app.realm
 			parent.add_child(node)
@@ -329,35 +363,60 @@ func interact(i):
 	if i==28:
 		app.byti.underground()
 		return
+	if not within(i) or not active.has(i):return
 	var spot=PLACES[i]
-	var desc=INTRO if i==0 else spot[1]+"   /   "+("Zlatá kresba stále jemně září." if state.found.has(str(i)) else "Ve vzduchu se nehybně vznáší uzel ze světla.")
+	var key=str(i)
+	state.seen[key]=true
+	state.visits[key]=true
+	var done=key in state.found
+	var desc=stories[i][0 if not done else stories[i].size()-1]
+	if i==0:
+		desc=app.rpg.echoes.outcome() if app.rpg.phase("spring")==3 else stories[i][0]
+	if i==0 and app.rpg.data.choices.get("spring")=="stream":note(1)
+	if i==31 and app.rpg.phase("lastbeat")==3:
+		active[31].motif.play_echo(true)
+		desc="Pět záchvěvů strun. Šestý přišel od lesa."
 	var event=rolls.get(i,0)
-	if event==1:desc+="\n\nJelen shrnuje do ohně větvičky. Zajíc ti udělal trochu místa. Co když i ty patříš k jejich smečce?"
-	if event==2:desc+="\n\nPostavy v kápích vyslovují jména lidí, na které se přestalo myslet. Po každém jménu následuje dlouhé ticho."
+	if key+"-"+str(event) in state.meetings:event=0
+	if event==1:desc+="\nJelen shrnuje do ohně větvičky. Zajíc ti udělal trochu místa."
+	if event==2:desc+="\nMezi kápěmi se kdosi otočil po zvuku tvých kroků."
 	ch.say(spot[0],desc,"book")
-	if i==0 and app.rpg.phase("spring")==1:ch.option("Zalít kořeny    ·    kapka vody",app.rpg.spring)
+	app.rpg.echoes.options(i)
 	app.rpg.workshop.offers(i)
-	ch.option(VERBS[spot[4]],resolve.bind(i,0))
-	if event:ch.option("Přisednout ke zvířatům" if event==1 else "Říct své vlastní jméno",resolve.bind(i,event))
+	var special=i==2 and app.rpg.phase("spring") in [1,2] and not app.rpg.count_item("fox_drop")
+	ch.option("Nabrat kapku liščích stop" if special else "Znovu prozkoumat" if done else VERBS[spot[4]],resolve.bind(i,0))
+	if event:ch.option("Přisednout ke zvířatům" if event==1 else "Oslovit poutníka",resolve.bind(i,event))
 	ch.option("Odejít",ch.close)
 
 func resolve(i,event):
-	note(i+event)
-	if active.has(i):active[i].awaken()
-	var result=REPLIES[PLACES[i][4]]
+	if not within(i) or not active.has(i) or i==28:return
+	if event and rolls.get(i,0)!=event:return
 	var key=str(i)
+	var done=progress(i)==3
+	var result=stories[i][-1 if done else 1]
 	var item=["apple","echo","water","ember","dust","dust","star","echo"][PLACES[i][4]]
+	var fresh=false
+	var voice=""
 	if event:
 		key+="-"+str(event)
+		if key in state.meetings:return
+		state.meetings[key]=true
+		state.visits[str(i)]=true
 		result="Liška položila vedle tebe žalud. Oba se tváříte, že to nic neznamená." if event==1 else "Z lesa se ozvalo „Patriku“. Poznáš vlastní hlas, jen je o mnoho let starší."
+		if event==2:voice={14:"binah.stone",25:"chesed.leaf",32:"necach."+{"roots":"tree","stream":"rain"}.get(app.rpg.data.choices.get("spring",""),"cloud"),41:"hod.grove"}.get(i,"")
 		item="acorn" if event==1 else "echo"
-	var record=state.meetings if event else state.found
-	if not record.has(key):
-		record[key]=true
-		app.rpg.gain(item,1)
-		if item=="water":app.rpg.event("spring","water")
-		result+="\n\nDo brašny   ·   "+app.rpg.items[item].name
-	ch.say(PLACES[i][0],result,"book")
+		fresh=app.rpg.gain(item,1)
+	else:
+		mark(i)
+		if i==2 and app.rpg.echoes.draw():
+			item="fox_drop"
+			fresh=true
+		elif not done:fresh=app.rpg.gain(item,1)
+		if i==0 and app.rpg.phase("spring")==3:result=app.rpg.echoes.outcome()
+	note(i+event)
+	if voice!="":app.rpg.echoes.line(voice)
+	else:ch.say(PLACES[i][0],result,"book")
+	if fresh:app.ui.body_text(ch.ui,"Do brašny   ·   "+app.rpg.items[item].name)
 	ch.option("Zpět na cestu",ch.close)
 
 func pin(i,jump):
@@ -366,14 +425,15 @@ func pin(i,jump):
 	else:app.tracker.track("field")
 
 func catalog(page=0):
-	ch.say("Živá krajina","Navštívená místa    %d / %d      ·      Setkání    %d"%[state.found.size(),PLACES.size(),state.meetings.size()],"book")
+	ch.say("Živá krajina","Objeveno %d   ·   Navštíveno %d   ·   Dokončené akce %d / %d   ·   Setkání %d"%[state.seen.size(),state.visits.size(),state.found.size(),PLACES.size(),state.meetings.size()],"book")
 	for i in range(page*7,mini(PLACES.size(),page*7+7)):
-		ch.option(("◆   " if str(i) in state.found else "◇   ")+PLACES[i][0]+"     /     "+PLACES[i][1],detail.bind(i))
+		if not revealed(i):continue
+		ch.option(["·   ","◇   ","◈   ","✓   "][progress(i)]+PLACES[i][0]+"     /     "+PLACES[i][1],detail.bind(i))
 	if page<7:ch.option("Další místa   ›",catalog.bind(page+1))
 	if page>0:ch.option("Předchozí místa",catalog.bind(page-1))
 	ch.option("Deník",app.tracker.journal)
 func detail(i):
-	ch.say(PLACES[i][0],PLACES[i][1]+"   ·   "+("Vchod do podzemí" if i==28 else VERBS[PLACES[i][4]]),"book")
+	ch.say(PLACES[i][0],PLACES[i][1]+"   ·   "+("Vchod do podzemí" if i==28 else VERBS[PLACES[i][4]])+"\n"+stories[i][int(progress(i)==3)],"book")
 	ch.option("Sledovat",pin.bind(i,false))
 	ch.option("Zpět",catalog.bind(i/7))
 

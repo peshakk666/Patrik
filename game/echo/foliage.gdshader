@@ -23,6 +23,8 @@ void fragment(){
  vec3 leaf=sqrt(max(COLOR.rgb,vec3(0.)))*vec3(.69,.85,.77);
  vec3 marbling=texture(veins,pos.xz*.19+pos.y*.096).rgb;
  leaf*=mix(vec3(.84,.78,1.08),vec3(1.13,1.19,.69),marbling.r)*(.84+.31*marbling.g);
+ float crest=smoothstep(-116.,-39.,pos.y);
+ leaf*=mix(vec3(.81,1.07,1.1),vec3(1.11,1.03,.82),crest);
  ALBEDO=leaf*(FRONT_FACING?1.:.87);
  EMISSION=leaf*.076;
  ROUGHNESS=.89;

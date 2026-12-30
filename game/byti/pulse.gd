@@ -37,7 +37,7 @@ func start(pattern,label,volume):
 	var buf=PackedByteArray()
 	buf.resize((roundi(beat*RATE*total)+1000)*2)
 	for i in total:
-		if pattern=="gap" and i==17:continue
+		if (pattern=="gap" and i==17) or (pattern=="lute" and i%6==5):continue
 		var at=roundi(i*beat*RATE)
 		var accent=(i%2==0 if pattern=="two" else i%3==0)
 		drum(buf,at,86 if pattern!="latch" else 164,1. if accent or pattern=="gap" else .42)
@@ -54,9 +54,9 @@ func display(i):
 	if not is_instance_valid(strip):return
 	var points=[]
 	for k in 6:
-		var v="○" if i/6==2 and k==5 else "●" if i%6==k else "·"
+		var v="○" if (mode=="lute" or i/6==2) and k==5 else "●" if i%6==k else "·"
 		points.append(v+str(k+1))
-	strip.text="     ".join(points)+"     /     "+("ticho" if mode=="gap" and i==17 else "cvak" if mode=="latch" and i==5 else "1 · 3 · 5    ×    1 · 4" if mode in ["two","three"] else "72 BPM" if mode!="steps" else "tvoje kroky")
+	strip.text="     ".join(points)+"     /     "+("ticho" if (mode=="gap" and i==17) or (mode=="lute" and i%6==5) else "cvak" if mode=="latch" and i==5 else "1 · 3 · 5    ×    1 · 4" if mode in ["two","three"] else "72 BPM" if mode!="steps" else "tvoje kroky")
 func _process(dt):
 	if mode=="":return
 	if not is_instance_valid(strip):
