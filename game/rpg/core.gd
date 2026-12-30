@@ -104,7 +104,7 @@ func status(key):
 	return "Přijatý" if n==1 else "Probíhá"
 
 func event(key,action):
-	if key in ["spring","lastbeat"] and not echoes.permits(key,action):return false
+	if key in ["spring","lastbeat","returnflow"] and not echoes.permits(key,action):return false
 	var d=defs[key]
 	var n=phase(key)
 	if n<0 or n>=d.steps.size() or (n==0 and not eligible(key)):return false
@@ -127,6 +127,9 @@ func goal(key):
 	var d=defs[key]
 	var k=clampi(phase(key),0,d.steps.size()-1)
 	var step=d.steps[k]
+	if key=="returnflow":
+		var pos=[app.wild.PLACES[32][3],echoes.destination(),app.byti.point(app.byti.CAMP)][k]
+		return [d.name,echoes.instruction(k),false,pos,"E",-6]
 	if key=="lastbeat" and k==0:return [d.name,step[1],false,ch.MARTIN,"E",-2]
 	var place=app.wild.PLACES[int(step[2])]
 	return [d.name,step[1],place[2],place[3],"Enter",-6]
@@ -154,7 +157,7 @@ func journal(key):
 	if n>=0 and n<d.steps.size() and d.steps[n].size()>3:
 		for id in d.steps[n][3]:lines.append("Potřebuješ   ·   "+items[id].name+" × "+str(int(d.steps[n][3][id])))
 	for i in d.steps.size():
-		if i<=n:lines.append(("✓   " if i<n else "›   ")+d.steps[i][1])
+		if i<=n:lines.append(("✓   " if i<n else "›   ")+(echoes.instruction(i) if key=="returnflow" else d.steps[i][1]))
 	for item in d.reward:lines.append("Odměna    ·    "+items[item].name+" × "+str(int(d.reward[item])))
 	ch.say(d.name,"\n".join(lines),"book")
 	if n>=0 and n<d.steps.size() and not inside() and eligible(key):
@@ -276,12 +279,14 @@ func _process(dt):
 	if mark_timer>0:return
 	mark_timer=.22
 	if not inside():
-		for key in ["spring","lastbeat"]:
+		for key in ["spring","lastbeat","returnflow"]:
 			var n=phase(key)
 			var previous=markers.get(key)
 			if is_instance_valid(previous):previous.hide()
 			var site=0 if key=="spring" and n!=1 else 2 if key=="spring" else 31
 			var actor=ch.active_nodes.get("martin") if key=="lastbeat" and n==0 else app.wild.active.get(site)
+			if key=="returnflow":
+				actor=app.wild.active.get(32) if n==0 else app.ruins.witness if n==2 and not app.in_village() else null
 			if not is_instance_valid(actor):continue
 			var tag_name="Ozvena_"+key
 			var label=actor.get_node_or_null(tag_name)

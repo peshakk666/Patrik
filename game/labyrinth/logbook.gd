@@ -61,15 +61,15 @@ func collect(owner):
 		var n=w.rpg.phase(id)
 		if n==0:continue
 		var d=w.rpg.defs[id]
-		var e=row("r."+id,d.name,"Martin" if id=="lastbeat" else "Jabloň dvou ocasů" if id=="spring" else "Krajina",4 if id=="lastbeat" else 5,"failed" if n<0 else "done" if n>=d.steps.size() else "turnin" if n==d.steps.size()-1 else "active",d.get("story",d.name),w.rpg.goal(id)[1],"quest",id)
+		var e=row("r."+id,d.name,"Martin" if id=="lastbeat" else "Jabloň dvou ocasů" if id=="spring" else "Necach" if id=="returnflow" else "Krajina",4 if id=="lastbeat" else 5,"failed" if n<0 else "done" if n>=d.steps.size() else "turnin" if n==d.steps.size()-1 else "active",d.get("story",d.name),w.rpg.goal(id)[1],"quest",id)
 		if id=="spring":
 			e.area="Sýkořice"
 			if w.rpg.count_item("fox_drop"):e.items.append(w.rpg.items.fox_drop.name)
 			if n==3:e.steps.append(w.rpg.echoes.outcome())
-		if id=="lastbeat":e.area="Pod Troskami"
+		if id in ["lastbeat","returnflow"]:e.area="Pod Troskami"
 		if n>=d.steps.size():e.reward=", ".join(d.reward.keys().map(func(k):return w.rpg.items[k].name))
 		e.actions=w.rpg.journal.bind(id)
-		for i in clampi(n,0,d.steps.size()):e.steps.append(d.steps[i][1])
+		for i in clampi(n,0,d.steps.size()):e.steps.append(w.rpg.echoes.instruction(i) if id=="returnflow" else d.steps[i][1])
 	for walk in w.chapter.fire.book.walks:
 		var step=int(w.chapter.fire.m.walks.get(walk[0],0))
 		if step<=0:continue

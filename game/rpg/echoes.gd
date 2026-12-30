@@ -22,6 +22,12 @@ func musician():
 
 func permits(id,action):
 	if w.wild.riding() or r.inside():return false
+	if id=="returnflow":
+		match action:
+			"accept":return w.wild.within(32) and "32-2" in w.wild.state.meetings
+			"find":return on_site() and (not roots() or float(r.data.choices.get("escort",0))>=1.)
+			"tell":return w.byti.near(w.byti.CAMP)
+		return false
 	if id=="spring":
 		return w.wild.within(2 if action=="draw" else 0)
 	if action=="accept":return can_offer() and w.byti.near("npc.martin")
@@ -125,7 +131,7 @@ func demo(missed=false):
 	if not w.wild.within(31) or r.phase("lastbeat")!=2:return
 	line("martin.miss" if missed else "martin.drum")
 	var strip=w.ui.label(ch.ui,"",18,w.ui.gold)
-	w.byti.pulse.start("lute",strip,w.options.effects)
+	w.byti.pulse.start("lute",strip,w.options.effects,w.voice)
 	w.ui.body_text(ch.ui,"Buben    ·    RÁZ   dva   tři     RÁZ   dva   …     /     Dva stejné takty.")
 	ch.option("Doplnit šestý úder zobákem",demo.bind(true))
 	ch.option("Šestou dobu nechat větru",finish)
@@ -140,3 +146,50 @@ func finish():
 	line("martin.last")
 	w.ui.body_text(ch.ui,"Poznání   ·   Poslední doba       /       Do brašny   ·   "+r.items.echo.name)
 	ch.option("Rozloučit se",ch.close)
+
+# Both routes share one quest and one turn-in. The glade owns all transient art.
+func roots():
+	return r.data.choices.get("spring")=="roots"
+
+func destination():
+	return w.wild.PLACES[32][3]+(Vector2(14,11) if roots() else Vector2(-13,10))
+
+func instruction(k):
+	if k==1 and not roots():return "Sleduj mokré stopy a vytáhni Necachovu botu z bláta"
+	return r.defs.returnflow.steps[k][1]
+
+func on_site():
+	return not w.in_village() and not r.inside() and not w.wild.riding() and w.wild.active.has(32) and w.wild.at().distance_to(destination())<3.
+
+func necach():
+	if r.phase("spring")!=3:return
+	if not r.phase("returnflow"):
+		ch.option("?   Cestou zpátky    ·    "+("Doprovodím tě s roubem." if roots() else "Po té botě se podívám."),depart)
+	elif r.phase("returnflow")<3:
+		ch.option("Sledovat    ·    Cestou zpátky",r.focus.bind("returnflow",0))
+
+func depart():
+	if not r.event("returnflow","accept"):return
+	w.wild.active[32].refresh()
+	ch.say("Cestou zpátky",("Jihovýchodně od kruhu zbývají ze starého sadu tři pahýly. Necach se drží vedle tebe. Když se rozdělíte, počká na svahu." if roots() else "Od kruhu se k jihozápadu táhne řada mokrých šlápot. Po pár krocích má každá druhá místo podrážky pět prstů."),"book")
+	ch.option("Sledovat výpravu",r.focus.bind("returnflow",0))
+	ch.option("Vyrazit bez změny cíle",ch.close)
+
+func find():
+	if not r.event("returnflow","find"):
+		if on_site() and roots():w.ui.note("Počkej na Necacha. Pokud zůstal pozadu, vrať se k němu.")
+		return
+	w.wild.active[32].refresh()
+	w.wild.note(2)
+	ch.say("Cestou zpátky",("Pod kůrou staré plané jabloně je pořád zeleno. Necach zasune roub do zářezu a ováže jej pruhem látky. Zkus se sem někdy vrátit." if roots() else "V botě se mrská pulec. Vyliješ ho do vody a podáš botu Necachovi. Zpátky ke kruhu vedou dvě řady stejných otisků.")+"\n\nU ohně na Troskách čeká Jan.","book")
+	ch.option("Zpět na cestu",ch.close)
+
+func tell():
+	if not r.event("returnflow","tell"):return
+	line("jan.back")
+	ch.option("Na pahýlech už rašily pupeny. I na těch dvou bez roubu." if roots() else "Že mi celou cestu chybí ten jeden bosý otisk.",reflect)
+	ch.option("Ještě si to nechám pro sebe.",ch.close)
+
+func reflect():
+	line("jan.shoot" if roots() else "jan.boot")
+	ch.option("Chvíli posedět",ch.close)

@@ -76,8 +76,14 @@ func clear_tiles():
 	tiles.clear()
 	center=Vector2i(-200,-200)
 
+func edge_distance(t,p):
+	var d=(Vector2(t)*TILE+Vector2.ONE*(TILE*.5)-Vector2(p.x,p.z)).abs()-Vector2.ONE*(TILE*.5)
+	return d.max(Vector2.ZERO).length_squared()
+
 func update(p,instant=false):
 	var k=tile(Vector2(p.x,p.z))
+	# Initial loads and long jumps must build the landing area in one frame.
+	var crossing=tiles.has(k)
 	if center!=k:
 		center=k
 		pending.clear()
@@ -89,13 +95,21 @@ func update(p,instant=false):
 			for j in range(-radius,radius+1):
 				var t=k+Vector2i(i,j)
 				if not tiles.has(t) and t.x>=-11 and t.x<43 and t.y>=-63 and t.y<11:pending.append(t)
-		pending.sort_custom(func(a,b):return a.distance_squared_to(k)<b.distance_squared_to(k))
+		pending.sort_custom(func(a,b):
+			if crossing:return edge_distance(a,p)<edge_distance(b,p)
+			return a.distance_squared_to(k)<b.distance_squared_to(k))
 	while not pending.is_empty():
 		var t=pending.pop_front()
 		build(t)
-		if not instant and (pending.is_empty() or pending[0].distance_squared_to(k)>2):break
+		if not instant and pending:
+			# One complete tile per update unless a collider is needed immediately.
+			if crossing and edge_distance(pending[0],p)>24.*24.:break
+			if not crossing and pending[0].distance_squared_to(k)>2:break
 
+var profiling=false
+var timings=[]
 func build(k):
+	var start=Time.get_ticks_usec() if profiling else 0
 	var n=f.group(self)
 	tiles[k]=n
 	var v=PackedVector3Array()
@@ -118,12 +132,17 @@ func build(k):
 	var mesh=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	var land=f.show_mesh(n,mesh,Vector3.ZERO,Vector3.ONE,ground_mat)
+	var terrain=Time.get_ticks_usec() if profiling else 0
 	land.create_trimesh_collision()
 	land.get_child(0).collision_layer=16
+	var collision=Time.get_ticks_usec() if profiling else 0
 	if maze:maze.build(n,k)
+	var rocks=Time.get_ticks_usec() if profiling else 0
 	woods.plant(n,self,k,density,true)
+	var trees=Time.get_ticks_usec() if profiling else 0
 	preload("res://pilgrimage/sites.gd").terrain_tile(self,n,k)
 	for h in houses.get(k,[]):build_house(n,h)
+	if profiling:timings.append([terrain-start,collision-terrain,rocks-collision,trees-rocks,Time.get_ticks_usec()-trees])
 
 func build_house(parent,h):
 	var poly=PackedVector2Array()

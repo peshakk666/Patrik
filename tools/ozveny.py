@@ -6,7 +6,7 @@ def extend(lines, root, pdf):
     for key, (name, text, emotion, note) in json.loads((root/'scenar/ozveny.json').read_text(encoding='utf8')).items():
         actor = key.split('.')[0]
         uid = 'kraj.' + key
-        scene = {'jan':'Žízeň kořenů', 'martin':'Martin a poslední doba'}.get(actor, 'Hlasy na stezce')
+        scene = 'Cestou zpátky' if key in ['jan.back','jan.shoot','jan.boot'] else {'jan':'Žízeň kořenů', 'martin':'Martin a poslední doba'}.get(actor, 'Hlasy na stezce')
         assert uid not in lines and text.strip() and text not in [r['text'] for r in records.values()]
         records[uid] = dict(id=uid, dialog='kraj.'+actor, actor=actor, name=name, text=text,
             emotion=emotion, style='civilně, s lehkostí' if actor=='martin' else 'tiše, přímo k Patrikovi',

@@ -4,6 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if (( !$# )); then
   bash test_vii.sh
-  set -- ripples cartography playability
+  set -- ripples cartography playability returns approaches
 fi
 exec bash test_vii.sh "$@"

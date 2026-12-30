@@ -250,15 +250,14 @@ func track(q):
 	ledger.toggle(q)
 	quests()
 func show_destination(q):
-	map_goal(ledger.route(q))
-func map_goal(goal=null):
+	map_goal(ledger.route(q),q.route,q.target)
+func map_goal(goal=null,route="",pin=""):
 	if goal==null:goal=w.tracker.quest(w.tracker.focus)
 	if not goal:return u.note("Zatím nesleduješ žádný cíl.")
-	if w.rpg.inside():
-		if active>=0:w.play()
-		u.note("Východ z kurníku je na jihu. Cíl v podzemí ukazuje kompas.")
-		return
 	if active==0:map_return=true
+	if w.rpg.inside():
+		open(1,w.tracker.cave_leg(route,goal,pin))
+		return
 	open(1,goal[3]+(w.ORIGIN if goal[2] else Vector2.ZERO))
 func pick_skill(i):
 	skill=i

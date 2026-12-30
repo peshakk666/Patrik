@@ -186,6 +186,32 @@
    "reward": {
     "echo": 1
    }
+  },
+  "returnflow": {
+   "name": "Cestou zpátky",
+   "category": "Vedlejší • setkání",
+   "after": "spring",
+   "story": "Z jediné kapky pod jabloní vzešlo něco, co Necach nečekal. V Kruhu před bouří ti ukáže, kudy se vydat.",
+   "steps": [
+    [
+     "accept",
+     "Oslov Necacha v Kruhu před bouří",
+     32
+    ],
+    [
+     "find",
+     "Dojdi s Necachem na okraj starého sadu",
+     32
+    ],
+    [
+     "tell",
+     "Pověz Janovi u ohně, čeho sis všiml cestou zpátky",
+     32
+    ]
+   ],
+   "reward": {
+    "echo": 1
+   }
   }
  }
 }

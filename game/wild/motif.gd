@@ -82,6 +82,7 @@ func build(glade):
 			if g.id==19:
 				f.ring(self,Vector3(0,1.98,0),.27,.043,gold).rotation.x=PI/2.
 				f.stem(self,Vector3.UP*.47,Vector3.UP*1.98,.017,gold)
+	if g.id==32:route()
 	set_process(g.id in [2,31])
 
 func _process(dt):
@@ -139,3 +140,59 @@ func play_echo(strings):
 	source.stream=timbres[strings]
 	source.volume_db=linear_to_db(.58*g.a.app.options.effects)
 	source.play()
+
+var guide_start=Vector3.ZERO
+var guide_end=Vector3.ZERO
+func route():
+	var r=g.a.app.rpg
+	var n=r.phase("returnflow")
+	if n<1:return
+	var f=g.f
+	var p=r.echoes.destination()-g.a.PLACES[32][3]
+	var end=g.floor_at(Vector3(p.x,0,p.y))
+	var rim=f.mat("e9be78",.65)
+	if r.echoes.roots():
+		var bark=f.pbr("bark")
+		for dx in [-3.,0.,3.]:
+			var base=g.floor_at(end+Vector3(dx,0,-dx*.5))
+			var tip=base+Vector3(.22,1.05,.05)
+			f.stem(self,base,tip,.24,bark)
+			f.stem(self,tip,tip+Vector3(-.5,.4,0),.09,bark)
+			if dx==0 and n>=2:
+				f.ring(self,tip,.25,.034,rim)
+				var shoot=tip+Vector3(.12,.73,0)
+				f.stem(self,tip,shoot,.04,bark)
+				for k in 4:
+					f.ball(self,shoot+Vector3(.13 if k%2 else -.13,-k*.12,0),Vector3(.34,.14,.17),f.mat("9ddf62",.44)).rotation.z=.48 if k%2 else -.48
+	else:
+		var wet=f.mat("73c2ce",.45)
+		for j in range(5,23):
+			var step=end*j/23.+Vector3(.18,0,.2)*(1 if j%2 else -1)
+			var pos=g.floor_at(step)+Vector3.UP*.052
+			f.ball(self,pos,Vector3(.22,.06,.37),wet).rotation.y=-.91
+			if j%2 and n==1:
+				for k in 5:f.ball(self,pos+Vector3(-.15+.026*k,0,.04+.036*k),Vector3.ONE*.065,wet)
+		if n==1:
+			var leather=f.mat("a5522c")
+			f.ball(self,end+Vector3.UP*.13,Vector3(.42,.27,.68),leather)
+			f.cyl(self,end+Vector3(0,.27,-.13),.18,.43,leather)
+			f.ring(self,end+Vector3(0,.49,-.13),.18,.025,rim)
+	if n!=1:return
+	f.ring(self,end+Vector3.UP*.13,1.,.017,rim)
+	guide_start=Vector3.BACK.rotated(Vector3.UP,.98)*2.92
+	guide_end=end-Vector3(1.,0,0)
+	if g.spirits:guide(0.)
+
+func guide(dt):
+	if guide_end==Vector3.ZERO or not g.spirits:return
+	var r=g.a.app.rpg
+	var who=g.spirits[0]
+	var t=clampf(float(r.data.choices.get("escort",0)),0.,1.)
+	var p=guide_start.lerp(guide_end,t)
+	var d=g.a.at()-g.a.PLACES[32][3]
+	var span=(guide_end-guide_start)
+	if g.a.app.ui.section=="play" and not g.a.riding() and d.distance_to(Vector2(p.x,p.z))<9. and d.dot(Vector2(span.x,span.z).normalized())>p.dot(span.normalized())-1.6:
+		t=move_toward(t,1.,dt*3.65/span.length())
+		r.data.choices.escort=t
+	who.position=g.floor_at(guide_start.lerp(guide_end,t))+Vector3.UP*.96
+	who.pose(span,1.,"WALKING",dt)

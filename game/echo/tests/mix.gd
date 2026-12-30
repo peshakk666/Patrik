@@ -85,6 +85,45 @@ func run():
 	expect(not v.speaker.playing and not v.held,"change scene")
 	w.chapter.say("Jan","Bez nahrávky.")
 	expect(not v.held,"unvoiced")
+	# Only a brief generated sine is used as a temporary voice-channel fixture.
+	var pulse=w.byti.pulse
+	var demo_id="kraj.martin.drum"
+	var cue="user://vo/"+demo_id+".wav"
+	pcm.resize(16000)
+	tone.data=pcm
+	tone.save_to_wav(cue)
+	v.scan()
+	expect(v.listed.get(demo_id)==cue,"scan loose VIII takes")
+	w.options.music=0.
+	w.options.effects=0.
+	w.rpg.echoes.line("martin.drum")
+	var strip=w.ui.label(w.chapter.ui,"")
+	pulse.start("lute",strip,0.,v)
+	await create_timer(.33).timeout
+	expect(pulse.clock==0 and v.speaker.playing and not pulse.player.playing,"speech before drum")
+	await create_timer(.66).timeout
+	expect(pulse.clock>0 and pulse.player.playing and pulse.player.volume_db< -80. and "72 BPM" in strip.text,"silent effects, visual beat")
+	var clip=pulse.player.stream
+	var data=clip.data
+	var levels=[]
+	for beat in 12:
+		var high=0
+		for i in 20000:high=maxi(high,absi(data.decode_s16(2*(beat*20000+i))))
+		levels.append(high)
+		expect(high==0 if beat%6==5 else high>1000 and high<32767,"drum "+str(beat))
+	expect(levels[0]>levels[1] and levels.slice(0,6)==levels.slice(6),"matching accents")
+	if OS.get_environment("DRUM_DEMO")!="":clip.save_to_wav(OS.get_environment("DRUM_DEMO"))
+	w.rpg.echoes.line("martin.drum")
+	pulse.start("lute",w.ui.label(w.chapter.ui,""),1.,v)
+	w.play()
+	await create_timer(.4).timeout
+	expect(pulse.mode=="" and not pulse.player.playing and not v.speaker.playing,"interruption clears pending beat")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(cue))
+	v.scan()
+	w.rpg.echoes.line("martin.drum")
+	pulse.start("lute",w.ui.label(w.chapter.ui,""),1.,v)
+	expect(pulse.player.playing and not v.held,"no speech, immediate beat")
+	w.play()
 	print("MIX checks=",count," errors=",fail)
 	await w.drain_audio()
 	w.queue_free()

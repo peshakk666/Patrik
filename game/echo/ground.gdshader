@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform float rain;
+uniform bool lookout=false;
 uniform int detail;
 uniform sampler2D cover : filter_linear,repeat_disable;
 uniform sampler2D leaf : source_color,filter_linear_mipmap;
@@ -20,6 +21,13 @@ void vertex(){
 }
 void fragment(){
  vec2 p=world.xz;
+ // In panorama mode blend to the DMR mesh underneath before the first
+ // possible stream boundary. Screen-door coverage avoids a transparent pass.
+ if (lookout) {
+    float fade=smoothstep(46.,91.,length(p-CAMERA_POSITION_WORLD.xz));
+    float pixel=fract(52.982*fract(dot(FRAGCOORD.xy,vec2(.06711056,.00583715))));
+    if (pixel<fade) discard;
+ }
  vec3 mask=texture(cover,(p+vec2(1056.,6048.)+.75)/vec2(5184.,7104.)).rgb;
  float damp=clamp(.45-world.y*.002+.25*sin(p.x*.047)*cos(p.y*.079),0.,1.);
  vec2 uv=p*.213+world.y*.08;

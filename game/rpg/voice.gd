@@ -66,6 +66,12 @@ func scan():
 		var path=db.audio[id]
 		if ResourceLoader.exists("res://"+path):listed[id]="res://"+path
 		if FileAccess.file_exists("user://"+path):listed[id]="user://"+path
+	# Studio replacements take precedence over packaged and loose takes.
+	for id in lines:
+		if not id.begins_with("kraj."):continue
+		for prefix in ["res://vo/","user://vo/"]:
+			var path=prefix+id+".wav"
+			if ResourceLoader.exists(path) or FileAccess.file_exists(path):listed[id]=path
 	for file in DirAccess.get_files_at(ROOT):
 		var id=file.get_basename()
 		if lines.has(id) and file.get_extension().to_lower() in ["mp3","ogg","wav"]:listed[id]=ROOT+file

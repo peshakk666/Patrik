@@ -87,6 +87,31 @@ func quest(key):
 		"site":return location(selected,"Místo obřadu")
 	return []
 
+# Keep the surface goal intact. Cave objects store lateral offset and depth,
+# while the cave player stores absolute X and depth along the winding tunnel.
+func cave_leg(route,goal,pin=""):
+	if not app.rpg.inside() or not goal:return {}
+	var b=app.byti
+	var cave=app.rpg.cave
+	var id=""
+	if route=="flames" and not b.s.has("witness"):id=b.target()
+	if route=="pin":
+		id=pin if pin!="" else b.record.get("pin","")
+		for q in b.s.db.side:
+			if q.id==id:
+				id=b.side_key(q)
+				break
+	var outside=id not in b.s.db.objects or b.s.db.objects[id].zone!="cave"
+	if outside:id="coop.exit"
+	var pos=b.point(id)
+	var marker=Vector2(cave.mid(pos.y)+pos.x,pos.y)
+	var origin=cave.at(cave.pt.y,b.here().x)
+	var diff=app.flat(cave.at(pos.y,pos.x)-origin)
+	if absf(pos.y-cave.pt.y)>5.:
+		diff=app.flat(cave.at(cave.pt.y+signf(pos.y-cave.pt.y)*3.)-origin)
+	return {"id":id,"marker":marker,"direction":diff,"distance":marker.distance_to(cave.pt),
+		"goal":[goal[0],b.s.db.objects[id].label,false,pos,"E",-8],"after":goal[1] if outside else ""}
+
 func location(i,title):
 	var s=Site.SITES[i]
 	return [title,s[0],s[2],s[3],"E",i]
@@ -148,17 +173,11 @@ func _process(dt):
 	if not cam:return
 	via=""
 	var diff
-	if app.rpg.inside() and (focus=="flames" or goal_cache):
-		var b=app.byti
-		var id=b.target()
-		if focus!="flames" or b.s.db.objects[id].zone!="cave" or b.s.has("witness"):id="coop.exit"
-		var pos=b.point(id)
-		var cave=app.rpg.cave
-		goal_cache=[b.title() if focus=="flames" else goal_cache[0],b.s.db.objects[id].label,false,pos,"E",-8]
-		diff=app.flat(cave.at(pos.y,pos.x)-cave.at(cave.pt.y,b.here().x))
-		meters=diff.length()
-		if absf(pos.y-cave.pt.y)>5.:
-			diff=app.flat(cave.at(cave.pt.y+signf(pos.y-cave.pt.y)*3.)-cave.at(cave.pt.y,b.here().x))
+	if app.rpg.inside() and goal_cache:
+		var leg=cave_leg(focus,goal_cache)
+		goal_cache=leg.goal
+		diff=leg.direction
+		meters=leg.distance
 	elif not goal_cache or app.rpg.inside():
 		goal_cache=["Kompas","Sever",app.in_village(),Vector2.ZERO,"",0]
 		diff=Vector2.UP

@@ -145,6 +145,7 @@ var motif
 func refresh():
 	if id not in [0,2,19,24,27,29,30,31,32]:return
 	if is_instance_valid(motif):motif.free()
+	if id==32 and spirits:spirits[0].position=floor_at(Vector3.BACK.rotated(Vector3.UP,.98)*2.92)+Vector3.UP*.96
 	motif=preload("res://wild/motif.gd").new()
 	add_child(motif)
 	motif.build(self)
@@ -190,3 +191,4 @@ func _process(dt):
 		fires[j].rotation.z=.22*sin(clock*4.+j)
 	for j in creatures.size():creatures[j].rotation.x=-.31+.32*sin(clock*1.45+j*2.)
 	for s in spirits:s.pose(-s.position,0.,"TALKING",dt)
+	if id==32:motif.guide(dt)

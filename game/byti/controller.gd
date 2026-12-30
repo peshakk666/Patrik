@@ -178,7 +178,7 @@ func listen_first(stamp,read_line,play_voice):
 		if play_voice:a.voice.enqueue(line)
 	a.ui.body_text(c.ui,"ELOHIM    /    s. 17",a.ui.gold,15)
 	var strip=a.ui.label(c.ui,"",17,a.ui.gold)
-	pulse.start("gap",strip,a.options.effects)
+	pulse.start("gap",strip,a.options.effects,a.voice)
 	a.ui.body_text(c.ui,"Sleduj šest míst. Zkus si předpovědět poslední úder. Můžeš také zavřít oči.",a.ui.silver,18)
 	add_button("Přeskočit poslech a přejít k otázce",end_listen.bind(stamp))
 	add_button("Ukončit meditaci a vrátit se k výběru",choose.bind("stop",stamp,s.revision,object(),"choice"))
@@ -232,7 +232,7 @@ func show_scene(after_listening=false):
 		var pattern={"martin.ticho":"gap","martin.hra":"two","martin.duet":"steps","martin.hora":"steps","martin.hmota":"two","coop.dvere":"latch","coop.prah":"latch","byti.ticho":"gap","byti.tri":"three","byti.dva":"two","martin.puklina":"latch","voda.hear":"latch","coop.hra":"three"}.get(key,"")
 		if pattern:
 			var strip=a.ui.label(c.ui,"",17,a.ui.gold)
-			if not after_listening:pulse.start(pattern,strip,a.options.effects)
+			if not after_listening:pulse.start(pattern,strip,a.options.effects,a.voice)
 			else:strip.text="1    2    3    4    5    ○    /    ticho"
 			add_button("Zopakovat rytmus",pulse.start.bind(pattern,strip,a.options.effects))
 		if key=="martin.hra":
@@ -413,6 +413,10 @@ func actions():
 		if s.has("witness") or s.place()!=State.FIRE:opts.append(["Jan    ·    "+("U ohně" if s.has("witness") else "Požádat o radu"),advise,point(CAMP),-.24])
 		opts.append(["Rozhovory u ohně",c.fire.greet if s.count()>0 else c.fire.hub,point(CAMP)])
 	if zone()=="hrad" and a.meditation_close():opts.append(["Usednout k ohni",a.meditate,Vector2.ZERO])
+	if r.phase("returnflow")==1 and r.echoes.on_site():
+		opts.append(["Naroubovat jabloň" if r.echoes.roots() else "Vytáhnout botu z bláta",r.echoes.find,r.echoes.destination(),-.5])
+	if near(CAMP) and r.phase("returnflow")==2:
+		opts.append(["Jan    ·    Cestou zpátky",r.echoes.tell,point(CAMP),-.5])
 	if near(CAMP) and r.phase("spring")==3:opts.append(["Jan    ·    Voda v sadu",r.echoes.jan,point(CAMP)])
 	if near("npc.martin") and not r.echoes.away() and (target()!="npc.martin" or r.echoes.can_offer()):opts.append(["Martin    ·    Pozdravit",salute,point("npc.martin")])
 	if not r.inside() and c.last_scene==int(a.in_village()):

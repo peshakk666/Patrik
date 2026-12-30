@@ -47,6 +47,9 @@ func reset(memory):
 	if not state is Dictionary:state={}
 	for key in ["found","meetings","seen","visits","events"]:
 		if not state.get(key) is Dictionary:state[key]={}
+	# Old snapshots only know completion, never infer an unclaimed reward
+	# from an empty bag: players could have donated or spent it.
+	if not state.get("claimed") is Dictionary:state.claimed=state.found.duplicate()
 	for key in state.found:
 		state.seen[key]=true
 		state.visits[key]=true
@@ -377,15 +380,15 @@ func interact(i):
 		active[31].motif.play_echo(true)
 		desc="Pět záchvěvů strun. Šestý přišel od lesa."
 	var event=rolls.get(i,0)
-	if key+"-"+str(event) in state.meetings:event=0
+	if i!=32 and key+"-"+str(event) in state.meetings:event=0
 	if event==1:desc+="\nJelen shrnuje do ohně větvičky. Zajíc ti udělal trochu místa."
 	if event==2:desc+="\nMezi kápěmi se kdosi otočil po zvuku tvých kroků."
 	ch.say(spot[0],desc,"book")
 	app.rpg.echoes.options(i)
 	app.rpg.workshop.offers(i)
 	var special=i==2 and app.rpg.phase("spring") in [1,2] and not app.rpg.count_item("fox_drop")
-	ch.option("Nabrat kapku liščích stop" if special else "Znovu prozkoumat" if done else VERBS[spot[4]],resolve.bind(i,0))
-	if event:ch.option("Přisednout ke zvířatům" if event==1 else "Oslovit poutníka",resolve.bind(i,event))
+	ch.option("Nabrat kapku liščích stop" if special else "Znovu prozkoumat" if key in state.claimed else VERBS[spot[4]],resolve.bind(i,0))
+	if event:ch.option("Přisednout ke zvířatům" if event==1 else "Oslovit Necacha" if i==32 else "Oslovit poutníka",resolve.bind(i,event))
 	ch.option("Odejít",ch.close)
 
 func resolve(i,event):
@@ -399,23 +402,27 @@ func resolve(i,event):
 	var voice=""
 	if event:
 		key+="-"+str(event)
-		if key in state.meetings:return
+		var met=state.meetings.has(key)
+		if met and i!=32:return
 		state.meetings[key]=true
 		state.visits[str(i)]=true
 		result="Liška položila vedle tebe žalud. Oba se tváříte, že to nic neznamená." if event==1 else "Z lesa se ozvalo „Patriku“. Poznáš vlastní hlas, jen je o mnoho let starší."
 		if event==2:voice={14:"binah.stone",25:"chesed.leaf",32:"necach."+{"roots":"tree","stream":"rain"}.get(app.rpg.data.choices.get("spring",""),"cloud"),41:"hod.grove"}.get(i,"")
 		item="acorn" if event==1 else "echo"
-		fresh=app.rpg.gain(item,1)
+		fresh=not met and app.rpg.gain(item,1)
 	else:
 		mark(i)
 		if i==2 and app.rpg.echoes.draw():
 			item="fox_drop"
 			fresh=true
-		elif not done:fresh=app.rpg.gain(item,1)
+		elif not state.claimed.has(key):
+			fresh=app.rpg.gain(item,1)
+			if fresh:state.claimed[key]=true
 		if i==0 and app.rpg.phase("spring")==3:result=app.rpg.echoes.outcome()
 	note(i+event)
 	if voice!="":app.rpg.echoes.line(voice)
 	else:ch.say(PLACES[i][0],result,"book")
+	if i==32 and event==2:app.rpg.echoes.necach()
 	if fresh:app.ui.body_text(ch.ui,"Do brašny   ·   "+app.rpg.items[item].name)
 	ch.option("Zpět na cestu",ch.close)
 

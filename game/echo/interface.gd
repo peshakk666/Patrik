@@ -321,6 +321,14 @@ func resting():
 	btn(card,"Vstát",app.play).grab_focus()
 
 func atlas(center=null):
+	if app.rpg.inside():
+		panel("atlas","Platónův kurník    /    Plán chodby",1020,682)
+		var holder=HBoxContainer.new()
+		card.add_child(holder)
+		var plan=preload("res://echo/cave_plan.gd").new()
+		holder.add_child(plan)
+		plan.setup(app,center)
+		return
 	if app.in_village():app.village.process_mode=Node.PROCESS_MODE_DISABLED
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 	panel("atlas","Atlas poutníka",1180,686)
@@ -342,7 +350,6 @@ func atlas(center=null):
 	side.custom_minimum_size.x=330
 	side.add_theme_constant_override("separation",5)
 	label(side,"Země mezi věžemi",24,gold,true)
-	if app.rpg.inside():label(side,"Jsi v podzemí. Mapa ukazuje vchod.",16,gold)
 	label(side,"?   nabídka    ✓   hotovo    ◇   průzkum\nModrý kruh   /   sledovaný cíl",16,silver)
 	var grid=GridContainer.new()
 	side.add_child(grid)
@@ -355,7 +362,7 @@ func atlas(center=null):
 		sw.button_pressed=map.enabled(i)
 		sw.toggled.connect(map.toggle.bind(i))
 		map.filters.append(sw)
-	var loc=app.byti.point("coop.latch") if app.rpg.inside() else app.point()
+	var loc=app.point()
 	label(side,"UTM 33N     %.0f E   %.0f N"%[516356+loc.x,5596086-loc.y],14,silver)
 	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nKlikni na číslo kamene nebo na úkol.",16,gold)
 	map.info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART

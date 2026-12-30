@@ -228,7 +228,9 @@ func height_at(p):
 	return null
 
 func tick(dt):
-	horizon.visible=w.ui.section=="vista"
+	if horizon.visible!=(w.ui.section=="vista"):
+		horizon.visible=w.ui.section=="vista"
+		geo.ground_mat.set_shader_parameter("lookout",horizon.visible)
 	var count=w.byti.s.count()
 	for j in 5:
 		signals[j].visible=count>j
