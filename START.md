@@ -1,11 +1,13 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
-**Vydání 8.1.0 · Jabloňové lány** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 8.1.1 · Jabloňové lány** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
-**Přecházíš z VI nebo VII?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
+**Přecházíš ze starší verze?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
+
+**Volitelná zkouška výkonu.** Zavři hru a spusť `Test-vykonu\Spustit.cmd`. Test použije vlastní profil a uloží CSV vedle spouštěče do nové složky. Pro běžnou hru dál používej Patrik.exe.
 
 ### Dvě procházky pod jabloněmi
 

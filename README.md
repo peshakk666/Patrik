@@ -1,9 +1,13 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
-**8.1.0 · Jabloňové lány** je místní aktualizace hry s 39 771 jabloněmi, korytem Tisovky a dvěma místy pro přelet. Pro hraní použij balíček `Patrik-VIII-8.1.0-Windows-x64.zip` nebo otevři `game/project.godot` v Godotu 4.7.2 Standard. Hlavní scéna zůstává `res://echo/elohim.tscn`.
+**8.1.1 · Jabloňové lány** přináší 39 771 jabloní, koryto Tisovky a dvě místa pro přelet. Obce se rychleji načítají. Větve a jablka si drží nejvyšší detail u Patrika, vzdálenější stromy využívají jednodušší modely.
 
-[Mapa dvou pěších tras](docs/qa/lany/Kde-jsou-sady.jpg) · [První návštěva](START.md) · [Měření a testy 8.1.0](docs/TEST-REPORT.md) · [Generátor a podklady](docs/qa/lany/README.md)
+**[Stáhnout hru pro Windows 10 a 11 x64 · 8.1.1](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v811/Patrik-VIII-8.1.1-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v8.1.1)
+
+Rozbal celý ZIP do nové složky a spusť **Patrik/Patrik.exe**. Vedle hry nech soubor `Patrik.pck`. Před otevřením starší hry si [zálohuj uložené pozice](START.md). Pro volitelné měření výkonu zavři hru a spusť `Patrik/Test-vykonu/Spustit.cmd`.
+
+[Mapa dvou pěších tras](docs/qa/lany/Kde-jsou-sady.jpg) · [První návštěva](START.md) · [Měření a testy 8.1.1](docs/TEST-REPORT.md) · [Generátor a podklady](docs/qa/lany/README.md)
 
 ### Archiv veřejného vydání 8.0.2
 

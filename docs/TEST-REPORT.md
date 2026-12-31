@@ -1,3 +1,59 @@
+# Patrik VIII · Jabloňové lány · 8.1.1
+
+[Mapa procházek](qa/lany/Kde-jsou-sady.jpg) · [Časy všech snímků](qa/lany/vykon-811.csv) · [Jak zkoušku zopakovat](qa/lany/README.md) · [Spuštění ve Windows](../START.md)
+
+## Co se zrychlilo
+
+Při prvním vstupu do Žernova se připravují obě obce. Výpočet terénu na nízkou kvalitu trval v 8.1.0 při prvním pokusu 15,46 s a v 8.1.1 trval 7,66 s. Příprava celé oblasti do prvního snímku zabrala 36,13 s a 22,67 s. Na střední kvalitu se doba prvního zobrazení změnila z 37,57 na 26,78 s. Jde o první vstup po spuštění hry. Procházky po nahraném terénu měří samostatná tabulka.
+
+- **Terén.** Sektory stejné velikosti sdílejí rozložení trojúhelníků. Sektory kolem Tisovky zpracují zvlášť ty části, které obsahují břehy. Výpočet výšek využívá známé rozměry mřížky a čtyři sousední vzorky. Shader počítá detaily cest a říčního štěrku pouze tam, kde přispívají k výsledné barvě.
+- **Sady.** V okruhu 12, 17 nebo 26 m podle kvality se kreslí původní jabloně. Střední model do 29, 36 nebo 56 m zachovává barevné plody s menším počtem větví. Za ním se využívá původní vzdálený model. Při chůzi se mění obsah dvanácti připravených skupin. Výpočet se zopakuje po přechodu mezi třímetrovými políčky nebo při změně grafické kvality. Kmeny a kolize se výměny modelů neúčastní.
+- **Světla a stíny.** Hra seskupuje lampy a okolní rostliny po 64 m. Skupiny mimo záběr může Godot vynechat. V izometrii se hloubka kamery řídí nejnižším bodem terénu včetně koryta. Rezerva 12 m a zaokrouhlení vzhůru po 32 m chrání vzdálené okraje a omezují změny stínů při chůzi. Perspektivní pohledy dál využívají dosavadní dohlednost.
+
+## Měření ve Full HD
+
+Godot 4.7.2 Standard, Linux x86-64, CPU AMD EPYC 7763 s limitem dvou výpočetních jader a 8 GiB RAM. OpenGL Compatibility, Mesa 25.0.7 llvmpipe s LLVM 19.1.7. Vykresloval procesor. Tato sestava nedosahuje 60 FPS a neumožňuje odvodit výkon herní grafické karty. Ovladač ohlásil nepodporované přepnutí synchronizace obrazu. Zvukový výstup byl vypnutý.
+
+Hra načítala exportované soubory Patrik.pck. Kontrola obrazu ověřila 1920 × 1080 při měřítku 1. Nízká kvalita používá vypnuté MSAA, střední 2× MSAA. Každý pohled po zahřátí zahrnuje 6 pohybů kamery po 5 snímcích. Rozsah pohybu je přibližně 2,6 m. Průměr vynechává načítání i ukládání obrázků. Po dobu měření neběžely další herní testy. Jde o krátký test jednotlivých míst, delší průchod hrou může mít jiný průběh.
+
+Šipka vede od 8.1.0 k 8.1.1. Pro nízkou kvalitu tabulka používá opakování staršího balíčku na stejném serveru po doběhnutí regresí. Pro střední kvalitu máme po jednom běhu každé verze. P95 udává mez, do které se vešlo alespoň 95 % vzorků. Volání a primitiva jsou maxima ze šesti odečtů, vždy po pátém snímku. V CSV je i původní běh na nízkou kvalitu. Čas prvního pohledu se v CSV opakuje u všech šesti sérií dané lokality.
+
+| Místo a kvalita | Průměr ms | P95 ms v 8.1.1 | FPS | Maximum vykreslovacích volání | Maximum primitiv |
+|---|---:|---:|---:|---:|---:|
+|Žernovský sad · nízká|693 → 461|516|1,44 → 2,17|200 → 183|2 574 439 → 441 751|
+|Sýkořický sad · nízká|647 → 401|475|1,54 → 2,49|163 → 151|2 338 166 → 441 740|
+|Kaskáda · nízká|551 → 444|534|1,81 → 2,25|382 → 388|2 139 456 → 501 036|
+|Skály u lesa · nízká|400 → 363|430|2,50 → 2,76|226 → 226|169 492 → 169 492|
+|Žernovský sad · střední|2418 → 1861|2110|0,41 → 0,54|709 → 366|4 474 281 → 916 167|
+|Sýkořický sad · střední|2076 → 1694|1890|0,48 → 0,59|2 215 → 297|4 900 231 → 1 065 653|
+|Kaskáda · střední|1646 → 1309|1492|0,61 → 0,76|1 846 → 873|4 142 195 → 1 019 483|
+|Skály u lesa · střední|2172 → 2225|2482|0,46 → 0,45|873 → 873|525 192 → 525 192|
+
+Při druhém měření 8.1.0 na nízkou kvalitu trvalo první zobrazení obcí 34,44 s. Proti tomuto opakování se doba prvního zobrazení v 8.1.1 zkrátila o 34 %. Průměrný čas snímku v Žernově klesl o 33 % a v Sýkořicích o 38 %. První měření 8.1.0 dalo v těchto sadech 803 a 801 ms, opakování 693 a 647 ms. Rozdíly mezi běhy jsou znatelné, proto jsou procenta orientační. Na střední kvalitu se doba snímku v obou sadech zkrátila o 23 % a 18 %. Kontrolní pohled na skály mimo obce má v obou verzích stejná maxima primitiv a volání. Časy se tu také mění, na střední kvalitu vyšel nový běh o 2,4 % pomaleji.
+
+Na střední kvalitu se první zobrazení Kaskády při změně místa prodloužilo ze 14,12 na 16,62 s. Maximum počtu vykreslovacích volání u ní na nízké kvalitě mírně stouplo. U menších skupin světel závisí počet volání na záběru. Maximální rezidentní paměť procesu při prvním běhu na nízkou kvalitu byla 2 912 MiB v 8.1.0 a 2 933 MiB v 8.1.1. Nová verze drží v paměti i mezilehlé modely, polohy stromů a více menších skupin světel. Další měření na skutečné GPU je vhodné zaměřit na přechody mezi lokalitami, stíny a špičky času snímku.
+
+## Kontrolní záběry
+
+Náhledy stejné scény na střední kvalitu mají 384 × 216 px. Hra je pořídila před pohybem kamery.
+
+| Místo | 8.1.0 | 8.1.1 |
+|---|---|---|
+| Žernov | ![Řady dříve](qa/lany/810-radky.jpg) | ![Řady nyní](qa/lany/811-radky.jpg) |
+| Sýkořice | ![Starý sad dříve](qa/lany/810-stary_sad.jpg) | ![Starý sad nyní](qa/lany/811-stary_sad.jpg) |
+| Kaskáda | ![Voda dříve](qa/lany/810-kaskada.jpg) | ![Voda nyní](qa/lany/811-kaskada.jpg) |
+
+## Ověření
+
+- Z obou PCK vznikl na stejném rendereru totožný kontrolní součet dat sítí 330 sektorů a matic 717 061 instancí trávy a 237 285 instancí polních plodin. SHA-256 je `476c572e9884aed5aed53552bdf69d87b1157a9d3ac7861711381e97e337a5c3`.
+- Kontrola výsadby v 8.1.1 prošla 36 změnami pozice a šesti přepnutími předvolby. Ověřila zachování všech 39 771 stromů, shodu poloh vyměněných instancí, společné meze vykreslování, hloubku kamery, návrat z perspektivy, přepínání září a opakovaný vstup. Zaznamenala 167 061 jednotlivých kontrol bez chyby.
+- Všechny testy běžely v oddělených profilech. Uložení z 8.0.2 prošlo testem obnovy v 8.1.1 na čtyřech místech. Obnova z kmene a z vody našla bezpečnou zem. Most a lávka zachovaly polohu. Celkem 5 kontrol při zápisu a 16 při obnově.
+- Prošlo 68 testů Pythonu po doplnění cesty k nainstalovaným knihovnám GIS a aktualizaci testu původního volání funkce sektorů. Samostatné testy Godotu V7 a V8 nad PCK ověřily i terén, vegetaci a kolize. Tři sady Node včetně 900 průchodů dialogů skončily bez chyb.
+- Nad exportovaným balíčkem proběhlo všech 23 scén z `tools/test_viii.sh` včetně Tisovky a jabloní. Prošly také dodatečné varianty BRANCH=1 a BRANCH=2. Test zahrnoval mapu, editor, návraty mezi oblastmi, navigaci, přehrávání zvuků, přechody pěšky a obnovu hry. Trasy k 52 místům měřily dohromady 2,91 km. V sadech a u mostů test ušel 367 m a ověřil i spřežení. Test Tisovky zkontroloval oba směry přeletu a záchranu po krátkém skoku. Při kontrole 12 návratů zůstal počet uzlů v aktivním stromu po návratu na 4 240.
+- Export pro Windows x64 proběhl bez chyb. Spustitelný soubor má formát PE32+ x86-64. Ověřené herní testy používají jeho data v linuxovém Godotu. Nativní EXE a spouštěč CMD ve Windows se zde netestovaly.
+
+---
+
 # Patrik VIII · Ozvěny krajiny · Jabloňové lány · 8.1.0
 
 **Spuštění.** Rozbal celý archiv `Patrik-VIII-8.1.0-Windows-x64.zip` do nové složky. Spusť `Patrik/Patrik.exe` vedle `Patrik.pck`. Před otevřením své cesty zálohuj složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim`. Hru i všechny kontroly zde dělí od hráčských dat izolované profily.
