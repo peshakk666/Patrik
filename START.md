@@ -1,11 +1,20 @@
 # PATRIK, CESTA ZA ELOHIM VIII
 ## OZVĚNY KRAJINY
 
-**Vydání 8.0.2** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 8.1.0 · Jabloňové lány** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
 **Přecházíš z VI nebo VII?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
+
+### Dvě procházky pod jabloněmi
+
+Otevři **M → Průzkum** a přibliž mapu obcí. Hledej zelené plochy s jemným obrysem. Čísla na [mapě procházek](docs/qa/lany/Kde-jsou-sady.jpg) označují místa fotografií.
+
+1. **Jabloňové lány · Žernov**. Ze středu Žernova přejdi na východní stranu Tisovky a vydej se k jihovýchodu. Asi po 300 m budeš mezi dlouhými řadami. Pokud už jsi na východním břehu, drž se ho.
+2. **Starý sad · Sýkořice**. Od Kaskády pod rozcestím se vrať na křižovatku. Popojdi asi 15 m po silnici na západ a stoč se k severozápadu. Jdi po levé straně potoka při pohledu na sever. Po necelých 300 m uvidíš Patrikovu uličku mezi širokými korunami.
+
+**Přes Tisovku pěšky.** Postav se mezi dva světlé kameny těsně u vody. Namiř kolmo na protější pár. Současně drž směr vpřed a mezerník až na druhý břeh. V rozložení VI podrž F. S liškami zvol silniční most. Kaskáda leží kousek od sýkořického rozcestí směrem na jihovýchod.
 
 ### První procházka
 

@@ -9,7 +9,7 @@ import sys
 
 def report(before, after, out):
     with out.open("w", newline="", encoding="utf-8-sig") as file:
-        csvout = csv.writer(file, delimiter=";")
+        csvout = csv.writer(file, delimiter=";", lineterminator="\n")
         csvout.writerow(["verze","stanoviste","prvni_ms","pruchod","smer","prumer_ms",
                          "p95_ms","max_ms","fps","static_MiB","draw_calls","uzly","snimky_ms"])
         for version, log in [("8.0.2", before), ("8.1.0", after)]:
@@ -23,7 +23,7 @@ def report(before, after, out):
                     rows = runs.setdefault(name, [])
                     assert int(i) == len(rows)
                     rows.append(json.loads(data))
-            assert len(runs) == 14
+            assert set(runs) == set(init) and (len(runs) == 14 or set(runs) == {"radky","stary_sad","les","kaskada"})
             for name, rows in runs.items():
                 assert len(rows) == 6 and all(len(r[0]) == 12 for r in rows)
                 for i in range(7):

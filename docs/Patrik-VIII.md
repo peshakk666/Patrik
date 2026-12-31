@@ -7,6 +7,12 @@ U studánky se na chvíli zastav. Kohout na hladině ještě udělá krok. Kouse
 
 Rozbal celý balíček pro Windows x64, ponech vedle sebe Patrik.exe a Patrik.pck a spusť Patrik.exe. Na stávající cestě můžeš pokračovat. Před přechodem si zkopíruj složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` a starou instalaci ponech zvlášť. Zdrojový projekt používá Godot 4.7.2 Standard a GL Compatibility.
 
+### Jabloňové lány · 8.1.0
+
+V Žernově zamiř od středu na jihovýchod. V Sýkořicích jdi od rozcestí kousek na západ, pak severozápadním směrem do starého sadu. Na [mapě](qa/lany/Kde-jsou-sady.jpg) jsou obě pěší trasy vyznačené oranžově. Na herním atlasu zapni Průzkum a přibliž krajinu kolem potoka. Světlé kameny značí místa pro krátký přelet. Na lávce stačí jít pěšky.
+
+Běžná jablka v korunách a trávě jsou ozdobou. Jabloň dvou ocasů, Plod přání, výprava s Necachem a odměna za vodu si zachovávají vlastní pravidla. Kaskádu pod rozcestím můžeš objevit i bez přijatého úkolu. Celkový počet výpravních míst zůstává 52.
+
 ### Co zkusit na cestě
 
 **V Sýkořicích** vyhledej Jabloň dvou ocasů. U stromu potvrď otazník v rozhovoru. Ve Studánce liščích stop asi dvacet metrů na jih naber kapku. Když jsi tam byl dřív nebo kapka chybí, vrať se k hladině. Obyčejná voda z jiného místa ti zůstane. Vrať se k jabloni. Odhrň listí pomocí X nebo prohlídky v dialogu. Rozhodnutí lze odložit. Při další návštěvě si prohlédni větev nad zemí nebo břeh napajedla. U ohně můžeš s Janem mluvit o vodě v sadu.

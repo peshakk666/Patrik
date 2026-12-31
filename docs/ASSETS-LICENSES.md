@@ -33,3 +33,9 @@ Výtvarné reference pro proporce a členění jsou [fotogalerie hradu Trosky](h
 ### VIII 8.0.2 · Martinův buben
 
 Soubory `game/byti/drum_center.wav` a `drum_edge.wav` jsou původní syntézou rezonancí blány, nárazu paličky a šumu. Reprodukuje je `python tools/qa_viii/drum.py` se standardní knihovnou Pythonu. Neobsahují externí vzorky ani hlas. Importuj jako 24 kHz mono PCM 16 bitů bez komprese. Rytmus skládá `game/byti/pulse.gd`.
+
+### VIII 8.1.0 · Jabloňové lány
+
+- © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Lokální výřez `data/raw/area.osm` poskytuje sady, administrativní linie, toky, mosty a komunikace. Odvozená prostorová data OSM a jejich vektorové výstupy se řídí ODbL. [Popis odvození a návod](qa/lany/README.md).
+- ČÚZK, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Původní výškové podklady a půdorysy z projektu slouží k usazení stromů, vizualizaci reliéfu a ochraně budov. Podrobnosti viz [zdroje](zdroje.md). Koryto je lokálně upravené pro hru. Kaskáda, kameny přeletu a jednotlivé jabloně představují autorskou interpretaci.
+- Geometrie, shadery a pět nových efektů vznikly v projektu. `tools/brook_audio.py` vytváří proud, dopad vody, listí, dřevo a šplouchnutí syntézou. Žádné nové hlasy ani vzorky třetích stran. Výtvarná vrstva znovu používá původní `wild/lichen.png` a procedurální geometrické funkce V5. Písmo kontrolní mapy je DejaVu Sans a Serif, v mapě jsou pouze rastrové otisky.

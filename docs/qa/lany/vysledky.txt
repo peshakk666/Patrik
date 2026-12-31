@@ -1,0 +1,664 @@
+packtests
+---------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+GRAPH 900 paths, 90 scenes, 0 edges missed, 0 errors.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+RES (1280, 720) canvas [P: (0.0, 0.0), S: (1440.0, 810.0)] compact true
+RES (1366, 768) canvas [P: (0.0, 0.0), S: (1440.0, 810.0)] compact true
+RES (1600, 900) canvas [P: (0.0, 0.0), S: (1440.0, 810.0)] compact false
+RES (1920, 1080) canvas [P: (0.0, 0.0), S: (1440.0, 810.0)] compact false
+RES (2560, 1440) canvas [P: (0.0, 0.0), S: (1440.0, 810.0)] compact false
+CYCLE 12 nodes 4137 memory 390385784
+CYCLE 24 nodes 4137 memory 390398204
+CYCLE 36 nodes 4137 memory 390398268
+CODEX 72 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+STACKS 255
+DECK 1 0 (-39.13, 42.0, 20.48499)
+DECK 1 1 (44.4, 23.2, 17.2)
+DECK 4 0 (-39.13, 42.0, 20.48499)
+DECK 4 1 (44.4, 23.2, 17.2)
+TRAIL 0 (-72.0, -98.0) landmark 8
+TRAIL -11 (-109.0, -165.0) landmark 1
+TRAIL 12 (-122.9755, -155.0049) landmark -1
+TRAIL -12 (-109.0085, -164.983) landmark 1
+TRAIL 2 (-277.0, -237.0) landmark 3
+TRAIL 13 (-297.0, -243.0) landmark -1
+TRAIL -13 (-277.0, -237.0) landmark 3
+TRAIL 3 (-364.0, -153.0) landmark 4
+TRAIL 8 (-433.9873, -136.0104) landmark -1
+TRAIL -8 (-364.0077, -153.0021) landmark 4
+TRAIL 4 (-204.0141, -123.012) landmark 5
+TRAIL 10 (-277.0, -237.0) landmark 3
+TRAIL 7 (-324.9926, -323.9818) landmark 7
+TRAIL -7 (-276.9994, -237.0052) landmark 3
+TRAIL -10 (-204.0, -123.0) landmark 5
+TRAIL 5 (-136.0, -61.0) landmark 6
+TRAIL -5 (-204.0, -123.0) landmark 5
+TRAIL 6 (-109.0, -165.0) landmark 1
+TRAIL 9 (-67.0, -354.0) landmark -1
+TRAIL -9 (-109.0, -165.0) landmark 1
+TRAIL -1 (-40.0, -81.0) landmark 0
+LABYRINTH 30020 steps 3145.41197550483m, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [27945391, 6271636, 919636, 360796, 638180, 6125]
+CYCLE 1 nodes 4240 mem 1037697872 orphans 34940.0
+CYCLE 2 nodes 4240 mem 1043346204 orphans 35508.0
+CYCLE 3 nodes 4240 mem 1047746212 orphans 35508.0
+CYCLE 4 nodes 4240 mem 1048907536 orphans 35508.0
+CYCLE 5 nodes 4240 mem 1047856584 orphans 34940.0
+CYCLE 6 nodes 4240 mem 1048007620 orphans 34940.0
+CYCLE 7 nodes 4240 mem 1051824468 orphans 36183.0
+CYCLE 8 nodes 4240 mem 1052156788 orphans 36183.0
+CYCLE 9 nodes 4240 mem 1051812192 orphans 36183.0
+CYCLE 10 nodes 4240 mem 1050093724 orphans 35508.0
+CYCLE 11 nodes 4240 mem 1050420600 orphans 35508.0
+CYCLE 12 nodes 4240 mem 1052145060 orphans 36183.0
+CYCLES VII failures 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Kontakt ohniště (-1.405165, 0.0, 0.0)
+VILLAGE us terrain/decor/grove/river/tiles/collisions [25042971, 5307631, 906153, 405918, 797737, 7077]
+ELOHIM 16 checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+FOOT npc.jan (0.02, 2.38) 0m
+FOOT fire.seat (0.02, 2.38) 0m
+FOOT fire.echo (0.02, 2.38) 0m
+FOOT fire.embers (-0.775025, 1.937974) 0m
+FOOT fire.soil (-1.81623, 0.522119) 2m
+FOOT fire.hen (-1.81623, 0.522119) 2m
+FOOT fire.courier (-1.81623, 0.522119) 2m
+WALK (-10.58125, -7.616544)
+WALK (-10.64, -14.5884)
+WALK (-6.551799, -53.6476)
+WALK (-20.5488, -72.65245)
+WALK (-37.56635, -79.54045)
+WALK (-51.54716, -92.57883)
+WALK (-61.66058, -96.55322)
+FOOT npc.martin (-70.02998, -95.15322) 147m
+FOOT rock.crack (-68.08502, -94.84427) 149m
+FOOT rock.olivine (-73.97397, -98.55769) 156m
+FOOT rock.quartz (-73.73889, -98.92487) 157m
+FOOT rock.spiral (-75.47401, -102.5971) 165m
+FOOT rock.amethyst (-69.63045, -98.31397) 176m
+Continuous Trosky to Martin 176.470886200666m
+FOOT coop.latch (1342.833, -1255.99) 242m
+FOOT coop.threshold (-0.123903, 1.72) 242m
+FOOT coop.lamp (-1.518922, 32.01262) 275m
+FOOT coop.wheel (-0.877954, 30.18442) 277m
+FOOT coop.bowl (1.365456, 31.17789) 280m
+FOOT npc.ornithus (0.474287, 33.79225) 283m
+FOOT coop.exit (-0.041342, 4.225667) 314m
+VILLAGE us terrain/decor/grove/river/tiles/collisions [42020767, 8899155, 832583, 364126, 724629, 10993]
+FOOT npc.binah (80.85285, -754.2095) 516m
+FOOT pond.willow (81.77458, -754.6555) 517m
+FOOT pond.water (81.77458, -754.6555) 517m
+FOOT pond.ford (81.18378, -755.2891) 518m
+FOOT pond.stone (83.69151, -752.9387) 522m
+FOOT npc.chochma (83.69151, -752.9387) 522m
+FOOT npc.necach (-165.5414, 191.4636) 698m
+FOOT garden.stones (-166.1346, 190.8333) 699m
+FOOT garden.fence (-162.8288, 190.0156) 703m
+FOOT garden.feeder (-162.8288, 190.0156) 703m
+FOOT garden.shelter (-168.0047, 188.4802) 709m
+FOOT garden.path (-166.7946, 187.0737) 710m
+FOOT garden.drain (-166.6831, 186.5541) 711m
+FOOT garden.bridge (-163.8064, 185.4903) 714m
+FOOT garden.sill (-167.799, 183.722) 719m
+FOOT npc.malchut (-167.1139, 183.4344) 720m
+FOOT npc.chick (-165.0008, 183.5527) 722m
+FOOTPATHS 37 objects, 9633 steps, 722.54790732637m, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+via 0 (2758.38, -4484.34)
+via 40 (1967.096, -2880.098)
+via 80 (1884.004, -2362.806)
+via 120 (1749.816, -1841.764)
+via 160 (1292.005, -1217.334)
+via 200 (942.4327, -734.862)
+via 240 (705.7029, -560.7499)
+via 280 (207.9634, -288.7956)
+Reached (-2.0, 0.0, 0.0) distance 6551.99137708545 blocks 0 in 22687ms
+fire (-1.89, 0.0, 0.0)
+fire (-1.78, 0.0, 0.0)
+fire (-1.67, 0.0, 0.0)
+fire (-1.56, 0.0, 0.0)
+fire (-1.45, 0.0, 0.0)
+fire (-1.405312, 0.0, 0.0)
+fire (-1.405115, 0.0, 0.0)
+fire (-1.405251, 0.0, 0.0)
+fire (-1.405107, 0.0, 0.0)
+fire (-1.40525, 0.0, 0.0)
+fire (-1.405107, 0.0, 0.0)
+fire (-1.40525, 0.0, 0.0)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PEAK 0.66818392276764
+GLIDE 3.64940071105957
+DIG true { "old_coin": true }
+SOIL glass_chip (-47.0, -90.0) true
+VILLAGE us terrain/decor/grove/river/tiles/collisions [37891325, 6318271, 770484, 288411, 637555, 9332]
+SOIL wind_seed (-173.0, 201.0) true
+SOIL mud_note (62.0, -755.0) true
+VEIL 105 checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+STONE 1 (222.174, -286.1671) 1
+STONE 2 (598.7156, -485.5761) 2
+STONE 3 (943.1662, -654.3608) 3
+STONE 4 (1023.683, -1064.276) 4
+STONE 5 (1401.549, -1238.118) 5
+STONE 6 (1693.398, -1550.374) 6
+STONE 7 (1858.506, -1958.34) 7
+STONE 8 (1901.663, -2381.083) 8
+VILLAGE us terrain/decor/grove/river/tiles/collisions [44866379, 8585844, 1126474, 478407, 906923, 11317]
+STONE 9 (2036.436, -2823.739) 9
+STONE 10 (2302.672, -3048.796) 10
+STONE 11 (2455.057, -3505.074) 11
+STONE 12 (2650.51, -3958.116) 12
+STONE 13 (2763.467, -4432.363) 13
+WAYS 85 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [43275255, 7018613, 1217844, 407475, 792276, 7106]
+PASS probuzení a dvojice lišek
+PASS mapa obce
+PASS zavření mapy obce
+PASS obyvatel s nabídkou
+PASS sledování obyvatele
+PASS Shift při běhu neblokuje schopnosti
+PASS Alt+N otevře minimapu
+PASS Alt+N obnoví minimapu
+PASS Shift+K
+PASS K
+PASS T na spřežení 1
+PASS T na spřežení 2
+PASS T na spřežení 0
+PASS jízda a zatáčení
+PASS nelze vystoupit za jízdy
+PASS brzda
+PASS couvání
+PASS sesednutí v obci
+PASS spřežení • kompas bez skoku Y
+PASS přechod do lesa
+PASS kompas v sedle za vsí
+PASS obnova v sedle
+PASS sesednutí v lese
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TEST ohen.ask  hrad (0.02, 2.38)
+TEST ohen.who  hrad (0.02, 2.38)
+TEST ohen.ask  hrad (0.02, 2.38)
+TEST ohen.alive  hrad (0.02, 2.38)
+TEST ohen.ask  hrad (0.02, 2.38)
+TEST ohen.name  hrad (0.02, 2.38)
+TEST ohen.ask  hrad (0.02, 2.38)
+TEST plamen.vnimani  hrad (0.02, 2.38)
+VILLAGE us terrain/decor/grove/river/tiles/collisions [42342784, 6745215, 894584, 401622, 817587, 56028]
+TEST voda.binah  obec (79.06, -754.23)
+TEST voda.binah take obec (84.94045, -755.2324)
+TEST voda.breh  obec (82.0, -752.45)
+TEST voda.breh now obec (84.94045, -755.2324)
+TEST voda.ted  obec (84.94045, -755.2324)
+TEST voda.breh  obec (82.0, -752.45)
+TEST voda.breh past obec (80.0, -755.95)
+TEST voda.kure  obec (80.0, -755.95)
+TEST voda.breh  obec (82.0, -752.45)
+TEST voda.breh light obec (85.65, -751.31)
+TEST voda.svetlo  obec (85.65, -751.31)
+TEST voda.breh  obec (82.0, -752.45)
+TEST voda.hlubina  obec (82.0, -752.45)
+TEST voda.touch  obec (82.0, -752.45)
+TEST voda.navrat  hrad (0.02, 2.38)
+TEST plamen.rytmus  hrad (0.02, 2.38)
+TEST martin.intro  hrad (-70.58, -94.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.hreben  hrad (-76.0, -97.95)
+TEST martin.oltar  hrad (-72.0, -98.95)
+TEST martin.chodba  hrad (-68.0, -95.95)
+TEST martin.hmota  hrad (-70.58, -94.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.ticho  hrad (-70.58, -94.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.ticho  hrad (-70.58, -94.95)
+TEST martin.cas  hrad (-70.58, -94.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.hra  hrad (-70.58, -94.95)
+TEST martin.duet  hrad (-70.58, -94.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.hora  hrad (-74.0, -102.95)
+TEST martin.volba  hrad (-70.58, -94.95)
+TEST martin.puklina  hrad (-66.0, -93.95)
+TEST martin.navrat  hrad (0.02, 2.38)
+TEST martin.all  hrad (0.02, 2.38)
+TEST plamen.soucit  hrad (0.02, 2.38)
+TEST coop.dvere  hrad (1341.0, -1253.2)
+TEST coop.meet  cave (0.673452, 35.66993)
+TEST coop.meet look cave (-2.2056, 34.15491)
+TEST coop.stin  cave (0.449661, 35.85271)
+TEST coop.stin dark cave (-2.219215, 34.17636)
+TEST coop.tma  cave (-2.219215, 34.17636)
+TEST coop.voda  cave (2.266834, 33.04264)
+TEST coop.prah  cave (-0.069101, 2.260804)
+TEST coop.doma  cave (-0.069101, 2.260804)
+TEST coop.return  hrad (0.02, 2.38)
+TEST coop.no  hrad (0.02, 2.38)
+TEST plamen.stvoreni  hrad (0.02, 2.38)
+TEST sad.start  hrad (0.02, 2.38)
+TEST sad.doma  obec (-162.9996, 185.3009)
+TEST sad.mapa  obec (-162.9996, 185.3009)
+TEST sad.mapa look obec (-169.0, 183.05)
+TEST sad.prah  obec (-169.0, 183.05)
+TEST sad.mapa  obec (-165.0, 187.05)
+TEST sad.mapa ear obec (-168.0, 184.5)
+TEST sad.voda  obec (-168.0, 184.5)
+TEST sad.mapa  obec (-165.0, 187.05)
+TEST sad.mapa speak obec (-164.66, 190.63)
+TEST sad.dohoda  obec (-165.34, 183.47)
+TEST sad.mapa  obec (-165.0, 187.05)
+TEST sad.volba  obec (-165.34, 183.47)
+TEST sad.desti  obec (-170.0, 189.05)
+TEST sad.ration  obec (-163.0, 189.05)
+TEST sad.navrat  hrad (0.02, 2.38)
+TEST plamen.byti  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.name  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.bird  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.deed  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.mind  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.dont  hrad (0.02, 2.38)
+TEST byti.ja  hrad (0.02, 2.38)
+TEST byti.ticho  hrad (0.02, 2.38)
+TEST byti.tri  hrad (0.02, 2.38)
+TEST byti.vzpominka  hrad (0.02, 2.38)
+TEST byti.volba  hrad (0.02, 2.38)
+TEST byti.volba plant hrad (-2.2, -0.42)
+TEST end.plant  hrad (-2.2, -0.42)
+TEST elohim.epilog  hrad (0.02, 2.38)
+TEST elohim.misto  hrad (0.02, 2.38)
+TEST elohim.misto sit hrad (0.02, 2.38)
+TEST elohim.svedek  hrad (1.36, 2.33)
+BYTI 0 350 checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+1 Stěna stínů above ground -0.00000053405762 rocks 60
+3 Borový hřeben above ground 0.00000061035155 rocks 29
+6 Oltář dvou měsíců above ground -0.00000050862634 rocks 81
+7 Průchod němých above ground -0.00000651041665 rocks 45
+VILLAGE us terrain/decor/grove/river/tiles/collisions [32203291, 5468080, 893453, 280364, 647350, 14308]
+0 Třináctá šprycle above ground 0.90110811591148 rocks 30
+  slope travel 0.23760986328125
+2 Krmítko zapomenutých above ground 0.90014957636595 rocks 30
+  slope travel 0.23997497558594
+4 Studna beze dna above ground 0.90052455291152 rocks 30
+  slope travel 0.238525390625
+5 Zvony utopených above ground 0.90013248473406 rocks 30
+  slope travel 0.24000549316406
+8 Sněm prázdných kápí above ground 0.90012516826391 rocks 30
+  slope travel 0.239990234375
+9 Hodiny obrácené noci above ground 0.90091900713742 rocks 30
+  slope travel 0.23963928222656
+0 Třináctá šprycle above ground 0.90110811591148 rocks 30
+  slope travel 0.23760986328125
+1 Stěna stínů above ground -0.00000053405762 rocks 97
+2 Krmítko zapomenutých above ground 0.90008753538132 rocks 30
+  slope travel 0.239990234375
+3 Borový hřeben above ground 0.00000061035155 rocks 29
+PATRIK checks 101 failures 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+glade 20
+glade 30
+glade 40
+glade 50
+VILLAGE us terrain/decor/grove/river/tiles/collisions [34959629, 4396845, 727144, 291054, 617408, 7770]
+glade 0
+glade 10
+glades 52 max loaded 3 saved 52 meetings 18 water 6 spring true
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+S01, S02 and saves errors = 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PASS sliders
+PASS persist
+PASS reset
+PASS studio
+PASS edit
+PASS canonical audio
+PASS preserve originals
+PASS bulk import
+PASS replace
+PASS audition
+PASS duck
+PASS hold
+PASS restore
+PASS pause
+PASS resume
+PASS unchanged
+PASS redraw without restarting
+PASS change scene
+PASS unvoiced
+PASS scan loose VIII takes
+PASS speech before drum
+PASS silent effects, visual beat
+PASS drum 0
+PASS drum 1
+PASS drum 2
+PASS drum 3
+PASS drum 4
+PASS drum 5
+PASS drum 6
+PASS drum 7
+PASS drum 8
+PASS drum 9
+PASS drum 10
+PASS drum 11
+PASS matching accents
+PASS interruption clears pending beat
+PASS no speech, immediate beat
+MIX checks=37 errors=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [22550671, 3817105, 684779, 232774, 511019, 8900]
+Editor visible, 88 definitions, 1756 village nodes
+After return: play, routes 300 terrain 13 tiles
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [25389915, 3729724, 591584, 243826, 464825, 6703]
+RIPPLES 50 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Map level 0.081 labels 6 objects 20
+Map level 2.0 labels 6 objects 20
+Map level 6.2 labels 6 objects 20
+FAILED 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [26529086, 5042641, 699495, 179618, 642742, 9875]
+PLAYABILITY 52 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [23596318, 5132840, 661439, 317122, 660393, 10974]
+RETURNS 127 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+APPROACH 19 (2077.5, -2742.0) 22.5 m
+APPROACH 24 (1774.5, -1872.0) 20.2 m
+APPROACH 27 (1600.5, -1300.5) 23.7 m
+APPROACH 29 (1099.5, -1275.0) 14.8 m
+APPROACH 30 (1012.5, -1038.0) 15.9 m
+APPROACH 32 (934.5, -727.5) 14.2 m
+APPROACH 14 (2773.5, -4320.0) 13.5 m
+APPROACH 15 (2476.5, -3603.0) 14.8 m
+APPROACH 16 (2164.5, -2926.5) 13.6 m
+APPROACH 17 (1966.5, -2892.0) 14.8 m
+APPROACH 18 (2047.5, -2811.0) 35.1 m
+APPROACH 20 (1975.5, -2593.5) 35.6 m
+APPROACH 21 (1893.0, -2394.0) 16.2 m
+APPROACH 22 (1831.5, -2175.0) 18.1 m
+APPROACH 23 (1831.5, -2004.0) 13.5 m
+APPROACH 25 (1723.5, -1753.5) 20.9 m
+APPROACH 26 (1692.0, -1560.0) 27.7 m
+APPROACH 28 (1344.0, -1242.0) 15.3 m
+APPROACH 31 (960.0, -960.0) 16.2 m
+APPROACH 33 (946.5, -657.0) 14.8 m
+APPROACH 34 (901.5, -594.0) 14.8 m
+APPROACH 35 (799.5, -514.5) 14.2 m
+APPROACH 36 (676.5, -546.0) 15.7 m
+APPROACH 37 (597.0, -484.5) 34.2 m
+APPROACH 38 (562.5, -415.5) 18.1 m
+APPROACH 39 (208.5, -291.0) 15.1 m
+APPROACH 40 (354.0, -300.0) 87.4 m
+APPROACH 41 (730.5, -412.5) 58.4 m
+APPROACH 42 (-321.0, -405.0) 90.0 m
+APPROACH 43 (-207.0, -994.5) 83.6 m
+APPROACH 44 (717.0, -1474.5) 137.7 m
+APPROACH 45 (1297.5, -2332.5) 20.0 m
+APPROACH 46 (3091.5, -3720.0) 15.7 m
+APPROACH 47 (2476.5, -2955.0) 32.8 m
+APPROACH 48 (3241.5, -4974.0) 26.7 m
+APPROACH 49 (1564.5, -3862.5) 69.1 m
+APPROACH 50 (-391.5, 100.5) 35.6 m
+APPROACH 51 (2631.0, -5208.0) 45.0 m
+VILLAGE us terrain/decor/grove/river/tiles/collisions [16521998, 3177320, 432402, 168329, 421400, 7564]
+APPROACH 0 (-164.3, 245.8) 20.8 m
+APPROACH 1 (-124.5, 131.6) 18.5 m
+APPROACH 2 (-169.3, 267.6) 21.0 m
+APPROACH 3 (-158.8, 248.2) 19.9 m
+APPROACH 4 (6.299999, -786.5) 35.0 m
+APPROACH 5 (49.6, -740.4) 38.5 m
+APPROACH 6 (-145.6, -694.5) 45.5 m
+APPROACH 7 (154.0, -663.2) 14.1 m
+APPROACH 8 (129.2, -471.6) 8.0 m
+APPROACH 9 (-1.5, -502.0) 175.0 m
+APPROACH 10 (268.1, 99.7) 22.2 m
+APPROACH 11 (154.1, 831.7) 22.2 m
+APPROACH 12 (359.3, -1000.8) 15.9 m
+APPROACH 13 (-103.9, 1048.8) 17.2 m
+ACCESS 52 sites, 52 rides, 2905.9092568527 m, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [15451187, 3527985, 539713, 211277, 462352, 6778]
+FLY 1 side 1 0 run false height 0.71 from (-131.5656, 188.8536) to (-131.5148, 188.8157) normal -1.69642341136932 max 0.31732553243637 rescues 1
+FLY 1 side 1 4 run true height 0.71 from (-131.5656, 188.8536) to (-131.5656, 188.8536) normal -1.75979578495026 max 2.42090082168579 rescues 1
+FLY 1 side 1 80 run false height 0.71 from (-131.5656, 188.8536) to (-128.0509, 186.835) normal 2.26395153999329 max 0.0634388923645 rescues 0
+FLY 1 side -1 0 run false height 0.71 from (-128.7454, 186.7476) to (-128.7962, 186.7855) normal -1.69640207290649 max 0.31708440184593 rescues 1
+FLY 1 side -1 4 run true height 0.71 from (-128.7454, 186.7476) to (-128.7454, 186.7476) normal -1.75979578495026 max 2.4210319519043 rescues 1
+FLY 1 side -1 80 run false height 0.71 from (-128.7454, 186.7476) to (-132.2602, 188.7663) normal 2.26407051086426 max 0.06356190890074 rescues 0
+FLY 0 side 1 0 run false height 0.71 from (105.5131, -470.3952) to (105.5724, -470.3728) normal -1.69658160209656 max 0.31709215044975 rescues 1
+FLY 0 side 1 4 run true height 0.71 from (105.5131, -470.3952) to (105.5131, -470.3952) normal -1.75995945930481 max 2.42119574546814 rescues 1
+FLY 0 side 1 80 run false height 0.71 from (105.5131, -470.3952) to (109.1067, -468.5201) normal 2.26430678367615 max 0.06363611668348 rescues 0
+FLY 0 side -1 0 run false height 0.71 from (108.8061, -469.1516) to (108.7468, -469.174) normal -1.69659578800201 max 0.31721714138985 rescues 1
+FLY 0 side -1 4 run true height 0.71 from (108.8061, -469.1516) to (108.8061, -469.1516) normal -1.75995945930481 max 2.42105650901794 rescues 1
+FLY 0 side -1 80 run false height 0.71 from (108.8061, -469.1516) to (105.2127, -471.0267) normal 2.26413536071777 max 0.06349289417267 rescues 0
+FLY 1 side 1 80 run false height 0.45 from (-131.5656, 188.8536) to (-128.067, 186.7505) normal 2.30164265632629 max 0.06345628201962 rescues 0
+FLY 0 side -1 12 run true height 0.85 from (108.8061, -469.1516) to (108.8061, -469.1516) normal -1.75995945930481 max 2.6285617351532 rescues 1
+FLY 1 side -1 80 run true height 0.85 from (-128.7454, 186.7476) to (-132.7103, 188.6693) normal 2.56662487983704 max 0.06940469145775 rescues 0
+TISOVKA 24 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [13420993, 3023543, 425233, 159877, 430017, 6298]
+OK village ear (-154.314, 212.0969)
+OK full loop pad (-154.314, 212.0969)
+OK full loop proud (-154.314, 212.0969)
+OK full loop listi (-154.314, 212.0969)
+OK dry graph to 272 doors (-154.314, 212.0969)
+OK overlay Jabloňové lány · Žernov (-154.314, 212.0969)
+OK overlay Starý sad · Sýkořice (-154.314, 212.0969)
+OK overlay Kaskáda pod rozcestím (-154.314, 212.0969)
+OK overlay Mělký brod (-154.314, 212.0969)
+OK overlay Lávka v zahradě (-154.314, 212.0969)
+OK overlay Betonová lávka (-154.314, 212.0969)
+OK overlay Most na silnici 282 (-154.314, 212.0969)
+OK overlay Přelet přes Tisovku (-154.314, 212.0969)
+OK overlay Přelet přes Tisovku (-154.314, 212.0969)
+OK walk (-147.0, 174.0) (-147.4149, 176.1948)
+OK walk (-138.0, 182.0) (-139.9039, 180.8262)
+OK walk (-154.314, 212.097) (-153.3575, 210.0618)
+OK walk (-185.0, 244.0) (-183.4894, 242.3385)
+OK walk (-190.0, 264.0) (-189.3569, 261.8519)
+OK walk (-154.314, 212.097) (-155.5798, 213.8862)
+OK dry route (-155.5798, 213.8862)
+OK between rows (297.8002, -438.2216)
+OK saved trunk (291.559, -465.304)
+OK solid trunk (291.115, -465.304)
+OK between rows (-307.6014, -80.5814)
+OK saved trunk (-294.903, -105.284)
+OK solid trunk (-295.376, -105.2839)
+OK both ways 3.0 (-523.5873, 1285.532)
+OK vehicle rules (-519.647, 1289.599)
+OK rail (-518.9025, 1288.882)
+OK both ways 6.5 (-677.7617, 986.0812)
+OK vehicle rules (-675.492, 975.967)
+OK rail (-678.0699, 974.9207)
+OK fox bridge 1 (-669.3768, 965.4345)
+OK fox bridge -1 (-678.4482, 987.7675)
+OK reuse on return (-154.314, 212.0969)
+LANY 367.471384211967m, 0 errors
+
+walk3
+-----
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [22629048, 3443066, 510161, 215206, 326390, 9959]
+reached (110.2478, -588.0776)
+reached (155.5487, -553.4394)
+reached (222.1898, -524.0472)
+reached (257.8133, -474.6835)
+reached (307.998, -437.6314)
+reached (261.0032, -472.5292)
+reached (224.4588, -521.0029)
+reached (158.9075, -551.1328)
+reached (111.9492, -585.2831)
+reached (113.8704, -615.906)
+metres 590.093561675341
+reached (-157.9632, 174.8549)
+reached (-170.5567, 162.4377)
+reached (-178.3814, 136.9682)
+reached (-207.0597, 80.82103)
+reached (-235.0239, 28.8207)
+reached (-254.9976, -7.189053)
+reached (-299.7632, -68.30515)
+reached (-257.2092, -10.63603)
+reached (-237.0171, 25.19899)
+reached (-208.9878, 77.1739)
+reached (-179.9065, 133.1337)
+reached (-172.559, 159.0256)
+reached (-161.2718, 173.3998)
+reached (-148.0389, 173.92)
+metres 588.703827776015
+WALK 1178.79738945136m, 0 errors
+
+migfinal
+--------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+MIGRATION 5 checks, 0 errors
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [21760435, 2634043, 455237, 136867, 288366, 5538]
+RESTORE kmen (291.115, -465.304) -> (292.055, -465.3042)
+RESTORE naplav (-130.242, 187.935) -> (-131.7645, 189.072)
+RESTORE most (-675.492, 975.967) -> (-675.4919, 975.967)
+RESTORE lavka (-519.647, 1289.599) -> (-519.647, 1289.599)
+MIGRATION 16 checks, 0 errors
+
+flight_side/log
+---------------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+VILLAGE us terrain/decor/grove/river/tiles/collisions [17204951, 2550493, 361407, 158518, 240414, 6053]
+pred-odletem (-131.5656, 188.8536) wet=false air=false
+prelet (-130.1444, 187.7926) wet=true air=true
+pristani (-128.1651, 186.3149) wet=false air=false
+FLIGHT PHOTOS 5 checks, 0 errors
+
+finalpcm
+--------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+AUDIO listi 1 6.5 6.5
+AUDIO pad 1 6.5 6.5
+AUDIO proud 1 6.5 6.5
+AUDIO splash 1 1.0 1.0
+AUDIO drevo 1 0.25 0.25
+
+slow.log
+--------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [58784382, 10807565, 606158, 272903, 581352, 6802]
+FLY 1 side 1 0 run false height 0.71 from (-131.5656, 188.8536) to (-131.5148, 188.8157) normal -1.69642341136932 max 0.31732553243637 rescues 1
+FLY 1 side 1 4 run true height 0.71 from (-131.5656, 188.8536) to (-131.5656, 188.8536) normal -1.75979578495026 max 2.42090082168579 rescues 1
+FLY 1 side 1 80 run false height 0.71 from (-131.5656, 188.8536) to (-128.0509, 186.835) normal 2.26395153999329 max 0.0634388923645 rescues 0
+FLY 1 side -1 0 run false height 0.71 from (-128.7454, 186.7476) to (-128.7962, 186.7855) normal -1.69640207290649 max 0.31708440184593 rescues 1
+FLY 1 side -1 4 run true height 0.71 from (-128.7454, 186.7476) to (-128.7454, 186.7476) normal -1.75979578495026 max 2.4210319519043 rescues 1
+FLY 1 side -1 80 run false height 0.71 from (-128.7454, 186.7476) to (-132.2602, 188.7663) normal 2.26407051086426 max 0.06356190890074 rescues 0
+FLY 0 side 1 0 run false height 0.71 from (105.5131, -470.3952) to (105.5724, -470.3728) normal -1.69658160209656 max 0.31709215044975 rescues 1
+FLY 0 side 1 4 run true height 0.71 from (105.5131, -470.3952) to (105.5131, -470.3952) normal -1.75995945930481 max 2.42119574546814 rescues 1
+FLY 0 side 1 80 run false height 0.71 from (105.5131, -470.3952) to (109.1067, -468.5201) normal 2.26430678367615 max 0.06363611668348 rescues 0
+FLY 0 side -1 0 run false height 0.71 from (108.8061, -469.1516) to (108.7468, -469.174) normal -1.69659578800201 max 0.31721714138985 rescues 1
+FLY 0 side -1 4 run true height 0.71 from (108.8061, -469.1516) to (108.8061, -469.1516) normal -1.75995945930481 max 2.42105650901794 rescues 1
+FLY 0 side -1 80 run false height 0.71 from (108.8061, -469.1516) to (105.2127, -471.0267) normal 2.26413536071777 max 0.06349289417267 rescues 0
+FLY 1 side 1 80 run false height 0.45 from (-131.5656, 188.8536) to (-128.067, 186.7505) normal 2.30164265632629 max 0.06345628201962 rescues 0
+FLY 0 side -1 12 run true height 0.85 from (108.8061, -469.1516) to (108.8061, -469.1516) normal -1.75995945930481 max 2.6285617351532 rescues 1
+FLY 1 side -1 80 run true height 0.85 from (-128.7454, 186.7476) to (-132.7103, 188.6693) normal 2.56662487983704 max 0.06940469145775 rescues 0
+TISOVKA 24 checks, 0 errors
+
+npc.log
+-------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [67321013, 13725218, 788907, 271679, 747028, 50416]
+NPC integration: 0 failures
+
+editor.log
+----------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [50230936, 4369437, 838480, 321274, 840888, 6232]
+EDITOR 5 checks, 0 failures
+
+f8.log
+------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [45153802, 4539898, 683070, 207016, 569558, 8176]
+VILLAGE us terrain/decor/grove/river/tiles/collisions [71757423, 6840009, 1691647, 696580, 910365, 74139]
+EDITOR 65 checks, 0 failures
+
+v8.log
+------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [68195709, 8858889, 1417486, 517872, 1097216, 11676]
+OK V8: 6655 runtime checks
+
+houses.log
+----------
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+VILLAGE us terrain/decor/grove/river/tiles/collisions [53127749, 6287375, 1009340, 379381, 770437, 11250]
+HOUSES 286 wall palettes 8 roof palettes 5 contrasting gables 198 ridge caps 249 failures 0
+
+caragain
+--------
+WorkerThreadPool: 3 threads, 1 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Using "default" pen tablet driver...
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tests/smoke_vehicle.gd remapped: res://tests/smoke_vehicle.gd
+Loading resource: res://assets/house.gdshader remapped: res://assets/house.gdshader
+Completed load for: 'res://assets/house.gdshader' remapped 'res://assets/house.gdshader' at thread -1
+Loading resource: res://assets/lantern.gdshader remapped: res://assets/lantern.gdshader
+Completed load for: 'res://assets/lantern.gdshader' remapped 'res://assets/lantern.gdshader' at thread -1
+Loading resource: res://assets/window.gdshader remapped: res://assets/window.gdshader
+Completed load for: 'res://assets/window.gdshader' remapped 'res://assets/window.gdshader' at thread -1
+Loading resource: res://assets/v11/surface.gdshader remapped: res://assets/v11/surface.gdshader
+Completed load for: 'res://assets/v11/surface.gdshader' remapped 'res://assets/v11/surface.gdshader' at thread -1
+Loading resource: res://assets/foliage.gdshader remapped: res://assets/foliage.gdshader
+Completed load for: 'res://assets/foliage.gdshader' remapped 'res://assets/foliage.gdshader' at thread -1
+Loading resource: res://assets/grass.gdshader remapped: res://assets/grass.gdshader
+Completed load for: 'res://assets/grass.gdshader' remapped 'res://assets/grass.gdshader' at thread -1
+Completed load for: 'res://tests/smoke_vehicle.gd' remapped 'res://tests/smoke_vehicle.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://assets/v8/idle.wav remapped: res://assets/v8/idle.wav
+Loading resource: res://.godot/imported/idle.wav-3504dc05841dfd4164c96b39ce42197b.sample remapped: res://.godot/imported/idle.wav-3504dc05841dfd4164c96b39ce42197b.sample
+Completed load for: 'res://assets/v8/idle.wav' remapped 'res://assets/v8/idle.wav' at thread -1
+Loading resource: res://assets/v8/rev.wav remapped: res://assets/v8/rev.wav
+Loading resource: res://.godot/imported/rev.wav-9caa9c0fde55d70e1a03fa7372c557ea.sample remapped: res://.godot/imported/rev.wav-9caa9c0fde55d70e1a03fa7372c557ea.sample
+Completed load for: 'res://assets/v8/rev.wav' remapped 'res://assets/v8/rev.wav' at thread -1
+Loading resource: res://assets/v8/tires_asphalt.wav remapped: res://assets/v8/tires_asphalt.wav
+Loading resource: res://.godot/imported/tires_asphalt.wav-ef6f13562de2a4d082de92476c9497ed.sample remapped: res://.godot/imported/tires_asphalt.wav-ef6f13562de2a4d082de92476c9497ed.sample
+Completed load for: 'res://assets/v8/tires_asphalt.wav' remapped 'res://assets/v8/tires_asphalt.wav' at thread -1
+Loading resource: res://assets/v8/tires_gravel.wav remapped: res://assets/v8/tires_gravel.wav
+Loading resource: res://.godot/imported/tires_gravel.wav-1de80b2db2dd8c220e57a8389e2f0e67.sample remapped: res://.godot/imported/tires_gravel.wav-1de80b2db2dd8c220e57a8389e2f0e67.sample
+Completed load for: 'res://assets/v8/tires_gravel.wav' remapped 'res://assets/v8/tires_gravel.wav' at thread -1
+Loading resource: res://assets/v8/ignition.wav remapped: res://assets/v8/ignition.wav
+Loading resource: res://.godot/imported/ignition.wav-50ae7b679b89f6d87740384e865bce44.sample remapped: res://.godot/imported/ignition.wav-50ae7b679b89f6d87740384e865bce44.sample
+Completed load for: 'res://assets/v8/ignition.wav' remapped 'res://assets/v8/ignition.wav' at thread -1
+Loading resource: res://assets/v8/horn.wav remapped: res://assets/v8/horn.wav
+Loading resource: res://.godot/imported/horn.wav-426e01a7b5a055427ad0f08e2eebd168.sample remapped: res://.godot/imported/horn.wav-426e01a7b5a055427ad0f08e2eebd168.sample
+Completed load for: 'res://assets/v8/horn.wav' remapped 'res://assets/v8/horn.wav' at thread -1
+Loading resource: res://assets/v8/brake.wav remapped: res://assets/v8/brake.wav
+Loading resource: res://.godot/imported/brake.wav-6601ca12f43aed4b07998e5ddf56167e.sample remapped: res://.godot/imported/brake.wav-6601ca12f43aed4b07998e5ddf56167e.sample
+Completed load for: 'res://assets/v8/brake.wav' remapped 'res://assets/v8/brake.wav' at thread -1
+OK: forward, fence, brake, reverse
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+
+node
+----
+900 průchodů, 90 scén, neprošlé volby []
+OK · Q0–Q6 a tři dočasné úkoly, obnova, rady, revize, odměny, volná hra
+OK · offline HTML, obousměrné návraty, obnova, staré callbacky, výpadek úložiště, epilog
+
+py
+--
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 46.220s
+OK

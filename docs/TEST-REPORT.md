@@ -1,3 +1,64 @@
+# Patrik VIII · Ozvěny krajiny · Jabloňové lány · 8.1.0
+
+**Spuštění.** Rozbal celý archiv `Patrik-VIII-8.1.0-Windows-x64.zip` do nové složky. Spusť `Patrik/Patrik.exe` vedle `Patrik.pck`. Před otevřením své cesty zálohuj složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim`. Hru i všechny kontroly zde dělí od hráčských dat izolované profily.
+
+[Průvodce sadů a reprodukce](qa/lany/README.md) · [Pěší mapa](qa/lany/Kde-jsou-sady.jpg) · [Výpis kontrol](qa/lany/vysledky.txt) · [Tabulka sadů](qa/lany/sady.csv)
+
+| Ověřená část | Hodnota |
+|---|---|
+| Výchozí lokální větev | jablonove-lany z 6caf30030e9ffe1b1710d432808b663d9b23f6ae · 8.0.2 |
+| Revize kódu a dat hry | `6e7392fecec8a77ac94e8b6418e413d0cea5f04e` |
+| Engine a cíl | Godot 4.7.2 Standard ed1daf0bf, GL Compatibility, Windows Desktop x86-64 |
+| Patrik.pck · 114 476 540 B | `86c9b0a6dd16d19ec23bb7de5319379e85ef3d802692b56c97e41965356bc42e` |
+| Patrik.exe · 109 127 680 B | `071c3405f8cc8a3741a661d53046ec4f4468771f0f051da880858fa17aab6849` |
+
+Větvení příběhu, hlavní scéna, hlasy, hudba, ID míst, počet objevů i formát uložených cest zůstávají stejné. Dodatečný skript pro fotografování, tabulky, kontrola ukončení testovacího vozidla a dokumentace nemění provozní logiku PCK. Vydání zůstává místní.
+
+## Zjištění, zásahy a opakované zkoušky
+
+| Pozorování a příčina | Oprava | Výsledek nové zkoušky |
+|---|---|---|
+| Dekorace V5 až V7 dávaly i do ovocných sadů běžné dřeviny. Některé hranice tvoří vícedílné relace. | Sjednocený výřez OSM, ochranná pásma, filtr hlavní i záložní vrstvy, výsadba se stabilním klíčem. | 35 057 jabloní v Žernově a 4 714 v Sýkořicích. Kontroly bodů, otvorů, rozestupů a dvou generování prošly. U čtyř prostorových souborů se shodují SHA-256. |
+| Barva potoka na původním rastru nedávala korytu hloubku. Reliéf násypu zvedal proud. | Lokální síť 0,5 m, společný profil vody a pohybu, nová ústí, oddělená hladina, kaskáda pod rozcestím a skalní stupně. | Sestup profilu, okraje buněk, kameny, čitelnost proudu a návaznost na obou koncích zkontrolovány v testech a vybraných záběrech. |
+| Krátký běžecký skok mohl překonat úzkou vodu, držený směr po pádu mohl znovu strhnout postavu. | Měřená šířka, kontrola trajektorie a délky držení, návrat na původní stranu s možností ihned se znovu odrazit. | 24 kontrol Tisovky v normálním běhu a znovu při simulované kadenci 20 FPS. Fotosekvence se skutečným vstupem ověřila zem, let nad vodou a přistání bez záchrany. |
+| Po změně koryta vedly staré pěší hrany vodou. U nájezdů se lišil povrch mostovky a terénu. | Vyřazeno 9 hran a doplněny čtyři spojky. Sdílený profil podloží, spojitá mostovka a zábradlí. Bezpečné místo pro vystoupení. | Souvislý suchý graf k 272 vstupům. Pěšky tam a zpět přes 3m betonovou lávku i 6,5m most. Lišky přejely silnici 282 oběma směry a šlo sesednout. Boční kolize průchod neutnuly. |
+| Staré uložení mohlo ležet v novém kmeni nebo vodě. Uložení během letu by obnovilo mokrý bod. | Výběr suchého místa na stejné straně, korekce kmene, využití platné mostovky a bezpečného bodu odrazu. | Přenos ze skutečného PCK 8.0.2 do konečného 8.1.0, čtyři syntetické pozice, 5 + 16 kontrol. Kmen posun o 0,94 m, voda o 1,90 m, oba mosty do 1 mm. Pět plamenů, dvě vody, vypnuté sledování, režim navigace a úhel kamery zůstaly. Uložení ve vzduchu ověřeno zvlášť. |
+| Při importu zvuku se zkrátila smyčka vody přibližně na 1,32 s kvůli měření délky ze stlačených dat. Příliš brzké ukončení testu auta zanechalo aktivní přehrávače. | PCM 24 kHz, konec smyčky v počtu vzorků podle délky zvuku, správný posluchač v obci. Před ukončením testu auta vypnout obsazení a nechat doběhnout zvuk. | V novém PCK mají proud, dopad vody a listí celých 6,5 s. Znovu spuštěné vozidlo prošlo bez původní zprávy o uvolnění. |
+| Přímá zkratka při návratu k rozcestí se zastavila u (−151, 167). Také výchozí úhel při fotografování letu překryl Patrika starší korunou. | Pěší trasa vede po kraji silnice přes (−160, 175). Přelet vyfotografován z boku při skutečném ovládání. | Obě cesty do sadů a zpět bez přesunu uvnitř výletu. Záběr z boku má viditelný odraz i dopad. Přímou zkratku jsme neuvolňovali a starý strom může z jednoho směru dál překážet ve výhledu. |
+
+## Provedené kontroly
+
+- Před úpravou proběhlo 21 scén, 61 testů Pythonu a tři sady Node. Na 24 pokusech ve starém světě měl skok po třech snímcích držení dosah přibližně 1,77–2,63 m a při 110 snímcích 3,04–5,12 m podle rozběhu, nastavení a per.
+- Po úpravě prošlo všech 68 testů Pythonu a tři sady Node. Celá sada `tools/test_viii.sh` prošla ze zdrojového projektu a znovu nad finálním PCK, v obou případech 23 scén a návratový kód 0. Graf pokryl 900 průchodů v 90 scénách bez vynechané hrany. Hlavní varianta prošla 350 kontrolami, samostatné větve 348 a 342. Pouť peří 101, Duchovní zrak 105, cesty 85, návraty 127, ovladatelnost 52. Zahrnuty jsou obě volby vody, Necach před i po rozhodnutí, jednorázová odměna, tůň, zahrada, kurník a Martin.
+- Přístupy k 52 místům a návraty od blízkých cest činily 2 905,91 m s 52 jízdami. Dalších 37 předmětů 722,55 m, hlavní trasa 6 551,99 m bez blokace a labyrint 3 145,41 m. `lany` pokryl 367,47 m včetně souvislého pohybu od cesty k rozcestí, vyhlídce, Jabloni dvou ocasů a Studánce liščích stop, uliček v sadech, kontaktu s kmeny a mostů. Dvě samostatné vycházky přímo k místům fotografií a zpět přidaly 1 178,80 m. Hráč stál na začátku každého výletu u cesty. Trasa používá pohyb těla a kolize, A* pouze navrhuje směr.
+- Let používá události klávesnice. Obě místa, oba směry, výchozí rozložení, VI, vlastní Y, šikmý let, pauza, obnova, výška 0,45–0,85 m, bez per a se třemi pery. Při chůzi a předčasném puštění v testovaných variantách došlo k jedné záchraně. Při drženém skoku Patrik přistál přes vodu.
+- Pracovní obec, domy (286), V8 (6 655 kontrol), jízda, NPC i editor prošly. Editor bez přepínače 5 kontrol, s přepínačem 65. Ruční jména a data se neměnila. Dvanáct návratů v testu VII drželo 4 240 uzlů. Po návratu do obce zůstala stejná instance, stejný počet skupin stromů, čtyři zvukové zdroje řeky a aktivní posluchač.
+- Vykreslené kontroly sektorů pokryly 12 přechodů tam i zpět pěšky a se spřežením. Zkouška přípravy sektorů před i po změně hlásí nula bezpečnostních selhání. Deset kontrol vyhlídek prošlo. Mapa na třech úrovních měla 6, 10 a 14 popisků bez hlášeného překryvu. Na finálním exportu zachyceno 13 pohledů do obcí, atlasu a na mosty včetně ranní mlhy, deště a noci a tři fáze přeletu.
+
+## Výkon
+
+Linux, AMD EPYC 7763, limit dvou CPU, Mesa 25.0.7 llvmpipe LLVM 19.1.7, OpenGL Compatibility 864 × 486, nízká předvolba, počasí 1, zvuk Dummy, bez synchronizace V-Sync. [Úplný přehled](qa/lany/mereni.csv) obsahuje 14 pohledů ve dvou verzích, 3 průjezdy každým směrem, po 12 snímcích. Rozlišuje čas do prvního zobrazení a samostatné další průjezdy. Jde o pohyb kamery nad předem definovanou krátkou trasou. Záznam odrazu v tomto měření má řízenou výšku. Samotný let s fyzikou má vlastní test a snímky.
+
+Při dlouhém běhu ovlivnily časy souběžné testy na CPU. Výchozí běh používal 8.0.2, první srovnání 8.1.0 bylo před opravou zvukové smyčky. Následující [opakování čtyř míst](qa/lany/samostatne.csv) proběhlo samostatně nad oběma finálními PCK bez dalšího běžícího testu. Všechny dvojice v tabulce uvádějí 8.0.2 → 8.1.0. Časy jsou v ms. Paměť je maximum statické alokace Godotu v MiB, volání a uzly jsou maxima z odečtů na konci průjezdu.
+
+| Pohled | První zobrazení | Průměr | P95 | Maximum | FPS | MiB | Volání | Uzly |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Žernovské řady | 22 134 → 28 252 | 284 → 523 | 348 → 609 | 372 → 666 | 3,52 → 1,91 | 1161 → 1210 | 186 → 200 | 32 636 → 36 979 |
+| Sýkořický sad | 488 → 692 | 311 → 372 | 413 → 442 | 822 → 489 | 3,22 → 2,69 | 1175 → 1233 | 160 → 163 | 31 870 → 35 946 |
+| Kaskáda | 1158 → 2040 | 324 → 365 | 382 → 431 | 386 → 478 | 3,08 → 2,74 | 1188 → 1253 | 335 → 342 | 32 998 → 35 883 |
+| Návrat do lesa | 1131 → 1099 | 151 → 145 | 188 → 176 | 206 → 222 | 6,62 → 6,88 | 1196 → 1261 | 225 → 225 | 4560 → 4560 |
+
+První žernovský pohled zahrnuje inicializaci obou obcí. Při tomto průchodu zabral terén 20,00 s, dekorace a příprava scény 4,16 s, sady 0,45 s, voda se zvuky a efekty 0,20 s, okolní dlaždice 0,27 s a aktivace lokálních kolizí 0,008 s. Větší počet korun v žernovském výhledu výrazně zvyšuje čas snímku při vykreslování na procesoru. Návrat do lesa nezvýšil počty vykreslovacích volání a uzlů. Pro další optimalizaci má prioritu cena blízké geometrie, množství buněk v paměti a první tvorba terénu. Při testu přípravy sektorů bez grafiky zůstaly průchody bezpečné, ojedinělé blokace v zatíženém prostředí přetrvávají.
+
+## Meze ověření
+
+- EXE je zkontrolován jako PE32+ x86-64. PCK byl spuštěn v Godotu 4.7.2 na Linuxu. **Nativní běh Windows 10/11, zařízení pro přehrávání zvuku, samostatná GPU ani 1920 × 1080 nebyly k dispozici.** Na běžném PC zbývá provést [ruční ověření](qa/8.0.2/pc.md), poslech včetně pauzy a chůze mezi povrchy a nové měření. Zvuková kontrola se týkala dat, pozic zdrojů, mixu a délky smyček.
+- Záběry pokrývají vybrané denní a noční podmínky, déšť a mlhu. Zkoušky nepokrývají každý strom ze všech úhlů ani každou kombinaci počasí, nastavení, přístupů a délky hry. Graf k 272 dveřím ověřuje dostupnost v navigaci. Nedokládá samostatnou fyzickou návštěvu každého domu.
+- Vodní shader simuluje lesk, proud a pěnu. Plné zrcadlení okolní scény a volitelný efekt květů v Duchovním zraku nejsou součástí tohoto vydání. Změny lesa, Trosek a Martinova místa se soustředily na materiály, paty zdí a skály. Původní kompozice těchto oblastí zůstala.
+- Předchozí protokoly následují beze změny. Jejich kontrolní součty patří k tehdejším balíčkům.
+
+---
+
 # Patrik VIII · Ozvěny krajiny · vydání 8.0.2
 
 | Ověřená část | Hodnota |

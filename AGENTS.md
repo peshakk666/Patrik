@@ -101,3 +101,7 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - `wilderness.claimed` ukládá samostatné předměty. Starou pozici bez tohoto klíče inicializuj kopií `found`, nikdy z množství v brašně. Setkání 32-2 nech opakovatelné a odměnu jednorázovou.
 - Podzemní navigaci počítej přes `tracker.cave_leg`. Zachovej náhled deníku bez změny zaměření kompasu.
 - Nové testy `returns` a `approaches` jsou součástí úplné sady VIII. Pro ukázku bubnu použij `DRUM_DEMO=/tmp/Buben.wav bash tools/test_viii.sh mix`. AudioStreamWAV musí zůstat v PCM bez komprese.
+
+## Patrik VIII 8.1.0
+- Při změnách geometrie obcí opravte společný zdroj v `tools/lany.py` nebo `tools/tisovka.py`. Přepočtěte celý malý balík `game/lany` příkazem `python -m tools.lany` a zkontrolujte `tests/test_lany.py`. V5–V7, questové stromy a původní výšky se nepřepisují. Dodržte pořadí dekorací, platnost indexů závisí na něm.
+- Ponechte `lany/*.bin` a `lany/*.json` ve Windows exportu. Proveďte testy `tisovka` a `lany` i nad PCK. Před obnovou z 8.0.2 viz `docs/qa/lany/README.md`. Ukázky tras jsou pouze v testovacích skriptech.

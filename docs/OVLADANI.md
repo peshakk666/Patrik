@@ -49,3 +49,10 @@ U ohně před posledním plamenem nabízí **R** rovněž odpočinek. Po pátém
 ### Vývojářské nástroje
 
 F8 nebo Ctrl + Shift + I otevírá nástroje obyvatel. Nejprve sesedni. Při spuštění uvnitř editoru může Godot zachytit F8. V balíčku je i Spustit-NPC-editor.cmd. V obcích používá VII Alt + F pro volnou kameru, Alt + N pro minimapu, Alt + V pro režim kamery, Alt + G pro původní vozidlo, Alt + J pro sezónu a Alt + K pro počasí. V předvolbě VI zůstávají i původní varianty se Shiftem. F6/F7 jsou technické přepínače kvality obce a 1 až 5 přepínají vrstvy. Zkratky nástrojů a některé lokální funkce obcí jsou pevné.
+
+### Tisovka · 8.1.0
+
+- V atlasu (**M**, vrstva **Průzkum**) si přibliž potok. Najdi **Přelet přes Tisovku**. V Sýkořicích je kousek po proudu od kaskády. Další možnost je jižně od středu Žernova.
+- Sesedni na suché zemi. Najdi dvojici světlých kamenů u hrany břehu a otoč kameru k protějšímu páru. Přímo mezi kameny současně stiskni a drž **W + mezerník** až do přistání. V předvolbě VI je to **W + F**. Při vlastním rozložení použij akci Skok. Nápověda u břehu přebírá hlavní klávesu. Pera ani rozběh nepotřebuješ.
+- Krátké klepnutí nestačí. Když spadneš do vody, Patrik se oklepe na původním břehu. Povol směr a zkus nový odraz. Uložení během přeletu tě po načtení vrátí na výchozí břeh.
+- Mělký brod a lávky umožňují pěší cestu. Pro spřežení použij silnici 282. Na mapce procházek v příručce jsou jen severní a střední části obcí, oba velké mosty leží dál na jih.

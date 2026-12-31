@@ -75,3 +75,7 @@ Rozhovory u ohně doplňují stávající kapitoly. Cesta.gd dál rozhoduje o po
 Soubor světa zůstává ve formátu 1. Volitelný údaj `serial` rozliší dva zápisy v téže sekundě. Pohled na obec je v `village_view`, měřítko jeskyně v `memory.rpg.cave.zoom`. Příběh dál ověřuje přehrání historie v `byti/state.gd`. Pomocný modul `echo/save_files.gd` před výměnou kontroluje obsah nového souboru a zachovává dvojici pozic pro každý druh uložení. Nečitelný soubor lze bezpečně odsunout po obnově jeho zálohy. Záznam s vyšší neznámou verzí se nezmění.
 
 Scénu pozastavuje i běžná nabídka přes Esc. Ovládání v pauze přebírá vrstva rozhraní a hudební přehrávač zůstává dostupný. Vnější atlas promítá podzemní cíle na vstup do kurníku. Kompas pod zemí vychází z místního tvaru chodby.
+
+## 8.1.0 · Jabloňové lány
+
+`game/lany/map.json` obsahuje příslušnost ke gridu, obrysy s otvory, říční profily, změny navigace a potlačené dekorace. Přepočet je offline. Dva proudy zlib jsou pole float32 little-endian. Záznam stromu má 5 čísel (X, Z, varianta, měřítko, úhel v radiánech). Buňka koryta má 51 čísel (index, 25 dvojic výška a maska). Původní síť 2 m zůstává mimo kapsy s jemnější sítí. Kódování čtou `grove.gd` a `channel.gd`. Polohu herního světa vkládá atlas jednou přes ORIGIN. Uložené pozice zůstávají ve stejném formátu. Vlastní body, vizuální efekty a oznámení u břehu nepřidávají příběhové příznaky.
