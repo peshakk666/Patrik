@@ -150,6 +150,7 @@ func take_place(p,heading):
 			var angle=heading+PI*ceilf(i*.5)/6.*(-1 if i%2 else 1)
 			var pos=p-Vector3.BACK.rotated(Vector3.UP,angle)*offset
 			if offset>0:
+				if village and app.village.terrain.channel.covered(Vector2(p.x,p.z),Vector2(pos.x,pos.z)):continue
 				var ray=PhysicsRayQueryParameters3D.create(Vector3(p.x,level(p)+.81,p.z),Vector3(pos.x,level(pos)+.81,pos.z),1|4|8)
 				ray.exclude=[get_rid()]
 				if get_world_3d().direct_space_state.intersect_ray(ray):continue

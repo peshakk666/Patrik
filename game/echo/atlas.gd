@@ -6,6 +6,7 @@ const GOLD=Color("f6c465")
 const CYAN=Color("79fae3")
 const IVORY=Color("f0e2d5")
 var app
+var chart=preload("res://lany/chart.gd").new()
 var info
 var center=NORTH+EXTENT*.5
 var zoom=.081
@@ -160,6 +161,8 @@ func entry(name_key,pt,kind,scale_at,extra={}):
 	d.merge(extra,true)
 	features.append(d)
 func prepare():
+	for mark in chart.points:
+		entry(mark[0],mark[1]+app.ORIGIN,"site",mark[3],{"info":mark[2].capitalize(),"source":"osm" if mark[2] in ["sad","lávka","most"] and mark[0]!="Lávka v zahradě" else "fiction","landmark":mark[2]})
 	clip_contents=true
 	mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var r=app.rpg
@@ -235,6 +238,7 @@ func label_point(row,occupied,box):
 	var fs={"active":16,"task":15,"town":17,"address":13}.get(kind,14)
 	var col=Color({"active":Color("79c9ff"),"town":IVORY,"task":CYAN,"site":Color("d9b2fe"),"address":Color("f2cb9a")}.get(kind,Color("d4d8de")),alpha)
 	var sign="new" if row.get("available",false) else "return" if row.get("turnin",false) else "target"
+	if row.has("landmark"):col=Color(Color({"sad":"d6ef95","vodopád":"8fdcf0","přelet":"ffe2ab"}.get(row.landmark,"eee7cf")),alpha)
 	if kind=="task" and sign!="target":col=Color(GOLD,alpha)
 	if row.get("done"):
 		sign="done"
@@ -251,6 +255,12 @@ func label_point(row,occupied,box):
 			draw_circle(x,9,Color("102638"))
 			draw_circle(x,9,col,false,1.35,true)
 			draw_texture(preload("res://labyrinth/art.gd").icon(sign,col.to_html(false),17),x-Vector2(8.5,8.5))
+		elif row.has("landmark"):
+			var hue=Color({"přelet":"ffe187","sad":"c9ea77","vodopád":"6ceaff"}.get(row.landmark,"fff6e6"))
+			draw_circle(x,6,Color("192936"))
+			if row.landmark=="přelet":
+				draw_arc(x,4,PI,TAU,12,hue,2.,true)
+			else:draw_circle(x,3.8,hue)
 		elif row.has("field"):
 			var n=app.wild.progress(row.field)
 			var hue=Color(["9286a6","e9b574","d59bfb","87dab7"][n])
@@ -288,6 +298,7 @@ func _draw():
 	draw_rect(box,Color("080f1c"))
 	var tex=Rect2(project(NORTH),EXTENT*zoom)
 	draw_texture_rect(preload("res://echo/map/atlas.png"),tex,false,Color("abbbce"))
+	if enabled(1) and zoom>.19:chart.draw(self,project(app.ORIGIN),zoom,false)
 	var view=Rect2(to_world(Vector2.ZERO),size/zoom)
 	draw_set_transform(project(Vector2.ZERO),0,Vector2.ONE*zoom)
 	if zoom>.34:geometry(roads,Color("d6c6a575"),clampf(zoom*1.2,.9,6.),view)

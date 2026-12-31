@@ -61,6 +61,10 @@ void fragment(){
     soil*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
     soil+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-water)*(1.-path);
     float wet=rain*smoothstep(.15,.83,vein.g*.4+growth*.8);
+    // Fine seams of lichen soften the tracks. Leave their centres readable.
+    float rim=4.*path*(1.-path);
+    soil=mix(soil,base*vec3(.74,1.07,.69),rim*.45*moss);
+    soil*=1.-.12*court*(1.-smoothstep(.19,.62,vein.r));
     vec3 surface=soil*(.97-.29*wet);
     if(water>0.){
         float rip=sin(TIME+p.x*4.+sin(p.y))*cos(p.y*6.-TIME*.72);

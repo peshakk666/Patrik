@@ -26,6 +26,8 @@ void fragment(){
 	vec3 brick=texture(face,p.xy).rgb*w.z+texture(face,p.zy).rgb*w.x+texture(face,p.xz).rgb*w.y;
 	float runoff=smoothstep(.68,.92,sin(uv.x*13.+.22*sin(uv.y*3.))*.6+.29*sin(uv.x*29.)+.22*cos(uv.y*3.));
 	ALBEDO=brick*tint*mix(vec3(1.),vec3(.48,.62,.48),runoff);
+	float foot=1.-smoothstep(.08,1.42,world.y+.16*sin(uv.x*3.1));
+	ALBEDO*=mix(vec3(1.),vec3(.65,.78,.67),foot*(.59+.4*runoff));
 	ROUGHNESS=.86-.32*runoff;
 	vec3 grain_n=texture(chips,uv).rgb*2.-1.;
 	vec3 t=normalize(cross(n,abs(n.y)>.94?vec3(1.,0.,0.):vec3(0.,1.,0.)));

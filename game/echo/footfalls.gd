@@ -13,6 +13,8 @@ var echo=AudioStreamPlayer.new()
 var decay=0.
 func _ready():
 	add_child(echo)
+	var wood=preload("res://lany/drevo.wav")
+	clips.wood=[wood,wood,wood,wood]
 	for kind in ["leaf","rock","trail"]:
 		clips[kind]=[]
 		for i in 4:clips[kind].append(load("res://echo/sound/"+kind+str(i)+".wav"))

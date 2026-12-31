@@ -411,8 +411,12 @@ func set_quality(value:int):
 	for node in batches:
 		if is_instance_valid(node): adjust_batch(node)
 
-func plants(rows: Array,parent: Node3D):
-	for row in rows:
+func plants(rows: Array,parent: Node3D,suppression=[]):
+	var skip={}
+	for id in suppression:skip[int(id)]=true
+	for index in rows.size():
+		if skip.has(index):continue
+		var row=rows[index]
 		var p:=vec(row[1])
 		var size:float=row[2]
 		var angle:float=row[3] if row.size()>3 else fmod(absf(p.x*7.31+p.z*2.73),TAU)
@@ -452,15 +456,59 @@ func lines(fences: Array,bridges: Array,fence_layer: Node3D,road_layer: Node3D):
 		rails.append(Transform3D(Basis.IDENTITY.scaled(Vector3(.15,1.15,.15)),a+Vector3.UP*.55))
 	batch(fence_layer,"fence",rails)
 	for deck in bridges:
-		for i in range(1,deck[1].size()):
-			var a:=vec(deck[1][i-1])
-			var b:=vec(deck[1][i])
-			if a.distance_to(b)<.01: continue
-			var obj:=MeshInstance3D.new()
-			obj.mesh=primitive("bridge")
-			obj.transform=beam(a,b,deck[0],.18)
-			road_layer.add_child(obj)
-			obj.create_trimesh_collision()
+		crossing(road_layer,deck[1],deck[0])
+
+# One continuous surface. Consecutive spans share a transverse edge at bends.
+func crossing(parent,rows,width):
+	var road=width>4.
+	var mesh=SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var sections=[]
+	for i in rows.size():
+		var p=vec(rows[i])+Vector3.UP*.1
+		var forward=(vec(rows[mini(i+1,rows.size()-1)])-vec(rows[maxi(0,i-1)])).slide(Vector3.UP).normalized()
+		var side=forward.cross(Vector3.UP)
+		sections.append([p,side])
+		for sign_side in [-1,1]:
+			var post=p+side*(width*.5-.09)*sign_side
+			box_detail("iron",post+Vector3.UP*.48,0,Vector3(.1,1.,.1))
+			box_detail("bridge",post+Vector3.UP*.11,0,Vector3(.2,.22,.2))
+			box_detail("cream",post+Vector3.UP*.9,0,Vector3(.115,.12,.115))
+		if i==0 or i==rows.size()-1:
+			var end=p+forward*(.28 if i==0 else -.28)
+			var depth=3.85 if road else 1.65
+			place("stonewall",beam(end-side*width*.5-Vector3.UP*depth*.5,end+side*width*.5-Vector3.UP*depth*.5,.48,depth))
+		if not i:continue
+		var start=sections[i-1][0]
+		var normal=sections[i-1][1]
+		var l=start-normal*width*.5
+		var r=start+normal*width*.5
+		var a=p-side*width*.5
+		var b=p+side*width*.5
+		# Clockwise in Godot when viewed from above.
+		Art.triangle(mesh,l,a,r,Color.WHITE)
+		Art.triangle(mesh,a,b,r,Color.WHITE)
+		if road and i%3==2:
+			place("white",beam(start+Vector3.UP*.012,p+Vector3.UP*.012,.082,.016))
+		for sign_side in [-1,1]:
+			var u=start+normal*(width*.5-.09)*sign_side
+			var v=p+side*(width*.5-.09)*sign_side
+			place("bridge",beam(u-Vector3.UP*.18,v-Vector3.UP*.18,.29,.48))
+			place("iron",beam(u-Vector3.UP*.39,v-Vector3.UP*.39,.22,.14))
+			fence_collision(u,v,parent)
+			for height in [.42,.96]:
+				place("shutter_blue" if road else "shutter",beam(u+Vector3.UP*height,v+Vector3.UP*height,.1,.092))
+			if road:
+				var inward=sign_side*.24
+				place("white",beam(u-normal*inward+Vector3.UP*.012,v-side*inward+Vector3.UP*.012,.087,.015))
+		place("bridge",beam(start-Vector3.UP*.18,p-Vector3.UP*.18,width-.12,.283))
+	mesh.generate_normals()
+	var obj=MeshInstance3D.new()
+	obj.mesh=mesh.commit()
+	obj.material_override=mat("iron" if road else "bridge")
+	parent.add_child(obj)
+	obj.create_trimesh_collision()
+	flush(parent)
 
 func drains(rows: Array,parent: Node3D):
 	for row in rows:
@@ -473,6 +521,17 @@ func drains(rows: Array,parent: Node3D):
 			var dir:=(b-a).slide(Vector3.UP).normalized()
 			if dir.length_squared()<.5: continue
 			var side:=dir.cross(Vector3.UP)
+			if row.id in ["w195420740","w195420741"]:
+				var levels=[332.64,332.5] if row.id=="w195420740" else [317.1935,317.12]
+				a.y=levels[row.ends.find(pair)]
+				place("iron",beam(a-side*.97+Vector3.UP*.43,a+side*.97+Vector3.UP*.43,.14,1.08))
+				for k in [-1,1]:
+					var wall=a+side*k*1.08
+					place("stonewall",beam(wall-dir*.82+side*k*.23,wall+dir*.48,.44,1.88))
+					place("bridge",beam(wall-dir*.82+side*k*.23+Vector3.UP*.96,wall+dir*.48+Vector3.UP*.96,.49,.18))
+				place("stonewall",beam(a-side*1.43+Vector3.UP*1.14,a+side*1.43+Vector3.UP*1.14,.91,.53))
+				flush(culvert)
+				continue
 			# Three concrete pieces leave the water opening visible.
 			for offset in [-.63,.63,0.0]:
 				var piece:=MeshInstance3D.new()

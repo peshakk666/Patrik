@@ -610,6 +610,7 @@ func save_path(slot):
 	if title or editing:return false
 	if in_village():village.residents.save_game()
 	var p=point()
+	if in_village():p=village.river.safe_save(p-ORIGIN)+ORIGIN
 	chapter.sync()
 	journey.sync()
 	tracker.sync()

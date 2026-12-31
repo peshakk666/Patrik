@@ -2,6 +2,8 @@ extends Node3D
 const DIRECTORY="res://generated/"
 var terrain=preload("res://terrain.gd").new()
 var objects=preload("res://objects.gd").new()
+var grove=preload("res://lany/grove.gd").new()
+var river=preload("res://lany/river.gd").new()
 var avatar
 var help:=false
 var player:=CharacterBody3D.new()
@@ -81,7 +83,9 @@ func _ready():
 		return
 	cfg=data("world")
 	add_child(terrain)
+	var t0=Time.get_ticks_usec()
 	terrain.setup(cfg,DIRECTORY)
+	var t1=Time.get_ticks_usec()
 	add_child(objects)
 	for key in ["Budovy","Vegetace","Silnice","Voda","Ploty"]:
 		var layer:=Node3D.new()
@@ -109,9 +113,9 @@ func _ready():
 		var plants:Array=[]
 		for i in original.size():
 			if not skip.has(i):plants.append(original[i])
-		objects.plants(plants+v6.get("extra",[])+v7.get("extra",[]),layers.Vegetace)
+		objects.plants(plants+v6.get("extra",[])+v7.get("extra",[]),layers.Vegetace,terrain.channel.data.get("skip",[]))
 	else:
-		objects.plants(data("vegetation"),layers.Vegetace)
+		objects.plants(data("vegetation"),layers.Vegetace,terrain.channel.data.get("fallback",[]))
 	objects.lines(data("fences"),data("bridges"),layers.Ploty,layers.Silnice)
 	objects.drains(data("culverts"),layers.Voda)
 	objects.garden_fences(v6.get("fences",[]),layers.Ploty)
@@ -167,9 +171,19 @@ func _ready():
 		capsule.radius=.265
 		shape.position.y=-.38
 	player.add_child(avatar)
+	layers.Vegetace.add_child(grove)
+	layers.Voda.add_child(river)
+	var t2=Time.get_ticks_usec()
+	if terrain.channel.data:grove.setup(self)
+	var t3=Time.get_ticks_usec()
+	if terrain.channel.data:river.setup(self)
+	var t4=Time.get_ticks_usec()
 	player.position=objects.vec(cfg.spawn)+Vector3.UP*1.1
 	terrain.update_at(player.position,player.position)
+	var t5=Time.get_ticks_usec()
 	objects.update_tree_collisions(player.position)
+	if OS.get_environment("VI_ISOLATED")=="yes":
+		print("VILLAGE us terrain/decor/grove/river/tiles/collisions ",[t1-t0,t2-t1,t3-t2,t4-t3,t5-t4,Time.get_ticks_usec()-t5])
 	add_child(camera)
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	camera.size=32
@@ -211,6 +225,14 @@ func teleport_local(point:Vector2):
 	if is_instance_valid(car):
 		hint="Před teleportem nejprve vystup z auta (G)."
 		return
+	river.reset()
+	point=terrain.channel.restore(point)
+	if not grove.clear_at(point):
+		for i in 16:
+			var candidate=point+Vector2.RIGHT.rotated(i*TAU/16.)*.94
+			if grove.clear_at(candidate) and not terrain.channel.wet(candidate,.38):
+				point=candidate
+				break
 	var p:=Vector3(point.x,0,point.y)
 	if not terrain.inside(p): return
 	p.y=terrain.elevation(p)+2
@@ -468,11 +490,18 @@ func _physics_process(dt: float):
 			if pressed(KEY_SPACE) and not free: player.velocity.y=5.4
 		else: player.velocity.y-=18*dt
 		var previous:=player.position
+		player.velocity=river.guard_bank(player.velocity)
 		player.move_and_slide()
+		if terrain.channel.data and not free:
+			river.move(previous,dt)
 		if pilgrimage:avatar.air=not player.is_on_floor()
 		if pilgrimage:
 			var actual:Vector3=player.position-previous
 			actual.y=0.
+			if river.flapping>0.:
+				river.flapping-=dt
+				avatar.air=true
+				avatar.glide=false
 			avatar.animate(actual.normalized(),actual.length()/dt,dt)
 		else:avatar.animate(dir,speed,dt)
 		if not terrain.inside(player.position): player.position=previous
@@ -482,6 +511,9 @@ func _physics_process(dt: float):
 	terrain.update_at(view_center if watched else (focus if free else player.position),player.position,watched)
 	move_camera(dt)
 	objects.update_lod(dt,view_center if watched else (focus if free else player.position),camera.position)
+	if terrain.channel.data:
+		grove.refresh(view_center)
+		river.tick(dt)
 	map_ui.update_marker(player.position,car.rotation.y if is_instance_valid(car) else yaw)
 	hud.text="ŽERNOV  /  ČESKÝ RÁJ     ·     %.0f m Bpv\nUTM 33N   %.0f E   %.0f N     ·     %d FPS     ·     H  ovládání" % [terrain.elevation(player.position),cfg.origin[0]+player.position.x,cfg.origin[1]-player.position.z,Engine.get_frames_per_second()]
 	hud.text+="\n"+weather.status()+"  ·  "+("Kapota auta" if is_instance_valid(car) and camera_mode==2 else ("Kamera za autem" if is_instance_valid(car) and camera_mode==1 else VIEWS[camera_mode]))+"  ·  "+QUALITY[quality]+(" (auto)" if auto_quality else "")
@@ -546,7 +578,7 @@ func vehicle_exit(vehicle:Vehicle):
 	var space:=get_world_3d().direct_space_state
 	for local in [Vector3(vehicle.width_m*.5+.85,0,0),Vector3(-vehicle.width_m*.5-.85,0,0),Vector3(0,0,vehicle.length_m*.5+.9),Vector3(0,0,-vehicle.length_m*.5-.9)]:
 		var point:Vector3=vehicle.global_transform*local
-		if not terrain.inside(point):continue
+		if not terrain.inside(point) or terrain.channel.wet(Vector2(point.x,point.z),.38):continue
 		var ray:=PhysicsRayQueryParameters3D.create(point+Vector3.UP*2.4,point-Vector3.UP*2.4,1)
 		ray.exclude=[player.get_rid(),vehicle.get_rid()]
 		var hit:=space.intersect_ray(ray)

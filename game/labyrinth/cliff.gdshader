@@ -32,7 +32,9 @@ void fragment(){
 	float reef=sin(3.41*p.y+.45*sin(p.x*3.)+arm.r);
 	vec3 chalk=mix(vec3(1.55,1.22,.91),vec3(1.92,1.74,1.42),.52+.46*reef);
 	chalk*=1.+.059*shell-.17*smoothstep(.88,1.,shell)*smoothstep(.36,.83,band);
-	vec3 hue=mix(chalk,vec3(.39,.65,.38),moss);
+	float seam=smoothstep(.72,.99,band)*smoothstep(.18,.61,arm.g);
+	vec3 hue=mix(chalk,vec3(.39,.65,.38),clamp(moss+seam*.31,0.,1.));
+	hue*=1.-.17*seam;
 	ALBEDO=tex*hue*(1.+.085*band-.16*smoothstep(.92,1.,band))*COLOR.rgb;
 	EMISSION=vec3(.011,.013,.022)*(.56+.44*tex.r);
 	ROUGHNESS=clamp(arm.g,.56,1.);

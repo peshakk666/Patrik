@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 global uniform float v4_season;
 global uniform float v4_wet;
+uniform sampler2D orchards : filter_linear,repeat_disable;
 uniform sampler2D crop_mask : filter_nearest, repeat_disable;
 uniform sampler2D land : filter_linear, repeat_disable;
 uniform sampler2D water : filter_linear, repeat_disable;
@@ -52,6 +53,7 @@ void fragment(){
     if(v4_season>2.5){c=mix(c,vec3(.84,.9,.91),(.68+.3*patch)*(1.0-rocky*.45));}
     if(v4_season<.5){c*=vec3(.98,1.05,1.0);}
     vec4 w=texture(water,UV);vec4 r=texture(roads,UV);
+    w.a*=1.-UV2.x;
     float trail=texture(trails,UV).r;
     float path_alpha=max(r.a,trail);
     float rural=max(trail,smoothstep(.015,.07,r.r-r.g));
@@ -102,7 +104,16 @@ void fragment(){
     float moss=smoothstep(.35,.76,growth*.7+vein.r*.3);
     c*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
     c+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-cover)*(1.-path_alpha);
+    vec4 garden=texture(orchards,UV);
+    float lane=smoothstep(.07,.31,garden.a);
+    float canopy=1.-garden.b;
+    vec3 wheel=mix(c*vec3(1.42,1.05,.82),gravel*vec3(1.07,.89,.53),.14*patch);
+    c=mix(c,mix(wheel,meadow*vec3(.51,.68,.50),canopy*.75),lane*(1.-path_alpha));
+    c*=1.-lane*canopy*.46;
+    float shelf=smoothstep(.02,.85,UV2.y)*(1.-path_alpha);
+    vec3 shingles=mix(gravel*.83,texture(cobbles,g*1.1).rgb,noise(g*1.7));
+    c=mix(c,shingles*vec3(.62,.72,.69),shelf);
     ALBEDO=c*mix(vec3(0.92,0.98,0.97),vec3(0.79,0.89,1.0),v4_wet);
-    ROUGHNESS=mix(.94-v4_wet*.32,.16+v4_wet*.12,cover);
+    ROUGHNESS=mix(.94-v4_wet*.32-.21*shelf,.16+v4_wet*.12,cover);
     SPECULAR=mix(.22,.46,cover);
 }

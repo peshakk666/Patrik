@@ -35,7 +35,7 @@ func grid_path(goal,radius,attempt):
 			var p=base+Vector2(id)*GRID
 			var foot=w.chapter.ground(p)
 			q.transform.origin=foot+Vector3.UP*.76
-			if space.intersect_shape(q,1):
+			if (village and w.village.terrain.channel.wet(p,.36)) or space.intersect_shape(q,1):
 				if id!=first:grid.set_point_solid(id)
 				continue
 			var cost=p.distance_to(start)+p.distance_to(goal)*.34
@@ -51,7 +51,9 @@ func step(dir,d):
 	if village:
 		var actor=w.village.player
 		actor.velocity=Vector3(dir.x*minf(4.,d*60.),-.74,dir.y*minf(4.,d*60.))
+		var previous=actor.position
 		actor.move_and_slide()
+		w.village.river.move(previous,1./60.)
 	else:w.move_to(dir*minf(.109,d))
 	length+=here().distance_to(p)
 	steps+=1

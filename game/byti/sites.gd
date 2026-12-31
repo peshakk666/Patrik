@@ -190,6 +190,12 @@ func garden():
 	for i in range(-3,4):
 		var slab=f.box(bridge,Vector3(0,.19,.24*i),Vector3(1.3,.12,.199),wood)
 		if i==1 and s.has("open") and not fixed:slab.rotation.z=.31
+	for side in [-.58,.58]:
+		f.box(bridge,Vector3(side,.085,0),Vector3(.1,.16,1.89),wood)
+		for z in [-.71,.71]:
+			f.cyl(bridge,Vector3(side,.26,z),.075,.94,wood)
+			f.cyl(bridge,Vector3(side,.65,z),.082,.063,rock)
+		f.box(bridge,Vector3(side,.702,0),Vector3(.085,.081,1.59),wood)
 	var fence=group("garden.fence")
 	for i in range(-5,6):
 		if abs(i)<=1 and fixed and s.has("garden"):continue

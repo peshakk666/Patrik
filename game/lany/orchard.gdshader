@@ -1,0 +1,42 @@
+shader_type spatial;
+render_mode cull_disabled, diffuse_lambert;
+global uniform float v4_season;
+global uniform float v4_wet;
+global uniform float v4_wind;
+global uniform float v4_dark;
+uniform vec3 patrik;
+uniform sampler2D dapples: filter_linear_mipmap,repeat_enable;
+uniform float wind_gain=1.;
+varying vec3 world;
+varying float col;
+void vertex(){
+    world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    col=fract(dot(MODEL_MATRIX[3].xz,vec2(.227,.312)));
+    float roll=sin(world.x*.36+world.z*.19-TIME*1.72)+.32*sin(world.z*1.7-TIME*2.7);
+    VERTEX.xz+=vec2(.045,.018)*v4_wind*wind_gain*roll*smoothstep(1.1,3.8,VERTEX.y);
+}
+void fragment(){
+    vec3 ray=world-patrik;
+    vec3 look=INV_VIEW_MATRIX[2].xyz;
+    float t=dot(ray,look);
+    float keep=smoothstep(.36,1.35,length(ray-look*t));
+    if(t>0. && fract(dot(floor(FRAGCOORD.xy),vec2(.75488,.56984)))>keep) discard;
+    vec3 c=COLOR.rgb;
+    bool crown=c.g>c.r*1.04 && c.g>c.b;
+    if(c.r>.7 && c.r>c.g*1.19)c*=vec3(1.29,1.04,.94);
+    if(crown){
+        vec2 surface=world.xz+world.y*vec2(.55,.34);
+        vec3 tex=texture(dapples,surface*.63).rgb;
+        float twig=tex.r*.71+tex.b*.29;
+        float shade=smoothstep(.24,.76,twig);
+        c*=mix(vec3(.39,.61,.57),vec3(.99+.17*col,1.19,.86),shade);
+        c*=.84+.19*max(0.,dot(NORMAL,vec3(-.44,.68,.57)));
+        if(v4_season>1.5)c=mix(c,vec3(.72,.25+.23*col,.046),.62);
+        if(v4_season>2.5)c=mix(c,vec3(.75,.82,.84),.67);
+        if(v4_season<.5 && twig>.64)c=vec3(1.,.79,.74);
+    }
+    if(v4_season>2.5 && c.r>c.g*1.35 && c.r>.57)discard;
+    ALBEDO=c*(1.-.17*v4_wet);
+    ROUGHNESS=(crown?.76:.6)-v4_wet*.29;
+    EMISSION=c*(.091+.19*v4_dark);
+}

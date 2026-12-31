@@ -153,14 +153,20 @@ func _physics_process(dt):
 	var muted=w.weather.muted
 	var duck=w.get_parent().veil.spirit.duck
 	if w.car!=null or not w.player.is_on_floor():moving=0.
-	steps.advance(dt,moving,"rock" if w.terrain.is_road(p) else "leaf",0. if muted else options.effects)
+	var xy=Vector2(p.x,p.z)
+	var step_kind="rock" if w.terrain.is_road(p) or w.terrain.channel.deck(xy) else "leaf"
+	if xy.distance_to(Vector2(-162,184.5))<1.02:step_kind="wood"
+	elif step_kind=="leaf" and w.terrain.channel.near(xy,3.):step_kind="trail"
+	steps.advance(dt,moving,step_kind,0. if muted else options.effects)
 	var north=clampf((-p.z+170.)/700.,0.,1.)
 	music.volume_db=linear_to_db(.0001 if muted or suppress else .205*options.music*sqrt(duck))
 	mist.volume_db=linear_to_db(.0001 if muted else .051*options.ambience*duck)
 	var env=w.weather.environment
-	env.fog_height=p.y-3.
-	env.fog_height_density=.014
-	env.fog_light_color=Color("466d83").lerp(Color("776994"),north)
+	var mist=1.-smoothstep(.15,2.,absf(w.weather.hours-6.75))
+	var amber=1.-smoothstep(.39,2.1,absf(w.weather.hours-17.35))
+	env.fog_height=p.y-3.+mist*2.7
+	env.fog_height_density=.014+.023*mist
+	env.fog_light_color=Color("466d83").lerp(Color("776994"),north).lerp(Color("b2c9c2"),mist*.47)
 	env.fog_density=(.00167 if w.camera_mode==0 else .008)*(1.55 if w.weather.weather==3 else 1.)
 	env.fog_density*=options.mist*w.get_parent().weather.fog*(1.+.45*w.get_parent().veil.visual)
 	env.fog_enabled=options.fog
@@ -169,7 +175,7 @@ func _physics_process(dt):
 	env.ambient_light_energy=.55+.1*w.weather.daylight
 	w.weather.moon.light_energy=.33
 	w.sun.light_energy=.12+.59*w.weather.daylight+w.weather.flash
-	w.sun.light_color=Color("ffe0b9").lerp(w.weather.veil_hue,w.weather.dusk_weight)
+	w.sun.light_color=Color("ffe0b9").lerp(Color("ffb564"),amber*.68).lerp(w.weather.veil_hue,w.weather.dusk_weight)
 	env.ambient_light_color=env.ambient_light_color.lerp(w.weather.veil_hue,.38*w.weather.veil_weight)
 	env.fog_light_color=env.fog_light_color.lerp(w.weather.veil_hue,.58*w.weather.veil_weight)
 	RenderingServer.global_shader_parameter_set("v4_dark",.83-.22*w.weather.daylight)

@@ -1,4 +1,5 @@
 extends Node3D
+var channel=preload("res://lany/channel.gd").new()
 var meta: Dictionary
 var heights: PackedFloat32Array
 var material := ShaderMaterial.new()
@@ -23,8 +24,10 @@ const V6=preload("res://assets/v6_art.gd")
 
 func setup(config: Dictionary, directory: String):
 	meta = config
+	channel.setup(config,directory)
 	heights = FileAccess.get_file_as_bytes(directory+"height.f32").to_float32_array()
 	material.shader = preload("res://assets/ground.gdshader")
+	material.set_shader_parameter("orchards",preload("res://lany/parcely.png"))
 	material.set_shader_parameter("lichen",preload("res://wild/lichen.png"))
 	material.set_shader_parameter("grass_detail",preload("res://assets/art.gd").texture("meadow"))
 	material.set_shader_parameter("grit",preload("res://assets/art.gd").texture("gravel"))
@@ -73,12 +76,19 @@ func h(x: int,z: int) -> float:
 	return heights[clampi(z,0,meta.nz-1)*int(meta.nx)+clampi(x,0,meta.nx-1)]
 
 func elevation(p: Vector3) -> float:
+	var deck=channel.deck(Vector2(p.x,p.z))
+	if deck:return deck[1]
+	return bed(p)
+
+func bed(p:Vector3)->float:
 	var x := clampf(grid_x(p.x),0,meta.nx-1)
 	var z := clampf(grid_z(p.z),0,meta.nz-1)
 	var i := mini(floori(x),meta.nx-2)
 	var j := mini(floori(z),meta.nz-2)
 	x-=i
 	z-=j
+	var at=channel.quads.get(j*900+i)
+	if at!=null:return channel.patch_y(at,x,z)
 	if x+z<=1:
 		return h(i,j)*(1-x-z)+h(i+1,j)*x+h(i,j+1)*z
 	return h(i+1,j+1)*(x+z-1)+h(i+1,j)*(1-z)+h(i,j+1)*(1-x)
@@ -138,6 +148,8 @@ func sector(key: Vector2i) -> MeshInstance3D:
 	var normals := PackedVector3Array()
 	var uv := PackedVector2Array()
 	var indices := PackedInt32Array()
+	var patches=[]
+	var detail=PackedVector2Array()
 	for row in nz:
 		for col in nx:
 			var x := x0+col
@@ -146,13 +158,20 @@ func sector(key: Vector2i) -> MeshInstance3D:
 			normals.append(Vector3(h(x-1,z)-h(x+1,z),2*meta.step,h(x,z-1)-h(x,z+1)).normalized())
 			uv.append(Vector2(float(x)/(meta.nx-1),float(z)/(meta.nz-1)))
 			if col+1<nx and row+1<nz:
+				var address=channel.quads.get(z*900+x)
+				if address!=null:
+					patches.append([address,x,z])
+					continue
 				var i := row*nx+col
 				indices.append_array(PackedInt32Array([i,i+1,i+nx,i+1,i+nx+1,i+nx]))
+	detail.resize(vertices.size())
+	for patch in patches:channel.append_patch(patch[0],patch[1],patch[2],vertices,normals,uv,detail,indices)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX]=vertices
 	arrays[Mesh.ARRAY_NORMAL]=normals
 	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_TEX_UV2]=detail
 	arrays[Mesh.ARRAY_INDEX]=indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
@@ -260,4 +279,9 @@ func is_road(p:Vector3)->bool:
 
 func vehicle_allowed(p:Vector3)->bool:
 	if not inside(p):return false
+	var xy=Vector2(p.x,p.z)
+	var deck=channel.deck(xy)
+	if deck:return deck[0]==1
+	var stream=channel.near(xy,6.)
+	if stream:return stream[4]>stream[2]+.45
 	return water_mask==null or mask_pixel(water_mask,map_uv(p)).a<.2 or is_road(p)

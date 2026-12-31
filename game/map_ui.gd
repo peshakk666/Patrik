@@ -1,4 +1,5 @@
 extends Control
+var chart=preload("res://lany/chart.gd").new()
 var map_texture:Texture2D
 var extent:=Vector2(1800,2700)
 var player_position:=Vector2.ZERO
@@ -67,7 +68,11 @@ func _draw():
 		map_rect=Rect2((viewport-size_map)*.5,size_map)
 		draw_rect(map_rect.grow(5),Color("#e4d7ac"))
 		draw_texture_rect(map_texture,map_rect,false)
+		chart.draw(self,map_rect.get_center(),h/extent.y,true)
 		draw_cars(map_rect,Vector2.ZERO,tex_size,tex_size)
+		for i in 4:
+			var x=viewport.x*.5+size_map.x*.5+18
+			draw_string(font,Vector2(x,viewport.y*.4+i*28),["●   Jabloňové sady","●   Vodopád","●   Přelet","●   Most, lávka, brod"][i],HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color(["c9ea77","6ceaff","ffe187","fff6e6"][i]))
 		marker(map_rect.position+uv*map_rect.size)
 		draw_string(font,Vector2(28,38),"ŽERNOV  •  MAPA SVĚTA",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color("#f4e3b2"))
 		draw_string(font,Vector2(28,65),"M / Esc zavřít · zlaté obdélníky: auta · N ↑ sever",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color.WHITE)

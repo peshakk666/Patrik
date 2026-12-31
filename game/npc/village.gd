@@ -48,6 +48,22 @@ func setup(host,count:=-1,restore:=true):
 	for p in nav.points:
 		var v:=Vector2(p[0],p[1]);graph.add_point(points.size(),v);points.append(v)
 	for e in nav.edges:graph.connect_points(int(e[0]),int(e[1]))
+	# Append dry approach points after all legacy IDs. Do not renumber saved nodes.
+	var changes:Dictionary=world.terrain.channel.data.get("nav",{})
+	if changes.get("point_count",0)==points.size():
+		for edge in changes.block:graph.disconnect_points(int(edge[0]),int(edge[1]))
+		for link in changes.links:
+			var start=int(link[0])
+			for bend in link[2]:
+				var id=points.size()
+				points.append(Vector2(bend[0],bend[1]))
+				graph.add_point(id,points[id])
+				graph.connect_points(start,id)
+				start=id
+			graph.connect_points(start,int(link[1]))
+			for door in doors.values():
+				if door.node==link[0] or door.road==1391 and link[0]==3955 and door.node==3960:
+					door.road=int(link[1])
 	for d in doors:
 		if doors[d].kind in ["commerceandservices","publicservices"]:work_doors.append(d)
 	public_door=work_doors[0] if not work_doors.is_empty() else doors.keys()[0]
@@ -523,4 +539,13 @@ func load_game():
 	apply_definitions(previous)
 	for p in people.values():
 		if p.state=="TALKING":p.state="WAITING";p.hold=.1
+		var prev=int(p.node)
+		for next in p.route:
+			if int(next)!=prev and (not graph.has_point(int(next)) or not graph.are_points_connected(prev,int(next))):
+				p.route=[]
+				p.state="WAITING"
+				p.hold=.1
+				break
+			prev=int(next)
+		p.xy=world.terrain.channel.restore(p.xy)
 	return true

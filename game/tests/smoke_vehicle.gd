@@ -37,7 +37,10 @@ func _physics_process(dt:float)->bool:
 	elif tick<=310:
 		vehicle.drive(dt,-1.,0.,false,ground)
 		if tick==310 and vehicle.position.z< -8.0:return fail("reverse did not work")
-	else:
+	elif tick==311:
+		vehicle.set_occupied(false)
+		# Let the audio driver release loop playbacks before the SceneTree exits.
+	elif tick>=332:
 		print("OK: forward, fence, brake, reverse")
 		quit(0)
 	return false
