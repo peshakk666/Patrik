@@ -1,0 +1,54 @@
+﻿PATRIK VIII   ·   ZKOUŠKA VÝKONU VE FULL HD
+
+Tento nástroj je určen pro rozbalenou hru Patrik 8.1.1 pro Windows x64.
+Není třeba stahovat novou verzi hry. Test nic neodesílá. Vlastní hru,
+původní uložené pozice ani nastavení hry neupravuje.
+
+1. Zavři hru a ostatní náročné aplikace. Na notebooku připoj napájení.
+2. Ze ZIP rozbal celou složku Test-vykonu vedle Patrik.exe a Patrik.pck.
+   Další možností je přetáhnout Patrik.exe přímo na Spustit.cmd.
+3. Dvojklikem spusť Test-vykonu\Spustit.cmd a zvol číslo.
+   1   Nízká kvalita
+   2   Střední kvalita
+   3   Doplňková diagnostika jabloní v 8.1.1 na nízkou kvalitu
+4. Nech obraz v popředí, nemačkej klávesy ani neměň velikost okna.
+   Hra vyzkouší několik míst a sama se zavře.
+5. Otevři novou složku Vysledky-… vedle Spustit.cmd. Úspěšný běh
+   označuje hotovo.txt. Výsledky jsou v mereni.csv a záběry v JPG.
+   V CSV zvol oddělovač středník a desetinnou tečku. Pro posouzení
+   stačí přiložit CSV, model grafické karty, procesoru a množství RAM.
+   Protokol může obsahovat místní cesty. Nezveřejňuj jej bez kontroly.
+
+Průběh
+   Srovnávací běh vyzkouší řady v Žernově (radky), Sýkořice (stary_sad),
+   vodopád (kaskada) a skály na kraji lesa (les). Po zahřátí následuje šest krátkých
+   pohybů kamery po 30 snímcích v každém místě. Srovnej obě kvality.
+   Čas prvního načtení radky zahrnuje i přípravu obou obcí. Měření
+   nezapočítává pořizování snímků ani první načtení do průměru FPS.
+   MSAA 0 znamená vypnuté vyhlazování, 1 odpovídá 2× MSAA.
+   Pro 60 FPS je potřeba průměrně 16,67 ms na snímek. Pro 30 FPS je to
+   33,33 ms. P95 ukazuje mez, do které se vešlo 95 % změřených snímků.
+   Hodnota P95 hodně nad průměrem ukazuje na kolísání plynulosti.
+
+   Ve volbě 3 kamera stojí. Přípona _1 znamená jabloně viditelné,
+   _0 dočasně skryté. Nemění se terén, rozvržení stromů ani kolize.
+   Test opakuje pořadí vidět, skrýt, skrýt, vidět. První načtení v této
+   variantě neměří. Pro 8.0.2 používej jen volby 1 a 2.
+
+Ochrana dat
+   Test vyžaduje zapisovatelnou složku a alespoň 350 MB volného místa
+   v dočasném adresáři. Spouští oddělené kopie EXE a PCK s vlastním
+   souborem override.cfg. Před vytvořením herní scény skript kontroluje
+   vlastní adresář Godotu s názvem Patrik_Bench_811_… . Při neshodě
+   měření zastaví. Po běhu odstraňuje jen své dočasné kopie.
+   V %APPDATA% může zůstat samostatný profil Patrik_Bench_811_…
+   se záznamy testu a cache shaderů. Žádné účty ani síť nejsou nutné.
+
+Omezení
+   Skript měření byl spuštěn v Godotu 4.7.2 na Linuxu. Samotné spuštění
+   přes Spustit.cmd a nativní Windows EXE nebylo možné ověřit. Pokud
+   se zobrazí běžné hlavní menu, zavři je bez zahájení nové cesty.
+   Chybějící hotovo.txt znamená nedokončený běh. Test vyžaduje podporu
+   externího skriptu v použitém sestavení a přesně 1920 × 1080.
+   Při neúspěchu zkontroluj godot.log a prostředí běhu. Nenahrazuj
+   originální soubory hry. Vynucený limit ovladače může omezit FPS.

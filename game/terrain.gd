@@ -1,6 +1,11 @@
 extends Node3D
 var channel=preload("res://lany/channel.gd").new()
 var meta: Dictionary
+var columns: int
+var rows_total: int
+var spacing: float
+var lowest:=INF
+var grid_center: Vector2
 var heights: PackedFloat32Array
 var material := ShaderMaterial.new()
 var sectors := {}
@@ -24,8 +29,16 @@ const V6=preload("res://assets/v6_art.gd")
 
 func setup(config: Dictionary, directory: String):
 	meta = config
+	columns = int(config.nx)
+	rows_total = int(config.nz)
+	spacing = float(config.step)
+	grid_center = Vector2((columns-1)*.5,(rows_total-1)*.5)
 	channel.setup(config,directory)
 	heights = FileAccess.get_file_as_bytes(directory+"height.f32").to_float32_array()
+	for height:float in heights:lowest=minf(lowest,height)
+	# Include the carved stream bed as well as the original elevation grid.
+	for i in range(0,channel.values.size(),channel.STRIDE):
+		for j in range(1,channel.STRIDE,2):lowest=minf(lowest,channel.values[i+j])
 	material.shader = preload("res://assets/ground.gdshader")
 	material.set_shader_parameter("orchards",preload("res://lany/parcely.png"))
 	material.set_shader_parameter("lichen",preload("res://wild/lichen.png"))
@@ -64,16 +77,16 @@ func setup(config: Dictionary, directory: String):
 	build_far_terrain()
 
 func grid_x(x: float) -> float:
-	return x/meta.step+(meta.nx-1)*0.5
+	return x/spacing+grid_center.x
 
 func grid_z(z: float) -> float:
-	return z/meta.step+(meta.nz-1)*0.5
+	return z/spacing+grid_center.y
 
 func inside(p: Vector3) -> bool:
 	return grid_x(p.x)>=0 and grid_z(p.z)>=0 and grid_x(p.x)<=meta.nx-1 and grid_z(p.z)<=meta.nz-1
 
 func h(x: int,z: int) -> float:
-	return heights[clampi(z,0,meta.nz-1)*int(meta.nx)+clampi(x,0,meta.nx-1)]
+	return heights[clampi(z,0,rows_total-1)*columns+clampi(x,0,columns-1)]
 
 func elevation(p: Vector3) -> float:
 	var deck=channel.deck(Vector2(p.x,p.z))
@@ -81,17 +94,18 @@ func elevation(p: Vector3) -> float:
 	return bed(p)
 
 func bed(p:Vector3)->float:
-	var x := clampf(grid_x(p.x),0,meta.nx-1)
-	var z := clampf(grid_z(p.z),0,meta.nz-1)
-	var i := mini(floori(x),meta.nx-2)
-	var j := mini(floori(z),meta.nz-2)
+	var x := clampf(p.x/spacing+grid_center.x,0,columns-1)
+	var z := clampf(p.z/spacing+grid_center.y,0,rows_total-1)
+	var i := mini(floori(x),columns-2)
+	var j := mini(floori(z),rows_total-2)
 	x-=i
 	z-=j
-	var at=channel.quads.get(j*900+i)
+	var at=channel.quads.get(j*(columns-1)+i)
 	if at!=null:return channel.patch_y(at,x,z)
+	var k:=j*columns+i
 	if x+z<=1:
-		return h(i,j)*(1-x-z)+h(i+1,j)*x+h(i,j+1)*z
-	return h(i+1,j+1)*(x+z-1)+h(i+1,j)*(1-z)+h(i,j+1)*(1-x)
+		return heights[k]*(1-x-z)+heights[k+1]*x+heights[k+columns]*z
+	return heights[k+columns+1]*(x+z-1)+heights[k+1]*(1-z)+heights[k+columns]*(1-x)
 
 # Every surface and every vegetation placement exists across the entire map. Stream only
 # collision shapes; vehicle physics gets a 3x3 collision safety ring.
@@ -139,32 +153,65 @@ func update_at(p: Vector3, actor: Vector3, watching:=false):
 		var mesh:Mesh=grass_mesh if close else proxy_grass
 		if node.multimesh.mesh!=mesh:node.multimesh.mesh=mesh
 
-func sector(key: Vector2i) -> MeshInstance3D:
+# All ordinary tiles of the same dimensions share one triangle layout.
+# River tiles replace only the affected quads, in row-major order.
+func topology(nx:int,nz:int,x0:int,z0:int,patches:Array,has_banks:bool)->PackedInt32Array:
+	var indices:=PackedInt32Array()
+	indices.resize((nx-1)*(nz-1)*6)
+	var cursor:=0
+	for row in nz-1:
+		for col in nx-1:
+			if has_banks:
+				var address=channel.quads.get((z0+row)*(columns-1)+x0+col)
+				if address!=null:
+					patches.append([address,x0+col,z0+row])
+					continue
+			var i:=row*nx+col
+			indices[cursor]=i
+			indices[cursor+1]=i+1
+			indices[cursor+2]=i+nx
+			indices[cursor+3]=i+1
+			indices[cursor+4]=i+nx+1
+			indices[cursor+5]=i+nx
+			cursor+=6
+	indices.resize(cursor)
+	return indices
+
+func sector(key: Vector2i, layouts:Dictionary={}, has_banks:=true) -> MeshInstance3D:
 	var x0 := key.x*int(meta.cells)
 	var z0 := key.y*int(meta.cells)
-	var nx := mini(meta.cells,meta.nx-1-x0)+1
-	var nz := mini(meta.cells,meta.nz-1-z0)+1
+	var nx := mini(columns-1-x0,meta.cells)+1
+	var nz := mini(rows_total-1-z0,meta.cells)+1
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
 	var uv := PackedVector2Array()
-	var indices := PackedInt32Array()
-	var patches=[]
-	var detail=PackedVector2Array()
+	var detail:=PackedVector2Array()
+	vertices.resize(nx*nz)
+	normals.resize(nx*nz)
+	uv.resize(nx*nz)
+	detail.resize(nx*nz)
+	var patches:=[]
+	var size:=Vector2i(nx,nz)
+	var indices:PackedInt32Array
+	if has_banks:
+		indices=topology(nx,nz,x0,z0,patches,true)
+	else:
+		if not layouts.has(size):layouts[size]=topology(nx,nz,x0,z0,patches,false)
+		indices=layouts[size]
 	for row in nz:
+		var z:=z0+row
+		var up:=maxi(z-1,0)*columns
+		var down:=mini(z+1,rows_total-1)*columns
+		var y:=(z-grid_center.y)*spacing
+		var v:=float(z)/(rows_total-1)
 		for col in nx:
-			var x := x0+col
-			var z := z0+row
-			vertices.append(Vector3((x-(meta.nx-1)*0.5)*meta.step,h(x,z),(z-(meta.nz-1)*0.5)*meta.step))
-			normals.append(Vector3(h(x-1,z)-h(x+1,z),2*meta.step,h(x,z-1)-h(x,z+1)).normalized())
-			uv.append(Vector2(float(x)/(meta.nx-1),float(z)/(meta.nz-1)))
-			if col+1<nx and row+1<nz:
-				var address=channel.quads.get(z*900+x)
-				if address!=null:
-					patches.append([address,x,z])
-					continue
-				var i := row*nx+col
-				indices.append_array(PackedInt32Array([i,i+1,i+nx,i+1,i+nx+1,i+nx]))
-	detail.resize(vertices.size())
+			var x:=x0+col
+			var i:=row*nx+col
+			var k:=z*columns+x
+			vertices[i]=Vector3((x-grid_center.x)*spacing,heights[k],y)
+			var dx:=heights[k-1 if x>0 else k]-heights[k+1 if x<columns-1 else k]
+			normals[i]=Vector3(dx,2*spacing,heights[up+x]-heights[down+x]).normalized()
+			uv[i]=Vector2(float(x)/(columns-1),v)
 	for patch in patches:channel.append_patch(patch[0],patch[1],patch[2],vertices,normals,uv,detail,indices)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
@@ -209,12 +256,12 @@ func decorate(tile: MeshInstance3D,key: Vector2i,x0:int,z0:int,nx:int,nz:int):
 	for i in range(3900):
 		var gx:=float(x0)+rng.randf()*float(nx-1)
 		var gz:=float(z0)+rng.randf()*float(nz-1)
-		var uv:=Vector2(gx/float(meta.nx-1),gz/float(meta.nz-1))
+		var uv:=Vector2(gx/float(columns-1),gz/float(rows_total-1))
 		var cover:=mask_pixel(grass_mask,uv).r
-		if crop_mask!=null and mask_pixel(crop_mask,uv).r>.1:continue
 		if cover<.15:continue
+		if crop_mask!=null and mask_pixel(crop_mask,uv).r>.1:continue
 		if cover<.7 and rng.randf()<.65:continue
-		var pos:=Vector3((gx-(meta.nx-1)*.5)*meta.step,0,(gz-(meta.nz-1)*.5)*meta.step)
+		var pos:=Vector3((gx-grid_center.x)*spacing,0,(gz-grid_center.y)*spacing)
 		pos.y=elevation(pos)
 		var scale_factor:=rng.randf_range(.65,1.35)
 		var t:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale_factor),pos)
@@ -229,30 +276,35 @@ func set_quality(value:int):
 # Full-resolution visual sectors remove visible terrain seams and keep vegetation grounded.
 # Physics remains local. Frustum culling works per 128 m tile.
 func build_far_terrain():
+	var layouts:={}
+	var banks:={}
+	var cells:=int(meta.cells)
+	for index:int in channel.quads:
+		banks[Vector2i((index%(columns-1))/cells,index/(columns-1)/cells)]=true
 	for z in range(0,int(meta.nz)-1,int(meta.cells)):
 		for x in range(0,int(meta.nx)-1,int(meta.cells)):
 			var key:=Vector2i(x/int(meta.cells),z/int(meta.cells))
-			far_tiles[key]=sector(key)
+			far_tiles[key]=sector(key,layouts,banks.has(key))
 
 # Field row clusters exist permanently as lightweight MultiMeshes; detail swaps only geometry.
 func decorate_fields(tile:MeshInstance3D,key:Vector2i,x0:int,z0:int,nx:int,nz:int):
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=6667+key.x*11213+key.y*19991
 	var rows:Dictionary={"wheat":[],"corn":[]}
-	var start_x:float=float(x0)*meta.step
-	var end_x:float=float(x0+nx-1)*meta.step
-	var start_z:float=float(z0)*meta.step
-	var end_z:float=float(z0+nz-1)*meta.step
+	var start_x:float=float(x0)*spacing
+	var end_x:float=float(x0+nx-1)*spacing
+	var start_z:float=float(z0)*spacing
+	var end_z:float=float(z0+nz-1)*spacing
 	for zi in range(ceili(start_z/2.1),ceili(end_z/2.1)):
 		for xi in range(ceili(start_x/2.2),ceili(end_x/2.2)):
 			var gx:=float(xi)*2.2+.65+rng.randf_range(-.12,.12)
 			var gz:=float(zi)*2.1+.60+rng.randf_range(-.10,.10)
 			if gx>=end_x or gz>=end_z:continue
-			var uv:=Vector2(gx/(meta.step*(meta.nx-1)),gz/(meta.step*(meta.nz-1)))
+			var uv:=Vector2(gx/(spacing*(columns-1)),gz/(spacing*(rows_total-1)))
 			var code:=mask_pixel(crop_mask,uv).r
 			if code<.2:continue
 			var kind:="corn" if code>.6 else "wheat"
-			var p:=Vector3(gx-(meta.nx-1)*meta.step*.5,0,gz-(meta.nz-1)*meta.step*.5)
+			var p:=Vector3(gx-grid_center.x*spacing,0,gz-grid_center.y*spacing)
 			p.y=elevation(p)
 			var scale_factor:=rng.randf_range(.85,1.17)
 			rows[kind].append(Transform3D(Basis(Vector3.UP,rng.randf_range(-.12,.12)).scaled_local(Vector3(1.7,scale_factor,1.6)),p))
@@ -272,7 +324,7 @@ func decorate_fields(tile:MeshInstance3D,key:Vector2i,x0:int,z0:int,nx:int,nz:in
 		crop_nodes[key].append(node)
 
 func map_uv(p:Vector3)->Vector2:
-	return Vector2(grid_x(p.x)/float(meta.nx-1),grid_z(p.z)/float(meta.nz-1))
+	return Vector2(grid_x(p.x)/float(columns-1),grid_z(p.z)/float(rows_total-1))
 
 func is_road(p:Vector3)->bool:
 	return road_mask!=null and mask_pixel(road_mask,map_uv(p)).a>.15

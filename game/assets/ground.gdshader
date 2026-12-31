@@ -59,14 +59,21 @@ void fragment(){
     float rural=max(trail,smoothstep(.015,.07,r.r-r.g));
     float shore=texture(shoulder,UV).r;
     vec3 gravel=texture(grit,g/3.0).rgb;
-    vec3 path=mix(texture(asphalt,g/3.4).rgb,texture(dirt,g/3.7).rgb,rural);
-    path=mix(path,gravel,noise(g*.65)*.22);
-    // Pebbled tracks, weathered wheel ruts and overgrown edges in world-space.
-    float tracks=smoothstep(.35,.76,noise(g*.8+vec2(noise(g*.17)*2.0,0.0)));
-    path=mix(path,texture(cobbles,g/2.5).rgb,tracks*rural*.35);
-    float verge=smoothstep(.12,.58,shore)*(1.0-smoothstep(.35,.95,path_alpha));
-    path=mix(path,meadow*.78,verge*rural*.43);
-    if(v4_season>2.5){path=mix(path,vec3(.70,.77,.78),.22);}
+    // Keep mip selection stable across road edges. Skip rut noise and road
+    // textures entirely on fragments for which the road blend has zero weight.
+    vec2 gx=dFdx(g);
+    vec2 gy=dFdy(g);
+    vec3 path=vec3(0.);
+    if(show_roads && path_alpha>0.){
+        path=mix(textureGrad(asphalt,g/3.4,gx/3.4,gy/3.4).rgb,textureGrad(dirt,g/3.7,gx/3.7,gy/3.7).rgb,rural);
+        path=mix(path,gravel,noise(g*.65)*.22);
+        // Pebbled tracks, weathered wheel ruts and overgrown edges in world-space.
+        float tracks=smoothstep(.35,.76,noise(g*.8+vec2(noise(g*.17)*2.0,0.0)));
+        path=mix(path,textureGrad(cobbles,g/2.5,gx/2.5,gy/2.5).rgb,tracks*rural*.35);
+        float verge=smoothstep(.12,.58,shore)*(1.0-smoothstep(.35,.95,path_alpha));
+        path=mix(path,meadow*.78,verge*rural*.43);
+        if(v4_season>2.5){path=mix(path,vec3(.70,.77,.78),.22);}
+    }
     float cover=show_water?w.a*(1.0-path_alpha):0.0;
     if(cover>.001){
         float depth=clamp(w.r/max(w.a,.001),0.0,1.0);
@@ -111,8 +118,10 @@ void fragment(){
     c=mix(c,mix(wheel,meadow*vec3(.51,.68,.50),canopy*.75),lane*(1.-path_alpha));
     c*=1.-lane*canopy*.46;
     float shelf=smoothstep(.02,.85,UV2.y)*(1.-path_alpha);
-    vec3 shingles=mix(gravel*.83,texture(cobbles,g*1.1).rgb,noise(g*1.7));
-    c=mix(c,shingles*vec3(.62,.72,.69),shelf);
+    if(shelf>0.){
+        vec3 shingles=mix(gravel*.83,textureGrad(cobbles,g*1.1,gx*1.1,gy*1.1).rgb,noise(g*1.7));
+        c=mix(c,shingles*vec3(.62,.72,.69),shelf);
+    }
     ALBEDO=c*mix(vec3(0.92,0.98,0.97),vec3(0.79,0.89,1.0),v4_wet);
     ROUGHNESS=mix(.94-v4_wet*.32-.21*shelf,.16+v4_wet*.12,cover);
     SPECULAR=mix(.22,.46,cover);

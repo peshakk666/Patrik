@@ -259,10 +259,11 @@ func set_quality(value:int):
 	sun.shadow_enabled=quality>0
 	sun.directional_shadow_max_distance=[65.0,165.0,260.0][quality]
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
-	camera.far=[850.0,1250.0,1700.0][quality]
+	update_view_depth()
 
 func set_camera_mode(mode:int):
 	camera_mode=posmod(mode,3)
+	camera.far=[850.0,1250.0,1700.0][quality]
 	free=false
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL if camera_mode==0 else Camera3D.PROJECTION_PERSPECTIVE
 	camera.fov=75.0 if camera_mode==2 else 68.0
@@ -400,6 +401,18 @@ func chase_position(center:Vector3,desired:Vector3,dt:float)->Vector3:
 	else:camera_clearance=lerpf(camera_clearance,allowed,1.0-exp(-dt*7.0))
 	return center+motion.normalized()*minf(distance,camera_clearance)
 
+# Orthographic directional shadows cover the camera depth in Compatibility.
+# Beyond the highest ray meeting the lowest ground nothing can be visible.
+# Round away from the scene to keep the shadow projection stable when walking.
+func update_view_depth():
+	var limit:float=[850.,1250.,1700.][quality]
+	var down:=camera.basis.z.y
+	if camera.projection==Camera3D.PROJECTION_ORTHOGONAL and down>.05 and is_finite(terrain.lowest):
+		var top:=camera.position.y+camera.size*.5*absf(camera.basis.y.y)
+		var below:float=(top-terrain.lowest+12.)/down
+		limit=clampf(ceilf(below/32.)*32.,64.,limit)
+	if camera.far!=limit:camera.far=limit
+
 func move_camera(dt:float):
 	var center:=focus if free else player.position
 	var driving:=is_instance_valid(car)
@@ -408,6 +421,7 @@ func move_camera(dt:float):
 		var pos:=residents.position_at(residents.people[residents.following].xy)+Vector3.UP
 		camera.position=pos+Vector3(10,8,10);camera.look_at(pos)
 		if camera.projection==Camera3D.PROJECTION_ORTHOGONAL:camera.size=12
+		update_view_depth()
 		return
 	if camera_mode==0:
 		camera.size=lerpf(camera.size,zoom,1.0-exp(-dt*9.0))
@@ -415,6 +429,7 @@ func move_camera(dt:float):
 		camera.position=center+iso_offset
 		camera.position.y=maxf(camera.position.y,terrain.elevation(camera.position)+1.2) if terrain.inside(camera.position) else camera.position.y
 		camera.look_at(center)
+		update_view_depth()
 	elif camera_mode==1:
 		center=car.position+Vector3.UP*(car.height_m*.67) if driving else player.position+Vector3.UP*.42
 		var cam_distance:=maxf(car_distance,car.length_m*1.35+1.6) if driving else third_distance

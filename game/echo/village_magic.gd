@@ -14,6 +14,22 @@ var steps=preload("res://echo/footfalls.gd").new()
 var music=AudioStreamPlayer.new()
 var mist=AudioStreamPlayer.new()
 
+# Bound each draw to a neighbourhood. A single village-wide MultiMesh
+# intersects the frustum even when every lantern is behind the camera.
+func roadside(mesh:Mesh, transforms:Array, material:Material, shadow:bool, halo:=false):
+	var groups:={}
+	for tr:Transform3D in transforms:
+		var cell:=Vector2i(floori(tr.origin.x/64.),floori(tr.origin.z/64.))
+		if not groups.has(cell):groups[cell]=[]
+		groups[cell].append(tr)
+	for rows in groups.values():
+		var node:MultiMeshInstance3D=f.batch(self,mesh,rows,material)
+		if not shadow:node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if halo:
+			node.extra_cull_margin=2.3 # The billboard may turn outside the original XY plane.
+			node.visible=options.glow
+			wisps.append(node)
+
 func setup(world,factory,settings):
 	w=world
 	f=factory
@@ -116,8 +132,8 @@ func setup(world,factory,settings):
 				var u=edge+Vector2.RIGHT.rotated(j*2.4)*rng.randf_range(.34,2.35)
 				var h=rng.randf_range(.11,.42)
 				flowers[tone].append(Transform3D(Basis.IDENTITY.scaled(Vector3(.067,h,.067)),sim.position_at(u)+up*h*.49))
-	f.batch(self,f.unit_cyl,posts,f.mat("403751"))
-	f.batch(self,f.unit_cyl,caps,f.mat("ac854f",.21))
+	roadside(f.unit_cyl,posts,f.mat("403751"),true)
+	roadside(f.unit_cyl,caps,f.mat("ac854f",.21),true)
 	for i in 2:
 		var m=f.mat(colours[i],1.62)
 		var plane=QuadMesh.new()
@@ -125,14 +141,9 @@ func setup(world,factory,settings):
 		var bloom=ShaderMaterial.new()
 		bloom.shader=preload("res://echo/lantern_glow.gdshader")
 		bloom.set_shader_parameter("tint",Color(colours[i]))
-		var aura=f.batch(self,plane,halos[i],bloom)
-		if aura:
-			aura.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			aura.visible=options.glow
-			wisps.append(aura)
-		f.batch(self,f.unit_ball,gems[i],m)
-		var motes=f.batch(self,f.unit_cone,flowers[i],m)
-		if motes:motes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		roadside(plane,halos[i],bloom,false,true)
+		roadside(f.unit_ball,gems[i],m,false)
+		roadside(f.unit_cone,flowers[i],m,false)
 	var site_script=preload("res://pilgrimage/sites.gd")
 	for j in site_script.SITES.size():
 		if site_script.SITES[j][2]:
@@ -179,10 +190,10 @@ func _physics_process(dt):
 	env.ambient_light_color=env.ambient_light_color.lerp(w.weather.veil_hue,.38*w.weather.veil_weight)
 	env.fog_light_color=env.fog_light_color.lerp(w.weather.veil_hue,.58*w.weather.veil_weight)
 	RenderingServer.global_shader_parameter_set("v4_dark",.83-.22*w.weather.daylight)
-	for j in wisps.size():
-		if j<2:wisps[j].position=Vector3(.5*sin(clock*.32),.19*sin(clock*.6),.42*cos(clock*.5))
-		wisps[j].visible=options.glow
-		if j>=2:continue
+	if not wisps.is_empty() and wisps[0].visible!=bool(options.glow):
+		for glow in wisps:glow.visible=options.glow
+	for j in gates.size():
+		wisps[j].position=Vector3(.5*sin(clock*.32),.19*sin(clock*.6),.42*cos(clock*.5))
 		gates[j].rotation.y=.24*sin(clock*.31)
 		gates[j].position.y=4.5+.2*sin(clock*.87)
 	for i in lights.size():

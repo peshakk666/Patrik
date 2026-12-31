@@ -5,7 +5,11 @@ const FRUIT=["cf3027","d6df4a","ffbd47","ea4532"]
 var paint=ShaderMaterial.new()
 var types=[]
 var patches={}
-var nearby={}
+var nearby:Dictionary={}
+var local_batches:Array[MultiMeshInstance3D]=[]
+const FULL_RADIUS=[12.,17.,26.]
+const MID_RADIUS=[29.,36.,56.]
+const UPDATE_STEP=3.
 var trunks={}
 var village
 var last=Vector2i(-200,-200)
@@ -23,7 +27,7 @@ static func twig(st,a,b,r,tip,tint,sides=6):
 		Art.tri(st,a+u*r,b+v*tip,a+v*r,c)
 		Art.tri(st,b,b+v*tip,b+u*tip,c.lightened(.21))
 
-static func tree(kind,low):
+static func tree(kind,low,middle:=false):
 	var st=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(-1)
@@ -49,6 +53,12 @@ static func tree(kind,low):
 			var out=Vector3(cos(a),0,sin(a))
 			var elbow=fork+out*spread*.75+Vector3.UP*(.15+.12*(j%3))
 			var tip=elbow+out*spread*.32+Vector3.UP*(.15 if old and j%2==0 else .46)
+			if middle:
+				twig(st,fork,tip,radius*.57,.038,bark,3)
+				Art.blob(st,tip,Vector3(.88*spread,.76,.87*spread),leaves.lightened(.05*(j%3)),j+kind,3,6)
+				Art.blob(st,tip+out*.82*spread+Vector3.UP*.29,Vector3.ONE*.15,Color("ff5128" if j%3 else "ffcf38"),j,2,4)
+				Art.blob(st,tip+out*.79*spread-Vector3.UP*.36,Vector3.ONE*.14,Color(FRUIT[kind]),j,2,4)
+				continue
 			twig(st,fork,elbow,radius*.57,.069,bark,4)
 			twig(st,elbow,tip,.071,.032,bark,4)
 			Art.blob(st,tip,Vector3(.85*spread,.71,.83*spread),leaves.lightened(.05*(j%3)),j+kind,3,7)
@@ -78,7 +88,19 @@ func setup(host):
 	village=host
 	paint.shader=preload("res://lany/orchard.gdshader")
 	paint.set_shader_parameter("dapples",preload("res://wild/lichen.png"))
-	for i in 4:types.append([tree(i,false),tree(i,true)])
+	# Reuse twelve draw buffers while crossing rows. No per-tree scene nodes.
+	for i in 4:
+		types.append([tree(i,false),tree(i,false,true),tree(i,true)])
+		for mesh in types[i]:
+			var node:=MultiMeshInstance3D.new()
+			node.multimesh=MultiMesh.new()
+			node.multimesh.transform_format=MultiMesh.TRANSFORM_3D
+			node.multimesh.mesh=mesh
+			node.material_override=paint
+			node.extra_cull_margin=.2
+			node.hide()
+			add_child(node)
+			local_batches.append(node)
 	var data=FileAccess.get_file_as_bytes("res://lany/trees.bin").decompress_dynamic(8000000,FileAccess.COMPRESSION_DEFLATE).to_float32_array()
 	var grouped={}
 	var obj=village.objects
@@ -104,7 +126,7 @@ func setup(host):
 			if rows.is_empty():continue
 			var mm=MultiMesh.new()
 			mm.transform_format=MultiMesh.TRANSFORM_3D
-			mm.mesh=types[kind][1]
+			mm.mesh=types[kind][2]
 			mm.instance_count=rows.size()
 			for i in rows.size():
 				var t=rows[i]
@@ -116,7 +138,7 @@ func setup(host):
 			node.position=origin
 			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(node)
-			batch.append([node,kind])
+			batch.append([node,kind,rows])
 		patches[cell]=batch
 	refresh(village.player.position)
 
@@ -128,24 +150,59 @@ func clear_at(p):
 				if p.distance_to(Vector2(t.x,t.z))<t.y+.42:return false
 	return true
 
-func refresh(p):
+func refresh(p:Vector3):
 	paint.set_shader_parameter("patrik",village.player.position-Vector3.UP*.35)
-	var cell=Vector2i(floori(p.x/CELL),floori(p.z/CELL))
-	var quality=village.quality
-	if cell==last and quality==previous_quality:return
+	var point:=Vector2(p.x,p.z)
+	var step:=Vector2i((point/UPDATE_STEP).floor())
+	var quality:int=village.quality
+	if step==last and quality==previous_quality:return
 	var mode=village.pilgrimage and village.get_parent().has_method("in_village")
 	paint.set_shader_parameter("wind_gain",0. if mode and village.get_parent().veil.reduced() else 1.)
-	var reconfigure=previous_quality!=quality
-	var old=last
+	if previous_quality!=quality:
+		for batch in patches.values():
+			for item in batch:item[0].visibility_range_end=245.+quality*140.
 	previous_quality=quality
-	last=cell
-	for key in patches:
-		var diff=(key-cell).abs()
-		var close=maxi(diff.x,diff.y)<=1+int(quality==2)
-		var former=(key-old).abs()
-		if not reconfigure and close==(maxi(former.x,former.y)<=1+int(quality==2)):continue
+	last=step
+	var center:=(Vector2(step)+Vector2(.5,.5))*UPDATE_STEP
+	var full:float=FULL_RADIUS[quality]
+	var mid:float=MID_RADIUS[quality]
+	# Only visit cells intersecting the circle. The hidden static batch and
+	# its temporary replacement are mutually exclusive, including on teleports.
+	var next:={}
+	var first:=Vector2i(((center-Vector2.ONE*mid)/CELL).floor())
+	var end:=Vector2i(((center+Vector2.ONE*mid)/CELL).floor())
+	for x in range(first.x,end.x+1):
+		for z in range(first.y,end.y+1):
+			var key:=Vector2i(x,z)
+			if not patches.has(key):continue
+			var corner:=Vector2(key)*CELL
+			if center.distance_squared_to(center.clamp(corner,corner+Vector2.ONE*CELL))<=mid*mid:
+				next[key]=true
+	for key in nearby:
+		if not next.has(key):
+			for item in patches[key]:item[0].show()
+	var groups:=[[],[],[],[],[],[],[],[],[],[],[],[]]
+	for key in next:
 		for item in patches[key]:
-			var node=item[0]
-			node.visibility_range_end=245.+quality*140.
-			node.multimesh.mesh=types[item[1]][0 if close else 1]
-			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if close and quality>0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			item[0].hide()
+			for tr:Transform3D in item[2]:
+				var d:=Vector2(tr.origin.x,tr.origin.z).distance_squared_to(center)
+				var level:=0 if d<=full*full else (1 if d<=mid*mid else 2)
+				groups[item[1]*3+level].append(tr)
+	nearby=next
+	for i in local_batches.size():
+		var node:=local_batches[i]
+		var count:int=groups[i].size()
+		node.visible=count>0
+		if count==0:continue
+		var mm:=node.multimesh
+		if mm.instance_count<count:mm.instance_count=nearest_po2(count)
+		mm.visible_instance_count=count
+		var bounds:=mm.mesh.get_aabb()
+		var box:=AABB()
+		for j in count:
+			var tr:Transform3D=groups[i][j]
+			mm.set_instance_transform(j,tr)
+			box=tr*bounds if j==0 else box.merge(tr*bounds)
+		mm.custom_aabb=box.grow(.2)
+		node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if quality>0 and i%3!=2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
