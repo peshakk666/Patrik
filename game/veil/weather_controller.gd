@@ -23,8 +23,71 @@ var key=0
 var haze=Node3D.new()
 var wisps=ShaderMaterial.new()
 var rock_view=false
+var drift:=Vector2.ZERO
+var dust=CPUParticles3D.new()
+var season:=1
+var tint_key:=-1
+var sky_timer:=0.
+
+func setup_leaves():
+	var quad=QuadMesh.new()
+	quad.size=Vector2(.115,.062)
+	var mat=StandardMaterial3D.new()
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mat.vertex_color_use_as_albedo=true
+	quad.material=mat
+	dust.mesh=quad
+	dust.local_coords=false
+	dust.amount=48
+	dust.lifetime=4.2
+	dust.emission_shape=CPUParticles3D.EMISSION_SHAPE_BOX
+	dust.emission_box_extents=Vector3(6.,.4,6.)
+	dust.angular_velocity_min=35
+	dust.angular_velocity_max=130
+	dust.scale_amount_min=.38
+	dust.scale_amount_max=1.15
+	dust.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	dust.emitting=false
+	add_child(dust)
+
+func calendar(dt,village):
+	if not a.reduced():drift+=dt*Vector2(.003,.0016)*a.wind
+	sky_timer-=dt
+	if sky_timer>0.:return
+	sky_timer=.1
+	if village and w.wild.state.get("last_season",-1)!=w.village.weather.season:
+		w.wild.state["last_season"]=w.village.weather.season
+	season=w.options.season_choice-1 if w.options.season_choice else clampi(int(w.wild.state.get("last_season",1)),0,3)
+	var mat=w.village.terrain.material if village else w.geo.ground_mat
+	mat.set_shader_parameter("sky_drift",drift)
+	if not village:
+		mat.set_shader_parameter("calendar",season)
+		w.geo.woods.foliage.set_shader_parameter("calendar",season)
+		w.geo.woods.foliage.set_shader_parameter("dew",rain)
+	var center=w.wild.player().position
+	var canopy=false
+	if village:
+		var g=w.village.grove
+		for cell in g.nearby:
+			for t in g.trunks.get(cell,[]):
+				if Vector2(center.x-t.x,center.z-t.z).length_squared()<32.:
+					canopy=true
+					break
+			if canopy:break
+	else:canopy=w.sound.zone=="les"
+	dust.visible=season in [0,2] and canopy and not a.reduced() and w.options.leaf_quality>0
+	dust.emitting=dust.visible
+	if not dust.visible:return
+	dust.position=center+Vector3(-1.,3.,0)
+	dust.gravity=Vector3(.34*a.wind,-.73,.14)
+	if tint_key!=season:
+		tint_key=season
+		dust.color=Color("ffdae1" if season==0 else "ec983f")
+		dust.restart()
+
 func setup(owner):
 	w=owner
+	setup_leaves()
 	a=w.veil
 	sky=palette(w.options.atmosphere)
 	add_child(wash)
@@ -69,6 +132,8 @@ func _process(dt):
 	shower.visible=playing and not village
 	haze.visible=false
 	if not playing:
+		dust.visible=false
+		dust.emitting=false
 		wash.stop()
 		thunder.stop()
 		shower.emitting=false
@@ -77,6 +142,7 @@ func _process(dt):
 	dt*=a.scale_time()
 	delay-=dt
 	clock+=dt
+	calendar(dt,village)
 	if delay<=0.:
 		delay=randf_range(89.,174.)
 		forecast=[1,2,3,4,5,6,7,8,1,1,0].pick_random()

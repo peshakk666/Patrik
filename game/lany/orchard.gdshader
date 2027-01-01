@@ -33,7 +33,9 @@ void fragment(){
         c*=.84+.19*max(0.,dot(NORMAL,vec3(-.44,.68,.57)));
         if(v4_season>1.5)c=mix(c,vec3(.72,.25+.23*col,.046),.62);
         if(v4_season>2.5)c=mix(c,vec3(.75,.82,.84),.67);
-        if(v4_season<.5 && twig>.64)c=vec3(1.,.79,.74);
+        if(v4_season<.5) c=mix(c,vec3(1.,.765+.11*col,.81),smoothstep(.52,.67,twig)*.92);
+    }else if(v4_season<.5 && c.r>.57){
+        c=vec3(1.,.78+.12*col,.86);
     }
     if(v4_season>2.5 && c.r>c.g*1.35 && c.r>.57)discard;
     ALBEDO=c*(1.-.17*v4_wet);

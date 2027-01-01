@@ -568,13 +568,14 @@ func controls():
 	app.book.controls()
 
 func veil_settings(detail=false):
-	panel("veil_settings","Svět za závojem    /    "+("Krajina" if detail else "Vnímání"),792,566)
+	panel("veil_settings","Svět za závojem    /    "+("Krajina" if detail else "Vnímání"),792,610)
 	var o=app.options
 	if detail:
 		for pair in [["Kvalita vegetace","leaf_quality"],["Pískovec","stone"],["Kvalita vody","water"],["Dosah stínů","shade"],["Život v okolí","fauna"]]:
 			var key=pair[1]
 			options(pair[0],["Vypnuto" if key=="fauna" else "Nízká","Střední","Vysoká","Ultra"],o[key],func(i):o[key]=i)
 		options("Počasí",app.weather.LABELS,o.weather,func(i):o.weather=i)
+		options("Roční období",["Podle kalendáře","Jaro","Léto","Podzim","Zima"],o.season_choice,func(i):o.season_choice=i)
 		for pair in [["Hustota trávy","grass"],["Hustota mlhy","mist"]]:veil_slider(pair[0],pair[1],1.65)
 		label(card,"Stíny, mlhu a záři zapneš v hlavní nabídce nastavení.",16,silver)
 	else:

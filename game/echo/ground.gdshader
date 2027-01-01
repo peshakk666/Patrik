@@ -1,6 +1,8 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform float rain;
+uniform vec2 sky_drift;
+uniform int calendar=1;
 uniform bool lookout=false;
 uniform int detail;
 uniform sampler2D cover : filter_linear,repeat_disable;
@@ -75,7 +77,12 @@ void fragment(){
         stream+=vec3(.44,.53,.51)*smoothstep(.84,1.2,rip)*edge;
         surface=mix(surface,stream,water);
     }
-    ALBEDO=surface;
+    float veil=texture(lichen,p*.006+sky_drift).r;
+    float ground=(1.-water)*(1.-steep)*(1.-court*.8);
+    if(calendar==3) surface=mix(surface,vec3(.69,.78,.85),(.47+.44*moss)*ground*(1.-path*.64));
+    if(calendar==2) surface*=mix(vec3(1.),vec3(1.37,.87,.61),ground*(1.-path));
+    if(calendar==0) surface*=mix(vec3(1.),vec3(1.04,1.15,.88),ground*(1.-path));
+    ALBEDO=surface*(1.-.145*smoothstep(.33,.69,veil)*(1.-water));
  float w=max(steep,path);
  NORMAL_MAP=mix(texture(normal_leaf,uv).rgb,texture(normal_rock,uv*.62).rgb,w);
  NORMAL_MAP_DEPTH=.68;

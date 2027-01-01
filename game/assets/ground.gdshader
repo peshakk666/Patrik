@@ -20,6 +20,7 @@ uniform bool show_roads=true;
 uniform bool show_water=true;
 uniform sampler2D lichen:filter_linear_mipmap,repeat_enable;
 varying vec3 world_pos;
+uniform vec2 sky_drift;
 varying float slope;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -122,6 +123,9 @@ void fragment(){
         vec3 shingles=mix(gravel*.83,textureGrad(cobbles,g*1.1,gx*1.1,gy*1.1).rgb,noise(g*1.7));
         c=mix(c,shingles*vec3(.62,.72,.69),shelf);
     }
+    float veil=texture(lichen,g*.006+sky_drift).r;
+    float cloud_shadow=1.-.145*smoothstep(.33,.69,veil)*(1.-cover);
+    c*=cloud_shadow;
     ALBEDO=c*mix(vec3(0.92,0.98,0.97),vec3(0.79,0.89,1.0),v4_wet);
     ROUGHNESS=mix(.94-v4_wet*.32-.21*shelf,.16+v4_wet*.12,cover);
     SPECULAR=mix(.22,.46,cover);

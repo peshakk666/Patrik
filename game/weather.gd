@@ -16,6 +16,7 @@ func scenery(w,dt:float):
 	override_mode=2 if manual==7 else 1 if manual in [5,6] else 3 if manual in [3,4] else 0 if manual else -1
 	target_wet=w.weather.SKY[manual][0] if manual else -1.
 	quiet=w.veil.reduced()
+	season_override=w.options.season_choice-1
 	breeze=w.veil.wind*(.25 if quiet else 1.)
 	sky_bias=move_toward(sky_bias,w.weather.SKY[manual][4] if manual in [1,2,8] else 0.,dt*.12)
 	var mode:int=w.weather.SKY[manual][3]
@@ -27,6 +28,7 @@ func scenery(w,dt:float):
 		veil_night=move_toward(maxf(0.,veil_night),minf(row[6],1.),dt*.32)
 	dusk_weight=move_toward(dusk_weight,float(manual in [11,12]),dt*.43)
 
+var season_override:=-1
 var quiet:=false
 var hours:=9.5
 var day:=1
@@ -181,6 +183,7 @@ func tick(dt:float,center:Vector3):
 		set_audio("rain",wet*(.18 if season==3 and weather!=2 else .75))
 
 func apply_environment():
+	var displayed:=season if season_override<0 else season_override
 	if sun==null: return
 	var arc:=sin((hours-6.)*TAU/24.)
 	daylight=lerpf(smoothstep(-.15,.22,arc),1.-maxf(0.,veil_night),veil_weight)
@@ -221,13 +224,13 @@ func apply_environment():
 		environment.fog_density+=.0011
 		sky_material.set_shader_parameter("sky_top",Color("302348").lerp(sky_day,daylight*.42))
 		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4))
-	RenderingServer.global_shader_parameter_set("v4_season",float(season))
+	RenderingServer.global_shader_parameter_set("v4_season",float(displayed))
 	if veil_weight>0.:
 		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4).lerp(veil_hue,veil_weight))
 	RenderingServer.global_shader_parameter_set("v4_wind",breeze if breeze>=0. else [.55,.95,1.65,.32][weather])
 	RenderingServer.global_shader_parameter_set("v4_wet",wet)
 	RenderingServer.global_shader_parameter_set("v4_dark",1.-daylight)
-	var snowy:=season==3 and weather==1
+	var snowy:=displayed==3 and weather==1
 	if snowy!=last_snow:
 		last_snow=snowy
 		rain.mesh=snow_mesh if snowy else rain_mesh

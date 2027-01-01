@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform vec3 observer=vec3(0.,-800.,0.);
 uniform float force=.17;
+uniform int calendar=1;
+uniform float dew;
 uniform sampler2D veins : filter_linear_mipmap,repeat_enable;
 varying vec3 pos;
 void vertex(){
@@ -25,8 +27,11 @@ void fragment(){
  leaf*=mix(vec3(.84,.78,1.08),vec3(1.13,1.19,.69),marbling.r)*(.84+.31*marbling.g);
  float crest=smoothstep(-116.,-39.,pos.y);
  leaf*=mix(vec3(.81,1.07,1.1),vec3(1.11,1.03,.82),crest);
+ if(calendar==0) leaf*=vec3(1.12,1.19,.86);
+ if(calendar==2) leaf=mix(leaf,vec3(.68,.21+.27*marbling.g,.076),smoothstep(.2,.7,marbling.r)*.83);
+ if(calendar==3) leaf=mix(leaf*vec3(.7,.82,.94),vec3(.81,.85,.93),.55*marbling.r+.24);
  ALBEDO=leaf*(FRONT_FACING?1.:.87);
  EMISSION=leaf*.076;
- ROUGHNESS=.89;
+ ROUGHNESS=.89-.48*dew*smoothstep(.36,.67,marbling.r);
  if(!FRONT_FACING){NORMAL=-NORMAL;}
 }
