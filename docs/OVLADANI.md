@@ -1,8 +1,10 @@
-# Ovládání VIII
+# Ovládání IX
+
+V atlasu **M** přidáš pravým tlačítkem značku. V detailu ji lze přejmenovat, sledovat nebo smazat. Název potvrdíš i Enterem. **I** otevře brašnu s filtry. Pod **Tab → Poznání → Kniha cesty** jsou zapsané příhody. Ve stojícím spřežení zahvízdej klávesou **O**. V terénu jsou naslouchání a meditace dostupné po přistání, k úkolům stačí přibližně dvě sekundy.
 
 Klávesa **H** otevře nastavení. Klikni na hlavní nebo druhou klávesu v řádku akce a stiskni novou. Esc zruší zadávání, Delete vymaže alternativu. Nabídka odmítne kolizi a vypíše obsazenou akci. Mezerník může sloužit pro skok pěšky a brzdu v sedle. Esc zůstává bezpečnou cestou zpět i při změně klávesy. Obnovou předvolby nahradíš vlastní klávesy. Běh a Duchovní zrak mají volby držet a přepínat.
 
-| Akce | Ozvěny krajiny | Předvolba VI |
+| Akce | Paměť krajiny | Předvolba VI |
 |---|---|---|
 | Chůze, běh | WASD, Shift | WASD, Shift |
 | Skok, přidržení pro přelet | mezerník | F |

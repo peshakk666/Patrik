@@ -1,13 +1,21 @@
-# PATRIK, CESTA ZA ELOHIM VIII
-## OZVĚNY KRAJINY
+# PATRIK, CESTA ZA ELOHIM IX
+## PAMĚŤ KRAJINY
 
-**Vydání 8.1.1 · Jabloňové lány** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 9.0.0 · Paměť krajiny** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
 **Přecházíš ze starší verze?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
 
 **Volitelná zkouška výkonu.** Zavři hru a spusť `Test-vykonu\Spustit.cmd`. Test použije vlastní profil a uloží CSV vedle spouštěče do nové složky. Pro běžnou hru dál používej Patrik.exe.
+
+### Jak začít novou výpravu
+
+V atlasu **M → Seznam značek** zvol **Jablko, které nikdo neutrhl**. U Jabloně dvou ocasů v Sýkořicích sesedni, stiskni **E** a vyber výpravu podle názvu. Ptačí váhu najdeš vedle studánky. Dojdi těsně k ní, po přistání podrž **C** asi dvě sekundy a potom se vrať k jabloni. V předvolbě VI je naslouchání na **N**. Na aktuální vazbu tě upozorní i hra.
+
+Pravým tlačítkem na mapě přidáš vlastní značku. Pod **I** najdeš listiny z dokončených výprav. Pod **Tab → Poznání → Kniha cesty** najdeš své zápisy a rozhodnutí. Jaro, léto, podzim nebo zimu si vybereš v nastavení **Svět za závojem → Podrobnosti krajiny → Roční období**.
+
+[Průvodce všemi sedmi výpravami](docs/Patrik-IX.md) · [Ovládání](docs/OVLADANI.md)
 
 ### Dvě procházky pod jabloněmi
 

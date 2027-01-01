@@ -105,3 +105,9 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 ## Patrik VIII 8.1.0
 - Při změnách geometrie obcí opravte společný zdroj v `tools/lany.py` nebo `tools/tisovka.py`. Přepočtěte celý malý balík `game/lany` příkazem `python -m tools.lany` a zkontrolujte `tests/test_lany.py`. V5–V7, questové stromy a původní výšky se nepřepisují. Dodržte pořadí dekorací, platnost indexů závisí na něm.
 - Ponechte `lany/*.bin` a `lany/*.json` ve Windows exportu. Proveďte testy `tisovka` a `lany` i nad PCK. Před obnovou z 8.0.2 viz `docs/qa/lany/README.md`. Ukázky tras jsou pouze v testovacích skriptech.
+
+## IX · Paměť krajiny
+- Sedm výprav přidává záznamy `path_*` do stávajícího `rpg/content.json`. Neměň původní ID míst, definic ani záznamů `rpg.log`. Výprava, náhodný zápis, staré setkání a jednorázová odměna jsou čtyři nezávislé události. Vždy ověř vzdálenost, oblast a pěší režim. Při pouhém zobrazení stránky neměň postup nebo vybrané sledování.
+- Při obnově sektoru vytvářej následky z `rpg.choices`, zápisy z `wilderness.recollections`, značky z `wilderness.marks`. Hráčovy souřadnice značek jsou globální X/Z. V atlasu se nic neteleportuje. Při psaní v LineEdit musí být klávesy atlasu neaktivní.
+- Vlákno přípravy terénu pracuje s daty odpojeného uzlu. Mesh, MultiMesh a strom scény měň až na hlavním vlákně. Před předáním obci nebo uvolněním vždy dokonči či zastav přípravu. Změny sleduj ve `tools/qa_ix/vstup.gd`.
+- Spusť `bash tools/test_ix.sh`. Pro rychlou kontrolu této kapitoly použij `bash tools/test_ix.sh memory_ix controls_ix`. Ověř také export s `VI_PACK` a syntetickou migraci podle `docs/TEST-REPORT.md`. Kontrolní snímky pořizuj jen s novým XDG profilem a vlastní složkou IX_SHOTS.

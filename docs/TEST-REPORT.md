@@ -1,3 +1,82 @@
+# Patrik IX · Paměť krajiny · 9.0.0
+
+[Co se změnilo](Patrik-IX.md) · [Ovládání](OVLADANI.md) · [Přehled testů předchozího vydání](#patrik-viii--jabloňové-lány--811)
+
+## Prostředí a výsledek
+
+Linux x86-64, Godot 4.7.2 stable, limit dvě CPU a 8 GiB. Headless pro logiku a pohyb, OpenGL Compatibility s Mesa llvmpipe 25.0.7 pro snímky. Všechny pozice v QA byly syntetické v nových profilech XDG. Hráčské pozice nebyly použity.
+
+| Zkouška | Výsledek |
+|---|---|
+| Python | 68 testů bez chyb |
+| Scénář v Node.js | 900 průchodů, 90 scén, všechny volby. Prošly také integrační a webové testy |
+| Godot, graf hlavního příběhu | 900 průchodů, 90 scén, nula vynechaných hran |
+| Hlavní linie v Godotu | BRANCH 0, 1, 2 postupně 350, 348 a 342 kontrol bez chyb |
+| Výpravy IX | 179 kontrol, 7 výprav, 14 konců, součet pěších tras 4 888,54 m |
+| Ovládání IX | 25 kontrol včetně pravého tlačítka myši, editace názvu, nabídky, odmítnutí sledování, kláves pro tři gesta a návratu na zem |
+| Přístupy k původním místům | 52 míst, 52 zkoušek spřežení, 2 906 m pohybu, nula chyb |
+| Přístup k příběhovým objektům | 37 cílů, 9 633 kroků, 722,55 m, nula chyb |
+| Hlavní trasa k ohni | 6 551,99 m, nula zablokování |
+| Labyrint | 30 020 kroků, 3 145,41 m, nula chyb |
+| Cestovní kameny, Duchovní zrak, návraty | 92, 105 a 127 kontrol bez chyb |
+| Původní krajina | Uloženo všech 52 míst. 24 kontrol Tisovky, trasa v sadech a u mostů 367,47 m |
+| Rozhraní | Codex 72 kontrol, playability 52 kontrol, atlas při třech přiblíženích, NPC editor s 88 definicemi |
+| Dvanáct návratů mezi oblastmi | Stejný počet aktivních uzlů v kontrolních bodech. Krátká zkouška, ne celonoční měření paměti |
+
+Test `memory_ix` umístí hráče k začátku každé výpravy. Odtud jde skutečným pohybem ke stavbě a zpět. Pro delší úseky využije síť cest NPC a při překážce hledá lokální průchod. Oba konce zkouší načtením pozice před rozhodnutím. Testuje také nesprávné pořadí, blokaci odměny bez návratu, uložení značky, následku a listiny. `controls_ix` odděleně simuluje klávesy a myš ve viewportu. Přes nabídku zkouší po jednom úkolu pro každé gesto. Nejde o ruční dohrání hry.
+
+Při vývoji se podařilo zachytit a opravit souběh při zavírání během přípravy obcí, dvojí název proměnné v shaderu, chybu v pořadí výrazů animace, zelený povrch zimního sadu a kolizi kláves atlasu s psaním. Testovací skript musel po přesunu počkat na přistání, respektovat stávající sledování a posílat pravé tlačítko ve skutečných souřadnicích viewportu.
+
+Kontroly běžely po dávkách. Všech 23 testů předchozí sady a oba testy IX uspěly. Na vydávaném Windows PCK proběhly také `export_check`, `controls_ix`, `lany`, `tisovka` a `memory_ix`. V testu přesunu z PCK 8.1.1 do PCK 9.0.0 prošlo 5 kontrol při zápisu a 16 při obnově. Čtyři testovací body byly u kmene, na břehu, na mostě a na lávce. U prvních dvou se kontrolovalo i bezpečné umístění mimo kmen a vodu. Přenesla se kamera, pět plamenů, dvě jednotky vody i vypnuté sledování. Nejde o kontrolu všech uživatelských modifikací a pozic.
+
+## Čekání na obce
+
+Jednotlivé orientační běhy s nízkým detailem bez grafiky. Výchozí zdroj `9ae4f3d`, porovnání po úpravě načítání `4eef530`. Čas se měří od vytvoření scény. Sloupec před vstupem zahrnuje i dobu strávenou v okolí hradu při předehřátí. Nejde o předpověď pro Windows.
+
+| Běh | Před vstupem | Čekání při vstupu | Celkem | Statická paměť Godotu |
+|---|---:|---:|---:|---:|
+| 8.1.1 | 4,926 s | 10,990 s | 15,916 s | 994 MiB |
+| 8.2, okamžitě | 6,111 s | 7,751 s | 13,862 s | 1 032 MiB |
+| 8.2, po přípravě | 9,901 s | 3,344 s | 13,245 s | 1 040 MiB |
+| 9.0.0, okamžitě | 5,789 s | 8,731 s | 14,520 s | 1 032 MiB |
+| 9.0.0, po přípravě | 10,641 s | 4,506 s | 15,147 s | 1 040 MiB |
+
+U finálního zdroje 9.0.0 byl okamžitý vstup oproti 8.1.1 o 2,259 s kratší. Celkový čas do obce se zkrátil přibližně o 9 %. Spuštění scény trvalo o 0,863 s déle. Výsledek se mezi běhy mění podle zatížení hostitele. Při prvním vstupu přibylo zhruba 38 MiB statické paměti. Při dřívějším příchodu se zbývající sektory dokončí synchronně. Všech pět běhů měly stejný kontrolní otisk 330 sektorů. Samostatná grafická kontrola po změně načítání dala 167 061 kontrol bez chyb, 717 061 trsů a 237 285 instancí plodin. Po dokončení krajiny byly zkontrolovány snímky v rozlišení 960 × 540. Ovladač virtuálního displeje nepodporoval změnu V-Sync.
+
+## Rozsah a omezení
+
+- **Windows x64**. Export oficiální šablonou Godotu. Archiv obsahuje EXE a samostatný PCK. Testy nad PCK používají linuxový Godot s `--main-pack`. Nativní EXE ani skutečný výkon GPU ve Windows nebyly ověřeny. Skript v balíčku umožňuje samostatné měření ve Full HD.
+- **Herní svět**. Krátké jevy využívají šest sdílených podob a 51 textů. Reakce na rozhodnutí se ukazují lokálně. Vlastní značka dovolí označit i místo bez cesty. Kompas ukazuje směr, nenahrazuje hledání přechodu přes vodu.
+- **Obsah**. Beze změny původních nahrávek. Nové pasáže zůstávají textové. Kontrola příběhového grafu se týká původní hlavní linie. Nové výpravy mají samostatný test.
+
+## Jak kontrolu zopakovat
+
+Spouštěj z kořene repozitáře, s připravenými závislostmi projektu a Godotem 4.7.2. Automatické běhy používaly jednotlivé testy sady v dávkách. Podrobný postup pro syntetický přenos pozic používá pouze pracovní profily.
+
+```bash
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+bash tools/test_ix.sh
+BRANCH=1 bash tools/test_ix.sh byti
+BRANCH=2 bash tools/test_ix.sh byti
+VI_PACK=/absolutni/cesta/Patrik.pck bash tools/test_ix.sh export_check controls_ix lany tisovka memory_ix
+MIGRATION_SCRIPT=lany_migrate WRITE_MODE=write8 READ_MODE=read81 bash tools/qa_viii/migrate.sh /stare/Patrik.pck /nove/Patrik.pck
+```
+
+Měření a snímky zapisují do dočasného profilu. Poslední příkaz potřebuje grafický displej. Zkratka BENCH_WARM zapíná čekání na přípravu. Základní 8.1.1 měř pouze bez ní se stejným externím skriptem.
+
+```bash
+profile=$(mktemp -d)
+export VI_ISOLATED=yes XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache"
+export IX_SHOTS="$profile/snimky"
+mkdir -p "$IX_SHOTS"
+godot --headless --path game --script "$PWD/tools/qa_ix/vstup.gd"
+BENCH_WARM=yes godot --headless --path game --script "$PWD/tools/qa_ix/vstup.gd"
+godot --path game --audio-driver Dummy --resolution 960x540 --script "$PWD/tools/qa_ix/pohledy.gd"
+```
+
+---
+
 # Patrik VIII · Jabloňové lány · 8.1.1
 
 [Mapa procházek](qa/lany/Kde-jsou-sady.jpg) · [Časy všech snímků](qa/lany/vykon-811.csv) · [Jak zkoušku zopakovat](qa/lany/README.md) · [Spuštění ve Windows](../START.md)

@@ -1,5 +1,21 @@
-# PATRIK, CESTA ZA ELOHIM VIII
-## OZVĚNY KRAJINY
+# PATRIK, CESTA ZA ELOHIM IX
+## PAMĚŤ KRAJINY
+
+**[Stáhnout hru pro Windows 10 a 11 x64 · 9.0.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v9/Patrik-IX-9.0.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.0.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v9/SHA256.txt)
+
+Rozbal celý ZIP, ponech vedle sebe `Patrik.exe` a `Patrik.pck` a spusť **Patrik/Patrik.exe**. Před prvním načtením starší hry si [zálohuj postup](START.md).
+
+Sedm nových výprav propojuje sedm míst s rozhodnutím při návratu. Na tyto cesty si stačí vzít vlastní hlas, uši a trochu trpělivosti. Začni u **Jabloně dvou ocasů v Sýkořicích** a vyber **Jablko, které nikdo neutrhl**.
+
+![Ptačí váha u studánky](docs/qa/ix/vaha.jpg)
+
+- Při průzkumu můžeš objevit 51 krátkých příhod. Zápisy najdeš pod **Tab → Poznání → Kniha cesty**.
+- **Pravým tlačítkem na mapě** přidej vlastní značku. V **brašně I** přepínej mezi listinami, dary a předměty výprav.
+- Krajina kolem Trosek i vesnic může mít jarní, letní, podzimní nebo zimní podobu. Terén obcí se připravuje už při pobytu u hradu.
+
+[Průvodce výpravami a snímky](docs/Patrik-IX.md) · [Ovládání](docs/OVLADANI.md) · [Výsledky testů](docs/TEST-REPORT.md) · [Zdrojový projekt pro Godot](https://github.com/peshakk666/Patrik/archive/refs/tags/v9.0.0.zip)
+
+### Archiv veřejného vydání 8.1.1
 
 **8.1.1 · Jabloňové lány** přináší 39 771 jabloní, koryto Tisovky a dvě místa pro přelet. Obce se rychleji načítají. Větve a jablka si drží nejvyšší detail u Patrika, vzdálenější stromy využívají jednodušší modely.
 
