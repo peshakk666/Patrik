@@ -8,6 +8,8 @@ const Roof=preload("res://roof.gd")
 const BATCH_SIZE:=96.0
 var tree_proxies:Dictionary={}
 var tree_batches:Array[MultiMeshInstance3D]=[]
+var tree_centers:=PackedVector3Array()
+var tree_detail:=PackedByteArray()
 var tree_positions:Dictionary={}
 var tree_bodies:Dictionary={}
 var last_tree_cell:=Vector2i(-999,-999)
@@ -132,10 +134,13 @@ func place(key:String,t:Transform3D):
 	groups[cell][key].append(t)
 
 func flush(parent:Node3D):
-	for cell in groups:
-		var group:Dictionary=groups[cell]
-		for key in group: batch(parent,key,group[key],Vector3(cell.x*BATCH_SIZE,0,cell.y*BATCH_SIZE))
+	for cell in groups:flush_cell(parent,cell)
 	groups.clear()
+
+func flush_cell(parent:Node3D,cell:Vector2i):
+	var group:Dictionary=groups[cell]
+	for key in group:batch(parent,key,group[key],Vector3(cell.x*BATCH_SIZE,0,cell.y*BATCH_SIZE))
+	group.clear()
 
 func box_detail(key:String,p:Vector3,yaw:float,size:Vector3):
 	place(key,Transform3D(Basis(Vector3.UP,yaw).scaled_local(size),p))
@@ -379,12 +384,13 @@ func batch(parent: Node3D,key: String,transforms: Array,origin:=Vector3.ZERO):
 	multi.transform_format=MultiMesh.TRANSFORM_3D
 	multi.mesh=primitive(key)
 	multi.instance_count=transforms.size()
+	var local_box:=multi.mesh.get_aabb()
 	var bounds:=AABB()
 	for i in transforms.size():
 		var local:Transform3D=transforms[i]
 		local.origin-=origin
 		multi.set_instance_transform(i,local)
-		var box:AABB=local*multi.mesh.get_aabb()
+		var box:AABB=local*local_box
 		bounds=box if i==0 else bounds.merge(box)
 	multi.custom_aabb=bounds.grow(1.0)
 	var node:=MultiMeshInstance3D.new()
@@ -395,6 +401,8 @@ func batch(parent: Node3D,key: String,transforms: Array,origin:=Vector3.ZERO):
 	batches.append(node)
 	if key in V5.TREES:
 		tree_batches.append(node)
+		tree_centers.append(origin+multi.custom_aabb.get_center())
+		tree_detail.append(1)
 	adjust_batch(node)
 
 func adjust_batch(node:MultiMeshInstance3D):
@@ -407,39 +415,35 @@ func adjust_batch(node:MultiMeshInstance3D):
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if small or quality==0 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 
 func set_quality(value:int):
+	if quality==clampi(value,0,2):return
 	quality=clampi(value,0,2)
+	lod_timer=0.
 	for node in batches:
 		if is_instance_valid(node): adjust_batch(node)
 
-func plants(rows: Array,parent: Node3D,suppression=[]):
-	var skip={}
-	for id in suppression:skip[int(id)]=true
-	for index in rows.size():
-		if skip.has(index):continue
-		var row=rows[index]
-		var p:=vec(row[1])
-		var size:float=row[2]
-		var angle:float=row[3] if row.size()>3 else fmod(absf(p.x*7.31+p.z*2.73),TAU)
-		var basis:=Basis(Vector3.UP,angle).scaled(Vector3.ONE*size)
-		var kind:String=row[0]
-		if kind=="garden_bed":
-			place(kind,Transform3D(basis,p+Vector3.UP*.075))
-			for q:float in [-1.,1.]:
-				box_detail("trim",p+basis*Vector3(0,.13,q*.64),angle,Vector3(2.55,.19,.12))
-				box_detail("trim",p+basis*Vector3(q*1.25,.13,0),angle,Vector3(.12,.19,1.35))
-		elif kind in V5.TREES:
-			var tall:=1.18 if kind in ["birch","spruce","fir","alder"] else (.85 if kind in ["apple","cherry","willow"] else 1.0)
-			var trunk_key:="birch_trunk" if kind=="birch" else ("dark_trunk" if kind in V5.EVERGREEN else "trunk")
-			var trunk_basis:=basis.scaled_local(Vector3(.76 if kind=="birch" else 1.0,tall,1.0))
-			place(trunk_key,Transform3D(trunk_basis,p+Vector3.UP*1.5*size*tall))
-			place(kind,Transform3D(basis.scaled_local(Vector3(1.0,tall,1.0)),p+Vector3.UP*(3.25 if kind in ["spruce","fir"] else 3.75)*size*tall))
-		elif kind in ["tree","oak","pine"]:
-			if kind=="tree": kind="pine" if fmod(absf(p.x*5.7+p.z),10.)<3.6 else "oak"
-			place("trunk",Transform3D(basis,p+Vector3.UP*1.5*size))
-			place("pine" if kind=="pine" else "tree",Transform3D(basis,p+Vector3.UP*(3.25 if kind=="pine" else 4.1)*size))
-		else:
-			place(kind,Transform3D(basis,p+Vector3.UP*(.60 if kind in ["garden_bush","shrub"] else (.29 if kind=="garden_crop" else .0))*size))
-	flush(parent)
+func plant(row:Array):
+	var p:=vec(row[1])
+	var size:float=row[2]
+	var angle:float=row[3] if row.size()>3 else fmod(absf(p.x*7.31+p.z*2.73),TAU)
+	var basis:=Basis(Vector3.UP,angle).scaled(Vector3.ONE*size)
+	var kind:String=row[0]
+	if kind=="garden_bed":
+		place(kind,Transform3D(basis,p+Vector3.UP*.075))
+		for q:float in [-1.,1.]:
+			box_detail("trim",p+basis*Vector3(0,.13,q*.64),angle,Vector3(2.55,.19,.12))
+			box_detail("trim",p+basis*Vector3(q*1.25,.13,0),angle,Vector3(.12,.19,1.35))
+	elif kind in V5.TREES:
+		var tall:=1.18 if kind in ["birch","spruce","fir","alder"] else (.85 if kind in ["apple","cherry","willow"] else 1.0)
+		var trunk_key:="birch_trunk" if kind=="birch" else ("dark_trunk" if kind in V5.EVERGREEN else "trunk")
+		var trunk_basis:=basis.scaled_local(Vector3(.76 if kind=="birch" else 1.0,tall,1.0))
+		place(trunk_key,Transform3D(trunk_basis,p+Vector3.UP*1.5*size*tall))
+		place(kind,Transform3D(basis.scaled_local(Vector3(1.0,tall,1.0)),p+Vector3.UP*(3.25 if kind in ["spruce","fir"] else 3.75)*size*tall))
+	elif kind in ["tree","oak","pine"]:
+		if kind=="tree": kind="pine" if fmod(absf(p.x*5.7+p.z),10.)<3.6 else "oak"
+		place("trunk",Transform3D(basis,p+Vector3.UP*1.5*size))
+		place("pine" if kind=="pine" else "tree",Transform3D(basis,p+Vector3.UP*(3.25 if kind=="pine" else 4.1)*size))
+	else:
+		place(kind,Transform3D(basis,p+Vector3.UP*(.60 if kind in ["garden_bush","shrub"] else (.29 if kind=="garden_crop" else .0))*size))
 
 func beam(a: Vector3,b: Vector3,width: float,height: float) -> Transform3D:
 	var basis:=Basis.looking_at((b-a).normalized()).scaled_local(Vector3(width,height,a.distance_to(b)+.02))
@@ -596,16 +600,24 @@ func update_lod(dt:float,focus:Vector3,camera_position:Vector3):
 	if lod_timer>0.0:return
 	lod_timer=.6
 	var threshold:float=[130.,220.,340.][quality]
-	for node in tree_batches:
+	var outer:=pow(threshold+35.,2)
+	var inner:=pow(threshold-20.,2)
+	var eye:=to_local(camera_position)
+	var player_at:=to_local(focus)
+	# Static groups never move within this parent. Query mesh resources only
+	# for batches actually crossing a threshold, not every distant tree.
+	for i in tree_centers.size():
+		var p:=tree_centers[i]
+		var d:=minf(p.distance_squared_to(player_at),p.distance_squared_to(eye))
+		var full:=tree_detail[i]==1
+		if (full and d<=outer) or (not full and d>=inner):continue
+		var node:=tree_batches[i]
 		var key:String=node.get_meta("kind")
-		var center:Vector3=node.global_transform*node.multimesh.custom_aabb.get_center()
-		var d:=minf(center.distance_to(focus),center.distance_to(camera_position))
-		var full:Mesh=primitive(key)
-		var low:bool=node.multimesh.mesh!=full
-		if not low and d>threshold+35.0:
-			if not tree_proxies.has(key):tree_proxies[key]=V7.tree_proxy(key,full.get_aabb())
+		if full:
+			if not tree_proxies.has(key):tree_proxies[key]=V7.tree_proxy(key,node.multimesh.mesh.get_aabb())
 			node.multimesh.mesh=tree_proxies[key]
-		elif low and d<threshold-20.0:node.multimesh.mesh=full
+		else:node.multimesh.mesh=primitive(key)
+		tree_detail[i]=0 if full else 1
 
 func update_tree_collisions(actor:Vector3):
 	var cell:=Vector2i(floori(actor.x/BATCH_SIZE),floori(actor.z/BATCH_SIZE))
@@ -623,11 +635,14 @@ func update_tree_collisions(actor:Vector3):
 			remove_child(body);body.queue_free();tree_bodies.erase(key)
 	for key in wanted:
 		if tree_bodies.has(key):continue
-		var body:=StaticBody3D.new();body.name="TreeColliders";body.collision_layer=1;body.collision_mask=0;add_child(body)
+		var body:=StaticBody3D.new();body.name="TreeColliders";body.collision_layer=1;body.collision_mask=0
 		for t:Transform3D in tree_positions[key]:
-			var shape:=CollisionShape3D.new();var cyl:=CylinderShape3D.new();var scale_factor:=t.basis.get_scale()
+			var cyl:=CylinderShape3D.new();var scale_factor:=t.basis.get_scale()
 			cyl.radius=.23*maxf(scale_factor.x,scale_factor.z);cyl.height=3.0*scale_factor.y
-			shape.shape=cyl;shape.position=t.origin;body.add_child(shape)
+			var part:=body.create_shape_owner(body)
+			body.shape_owner_set_transform(part,Transform3D(Basis.IDENTITY,t.origin))
+			body.shape_owner_add_shape(part,cyl)
+		add_child(body)
 		tree_bodies[key]=body
 
 func set_tree_collision_enabled(value:bool):

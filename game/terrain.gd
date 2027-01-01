@@ -151,6 +151,9 @@ func bed(p:Vector3)->float:
 
 # Every surface and every vegetation placement exists across the entire map. Stream only
 # collision shapes; vehicle physics gets a 3x3 collision safety ring.
+var ground=preload("res://lany/ground_shapes.gd").new()
+var detailed_grass:Dictionary={}
+var detailed_crop:=Vector2i(-999,-999)
 var watching_last:=false
 func update_at(p: Vector3, actor: Vector3, watching:=false):
 	var center:=Vector2i(floori(grid_x(p.x)/meta.cells),floori(grid_z(p.z)/meta.cells))
@@ -176,24 +179,26 @@ func update_at(p: Vector3, actor: Vector3, watching:=false):
 	for key in wanted:
 		if not sectors.has(key):
 			var tile:MeshInstance3D=far_tiles[key]
-			var body:=StaticBody3D.new()
-			var shape:=CollisionShape3D.new()
-			shape.shape=tile.mesh.create_trimesh_shape()
-			body.add_child(shape)
-			tile.add_child(body)
-			sectors[key]=body
-	# The same plants are always drawn. Swap only their geometry detail, never their density.
-	for key in crop_nodes:
-		var close:bool=key==center and quality>0
-		for node in crop_nodes[key]:
-			var kind:String=node.get_meta("crop")
-			var mesh:Mesh=near_crop_meshes[kind] if close else crop_meshes[kind]
-			if node.multimesh.mesh!=mesh:node.multimesh.mesh=mesh
-	for key in grass_nodes:
-		var close:bool=absi(key.x-center.x)<=radius and absi(key.y-center.y)<=radius
-		var node:MultiMeshInstance3D=grass_nodes[key]
-		var mesh:Mesh=grass_mesh if close else proxy_grass
-		if node.multimesh.mesh!=mesh:node.multimesh.mesh=mesh
+			sectors[key]=ground.attach(tile,key,self)
+	# Only the old and new neighbourhood can have changed their LOD.
+	var next_crop:=center if quality>0 else Vector2i(-999,-999)
+	if next_crop!=detailed_crop:
+		for key in [detailed_crop,next_crop]:
+			if not crop_nodes.has(key):continue
+			for node in crop_nodes[key]:
+				var kind:String=node.get_meta("crop")
+				node.multimesh.mesh=near_crop_meshes[kind] if key==next_crop else crop_meshes[kind]
+		detailed_crop=next_crop
+	var next:={}
+	for z in range(-radius,radius+1):
+		for x in range(-radius,radius+1):
+			var key:=center+Vector2i(x,z)
+			if not grass_nodes.has(key):continue
+			next[key]=true
+			if not detailed_grass.has(key):grass_nodes[key].multimesh.mesh=grass_mesh
+	for key in detailed_grass:
+		if not next.has(key):grass_nodes[key].multimesh.mesh=proxy_grass
+	detailed_grass=next
 
 # All ordinary tiles of the same dimensions share one triangle layout.
 # River tiles replace only the affected quads, in row-major order.
@@ -301,13 +306,20 @@ func decorate(key: Vector2i,x0:int,z0:int,nx:int,nz:int):
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=123456+key.x*92821+key.y*68917
 	var placements:Array[Transform3D]=[]
+	var gw:=grass_mask.get_width()
+	var gh:=grass_mask.get_height()
+	var same:=crop_mask!=null and crop_mask.get_size()==grass_mask.get_size()
 	for i in range(3900):
 		var gx:=float(x0)+rng.randf()*float(nx-1)
 		var gz:=float(z0)+rng.randf()*float(nz-1)
 		var uv:=Vector2(gx/float(columns-1),gz/float(rows_total-1))
-		var cover:=mask_pixel(grass_mask,uv).r
+		var x:=mini(int(uv.x*gw),gw-1)
+		var y:=mini(int(uv.y*gh),gh-1)
+		var cover:=grass_mask.get_pixel(x,y).r
 		if cover<.15:continue
-		if crop_mask!=null and mask_pixel(crop_mask,uv).r>.1:continue
+		if same:
+			if crop_mask.get_pixel(x,y).r>.1:continue
+		elif crop_mask!=null and mask_pixel(crop_mask,uv).r>.1:continue
 		if cover<.7 and rng.randf()<.65:continue
 		var pos:=Vector3((gx-grid_center.x)*spacing,0,(gz-grid_center.y)*spacing)
 		pos.y=elevation(pos)
@@ -345,6 +357,8 @@ func decorate_fields(key:Vector2i,x0:int,z0:int,nx:int,nz:int):
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=6667+key.x*11213+key.y*19991
 	var rows:Dictionary={"wheat":[],"corn":[]}
+	var cw:=crop_mask.get_width()
+	var ch:=crop_mask.get_height()
 	var start_x:float=float(x0)*spacing
 	var end_x:float=float(x0+nx-1)*spacing
 	var start_z:float=float(z0)*spacing
@@ -355,7 +369,7 @@ func decorate_fields(key:Vector2i,x0:int,z0:int,nx:int,nz:int):
 			var gz:=float(zi)*2.1+.60+rng.randf_range(-.10,.10)
 			if gx>=end_x or gz>=end_z:continue
 			var uv:=Vector2(gx/(spacing*(columns-1)),gz/(spacing*(rows_total-1)))
-			var code:=mask_pixel(crop_mask,uv).r
+			var code:=crop_mask.get_pixel(mini(int(uv.x*cw),cw-1),mini(int(uv.y*ch),ch-1)).r
 			if code<.2:continue
 			var kind:="corn" if code>.6 else "wheat"
 			var p:=Vector3(gx-grid_center.x*spacing,0,gz-grid_center.y*spacing)

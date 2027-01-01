@@ -21,6 +21,7 @@ var story=JSON.parse_string(FileAccess.get_file_as_string("res://echo/story.json
 var realm=Node3D.new()
 var village
 var warming
+var scenery
 var paused_village
 var camera=Camera3D.new()
 var hero=CharacterBody3D.new()
@@ -195,6 +196,8 @@ func prefetch():
 	if not info is Dictionary or not info.has("grid_id"):return
 	warming=preload("res://terrain.gd").new()
 	warming.begin(info,path)
+	scenery=preload("res://lany/scenery.gd").new()
+	scenery.begin(info,warming.channel.data)
 
 func old_world(point=null):
 	if in_village():return
@@ -208,7 +211,11 @@ func old_world(point=null):
 		village_config()
 	else:
 		village=preload("res://world.tscn").instantiate()
+		if point!=null:village.entry=point-ORIGIN
 		if warming!=null:
+			scenery.advance(0)
+			village.scenery=scenery
+			scenery=null
 			warming.commit_budget(0)
 			village.terrain.free()
 			village.terrain=warming
@@ -614,7 +621,11 @@ func _physics_process(dt):
 	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
 
 func _process(dt):
-	if warming!=null and (warming.baking.is_started() or not warming.prepared.is_empty()):warming.commit_budget(1700)
+	if warming!=null:
+		var deadline=Time.get_ticks_usec()+1700
+		if warming.baking.is_started() or not warming.prepared.is_empty():warming.commit_budget(1700)
+		var left=deadline-Time.get_ticks_usec()
+		if left>0:scenery.advance(left)
 	if ui.section=="play" and not editing:
 		save_timer+=dt
 		if save_timer>95.:
@@ -755,6 +766,9 @@ func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():leave()
 
 func _exit_tree():
+	if scenery!=null:
+		scenery.discard()
+		scenery=null
 	if warming!=null:
 		warming.stop_baking()
 		warming.free()

@@ -1,7 +1,10 @@
 extends Node3D
 const DIRECTORY="res://generated/"
 var terrain=preload("res://terrain.gd").new()
-var objects=preload("res://objects.gd").new()
+const Objects=preload("res://objects.gd")
+var objects:Objects
+var scenery
+var entry:=Vector2.INF
 var grove=preload("res://lany/grove.gd").new()
 var river=preload("res://lany/river.gd").new()
 var avatar
@@ -86,36 +89,13 @@ func _ready():
 	var t0=Time.get_ticks_usec()
 	terrain.setup(cfg,DIRECTORY)
 	var t1=Time.get_ticks_usec()
-	add_child(objects)
-	for key in ["Budovy","Vegetace","Silnice","Voda","Ploty"]:
-		var layer:=Node3D.new()
-		layer.name=key
-		layers[key]=layer
-		add_child(layer)
-	var entrances:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://custom/residents.json")).get("doors",{})
-	for row in data("buildings"):
-		if entrances.has(row.id):
-			for detail in row.details:
-				if detail[0]=="door":
-					detail[1]=entrances[row.id].get("position",detail[1])
-					detail[2]=entrances[row.id].get("angle",detail[2])
-		objects.building(row,layers.Budovy)
-	objects.flush(layers.Budovy)
-	var decor=JSON.parse_string(FileAccess.get_file_as_string("res://assets/v5/decor.json"))
-	var v6=JSON.parse_string(FileAccess.get_file_as_string("res://assets/v6/world.json"))
-	if not v6 is Dictionary or v6.get("source_grid_id","")!=cfg.grid_id:v6={}
-	var v7=JSON.parse_string(FileAccess.get_file_as_string("res://assets/v7/world.json"))
-	if not v7 is Dictionary or v7.get("source_grid_id","")!=cfg.grid_id:v7={}
-	if decor is Dictionary and decor.get("source_grid_id","")==cfg.grid_id:
-		var original:Array=decor.vegetation+decor.extra
-		var skip:Dictionary={}
-		for i in v6.get("suppress_v5",[]):skip[int(i)]=true
-		var plants:Array=[]
-		for i in original.size():
-			if not skip.has(i):plants.append(original[i])
-		objects.plants(plants+v6.get("extra",[])+v7.get("extra",[]),layers.Vegetace,terrain.channel.data.get("skip",[]))
-	else:
-		objects.plants(data("vegetation"),layers.Vegetace,terrain.channel.data.get("fallback",[]))
+	if scenery==null:
+		scenery=preload("res://lany/scenery.gd").new()
+		scenery.begin(cfg,terrain.channel.data,false)
+	scenery.install(self)
+	var v6=scenery.rows.v6
+	var v7=scenery.rows.v7
+	scenery=null
 	objects.lines(data("fences"),data("bridges"),layers.Ploty,layers.Silnice)
 	objects.drains(data("culverts"),layers.Voda)
 	objects.garden_fences(v6.get("fences",[]),layers.Ploty)
@@ -179,9 +159,12 @@ func _ready():
 	if terrain.channel.data:river.setup(self)
 	var t4=Time.get_ticks_usec()
 	player.position=objects.vec(cfg.spawn)+Vector3.UP*1.1
-	terrain.update_at(player.position,player.position)
+	var landing:=player.position
+	if entry.is_finite() and terrain.inside(Vector3(entry.x,0,entry.y)):
+		landing=Vector3(entry.x,0,entry.y)
+	terrain.update_at(landing,landing)
 	var t5=Time.get_ticks_usec()
-	objects.update_tree_collisions(player.position)
+	objects.update_tree_collisions(landing)
 	if OS.get_environment("VI_ISOLATED")=="yes":
 		print("VILLAGE us terrain/decor/grove/river/tiles/collisions ",[t1-t0,t2-t1,t3-t2,t4-t3,t5-t4,Time.get_ticks_usec()-t5])
 	add_child(camera)
@@ -206,7 +189,7 @@ func _ready():
 	loaded=true
 	set_quality(1)
 	move_camera(1.0)
-	objects.update_lod(1.0,player.position,camera.position)
+	if not entry.is_finite():objects.update_lod(1.0,player.position,camera.position)
 
 func teleport(value: String):
 	var pair:=value.split(",",false)
@@ -245,6 +228,8 @@ func teleport_local(point:Vector2):
 	if hit: p.y=maxf(p.y,hit.position.y+1.1)
 	player.position=p
 	player.velocity=Vector3.ZERO
+	objects.lod_timer=0.
+	if terrain.channel.data:grove.refresh(p)
 	free=false
 	target.hide()
 	hint=""
