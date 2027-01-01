@@ -46,7 +46,7 @@ func reset(memory):
 	chance.randomize()
 	state=memory.get("wilderness",{})
 	if not state is Dictionary:state={}
-	for key in ["found","meetings","seen","visits","events","recollections"]:
+	for key in ["found","meetings","seen","visits","events","recollections","marks"]:
 		if not state.get(key) is Dictionary:state[key]={}
 	# Old snapshots only know completion, never infer an unclaimed reward
 	# from an empty bag: players could have donated or spent it.
@@ -60,12 +60,22 @@ func reset(memory):
 			state.events[pair[0]]=int(pair[1])
 			state.seen[pair[0]]=true
 			state.visits[pair[0]]=true
+	for key in state.marks.keys():
+		var m=state.marks[key]
+		if not m is Dictionary or not m.get("title") is String or not valid_point(m.get("at")):
+			state.marks.erase(key)
 	selected=clampi(int(state.get("pin",0)),0,PLACES.size()-1)
 	pending=0
 	cooldown=0.
 	age=0.
 	opening=false
 	rolls.clear()
+
+func valid_point(coords):
+	if not coords is Array or coords.size()!=2:return false
+	for k in coords:
+		if typeof(k) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(k):return false
+	return app.geo.inside(Vector2(coords[0],coords[1]))
 
 func sync():
 	state.pin=selected

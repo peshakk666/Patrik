@@ -37,22 +37,48 @@ func click(n):
 func toggle():
 	moving=r.data.slots.find(selected) if moving==-1 else -1
 	draw()
+var category=0
+const CATEGORIES=["Vše","Listiny","Dary","Výprava"]
+func filter_by(n):
+	category=n
+	moving=-1
+	reconcile()
+	selected=""
+	for key in r.data.slots:
+		if key and accepts(key):
+			selected=key
+			break
+	draw()
+
+func accepts(id):
+	if not category:return true
+	if not id:return false
+	return category==(1 if r.items[id].type=="listina" else 2 if r.items[id].type=="běžný" else 3)
+
 func draw():
 	reconcile()
 	var ui=r.app.ui
 	r.ch.say("Poutníkova brašna","","bag")
 	var parent=r.ch.ui
 	ui.body_text(parent,"PLAMENY    %d / 5      ·      PERA ÚSVITU    %d / 4      ·      %d PŘEDMĚTŮ"%[r.app.byti.s.count(),r.app.journey.feathers.size(),r.data.bag.size()],ui.gold,15)
+	if not accepts(selected):selected=""
+	var filters=HBoxContainer.new()
+	parent.add_child(filters)
+	for n in CATEGORIES.size():
+		var b=ui.btn(filters,CATEGORIES[n],filter_by.bind(n))
+		b.disabled=n==category
 	var grid=GridContainer.new()
 	parent.add_child(grid)
 	grid.columns=5
 	grid.add_theme_constant_override("h_separation",8)
 	grid.add_theme_constant_override("v_separation",6)
 	for i in r.data.slots.size():
+		if moving<0 and not accepts(r.data.slots[i]):continue
 		var slot=Slot.new()
 		grid.add_child(slot)
 		slot.setup(self,i,r.data.slots[i])
 	ui.body_text(parent,"Vyber cílovou přihrádku. Obsazené pozice se prohodí." if moving>=0 else "Klikni na předmět nebo ho přetáhni do jiné přihrádky.",ui.silver,16)
+	if grid.get_child_count()==0:ui.body_text(parent,"Zatím tu nic není.",ui.silver,16)
 	if selected:
 		var it=r.items[selected]
 		preview(ui.bag_art,selected)

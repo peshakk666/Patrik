@@ -174,6 +174,7 @@ func inventory():
 		return
 	input_mode=Input.mouse_mode
 	inventory_open=true
+	bag.category=0
 	show_bag()
 
 func show_bag():

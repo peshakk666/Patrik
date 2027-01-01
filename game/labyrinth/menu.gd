@@ -320,11 +320,39 @@ func skills():
 	for j in 4:
 		var z=button(right,["Hlína","Ohlas","Letky","Ztišení"][j],pick_skill.bind(15+j),"feather" if j<count else "lock",skill==15+j)
 		if skill==15+j:z.grab_focus()
+var diary=false
+func flip_diary():
+	diary=not diary
+	open(4)
+
+func travel_notes(text):
+	var st=w.wild.state
+	heading(text,"Kniha cesty",27,GOLD,true)
+	heading(text,"%d zápisů   ·   %d vlastních značek"%[st.recollections.size(),st.marks.size()],16,JADE)
+	if st.get("greeted",false):heading(text,"Stačí zapískat, když stojíme. Rezka se otočí hned. Slída si dá načas.",17)
+	for id in w.rpg.defs:
+		if id not in w.rpg.data.choices:continue
+		var ending=w.rpg.defs[id].get("endings",{}).get(str(w.rpg.data.choices[id]))
+		if ending:
+			heading(text,w.rpg.defs[id].name,21,GOLD,true)
+			heading(text,ending[1],17)
+	if not st.recollections:heading(text,"U Jabloně dvou ocasů v Sýkořicích poletuje osamělý lístek. Zastav se a chvíli ho pozoruj.",17)
+	var ids=st.recollections.keys()
+	ids.reverse()
+	for id in ids:
+		if id not in w.wild.moments:continue
+		var s=w.wild.PLACES[int(id)]
+		var season=clampi(int(st.recollections[id]),0,3)
+		heading(text,s[0]+"   ·   "+["jaro","léto","podzim","zima"][season],20,GOLD,true)
+		heading(text,w.wild.moments[id].text,17)
+		if not w.rpg.inside():button(text,"Nalisti v atlasu",open.bind(1,s[3]+(w.ORIGIN if s[2] else Vector2.ZERO)),"map")
+
 func insights():
 	surface("Patrikovo poznání","CESTA    /    "+str(w.veil.memory.seen.size())+"   OTISKŮ")
 	var v=column(panel,412)
 	heading(v,"Místa, která si pamatují",25,GOLD,true)
 	sigil(v,true)
+	button(v,"Zápisník vzpomínek" if diary else "Kniha cesty",flip_diary,"feather",diary)
 	button(v,"Patrikovy ozvěny",w.journey.notes,"feather")
 	button(v,"Krajina a setkání",w.wild.catalog,"map")
 	button(v,"Obřadní místa",w.journey.atlas,"star")
@@ -333,6 +361,9 @@ func insights():
 	button(v,"Výpravy ve skalách",w.ruins.maze.notes,"sound")
 	button(v,"Omezit pohyb efektů     ·     "+("ano" if w.byti.record.get("reduced",false) else "ne"),w.byti.reduce_motion,"eye")
 	var text=column(panel)
+	if diary:
+		travel_notes(text)
+		return
 	heading(text,"Zápisník vzpomínek",27,GOLD,true)
 	if not w.veil.memory.seen:heading(text,"Vrať se po získání prvního plamene k bráně a otevři duchovní zrak.",18)
 	for id in w.veil.memory.seen:

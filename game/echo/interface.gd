@@ -364,7 +364,7 @@ func atlas(center=null):
 		map.filters.append(sw)
 	var loc=app.point()
 	label(side,"UTM 33N     %.0f E   %.0f N"%[516356+loc.x,5596086-loc.y],14,silver)
-	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nKlikni na číslo kamene nebo na úkol.",16,gold)
+	map.info=label(side,"Táhni mapu myší. Přibliž kolečkem.\nPravým tlačítkem vložíš značku.",16,gold)
 	map.info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	map.info.custom_minimum_size=Vector2(316,64)
 	map.details=VBoxContainer.new()

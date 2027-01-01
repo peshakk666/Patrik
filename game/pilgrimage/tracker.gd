@@ -38,7 +38,7 @@ func reset(data):
 	var state=data.get("tracker",{})
 	if not state is Dictionary:state={}
 	focus=str(state.get("focus","flames" if ch.enabled else ""))
-	if focus not in ["pin","stone","guide","flames","feathers","echo","site","voice","field","quest","resident",""]:focus=""
+	if focus not in ["pin","mark","stone","guide","flames","feathers","echo","site","voice","field","quest","resident",""]:focus=""
 	stopped=state.get("stopped",focus=="")==true
 	goal_cache=[]
 	selected_voice=clampi(int(state.get("voice",0)),0,9)
@@ -59,6 +59,14 @@ func quest(key):
 			if i<0 or i>=stones.size():return []
 			var stone=stones[i]
 			return ["Kámen %02d"%(i+1),stone.name,stone.village,stone.p-(app.ORIGIN if stone.village else Vector2.ZERO),"E",-9]
+		"mark":
+			var st=app.wild.state
+			var m=st.marks.get(st.get("selected_mark",""))
+			if not m:return []
+			var p=Vector2(m.at[0],m.at[1])
+			var d=p-app.ORIGIN
+			var village=absf(d.x)<900. and absf(d.y)<1350.
+			return ["Vlastní značka",m.title,village,d if village else p,"",-9]
 		"pin":
 			var b=app.byti
 			var id=b.record.get("pin","")

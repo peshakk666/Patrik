@@ -43,7 +43,9 @@ func _process(dt):
 	queue_redraw()
 func _gui_input(e):
 	if e is InputEventMouseButton:
-		if e.button_index==MOUSE_BUTTON_LEFT:
+		if e.pressed and e.button_index==MOUSE_BUTTON_RIGHT:
+			plant(to_world(e.position))
+		elif e.button_index==MOUSE_BUTTON_LEFT:
 			pressed=e.pressed
 			if pressed:start_mouse=e.position
 			elif start_mouse!=null and e.position.distance_to(start_mouse)<5:
@@ -61,7 +63,7 @@ const LAYERS=["Úkoly","Průzkum","Obřady","Cestovní kameny"]
 var details
 var filters=[]
 func visible_marker(row):
-	if row.kind=="active":return enabled({"stone":3,"field":1,"site":2}.get(app.tracker.focus,0))
+	if row.kind=="active":return enabled({"stone":3,"mark":1,"field":1,"site":2}.get(app.tracker.focus,0))
 	if row.kind=="task":return enabled(0)
 	if row.kind=="site":return enabled(2 if row.has("site") else 1)
 	return true
@@ -90,9 +92,49 @@ func clear_detail():
 		node.queue_free()
 	info.text="Vyber značku. Táhni pro posun, kolečkem přibliž."
 
+func add_mark(id):
+	var m=app.wild.state.marks[id]
+	entry(m.title,Vector2(m.at[0],m.at[1]),"site",.01,{"track":"mark","mark_id":id,"info":"Vlastní značka   ·   průchodnost závisí na terénu."})
+	return features.back()
+
+func plant(pos):
+	var st=app.wild.state
+	if not app.geo.inside(pos):
+		info.text="Značka musí ležet uvnitř krajiny."
+		return
+	if st.marks.size()>=16:
+		info.text="V mapě je už 16 značek. Nejprve některou smaž."
+		return
+	if not enabled(1):
+		info.text="Pro přidání značky zapni vrstvu Průzkum."
+		return
+	var n=1
+	while st.marks.has(str(n)):n+=1
+	var id=str(n)
+	st.marks[id]={"at":[pos.x,pos.y],"title":"Moje značka "+id}
+	choose(add_mark(id))
+	queue_redraw()
+
+func rename_mark(row,field):
+	var title=field.text.strip_edges().left(36)
+	if title.is_empty() or row.mark_id not in app.wild.state.marks:return
+	app.wild.state.marks[row.mark_id].title=title
+	row.name=title
+	app.tracker.clock=0.
+	choose(row)
+	queue_redraw()
+
+func erase_mark(row):
+	if selected_route(row):app.tracker.select_goal("")
+	app.wild.state.marks.erase(row.mark_id)
+	features.erase(row)
+	clear_detail()
+	queue_redraw()
+
 func selected_route(row):
 	if row.kind=="active":return true
 	if not row.has("track") or app.tracker.focus!=row.track:return false
+	if row.has("mark_id"):return app.wild.state.get("selected_mark")==row.mark_id
 	if row.has("field"):return app.wild.selected==row.field
 	if row.has("quest"):return app.rpg.chosen==row.quest
 	if row.has("resident"):return app.rpg.data.get("resident","")==row.resident
@@ -103,6 +145,7 @@ func follow(row):
 	if selected_route(row):app.tracker.select_goal("")
 	else:
 		if row.has("resident"):app.rpg.data.resident=row.resident
+		if row.has("mark_id"):app.wild.state.selected_mark=row.mark_id
 		if row.has("field"):app.wild.selected=row.field
 		if row.has("site"):app.tracker.selected=row.site
 		if row.has("quest"):app.rpg.chosen=row.quest
@@ -145,6 +188,14 @@ func choose(row):
 	if not row.get("done") and (row.has("track") or row.kind=="active"):
 		app.ui.btn(details,"Přestat sledovat" if selected_route(row) else "Sledovat",follow.bind(row))
 	app.ui.btn(details,"Přiblížit místo",locate.bind(pos,4.))
+	if row.has("mark_id"):
+		var field=LineEdit.new()
+		field.max_length=36
+		field.text=row.name
+		field.text_submitted.connect(func(_value):rename_mark(row,field))
+		details.add_child(field)
+		app.ui.btn(details,"Přejmenovat",rename_mark.bind(row,field))
+		app.ui.btn(details,"Smazat značku",erase_mark.bind(row))
 	details.get_child(0).grab_focus()
 	var header=false
 	for other in features:
@@ -161,6 +212,7 @@ func entry(name_key,pt,kind,scale_at,extra={}):
 	d.merge(extra,true)
 	features.append(d)
 func prepare():
+	for id in app.wild.state.marks:add_mark(id)
 	for mark in chart.points:
 		entry(mark[0],mark[1]+app.ORIGIN,"site",mark[3],{"info":mark[2].capitalize(),"source":"osm" if mark[2] in ["sad","lávka","most"] and mark[0]!="Lávka v zahradě" else "fiction","landmark":mark[2]})
 	clip_contents=true
@@ -255,6 +307,9 @@ func label_point(row,occupied,box):
 			draw_circle(x,9,Color("102638"))
 			draw_circle(x,9,col,false,1.35,true)
 			draw_texture(preload("res://labyrinth/art.gd").icon(sign,col.to_html(false),17),x-Vector2(8.5,8.5))
+		elif row.has("mark_id"):
+			draw_circle(x,8,Color("14142a"))
+			draw_texture(preload("res://labyrinth/art.gd").icon("feather","ffc776",16),x-Vector2(8,8))
 		elif row.has("landmark"):
 			var hue=Color({"přelet":"ffe187","sad":"c9ea77","vodopád":"6ceaff"}.get(row.landmark,"fff6e6"))
 			draw_circle(x,6,Color("192936"))
@@ -323,7 +378,7 @@ func _draw():
 		draw_string(font,pt+Vector2(-10,4),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,20,12,GOLD)
 	var current=app.tracker.quest(app.tracker.focus)
 	var pin=Vector2.INF
-	if current and (enabled(3) if app.tracker.focus=="stone" else enabled(1) if app.tracker.focus=="field" else enabled(2) if app.tracker.focus=="site" else enabled(0)):
+	if current and (enabled(3) if app.tracker.focus=="stone" else enabled(1) if app.tracker.focus in ["mark","field"] else enabled(2) if app.tracker.focus=="site" else enabled(0)):
 		pin=current[3]+(app.ORIGIN if current[2] else Vector2.ZERO)
 		label_point({"name":current[1].left(33),"at":[pin.x,pin.y],"zoom":0.01,"kind":"active"},busy,box)
 		draw_circle(project(pin),13,Color("79c9ff"),false,1.85,true)

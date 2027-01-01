@@ -416,6 +416,7 @@ func at_fire():
 	if save_path("ohen"):ui.note("Vzpomínka se otiskla do kamene.")
 
 func _input(e):
+	if e is InputEventKey and book.active==1 and get_viewport().gui_get_focus_owner() is LineEdit and e.keycode!=KEY_ESCAPE:return
 	if e is InputEventKey and not e.pressed:keys.release_key(e)
 	if loading or rpg.workshop.visible or (voice.studio and voice.studio.visible):return
 	if keys.dispatch(e):
