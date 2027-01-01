@@ -1,0 +1,125 @@
+Projekt · before-no
+TIMES 8028 6828 14856 1082491033
+DIGEST 330 416e98938c7c9a8342e32ce8a6794d50a6d3d9e13488e05162011364e2562a7f
+Projekt · after-no
+TIMES 5175 2967 8142 1008699676
+DIGEST 330 416e98938c7c9a8342e32ce8a6794d50a6d3d9e13488e05162011364e2562a7f
+Projekt · before-yes
+READY 330
+TIMES 8633 4220 12853 1091145509
+DIGEST 330 416e98938c7c9a8342e32ce8a6794d50a6d3d9e13488e05162011364e2562a7f
+Projekt · after-yes
+READY 330
+TIMES 8309 1824 10133 1013659888
+DIGEST 330 416e98938c7c9a8342e32ce8a6794d50a6d3d9e13488e05162011364e2562a7f
+
+pack-prev-stabilita
+LAP 0 delta bytes 53835536
+LAP 1 delta bytes 54217952
+LAP 2 delta bytes 54237008
+LAP 3 delta bytes 54265704
+tiles us n/median/p95/max/sum [484, 5, 104531, 210127, 5243765]
+trees us n/median/p95/max/sum [484, 2, 4327, 11692, 217551]
+apples us n/median/p95/max/sum [484, 50, 420, 3383, 57388]
+lod us n/median/p95/max/sum [484, 4331, 7423, 9951, 2337719]
+total us n/median/p95/max/sum [484, 4500, 113070, 221709, 7856423]
+save us n/median/p95/max/sum [20, 7139, 10943, 11899, 152471]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+pack-current-stabilita
+LAP 0 delta bytes 14148040
+LAP 1 delta bytes 14442216
+LAP 2 delta bytes 14353304
+LAP 3 delta bytes 14490632
+tiles us n/median/p95/max/sum [484, 2, 1270, 17089, 147874]
+trees us n/median/p95/max/sum [484, 1, 1665, 6877, 92017]
+apples us n/median/p95/max/sum [484, 18, 255, 634, 29376]
+lod us n/median/p95/max/sum [484, 421, 584, 19310, 236789]
+total us n/median/p95/max/sum [484, 482, 4035, 25073, 506056]
+save us n/median/p95/max/sum [20, 5530, 8678, 9333, 120791]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+pack-prev-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3541, 5743, 8094]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4612, 5801, 8169]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 240, 813, 9838]
+VILLAGE ACTIVE 0 errors
+
+pack-current-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3361, 4892, 50152]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4292, 7420, 77606]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 350, 680, 3026]
+VILLAGE ACTIVE 0 errors
+
+pack-current-2-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3953, 6090, 22089]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 5182, 10280, 67818]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 284, 1043, 9398]
+VILLAGE ACTIVE 0 errors
+
+pack-prev-2-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3669, 5412, 8484]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4488, 5904, 10326]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 226, 633, 2650]
+VILLAGE ACTIVE 0 errors
+
+pack-prev-3-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3558, 5401, 14598]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4606, 5857, 8658]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 247, 580, 1022]
+VILLAGE ACTIVE 0 errors
+
+pack-current-3-obec
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3715, 5456, 7708]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4523, 7525, 18014]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 234, 485, 1294]
+VILLAGE ACTIVE 0 errors
+
+pinned-prev
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3309, 4910, 7697]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4579, 6075, 14430]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 224, 610, 1104]
+VILLAGE ACTIVE 0 errors
+
+pinned-current
+RESIDENTS (-154.314, 212.097) peak 25 us n/median/p95/max [180, 3379, 5350, 10237]
+RESIDENTS (69.824, -727.054) peak 40 us n/median/p95/max [180, 4439, 6997, 14615]
+RESIDENTS (310.0, -435.0) peak 0 us n/median/p95/max [180, 257, 513, 2432]
+VILLAGE ACTIVE 0 errors
+
+Příběhové průchody
+RECOVERY 99 snapshots 86 interrupts 11 pending, lost [] escort true
+BYTI 0 1213 checks, 0 failures
+RECOVERY 100 snapshots 87 interrupts 11 pending, lost [] escort true
+BYTI 1 1220 checks, 0 failures
+RECOVERY 99 snapshots 87 interrupts 10 pending, lost [] escort true
+BYTI 2 1208 checks, 0 failures
+RECOVERY 98 snapshots 85 interrupts 11 pending, lost [] escort true
+BYTI 4 1192 checks, 0 failures
+RECOVERY 97 snapshots 85 interrupts 10 pending, lost [] escort true
+BYTI 5 1183 checks, 0 failures
+RECOVERY 96 snapshots 84 interrupts 10 pending, lost [] escort true
+BYTI 6 1170 checks, 0 failures
+RECOVERY 96 snapshots 85 interrupts 9 pending, lost [] escort true
+BYTI 7 1170 checks, 0 failures
+
+DAY 1 active 0 nodes 36046 bytes 1014395430
+DAY 2 active 0 nodes 36046 bytes 1014406930
+DAY 3 active 0 nodes 36046 bytes 1014407202
+DAY 4 active 0 nodes 36046 bytes 1014407114
+DAY 5 active 0 nodes 36046 bytes 1014393998
+DAY 6 active 0 nodes 36046 bytes 1014378418
+DAY 7 active 0 nodes 36046 bytes 1014392986
+DAY 8 active 0 nodes 36046 bytes 1014393758
+DAY 9 active 0 nodes 36046 bytes 1014393694
+DAY 10 active 0 nodes 36046 bytes 1014393406
+ENDURANCE IX 10800 simulated seconds, 110 autosaves, 88 residents, 17 states, 38798 ms, 173 checks, 0 errors
+TERRAIN IX tiles 330 river quads 10310 rays 37530 worst m 0.0000159367919 failures 0
+MIGRATION 3 checks, 0 errors
+MIGRATION 10 checks, 0 errors
+MIGRATION 3 checks, 0 errors
+MIGRATION 11 checks, 0 errors
+CONSISTENCY 32 checks, 0 errors
+VEIL 105 checks, 0 failures
+RENDER obec llvmpipe (LLVM 19.1.7, 256 bits) (736, 414) draws 806.0
+RENDER sad llvmpipe (LLVM 19.1.7, 256 bits) (736, 414) draws 188.0

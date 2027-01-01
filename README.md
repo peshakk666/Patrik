@@ -1,9 +1,15 @@
 # PATRIK, CESTA ZA ELOHIM IX
 ## PAMĚŤ KRAJINY
 
-**[Stáhnout hru pro Windows 10 a 11 x64 · 9.1.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v91/Patrik-IX-9.1.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.1.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v91/SHA256.txt)
+**[Stáhnout hru pro Windows 10 a 11 x64 · 9.3.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v93/Patrik-IX-9.3.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.3.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v93/SHA256.txt)
 
 Rozbal celý ZIP, ponech vedle sebe `Patrik.exe` a `Patrik.pck` a spusť **Patrik/Patrik.exe**. Před prvním načtením starší hry si [zálohuj postup](START.md).
+
+### 9.2 a 9.3 · Plynulost krajiny a zkoušky cest
+
+Obec se připravuje po částech. Hra při návratu znovu využívá nedávno vytvořené kolize terénu a detail sadu přizpůsobí místu příjezdu. Při výpravách do jeskyně se uchová předchozí záloha a u vlastních úkolů hra přesně vypíše chybějící předměty. Příběh, umístění stromů, ovládání a dabing zůstávají stejné.
+
+[Výsledky testů a omezení](docs/TEST-REPORT.md) · [Měření výkonu na vlastním PC](tools/qa_viii/Test-vykonu/NAVOD.txt) · [Starší vydání 9.1.0](https://github.com/peshakk666/Patrik/releases/tag/v9.1.0)
 
 ### Sedm hlasů · 9.1.0
 

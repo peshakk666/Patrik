@@ -117,3 +117,9 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Původní `rpg.log` a `choices` jsou autoritou pro dokončení a větev. Další návrat nevytváří druhý úkol. Čas posouvej pouze v aktivním venkovním světě. Do `heard` zapisuj ID v pořadí poslechu. Formát JSON při zápisu třídí klíče slovníků.
 - Výjevy se vytvářejí a uvolňují s místem v `wild/field.gd`. Každé má nanejvýš jeden uzel Navrat. Při čtení knihy, přehrání náhledu nebo otevření mapy neuděluj odměnu a nepřepínej sledování.
 - Projdi `bash tools/test_ix.sh homecomings_ix memory_ix controls_ix`. Ověř obě větve každé výpravy a čtení starší pozice přes `tools/qa_ix/navraty.gd` podle testovacího reportu. Žádné skutečné pozice hráče. Snímky pořídí `tools/qa_ix/sedm_hlasu.gd` s vlastním profilem a IX_SHOTS.
+
+## IX · Plynulost a průchody 9.2–9.3
+
+- Pro změny terénu spusť `bash tools/test_ix.sh terrain_ix lany approaches`. Zachovej diagonálu výškového pole, přesnou půlmetrovou síť Tisovky a fyzické okolí hráče i sledované postavy. Po změně scény zahoď neinstalovanou výzdobu. Z pracovního vlákna nepřidávej uzly do živého stromu.
+- Pro opravy úkolů spusť `bash tools/test_ix.sh consistency_ix workshop recovery_ix`. Opakuj `recovery_ix` s BRANCH 0, 1, 2, 4, 5, 6, 7. Při odevzdání ověř počet každé položky i místo a fázi ještě před první změnou. Při přechodu mezi světy ulož až výslednou polohu.
+- `bash tools/test_ix.sh endurance_ix` měří zrychlenou simulaci vzdálených obyvatel. Pro blízké použij samostatně `tools/qa_ix/obec.gd`. Každé měření spouštěj s novým dočasným profilem podle docs/TEST-REPORT.md. Časy jednotlivých operací nepřepočítávej na FPS.

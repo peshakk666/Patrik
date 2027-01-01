@@ -1,7 +1,7 @@
 # PATRIK, CESTA ZA ELOHIM IX
 ## PAMĚŤ KRAJINY
 
-**Vydání 9.1.0 · Sedm hlasů** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 9.3.0 · Plynulost krajiny a zkoušky cest** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 

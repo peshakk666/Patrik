@@ -1,3 +1,106 @@
+# Patrik IX · Plynulost krajiny a zkoušky cest · 9.3.0
+
+Vydání spojuje etapy 9.2 a 9.3. Základem je vydaná 9.1.0 (`6a08ab0`). Příběh, mapové souřadnice, dialogy, dabing a ovládání zůstávají stejné. [Záloha postupu a spuštění](../START.md) · [Záznamy měření](qa/ix3/mereni.txt)
+
+## 9.2 · Výkon
+
+### Kde se hra zdržovala
+
+Při střídání sektorů se opakovaně vytvářely trojúhelníkové kolize. Pravidelný terén nyní používá výškové pole. V okolí Tisovky zůstávají zvlášť půlmetrová koryta a dvoumetrová síť. Obdélníky se stejnou roztečí se spojují bez překrytí. Mezipaměť uchová nejvýše 24 skupin. Pro jiný fyzikální backend zůstává původní varianta. Hráč si ponechává fyzické okolí 3 × 3 sektorů i při sledování vzdálené postavy.
+
+- Výzdoba se připravuje souběžně s terénem. Čtení dat může běžet na pozadí. Vytváření vrstev je rozdělené do dávek na hlavním vlákně. Rozpočet přibližně 1,7 ms může jedna nedělitelná operace překročit.
+- Tráva a plodiny mění detail při přechodu hranic aktivní oblasti. Stromy mají přímo fyzikální tvary bez samostatného uzlu na každý kmen. Vývojářský náhled umí obě reprezentace. Při vstupu se kolize i detail sadu nastavují podle cíle cesty.
+- Stojící duch na stabilním povrchu přezkouší oporu jednou za 12 fyzikálních kroků. Intervaly jsou rozložené. Při chůzi, pádu a pohyblivé podložce se kontroluje každý krok. Rozvrh, kolizní kapsle a animace zůstávají aktivní.
+
+### Měření exportovaných dat
+
+Linux x86-64, Godot 4.7.2 stable, limit 2 CPU a 8 GiB. Porovnání vydaného PCK 9.1.0 s PCK 9.3.0 pod stejným Godotem bez vykreslování. Střední nastavení. Čtyři střídavé průjezdy po úseku mezi (310, −435) a (−290, 87), celkem 484 vzorků. Skript cíleně vynucuje i přepočet detailu stromů, který při normálním pohybu neběží při každé aktualizaci. P95 znamená, že 95 % vzorků trvalo nejvýše uvedený čas.
+
+| Měřená operace | 9.1.0 | 9.3.0 |
+|---|---:|---:|
+| Terén, p95 | 104,531 ms | 1,270 ms |
+| Kolize stromů, p95 | 4,327 ms | 1,665 ms |
+| Sady, p95 | 0,420 ms | 0,255 ms |
+| Detail stromů, p95 | 7,423 ms | 0,584 ms |
+| Všechny čtyři operace společně, medián | 4,500 ms | 0,482 ms |
+| Společně, p95 | 113,070 ms | 4,035 ms |
+| Společně, nejvyšší čas | 221,709 ms | 25,073 ms |
+| Zápis slotu, p95 z 20 volání | 10,943 ms | 8,678 ms |
+| Přírůstek statické paměti Godotu po trase | 51,75 MiB | 13,82 MiB |
+
+Společný čas se měří zvlášť v každém vzorku. P95 klesl o 96,4 %. Souhlasí kontrolní součet poloh, aktivních sektorů, skupin stromů a počtů kmenů. Měřil se přírůstek paměti od začátku trasy. Špičky při přepínání detailu i synchronní zápis mohou být na slabších strojích patrné.
+
+### Vstup do obce
+
+Samostatné měření z projektu při nízké kvalitě, stejný bod (310, −435), jeden pokus na stav. Čas čekání od požadavku na vstup do návratu funkce. Bez předpřípravy čekal hráč 6,828 s ve výchozí verzi a 2,967 s po úpravě. Když už bylo na pozadí připraveno všech 330 sektorů, trval vstup 4,220 s a poté 1,824 s. Cíl dvou sekund splnil jen připravený vstup. Kontrolní součet geometrie a počtů instancí trávy i plodin všech 330 sektorů se ve čtyřech bězích shodoval.
+
+### Aktivní obyvatelé a omezení měření
+
+`obec.gd` měří jen fyzikální aktualizaci obyvatel. Na každé ze tří pozic se zahodí prvních 20 kroků a změří dalších 180. Uvádíme medián tří měření každé statistiky na každém balíku. Pořadí dvojic bylo starší–novější, novější–starší, starší–novější.
+
+| Nejvíc postav poblíž | Medián 9.1 → 9.3 | P95 9.1 → 9.3 |
+|---|---:|---:|
+| 25 | 3,558 → 3,715 ms | 5,412 → 5,456 ms |
+| 40 | 4,606 → 4,523 ms | 5,857 → 7,525 ms |
+
+U 40 postav se delší výpočty zhoršily. Doplňkový běh s oběma verzemi omezenými na jádra 0 a 1 dal p95 6,075 a 6,997 ms. Nejdelší jednotlivý vzorek v hlavním měření nové verze dosáhl 77,606 ms. Při vývoji klesl medián ze zhruba 8,9 na 4,8 ms proti meziverzi s novým terénem. Proti vydané 9.1 se takové zrychlení nepotvrdilo. Pro další ladění je třeba změřit kolize pohybujících se postav přímo na cílovém PC.
+
+## 9.3 · Úkoly, uložení a návraty
+
+- Vlastní úkol z editoru ověří ještě při potvrzení skutečnou fázi, blízkost místa a všechny požadované počty. Starým tlačítkem nelze na dálku splnit novou fázi. Při nedostatku hráč uvidí chybějící kusy a ponechá si celý náklad. Odevzdání a odměnu nelze opakovat starou volbou.
+- Hra při vstupu do jeskyně a návratu zapisuje až výsledný stav. Druhý zápis přechodné polohy dříve mohl nahradit předchozí platnou zálohu.
+- Kontrola před obnovou zachytí vadné hodnoty Pouti peří, nesmyslné počty předmětů, fáze, volby i pobyt v podzemí bez přístupu. Ověřili jsme odmítnutí poškozených vzorků bez ztráty původního souboru. Existující formát pozic zůstal zachován.
+- Test Duchovního zraku před uvolněním scény zastaví i doznívání efektu a hudbu. Při prvních bězích Godot na konci hlásil dva přetrvávající zvukové objekty. Po úpravě ukončování testu dvě opakování proběhla čistě.
+
+### Co se skutečně testovalo
+
+V průběhu úprav jsme použili oddělené syntetické profily. Tabulka sdružuje jednotlivé běhy i opravené a zopakované případy.
+
+| Test | Výsledek |
+|---|---|
+| Dialogový graf | 900 cest, 90 scén, žádná vynechaná hrana, 0 chyb |
+| Pět plamenů, Pouť peří, duchovní zrak | 350, 101 a 105 kontrol bez selhání |
+| Obnova po přerušení | 7 variant, 685 obnovení pozice, 599 zrušení rozhovoru, 72 čekajících akcí zachováno, celkem 8 356 kontrol bez selhání |
+| Doprovod Ornithus | Uložení během chůze, předčasný odchod, návrat, čekání u prahu a dokončení ve všech sedmi variantách |
+| Paměť krajiny a návraty | 179 a 293 kontrol, 7 výprav s oběma výsledky, celkem 4 888 m v testu cest Paměti krajiny |
+| Inventář a data | 32 kontrol integrity po opravách, znovu ověřena obnova čísel z JSON a 50 kontrol dopadů voleb |
+| Přístup k cílům | 37 objektů, 9 633 kroků, 723 m. Další test ověřil 52 míst a 52 jízd na 2 908 m. U těchto testů se nastavuje lokální výchozí pozice. |
+| Souvislá cesta k ohni | 6 552 m, žádná blokace na testované trase |
+| Labyrint, kameny, ovládání | 30 020 kroků v labyrintu, 14 kamenů v 92 kontrolách, 25 kontrol ovládání |
+| Kolize | 330 sektorů, 10 310 čtyřúhelníků řeky, 37 530 svislých paprsků. Největší rozdíl proti výšce podkladu 0,016 mm při toleranci 2 mm. |
+| Přepínání prostředí | 12 cyklů návratů, stejných 4 241 uzlů v kontrolním bodě, počty dočasně odpojených uzlů kolísaly |
+| Dlouhá simulace | 10 herních dní, 10 800 simulovaných sekund po půlsekundách, 88 vzdálených obyvatel, 17 stavů, 110 automatických zápisů, 10 denních načtení, 173 kontrol, 0 chyb. Při každém denním odečtu 36 046 uzlů. |
+| Přenos ze starších vydání | Vygenerovaná pozice z PCK 9.0.0 i 9.1.0 prošla obnovou. U 9.1 také rozběhnutý návrat, vypnuté sledování, věci a značky. |
+| Další testy | 68 testů Pythonu, skripty Node pro graf, integraci a webový editor, 8 starších spouštěcích testů Godotu |
+
+Testy s exportovanými herními daty zahrnuly `consistency_ix`, `terrain_ix`, `export_check`, `controls_ix`, `workshop`, `lany`, `recovery_ix` (větev 0) a `homecomings_ix`. Úplná sada se neprováděla po každé jednotlivé změně. Automatický průchod grafem nezaručuje dostupnost každé myslitelné kombinace fyziky a chování hráče.
+
+### Obraz a provoz
+
+[Obec](qa/ix3/obec.jpg) · [Sad](qa/ix3/sad.jpg)
+
+Oba snímky jsou z běžící hry v režimu Compatibility, Mesa llvmpipe 25.0.7, 736 × 414. Zkontrolovány byly povrchy, pozice postav, viditelnost sadů a navigace ve dvou pohledech. K dispozici nebyl herní grafický procesor ani nativní Windows. Balík pro Windows x64 se testoval načtením dat v Linuxu. Výkon v 1080p, cíl 60 FPS, minimálních 45 FPS v lese a tři hodiny nepřetržitého hraní v reálném čase zůstávají neověřené. Archiv pro Windows obsahuje nástroj `Test-vykonu/Spustit.cmd`.
+
+### Jak měření zopakovat
+
+Z kořene repozitáře po importu v Godotu 4.7.2 na Linuxu. Proměnnou `VI_PACK` lze u testů přes `test_ix.sh` nastavit na absolutní cestu k exportovanému PCK. Pro výkonnostní skripty lze přidat `--main-pack /cesta/Patrik.pck` před `--script`. Pro každý pokus použij samostatný prázdný profil.
+
+```bash
+bash tools/test_ix.sh
+for n in 0 1 2 4 5 6 7; do BRANCH=$n bash tools/test_ix.sh recovery_ix || exit 1; done
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+for probe in stabilita obec vstup; do
+  profile=$(mktemp -d) || exit 1
+  XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE_HOME="$profile/cache" \
+    VI_ISOLATED=yes BENCH_WARM=no godot --headless --path game --script "$PWD/tools/qa_ix/$probe.gd" || exit 1
+done
+```
+
+Druhý pokus se vstupem proveď s `BENCH_WARM=yes`.
+
+---
+
 # Patrik IX · Sedm hlasů · 9.1.0
 
 [Průvodce návraty](Sedm-hlasu.md) · [Ovládání](OVLADANI.md)
