@@ -12,6 +12,7 @@ var selected=0
 var state={}
 var active={}
 var rolls={}
+var moments=JSON.parse_string(FileAccess.get_file_as_string("res://wild/moments.json"))
 var chance=RandomNumberGenerator.new()
 var local=false
 var timer=0.
@@ -45,7 +46,7 @@ func reset(memory):
 	chance.randomize()
 	state=memory.get("wilderness",{})
 	if not state is Dictionary:state={}
-	for key in ["found","meetings","seen","visits","events"]:
+	for key in ["found","meetings","seen","visits","events","recollections"]:
 		if not state.get(key) is Dictionary:state[key]={}
 	# Old snapshots only know completion, never infer an unclaimed reward
 	# from an empty bag: players could have donated or spent it.
@@ -363,9 +364,38 @@ func stream():
 			node.build(self,i,event)
 			rolls[i]=event
 			active[i]=node
+			if key in moments and not state.recollections.has(key):
+				var rate=.9 if moments[key].model=="rain" and app.weather.rain>.25 else .57
+				if i==0 or chance.randf()<rate:add_moment(i)
 		if d<closest:
 			near=i
 			closest=d
+
+func add_moment(i):
+	var key=str(i)
+	if key not in moments or state.recollections.has(key) or not active.has(i):return
+	var glade=active[i]
+	if glade.has_node("Okamzik"):return
+	var effect=preload("res://wild/moment.gd").new()
+	effect.name="Okamzik"
+	glade.add_child(effect)
+	effect.build(glade,moments[key].model)
+
+func observe(i):
+	var key=str(i)
+	if not within(i) or not active.has(i) or not active[i].has_node("Okamzik"):return
+	var row=moments[key]
+	ch.say(PLACES[i][0],row.hint+"\n\n"+row.text,"book")
+	ch.option("Zapsat do knihy cesty",remember.bind(i))
+	ch.option("Ještě se tu porozhlédnu",ch.close)
+
+func remember(i):
+	var key=str(i)
+	if not within(i) or not active.has(i) or not active[i].has_node("Okamzik"):return
+	state.recollections[key]=app.weather.season
+	active[i].get_node("Okamzik").free()
+	ch.close()
+	app.ui.note("Kniha cesty   ·   "+PLACES[i][0])
 
 func interact(i):
 	if i==28:
@@ -393,6 +423,7 @@ func interact(i):
 	app.rpg.workshop.offers(i)
 	var special=i==2 and app.rpg.phase("spring") in [1,2] and not app.rpg.count_item("fox_drop")
 	ch.option("Nabrat kapku liščích stop" if special else "Znovu prozkoumat" if key in state.claimed else VERBS[spot[4]],resolve.bind(i,0))
+	if active[i].has_node("Okamzik"):ch.option("Chvíli pozorovat  ·  "+moments[key].hint,observe.bind(i))
 	if event:ch.option("Přisednout ke zvířatům" if event==1 else "Oslovit Necacha" if i==32 else "Oslovit poutníka",resolve.bind(i,event))
 	ch.option("Odejít",ch.close)
 

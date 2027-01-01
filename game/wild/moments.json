@@ -1,0 +1,257 @@
+{
+  "0": {
+    "model": "leaf",
+    "hint": "Jeden lístek se pořád vrací na tutéž větev.",
+    "text": "Zkusil jsem ho chytit. Na dlani mi zůstala vůně jablek z kuchyně, kde jsem se ještě nevylíhl."
+  },
+  "1": {
+    "model": "bell",
+    "hint": "Ve větru se zhoupne mosazný zvon. Slyšíš jen konec tónu.",
+    "text": "Struny pod zvonkem se chvěly ještě dlouho poté, co se jazýček zastavil. Chvíli jsem jim dělal bas."
+  },
+  "2": {
+    "model": "egg",
+    "hint": "U vody se kolébá bílá skořápka.",
+    "text": "Na jednom konci se někdo prokloval dovnitř. Ten zbytek příběhu mi studánka odmítla říct."
+  },
+  "3": {
+    "model": "ember",
+    "hint": "Jiskry opisují nad ohněm kruh.",
+    "text": "Na studeném popelu ležel suchý otisk zaječí tlapky. Čekal jsem, až si pro něj zajíc přijde."
+  },
+  "4": {
+    "model": "mirror",
+    "hint": "Na protějším svahu se otevřelo druhé oko.",
+    "text": "Mrkl jsem. To ve skále mžiklo o něco dřív."
+  },
+  "5": {
+    "model": "rain",
+    "hint": "Tři kapky stoupají proti dešti.",
+    "text": "Když jsem se podíval zespodu, v každé kapce byl jiný kus střechy. Složil jsem z nich stodolu."
+  },
+  "6": {
+    "model": "bell",
+    "hint": "Ve stodole odbilo půl. Ručičky se ani nehnuly.",
+    "text": "Doma podle mě vstávali lidé. Tady mě konečně někdo nechal zaspat."
+  },
+  "7": {
+    "model": "leaf",
+    "hint": "Za plotem z bodláků krouží suchý list.",
+    "text": "Na rubu měl obtisk malého klíče. Vrata tu chybí nejmíň sto let a pořád se někdo bojí, že zapomene zamknout."
+  },
+  "8": {
+    "model": "bell",
+    "hint": "Čtyři tóny. Pak zafouká a ten pátý pořád nikde.",
+    "text": "Do poslední mezery se vešlo moje kýchnutí. Ze všech pěti nejčistší tón."
+  },
+  "9": {
+    "model": "leaf",
+    "hint": "Z dutiny dubu vyletělo loňské listí.",
+    "text": "Pod mechem zůstal důlek po hlavě. Někdo tu měl stejně tvrdý polštář jako já."
+  },
+  "10": {
+    "model": "mirror",
+    "hint": "Za bránou se otáčí stříbrný srpek.",
+    "text": "V jeho lesku byla jednou celá obloha a podruhé jen moje oko. Stačil krok."
+  },
+  "11": {
+    "model": "ember",
+    "hint": "Pod uhlíky to pravidelně oddechuje.",
+    "text": "Našel jsem plcha. Přikryl jsem ho dubovým listem a vycouval po špičkách."
+  },
+  "12": {
+    "model": "rain",
+    "hint": "Kapky na rumpálu drží tvar koruny.",
+    "text": "Nad hladinou jsem se uklonil. Bylo po korunovaci."
+  },
+  "13": {
+    "model": "bell",
+    "hint": "Kovový hlas svolává údolí k večeři.",
+    "text": "Na každé zazvonění odpověděl z jiné stráně pes. Poznal bych je po hlase, i kdybych jim všem říkal Alíku."
+  },
+  "14": {
+    "model": "mirror",
+    "hint": "Na kameni se objevila druhá hranice.",
+    "text": "Po obou stranách roste stejný jetel. Mravenci přenášejí hlínu přes čáru jedním směrem a mršky druhým."
+  },
+  "15": {
+    "model": "rain",
+    "hint": "Z červených větví stékají krůpěje slané vody.",
+    "text": "V jedné byla maličká ulita. Přiložil jsem ji k uchu. Slyšel jsem v ní les."
+  },
+  "16": {
+    "model": "leaf",
+    "hint": "Pod prahem šustí dopis.",
+    "text": "Začínal slovy „Až se vrátíš“. Zpátky pod dveře jsem ho zasunul tak, aby mu nezmokl roh."
+  },
+  "17": {
+    "model": "ember",
+    "hint": "Uhlík se třikrát nadechne.",
+    "text": "Nad popelem jsem ohřál jednu nohu a pak druhou. Kdo mě viděl, mohl si to splést s obřadem."
+  },
+  "18": {
+    "model": "egg",
+    "hint": "Mezi kameny leží něco vlnatého.",
+    "text": "Beran si ustlal tak vysoko, že mu do vlny snesl pták vajíčko. Doufám, že dnes nepůjde daleko."
+  },
+  "19": {
+    "model": "bell",
+    "hint": "Vědro se otáčí, ačkoli provaz visí volně.",
+    "text": "Ucho vědra hrálo o rezavý skobík. Ten krásný hlas patřil dvěma docela obyčejným věcem."
+  },
+  "20": {
+    "model": "rain",
+    "hint": "Tři pramínky si vyměnily koryta.",
+    "text": "Voda se po pár krocích smíchala. Která sestra přišla první k řece, už nikdo nezjistí."
+  },
+  "21": {
+    "model": "ember",
+    "hint": "V černém dřevě žhne malá jantarová tečka.",
+    "text": "Dlouho jsem se bál, že harfa hoří. Pak světluška zhasla a šla si lehnout."
+  },
+  "22": {
+    "model": "mirror",
+    "hint": "Na kraji rokle stojí ve vzduchu stříbrný kruh.",
+    "text": "Za ním jsem na chvíli viděl vlastní záda. Tak takhle mě vidí ti, od kterých odcházím."
+  },
+  "23": {
+    "model": "egg",
+    "hint": "V měkké trávě se něco sotva pohnulo.",
+    "text": "Teplé hnízdo a v něm prázdná skořápka. Někdo má dnes první den na světě."
+  },
+  "24": {
+    "model": "bell",
+    "hint": "Ze stromu přichází tlumené cinkání.",
+    "text": "Uvnitř jedle někdo pověsil rolničku na nit. Datel ji obsluhuje s každou směnou."
+  },
+  "25": {
+    "model": "mirror",
+    "hint": "Kolem světlého oka se země na okamžik zatmí.",
+    "text": "Přes slunce přelétla káně. Místo prý nemá vlastní stín. Tenhle si půjčilo."
+  },
+  "26": {
+    "model": "leaf",
+    "hint": "Na holém hřebeni tančí zelený list.",
+    "text": "Tady nahoře si uvědomím, jak vysoký musí být strom, který jsem dole obešel bez jediného pohledu vzhůru."
+  },
+  "27": {
+    "model": "rain",
+    "hint": "Hladina mrká po dvojicích.",
+    "text": "V rákosí se vedle sebe zvedly dvě žabí hlavy. Přestal jsem zírat první."
+  },
+  "29": {
+    "model": "ember",
+    "hint": "Každá jiskra si vybírá jinou cestu.",
+    "text": "Přiložil jsem ukazatel, který už na nic neukazoval. Na chvilku byly osvětlené obě cesty."
+  },
+  "30": {
+    "model": "egg",
+    "hint": "Ve studené trávě hřeje cosi bílého.",
+    "text": "Pastýř tu nechal oblázek na zahřátí dlaní. Vsedl jsem si na něj čistě ze slušnosti."
+  },
+  "31": {
+    "model": "bell",
+    "hint": "Mezi strunami se houpe malý zvon.",
+    "text": "Nad krajem doběhl dozvuk a z dálky se ozvalo zaklepání. Tentokrát jsem nechal mezi tóny víc místa."
+  },
+  "32": {
+    "model": "rain",
+    "hint": "Voda se sbírá v kruhu, uprostřed je sucho.",
+    "text": "Podíval jsem se nahoru. Hejno hus právě změnilo směr. Za chvíli jsem se schoval taky."
+  },
+  "33": {
+    "model": "leaf",
+    "hint": "Listí se zvedá ze země do holé koruny.",
+    "text": "Tak asi vypadá jaro, když se člověku o podzimu zdá pozpátku."
+  },
+  "34": {
+    "model": "egg",
+    "hint": "V mlze se kolébá vejce veliké jako měsíc.",
+    "text": "Bylo docela malé. Stačilo přijít blíž. Spousta ranních starostí se mi chová podobně."
+  },
+  "35": {
+    "model": "mirror",
+    "hint": "Hladina visí kus nad studnou.",
+    "text": "Klobouk v odrazu zůstal, i když jsem uhnul. Pak jsem si vzpomněl, že žádný nenosím."
+  },
+  "36": {
+    "model": "ember",
+    "hint": "Mezi kameny blýskne liščí oko.",
+    "text": "Pod mechem byla kulička červeného skla. Opravdová liška mě celou dobu sledovala ze stráně."
+  },
+  "37": {
+    "model": "rain",
+    "hint": "Na klobouku houby se houpou tři kapky.",
+    "text": "První spadla broukovi za krk. Druhou obešel. Pod třetí už se šel napít sám."
+  },
+  "38": {
+    "model": "bell",
+    "hint": "Z úžiny se ozve slabé zacinkání.",
+    "text": "Stačilo přikrýt skulinu křídlem a tón zmizel. Zbyl vítr ve vlastním peří."
+  },
+  "39": {
+    "model": "leaf",
+    "hint": "Z jabloně padá pořád týž list.",
+    "text": "Chvíli jsem mu dělal společnost. Pokaždé přistál o kousek blíž lesu."
+  },
+  "40": {
+    "model": "mirror",
+    "hint": "V trávě je světlo, jako by se tu rozbilo nebe.",
+    "text": "Jeden střep odrážel komín. I na obloze mám od dneška místo, podle kterého trefím domů."
+  },
+  "41": {
+    "model": "egg",
+    "hint": "Uprostřed sněmu sedí němé bílé vejce.",
+    "text": "Nikdo mu neskákal do řeči. Vydrželi jsme to až do prvního prasknutí."
+  },
+  "42": {
+    "model": "bell",
+    "hint": "Z kamene zazní úder právě ve chvíli, kdy se otočíš.",
+    "text": "Počkal jsem na druhý. Jedna dlouhá minuta, které jsem si opravdu všiml."
+  },
+  "43": {
+    "model": "ember",
+    "hint": "Netopýři se vyhýbají jedinému bodu ve tmě.",
+    "text": "Na vlásku visel pavouk s kapkou rosy na zádech. I ve tmě se tu všichni umějí vyhnout."
+  },
+  "44": {
+    "model": "rain",
+    "hint": "Po skále běží jediná lesklá žilka.",
+    "text": "Dole na písku už voda vyhloubila drobnou misku. Zítra se z ní možná někdo napije."
+  },
+  "45": {
+    "model": "ember",
+    "hint": "Mezi studenými kameny plují hvězdičky.",
+    "text": "V kruhu chyběl kámen. Našel jsem ho opodál a sedl si na něj. Najednou jsem byl součástí kruhu i já."
+  },
+  "46": {
+    "model": "mirror",
+    "hint": "Druhá hladina zůstává klidná i za větru.",
+    "text": "Vrátil jsem se po vlastních stopách. U pramene začínaly dvě řady a končila jediná."
+  },
+  "47": {
+    "model": "bell",
+    "hint": "Poslední struna rozezněla kovové očko.",
+    "text": "Když jsem ji pustil, dřevo chvíli brnělo pod pařátem. Hudbu jsem si poprvé poslechl nohama."
+  },
+  "48": {
+    "model": "egg",
+    "hint": "Večer se cosi bílého chystá ke spánku.",
+    "text": "Slyšel jsem zevnitř sotva patrné ťuknutí. Odpověděl jsem zobákem. Spalo se nám oběma líp."
+  },
+  "49": {
+    "model": "rain",
+    "hint": "Země pod houbami je suchá, nad nimi prší.",
+    "text": "Mravenec čekal pod kloboukem na konec deště. Posunul se a uvolnil mi kousek kraje."
+  },
+  "50": {
+    "model": "leaf",
+    "hint": "Kolem kmene pomalu obíhá jediný list.",
+    "text": "Za těch pár minut se jeho stín posunul po kůře o šířku mého drápku. Dub má čas."
+  },
+  "51": {
+    "model": "ember",
+    "hint": "Poslední dvě jiskry osvětlují zarostlý kámen.",
+    "text": "Na opačné straně kamene bylo vyryto „Začátek“. Musel jsem dojít až sem, abych si to přečetl."
+  }
+}
