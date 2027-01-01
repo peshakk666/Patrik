@@ -71,7 +71,7 @@ func run():
 	var v=w.village
 	var g=v.grove
 	signature(v.terrain)
-	if ProjectSettings.get_setting("application/config/version")=="8.1.1":
+	if "local_batches" in g:
 		var size=g.get_child_count()
 		var atmosphere=v.get_node("Atmosfera")
 		for quality in [0,1,2,3,1,0]:

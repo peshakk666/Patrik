@@ -52,7 +52,7 @@ class V7(unittest.TestCase):
  def test_render_and_drive_contracts(self):
   obj=(G/'objects.gd').read_text();terrain=(G/'terrain.gd').read_text();world=(G/'world.gd').read_text();vehicle=(G/'vehicle.gd').read_text();fauna=(G/'fauna.gd').read_text()
   for needle in ['visibility_range_end=0.0','visible_instance_count=-1','multi.custom_aabb','fence_collision(a,b,parent)','CylinderShape3D.new()','tree_proxy']:self.assertIn(needle,obj)
-  for needle in ['far_tiles[key]=sector(key,layouts,banks.has(key))','indices=layouts[size]','for patch in patches:channel.append_patch(','grass_nodes[key]=node','crop_nodes[key].append(node)','tile.mesh.create_trimesh_shape()']:self.assertIn(needle,terrain)
+  for needle in ['result.append([key,sector(key,layouts,banks.has(key))])','far_tiles[key]=tile','attach_sector(pair[0],pair[1])','indices=layouts[size]','for patch in patches:channel.append_patch(','grass_nodes[key]=node','crop_nodes[key].append(node)','tile.mesh.create_trimesh_shape()']:self.assertIn(needle,terrain)
   self.assertNotIn('far_tiles[key].hide()',terrain);self.assertNotIn('visibility_range_end=[',terrain)
   for needle in ['car.drive','KEY_G','vehicle_exit','intersect_shape(q,1)','map_ui.set_vehicles(cars)','life.update_flight']:self.assertIn(needle,world)
   for needle in ['move_and_slide()','collision_mask=1|4','terrain.vehicle_allowed','wheel.rotation.x','SpotLight3D.new()']:self.assertIn(needle,vehicle)

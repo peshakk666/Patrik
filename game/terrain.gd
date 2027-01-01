@@ -27,7 +27,49 @@ var last_actor:=Vector2i(-999,-999)
 const V7=preload("res://assets/v7_art.gd")
 const V6=preload("res://assets/v6_art.gd")
 
+# Worker owns only CPU arrays and private mask images. Mesh creation, resources
+# and all changes to the node tree stay on the main thread.
+var baking:=Thread.new()
+var stop_lock:=Mutex.new()
+var cancelled:=false
+var prepared:Array=[]
+var cursor:=0
+var loaded_grid:=""
+
+func begin(config:Dictionary,directory:String):
+	prepare(config,directory)
+	if baking.start(build_far_terrain,Thread.PRIORITY_LOW)!=OK:
+		prepared=build_far_terrain()
+
+func commit_budget(budget_us:int):
+	if baking.is_started():
+		if budget_us>0 and baking.is_alive():return
+		prepared=baking.wait_to_finish()
+	var end:=Time.get_ticks_usec()+budget_us
+	while cursor<prepared.size():
+		var pair:Array=prepared[cursor]
+		attach_sector(pair[0],pair[1])
+		prepared[cursor]=null
+		cursor+=1
+		if budget_us>0 and Time.get_ticks_usec()>=end:return
+	prepared.clear()
+	cursor=0
+
+func stop_baking():
+	if baking.is_started():
+		stop_lock.lock()
+		cancelled=true
+		stop_lock.unlock()
+		baking.wait_to_finish()
+
 func setup(config: Dictionary, directory: String):
+	if loaded_grid=="":
+		prepare(config,directory)
+		prepared=build_far_terrain()
+	commit_budget(0)
+
+func prepare(config: Dictionary, directory: String):
+	loaded_grid=config.grid_id
 	meta = config
 	columns = int(config.nx)
 	rows_total = int(config.nz)
@@ -74,7 +116,6 @@ func setup(config: Dictionary, directory: String):
 		material.set_shader_parameter("crop_mask",crop_texture)
 		near_crop_meshes={"wheat":V6.crop("wheat"),"corn":V6.crop("corn")}
 		crop_meshes={"wheat":V7.crop("wheat"),"corn":V7.crop("corn")}
-	build_far_terrain()
 
 func grid_x(x: float) -> float:
 	return x/spacing+grid_center.x
@@ -89,8 +130,9 @@ func h(x: int,z: int) -> float:
 	return heights[clampi(z,0,rows_total-1)*columns+clampi(x,0,columns-1)]
 
 func elevation(p: Vector3) -> float:
-	var deck=channel.deck(Vector2(p.x,p.z))
-	if deck:return deck[1]
+	if channel.in_bridge_area(p.x,p.z):
+		var deck=channel.deck(Vector2(p.x,p.z))
+		if deck:return deck[1]
 	return bed(p)
 
 func bed(p:Vector3)->float:
@@ -177,7 +219,7 @@ func topology(nx:int,nz:int,x0:int,z0:int,patches:Array,has_banks:bool)->PackedI
 	indices.resize(cursor)
 	return indices
 
-func sector(key: Vector2i, layouts:Dictionary={}, has_banks:=true) -> MeshInstance3D:
+func sector(key: Vector2i, layouts:Dictionary={}, has_banks:=true) -> Array:
 	var x0 := key.x*int(meta.cells)
 	var z0 := key.y*int(meta.cells)
 	var nx := mini(columns-1-x0,meta.cells)+1
@@ -220,15 +262,21 @@ func sector(key: Vector2i, layouts:Dictionary={}, has_banks:=true) -> MeshInstan
 	arrays[Mesh.ARRAY_TEX_UV]=uv
 	arrays[Mesh.ARRAY_TEX_UV2]=detail
 	arrays[Mesh.ARRAY_INDEX]=indices
+	var grass=decorate(key,x0,z0,nx,nz) if grass_mask!=null else []
+	var crops=decorate_fields(key,x0,z0,nx,nz) if crop_mask!=null else {}
+	return [arrays,grass,crops]
+
+func attach_sector(key:Vector2i,payload:Array):
+	var arrays:Array=payload[0]
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 	var tile := MeshInstance3D.new()
 	tile.mesh=mesh
 	tile.material_override=material
 	add_child(tile)
-	if grass_mesh!=null: decorate(tile,key,x0,z0,nx,nz)
-	if crop_mask!=null:decorate_fields(tile,key,x0,z0,nx,nz)
-	return tile
+	far_tiles[key]=tile
+	if not payload[1].is_empty():grass_batch(tile,key,payload[1])
+	crop_batch(tile,key,payload[2])
 
 
 func mask_pixel(image: Image, uv: Vector2) -> Color:
@@ -249,7 +297,7 @@ func grass_batch(tile:MeshInstance3D,key:Vector2i,placements:Array[Transform3D])
 	tile.add_child(node)
 	grass_nodes[key]=node
 
-func decorate(tile: MeshInstance3D,key: Vector2i,x0:int,z0:int,nx:int,nz:int):
+func decorate(key: Vector2i,x0:int,z0:int,nx:int,nz:int):
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=123456+key.x*92821+key.y*68917
 	var placements:Array[Transform3D]=[]
@@ -266,7 +314,7 @@ func decorate(tile: MeshInstance3D,key: Vector2i,x0:int,z0:int,nx:int,nz:int):
 		var scale_factor:=rng.randf_range(.65,1.35)
 		var t:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale_factor),pos)
 		placements.append(t)
-	grass_batch(tile,key,placements)
+	return placements
 
 func set_quality(value:int):
 	quality=clampi(value,0,2)
@@ -275,7 +323,8 @@ func set_quality(value:int):
 
 # Full-resolution visual sectors remove visible terrain seams and keep vegetation grounded.
 # Physics remains local. Frustum culling works per 128 m tile.
-func build_far_terrain():
+func build_far_terrain()->Array:
+	var result:=[]
 	var layouts:={}
 	var banks:={}
 	var cells:=int(meta.cells)
@@ -284,10 +333,15 @@ func build_far_terrain():
 	for z in range(0,int(meta.nz)-1,int(meta.cells)):
 		for x in range(0,int(meta.nx)-1,int(meta.cells)):
 			var key:=Vector2i(x/int(meta.cells),z/int(meta.cells))
-			far_tiles[key]=sector(key,layouts,banks.has(key))
+			stop_lock.lock()
+			var stop:=cancelled
+			stop_lock.unlock()
+			if stop:return []
+			result.append([key,sector(key,layouts,banks.has(key))])
+	return result
 
 # Field row clusters exist permanently as lightweight MultiMeshes; detail swaps only geometry.
-func decorate_fields(tile:MeshInstance3D,key:Vector2i,x0:int,z0:int,nx:int,nz:int):
+func decorate_fields(key:Vector2i,x0:int,z0:int,nx:int,nz:int):
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=6667+key.x*11213+key.y*19991
 	var rows:Dictionary={"wheat":[],"corn":[]}
@@ -315,6 +369,12 @@ func decorate_fields(tile:MeshInstance3D,key:Vector2i,x0:int,z0:int,nx:int,nz:in
 		for i in range(transforms.size()-1,0,-1):
 			var j:=rng.randi_range(0,i)
 			var tmp:Transform3D=transforms[i];transforms[i]=transforms[j];transforms[j]=tmp
+	return rows
+
+func crop_batch(tile:MeshInstance3D,key:Vector2i,rows:Dictionary):
+	for kind in rows:
+		var transforms:Array=rows[kind]
+		if transforms.is_empty():continue
 		var multi:=MultiMesh.new();multi.transform_format=MultiMesh.TRANSFORM_3D;multi.mesh=crop_meshes[kind];multi.instance_count=transforms.size()
 		for i in transforms.size():multi.set_instance_transform(i,transforms[i])
 		multi.visible_instance_count=-1

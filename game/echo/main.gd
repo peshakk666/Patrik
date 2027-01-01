@@ -20,6 +20,7 @@ var cfg=JSON.parse_string(FileAccess.get_file_as_string("res://echo/config.json"
 var story=JSON.parse_string(FileAccess.get_file_as_string("res://echo/story.json"))
 var realm=Node3D.new()
 var village
+var warming
 var paused_village
 var camera=Camera3D.new()
 var hero=CharacterBody3D.new()
@@ -67,6 +68,7 @@ func _ready():
 			for k in options:
 				if cache.has(k) and typeof(cache[k])==typeof(options[k]):options[k]=cache[k]
 				elif cache.has(k) and cache[k] is float and options[k] is int:options[k]=int(cache[k])
+	prefetch()
 	add_child(realm)
 	realm.add_child(env)
 	env.setup()
@@ -184,6 +186,15 @@ func village_config():
 	village.weather.environment.glow_enabled=options.glow
 	village.weather.environment.glow_intensity=.45
 
+func prefetch():
+	if warming!=null or paused_village!=null or in_village():return
+	var path="res://generated/"
+	if not FileAccess.file_exists(path+"world.json"):return
+	var info=JSON.parse_string(FileAccess.get_file_as_string(path+"world.json"))
+	if not info is Dictionary or not info.has("grid_id"):return
+	warming=preload("res://terrain.gd").new()
+	warming.begin(info,path)
+
 func old_world(point=null):
 	if in_village():return
 	wild.leave_map()
@@ -196,6 +207,11 @@ func old_world(point=null):
 		village_config()
 	else:
 		village=preload("res://world.tscn").instantiate()
+		if warming!=null:
+			warming.commit_budget(0)
+			village.terrain.free()
+			village.terrain=warming
+			warming=null
 		village.pilgrimage=true
 		add_child(village)
 		village_config()
@@ -249,6 +265,7 @@ func home():
 	byti.ready_to_play=false
 	new_world()
 	release_cached_village()
+	prefetch()
 	title=true
 	editing=false
 	hero.hide()
@@ -595,6 +612,7 @@ func _physics_process(dt):
 	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
 
 func _process(dt):
+	if warming!=null and (warming.baking.is_started() or not warming.prepared.is_empty()):warming.commit_budget(1700)
 	if ui.section=="play" and not editing:
 		save_timer+=dt
 		if save_timer>95.:
@@ -735,6 +753,10 @@ func _notification(what):
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():leave()
 
 func _exit_tree():
+	if warming!=null:
+		warming.stop_baking()
+		warming.free()
+		warming=null
 	release_cached_village()
 	music.stop()
 	if not realm.is_inside_tree() and realm.get_parent()==null:realm.free()

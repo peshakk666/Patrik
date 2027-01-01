@@ -43,8 +43,11 @@ func setup(cfg,directory):
 			var b=line[j]
 			decks.append([Vector2(a[0],a[2]),Vector2(b[0],b[2]),road[0]*.5,i,a[1]+.10,b[1]+.10])
 
+func in_bridge_area(x:float,z:float)->bool:
+	return z>=950. and x<= -500.
+
 func deck(p):
-	if p.y<950. or p.x> -500.:return []
+	if not in_bridge_area(p.x,p.y):return []
 	var best=INF
 	var found=[]
 	for d in decks:
