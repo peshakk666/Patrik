@@ -111,3 +111,9 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Při obnově sektoru vytvářej následky z `rpg.choices`, zápisy z `wilderness.recollections`, značky z `wilderness.marks`. Hráčovy souřadnice značek jsou globální X/Z. V atlasu se nic neteleportuje. Při psaní v LineEdit musí být klávesy atlasu neaktivní.
 - Vlákno přípravy terénu pracuje s daty odpojeného uzlu. Mesh, MultiMesh a strom scény měň až na hlavním vlákně. Před předáním obci nebo uvolněním vždy dokonči či zastav přípravu. Změny sleduj ve `tools/qa_ix/vstup.gd`.
 - Spusť `bash tools/test_ix.sh`. Pro rychlou kontrolu této kapitoly použij `bash tools/test_ix.sh memory_ix controls_ix`. Ověř také export s `VI_PACK` a syntetickou migraci podle `docs/TEST-REPORT.md`. Kontrolní snímky pořizuj jen s novým XDG profilem a vlastní složkou IX_SHOTS.
+
+## IX · Sedm hlasů 9.1
+
+- Původní `rpg.log` a `choices` jsou autoritou pro dokončení a větev. Další návrat nevytváří druhý úkol. Čas posouvej pouze v aktivním venkovním světě. Do `heard` zapisuj ID v pořadí poslechu. Formát JSON při zápisu třídí klíče slovníků.
+- Výjevy se vytvářejí a uvolňují s místem v `wild/field.gd`. Každé má nanejvýš jeden uzel Navrat. Při čtení knihy, přehrání náhledu nebo otevření mapy neuděluj odměnu a nepřepínej sledování.
+- Projdi `bash tools/test_ix.sh homecomings_ix memory_ix controls_ix`. Ověř obě větve každé výpravy a čtení starší pozice přes `tools/qa_ix/navraty.gd` podle testovacího reportu. Žádné skutečné pozice hráče. Snímky pořídí `tools/qa_ix/sedm_hlasu.gd` s vlastním profilem a IX_SHOTS.

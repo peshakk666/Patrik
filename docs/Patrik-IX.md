@@ -1,4 +1,6 @@
-# Patrik IX · Paměť krajiny
+# Patrik IX · Paměť krajiny · 9.0.0
+
+Od verze 9.1.0 mají všechna rozhodnutí časový vývoj, pokračování a vlastní tón. Viz [Sedm hlasů](Sedm-hlasu.md).
 
 Ke studánce se můžeš vrátit i po skončení příběhu. Někdy tam najdeš skořápku. U stejné vody můžeš také zjistit, jakou váhu má pecka, když kos odnese celé jablko po kouskách.
 

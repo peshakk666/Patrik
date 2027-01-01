@@ -1,5 +1,7 @@
 # Ovládání IX
 
+**Sedm hlasů** najdeš po dokončení výpravy v **Tab → Poznání → Kniha cesty**. Kliknutím na získaný tón si ho přehraješ. Tlačítko s názvem místa otevře detail v atlasu. **Esc** tě vrátí do knihy. Na místě pěšky stiskni **E → Návrat → Zkusím to.** Podle výzvy podrž **C** dvě sekundy, stiskni **R** a dvě sekundy seď, nebo jednou stiskni **F**. [Průvodce návraty](Sedm-hlasu.md)
+
 V atlasu **M** přidáš pravým tlačítkem značku. V detailu ji lze přejmenovat, sledovat nebo smazat. Název potvrdíš i Enterem. **I** otevře brašnu s filtry. Pod **Tab → Poznání → Kniha cesty** jsou zapsané příhody. Ve stojícím spřežení zahvízdej klávesou **O**. V terénu jsou naslouchání a meditace dostupné po přistání, k úkolům stačí přibližně dvě sekundy.
 
 Klávesa **H** otevře nastavení. Klikni na hlavní nebo druhou klávesu v řádku akce a stiskni novou. Esc zruší zadávání, Delete vymaže alternativu. Nabídka odmítne kolizi a vypíše obsazenou akci. Mezerník může sloužit pro skok pěšky a brzdu v sedle. Esc zůstává bezpečnou cestou zpět i při změně klávesy. Obnovou předvolby nahradíš vlastní klávesy. Běh a Duchovní zrak mají volby držet a přepínat.

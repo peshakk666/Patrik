@@ -1,3 +1,45 @@
+# Patrik IX · Sedm hlasů · 9.1.0
+
+[Průvodce návraty](Sedm-hlasu.md) · [Ovládání](OVLADANI.md)
+
+Výchozí revize `521bcb4` (9.0.0), herní změny `4a37529`. Výchozí test ovládání uspěl v 25 kontrolách. Během vývoje prošlo 26 samostatných scén Godotu včetně návratů. Vybrané testy se opakovaly na vydávaném balíku. Linux x86-64, Godot 4.7.2 stable, OpenGL Compatibility, Mesa llvmpipe 25.0.7, limit dvou CPU a 8 GiB. Pro každou zkoušku byly použity oddělené syntetické profily.
+
+| Zkouška | Ověřený výsledek |
+|---|---|
+| Návraty `homecomings_ix` | 293 kontrol bez chyb. Sedm míst, obě původní volby, dvě rozdílné melodie ve stejném pořadí návštěv, tři gesta, přehrávání ukázky, návrat z atlasu, přenos přes uložení, odchod ze sektoru, obnova, opakování bez další odměny |
+| Původní výpravy `memory_ix` | 179 kontrol, 4 888,54 m po svých. Test přemístí Patrika na začátek výpravy, další cestu k cíli a zpět prochází přes fyziku |
+| Pohyb v krajině | 52 míst, 52 zkoušek spřežení, 2 906 m přístupových tras. Tisovka 24 kontrol, sady 367,47 m. Labyrint 30 020 kroků |
+| Rozhraní | Ovládání 25 kontrol, Codex 72, hratelnost 52. Grafický test atlasu při přiblížení 0,081 / 2 / 6,2 zobrazil 12 / 11 / 13 popisků. Žádné průniky jejich obdélníků |
+| Příběh | 900 průchodů grafem v Godotu, 90 scén, všechny hrany. Tři větve příběhu prošly 350, 348 a 342 kontrolami |
+| Webový scénář a Python | Node.js 900 průchodů, integrační a webová kontrola. Python 68 testů bez chyb |
+| Přenos ze starého Windows PCK | Zveřejněná verze 9.0.0 vytvořila zkušební pozici ve třech kontrolách. Nový balík prošel deseti kontrolami včetně rozpracovaného úkolu, rozhodnutí, tónu, zásob, značky, vypnutého sledování a opětovného načtení původního slotu |
+| Zvuk | Čtyři kontroly v izolované zvukové sběrnici Godotu. Záznam 44,1 kHz, stereo, špička 0,600 při hlasitosti efektů 80 %. Se snížením pohybu odeznělo všech sedm tónů. Po vypnutí efektů zůstala sběrnice tichá. [Poslech ukázky](qa/ix1/sedm-hlasu.mp3) |
+| Export | Windows Desktop x64. Nad exportovaným Patrik.pck v Godotu na Linuxu prošly homecomings_ix, export_check, controls_ix, lany, tisovka, memory_ix a cartography. Editor otevřel 88 definic NPC a vrátil se do hry |
+
+**Rozsah.** Nová sada u jednotlivých míst nastaví stav těsně před rozhodnutím a zrychlí čekání. Některé akce spouští přímo přes rozhraní hry, u jabloně a strun používá události klávesnice. Ověřuje obě varianty každého místa ve dvou průchodech, nikoli všechny kombinace voleb a pořadí. Skutečné vykreslování proběhlo na Linuxu. Na snímcích je testovací postup, aby šlo vidět více změn najednou. Softwarové vykreslování zde nevypovídá o FPS na běžném PC. Spuštění souboru Patrik.exe přímo ve Windows a přehrávání přes fyzické reproduktory nebylo ověřeno.
+
+**Opravy při zkouškách.** Během dopadu po načtení se rozpracované gesto dříve zrušilo. Teď se při krátkém odlepení od země vynuluje pouze čas soustředění. Posed u jabloně je dál od větve ze Žízně kořenů. Atlas přednostně vykreslí připravený návrat, dokončenou výpravu ponechá v detailu a omezí počet souběžných jmen nabízejících obyvatel. Náhled tónu nemění pořadí zápisů. Pořadí je uložené v poli, aby se při řazení klíčů JSON neztratilo.
+
+## Jak test opakovat
+
+Pro Linux, z kořene repozitáře, s Godotem 4.7.2 na cestě PATH. Každý běh vyžaduje čistý testovací profil. Nepoužívej vlastní pozice hráče.
+
+```bash
+bash tools/test_ix.sh
+BRANCH=1 bash tools/test_ix.sh byti
+BRANCH=2 bash tools/test_ix.sh byti
+VI_Windows Desktop x64. Nad exportovaným Patrik.pck v Godotu na Linuxu prošly homecomings_ix, export_check, controls_ix, lany, tisovka, memory_ix a cartography. Editor otevřel 88 definic NPC a vrátil se do hry=/absolutni/cesta/Patrik.pck bash tools/test_ix.sh homecomings_ix controls_ix memory_ix export_check lany tisovka cartography
+MIGRATION_SCRIPT=../qa_ix/navraty WRITE_MODE=write90 READ_MODE=read91 bash tools/qa_viii/migrate.sh /cesta/9.0.0/Patrik.pck /cesta/9.1.0/Patrik.pck
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+
+qa=$(mktemp -d)
+export VI_ISOLATED=yes XDG_CONFIG_HOME="$qa/conf" XDG_CACHE_HOME="$qa/cache"
+mkdir "$qa/shots"
+XDG_DATA_HOME="$qa/shots-data" IX_SHOTS="$qa/shots" godot --path game --resolution 1152x648 --audio-driver Dummy --script "$PWD/tools/qa_ix/sedm_hlasu.gd"
+XDG_DATA_HOME="$qa/sound-data" IX_DEMO="$qa/ukazka.wav" godot --headless --path game --script "$PWD/tools/qa_ix/poslech.gd"
+```
+
 # Patrik IX · Paměť krajiny · 9.0.0
 
 [Co se změnilo](Patrik-IX.md) · [Ovládání](OVLADANI.md) · [Přehled testů předchozího vydání](#patrik-viii--jabloňové-lány--811)

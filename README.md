@@ -1,19 +1,29 @@
 # PATRIK, CESTA ZA ELOHIM IX
 ## PAMĚŤ KRAJINY
 
-**[Stáhnout hru pro Windows 10 a 11 x64 · 9.0.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v9/Patrik-IX-9.0.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.0.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v9/SHA256.txt)
+**[Stáhnout hru pro Windows 10 a 11 x64 · 9.1.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v91/Patrik-IX-9.1.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.1.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v91/SHA256.txt)
 
 Rozbal celý ZIP, ponech vedle sebe `Patrik.exe` a `Patrik.pck` a spusť **Patrik/Patrik.exe**. Před prvním načtením starší hry si [zálohuj postup](START.md).
 
-Sedm nových výprav propojuje sedm míst s rozhodnutím při návratu. Na tyto cesty si stačí vzít vlastní hlas, uši a trochu trpělivosti. Začni u **Jabloně dvou ocasů v Sýkořicích** a vyber **Jablko, které nikdo neutrhl**.
+### Sedm hlasů · 9.1.0
 
-![Ptačí váha u studánky](docs/qa/ix/vaha.jpg)
+Když necháš poslední jablko kosům, vrať se ke stromu a poslouchej. Když necháš ovoce spadnout, hledej stín nové koruny. Každá ze sedmi výprav má dvě pokračování podle tvého rozhodnutí. V **Tab → Poznání → Kniha cesty** můžeš přehrávat nalezené tóny. Po sedmém návratu zahraje jabloň v Sýkořicích celou tvoji cestu.
+
+**[Jak začít s návraty](docs/Sedm-hlasu.md)** · [Ukázka melodie](https://github.com/peshakk666/Patrik/raw/refs/tags/v9.1.0/docs/qa/ix1/sedm-hlasu.mp3) · [Kniha cesty](docs/qa/ix1/noty.jpg) · [Atlas](docs/qa/ix1/atlas.jpg)
+
+![Černý zpěvák v Sýkořicích](docs/qa/ix1/kos.jpg)
+
+Začínáš od nuly? V atlasu vyhledej **Jablko, které nikdo neutrhl** a dojdi k **Jabloni dvou ocasů v Sýkořicích**. Po dokončení výpravy se na místo vrať po 90 sekundách v krajině. Starší pozice s hotovou výpravou a uloženou volbou nabízejí návrat hned.
 
 - Při průzkumu můžeš objevit 51 krátkých příhod. Zápisy najdeš pod **Tab → Poznání → Kniha cesty**.
 - **Pravým tlačítkem na mapě** přidej vlastní značku. V **brašně I** přepínej mezi listinami, dary a předměty výprav.
 - Krajina kolem Trosek i vesnic může mít jarní, letní, podzimní nebo zimní podobu. Terén obcí se připravuje už při pobytu u hradu.
 
-[Průvodce výpravami a snímky](docs/Patrik-IX.md) · [Ovládání](docs/OVLADANI.md) · [Výsledky testů](docs/TEST-REPORT.md) · [Zdrojový projekt pro Godot](https://github.com/peshakk666/Patrik/archive/refs/tags/v9.0.0.zip)
+[Průvodce výpravami a snímky](docs/Patrik-IX.md) · [Ovládání](docs/OVLADANI.md) · [Výsledky testů](docs/TEST-REPORT.md) · [Zdrojový projekt pro Godot](https://github.com/peshakk666/Patrik/archive/refs/tags/v9.1.0.zip)
+
+### Archiv veřejného vydání 9.0.0
+
+**[Stáhnout hru pro Windows 10 a 11 x64 · 9.0.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v9/Patrik-IX-9.0.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.0.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v9/SHA256.txt)
 
 ### Archiv veřejného vydání 8.1.1
 

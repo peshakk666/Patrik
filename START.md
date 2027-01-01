@@ -1,13 +1,19 @@
 # PATRIK, CESTA ZA ELOHIM IX
 ## PAMĚŤ KRAJINY
 
-**Vydání 9.0.0 · Paměť krajiny** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
+**Vydání 9.1.0 · Sedm hlasů** • Pokud už máš čitelnou uloženou cestu, po spuštění je vybráno **Pokračovat**. Pro novou hru vyber **Nová cesta** a potvrď **Začít u ohně**. Předchozí postup si nejprve zálohuj. Automatická uložení používají stejné pozice.
 
 **Windows 10 nebo 11, x64.** Rozbal celý archiv do nové složky. Ve složce Patrik spusť Patrik.exe. Patrik.pck musí zůstat vedle něj. Nepřepisuj starou instalaci. Ke hraní nepotřebuješ Godot ani internet.
 
 **Přecházíš ze starší verze?** Hra používá stejnou složku pro uložené pozice. Před spuštěním si zkopíruj celou složku `%APPDATA%\Godot\app_userdata\Patrik, cesta za Elohim` na bezpečné místo. Vyber Pokračovat nebo Načíst hru. Zálohu ponech pro případ návratu ke staršímu vydání. Vlastní klávesy se ukládají odděleně. Původní rozložení najdeš pod H.
 
 **Volitelná zkouška výkonu.** Zavři hru a spusť `Test-vykonu\Spustit.cmd`. Test použije vlastní profil a uloží CSV vedle spouštěče do nové složky. Pro běžnou hru dál používej Patrik.exe.
+
+### Vracíš se po dokončené výpravě?
+
+Pod **Tab → Poznání → Kniha cesty** vyber místo. V atlasu zvol **Sledovat**, pokud chceš použít kompas. Na místě sesedni, stiskni **E**, vyber **Návrat** a potom **Zkusím to.** Nápověda ti ukáže gesto. Návraty po rozhodnutích z verze 9.0.0 jsou připravené hned, po nových rozhodnutích za 90 sekund hraní venku. Po sedmém tónu se vrať k Jabloni dvou ocasů a vyber **Sedm hlasů pod jabloní**.
+
+[Průvodce návraty a snímky](docs/Sedm-hlasu.md)
 
 ### Jak začít novou výpravu
 
