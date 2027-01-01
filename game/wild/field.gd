@@ -374,6 +374,7 @@ func stream():
 			node.build(self,i,event)
 			rolls[i]=event
 			active[i]=node
+			app.rpg.paths.decorate(node)
 			if key in moments and not state.recollections.has(key):
 				var rate=.9 if moments[key].model=="rain" and app.weather.rain>.25 else .57
 				if i==0 or chance.randf()<rate:add_moment(i)
@@ -431,6 +432,7 @@ func interact(i):
 	ch.say(spot[0],desc,"book")
 	app.rpg.echoes.options(i)
 	app.rpg.workshop.offers(i)
+	app.rpg.paths.options(i)
 	var special=i==2 and app.rpg.phase("spring") in [1,2] and not app.rpg.count_item("fox_drop")
 	ch.option("Nabrat kapku liščích stop" if special else "Znovu prozkoumat" if key in state.claimed else VERBS[spot[4]],resolve.bind(i,0))
 	if active[i].has_node("Okamzik"):ch.option("Chvíli pozorovat  ·  "+moments[key].hint,observe.bind(i))

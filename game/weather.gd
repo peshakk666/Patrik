@@ -136,11 +136,14 @@ func roll_day():
 		day+=1
 		if (day-1)%3==0: season=(season+1)%4
 
+func display_season()->int:
+	return season if season_override<0 else season_override
+
 func status()->String:
 	var minutes:=floori(hours*60.)
 	var weather_name:String=WEATHER[weather]
-	if season==3 and weather==1: weather_name="Sněžení"
-	return "%02d:%02d  ·  Den %d  ·  %s  ·  %s"%[minutes/60,minutes%60,day,SEASONS[season],weather_name]
+	if display_season()==3 and weather==1: weather_name="Sněžení"
+	return "%02d:%02d  ·  Den %d  ·  %s  ·  %s"%[minutes/60,minutes%60,day,SEASONS[display_season()],weather_name]
 
 func set_audio(key:String,volume:float):
 	if audio.has(key):
@@ -178,12 +181,12 @@ func tick(dt:float,center:Vector3):
 		accumulator=0.
 		apply_environment()
 		set_audio("wind",.30 if weather==0 else .60)
-		set_audio("birds",daylight*.64*(1.-wet)*(.20 if season==3 else 1.))
-		set_audio("night",(1.-daylight)*.44*(1.-wet)*(.10 if season==3 else 1.))
-		set_audio("rain",wet*(.18 if season==3 and weather!=2 else .75))
+		set_audio("birds",daylight*.64*(1.-wet)*(.20 if display_season()==3 else 1.))
+		set_audio("night",(1.-daylight)*.44*(1.-wet)*(.10 if display_season()==3 else 1.))
+		set_audio("rain",wet*(.18 if display_season()==3 and weather!=2 else .75))
 
 func apply_environment():
-	var displayed:=season if season_override<0 else season_override
+	var displayed:=display_season()
 	if sun==null: return
 	var arc:=sin((hours-6.)*TAU/24.)
 	daylight=lerpf(smoothstep(-.15,.22,arc),1.-maxf(0.,veil_night),veil_weight)

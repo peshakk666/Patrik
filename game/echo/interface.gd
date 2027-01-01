@@ -176,7 +176,7 @@ func menu():
 	sub.position=Vector2(0,202)
 	sub.size=Vector2(370,30)
 	sub.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var edition=label(title,"VIII     /     OZVĚNY KRAJINY",15,Color("98d6ca"))
+	var edition=label(title,"IX     /     PAMĚŤ KRAJINY",15,Color("98d6ca"))
 	edition.position=Vector2(0,231)
 	edition.size=Vector2(370,24)
 	edition.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -212,7 +212,7 @@ func panel(page,title,w,h,top=0):
 	label(card,title,30,gold,true)
 
 func paths():
-	panel("paths","VIII    /    Ozvěny krajiny",740,310)
+	panel("paths","IX    /    Paměť krajiny",740,310)
 	label(card,"Trosky    /    U věčného ohně",22,gold,true)
 	label(card,"Promluv s Janem. Na cestě hledej očíslované kameny.",18,silver)
 	var existing=app.has_save()
@@ -497,7 +497,7 @@ func folio(page,title,who=""):
 		art.add_child(portrait)
 		portrait.setup(app.rpg)
 	elif who=="knowledge":
-		heading="O Z V Ě N Y    K R A J I N Y       /       VIII"
+		heading="P A M Ě Ť    K R A J I N Y       /       IX"
 		role="Plameny a pera"
 		var emblem=preload("res://veil/seal.gd").new()
 		emblem.flames=app.byti.s.count()

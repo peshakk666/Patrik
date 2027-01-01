@@ -180,6 +180,7 @@ func key(e):
 
 func crow_now():
 	w.rpg.echoes.call_lute()
+	w.rpg.paths.sample(0.,true)
 	crow=1.82
 	cooldown=4.2
 	w.travel=false

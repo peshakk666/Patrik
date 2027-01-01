@@ -131,6 +131,48 @@
    "unikát",
    "◊",
    "V drobné hladině cupitá tvůj odraz. Vrať ji k Jabloni dvou ocasů v Sýkořicích."
+  ],
+  "page_apple": [
+   "Kresba váhy",
+   "listina",
+   "✧",
+   "Jedna miska na pecku. Druhá na to, co odnesli ptáci."
+  ],
+  "page_call": [
+   "Zápis dvojhlasu",
+   "listina",
+   "✧",
+   "Dvě noty nad sebou, ani jedna nemá napsaný začátek."
+  ],
+  "page_house": [
+   "Obkreslený letokruh",
+   "listina",
+   "✧",
+   "Poslední čárka na dřevě je o palec výš než předposlední."
+  ],
+  "page_infinite": [
+   "Pírko na papíře",
+   "listina",
+   "✧",
+   "Na okraji listu pírko končí. Z druhé strany zase začíná."
+  ],
+  "page_last": [
+   "Útržek ze sčítání",
+   "listina",
+   "✧",
+   "Pod čarou je hliněný půlměsíc, otisk zobáčku."
+  ],
+  "page_garden": [
+   "Plánek zahrady",
+   "listina",
+   "✧",
+   "V modré čáře je vynechaný kousek. Tudy teče přebytečná voda."
+  ],
+  "page_morning": [
+   "Rozpis služeb",
+   "listina",
+   "✧",
+   "V kolonce pro vycházení slunce je velká inkoustová kaňka."
   ]
  },
  "quests": {
@@ -211,6 +253,307 @@
    ],
    "reward": {
     "echo": 1
+   }
+  },
+  "path_apple": {
+   "name": "Jablko, které nikdo neutrhl",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "Mezi kořeny zůstal provázek. Na jednom konci stopka, na druhém otisk pírka. Od studánky se ozývá klapání prázdných misek.",
+   "reward": {
+    "page_apple": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     0
+    ],
+    [
+     "listen",
+     "Naslouchej u Ptačí váhy vedle Studánky liščích stop.",
+     2
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     0
+    ]
+   ],
+   "landmark": "Ptačí váha",
+   "offset": [
+    5,
+    4
+   ],
+   "motif": "scale",
+   "finding": "Cvrnk. Pecku na váhu hodil kos. Většinu jablka si odnesl po kouskách.",
+   "question": "Co udělám s posledním plodem na naší jabloni?",
+   "endings": {
+    "a": [
+     "Nechám ho na větvi kosům.",
+     "Nechal jsem jablko dojít až do zimy. V tuhých dnech se kolem něj střídali kosi."
+    ],
+    "b": [
+     "Skutálím ho do trávy.",
+     "Plod se rozpadl. Z jedné pecky vyrazil pod jabloní nový kmínek."
+    ]
+   }
+  },
+  "path_call": {
+   "name": "Kdo zakokrhal první?",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "Struna mi odpověděla dřív, než jsem otevřel zobák. Mezi lískami stojí dvě píšťaly s jedinou štěrbinou.",
+   "reward": {
+    "page_call": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     1
+    ],
+    [
+     "crow",
+     "Zakokrhej mezi píšťalami u Pěti rozeznělých lísek.",
+     8
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     1
+    ]
+   ],
+   "landmark": "Dvojhlas",
+   "offset": [
+    -5,
+    4
+   ],
+   "motif": "pipes",
+   "finding": "Za prvním tónem přišel můj vlastní, o kus výš. Mezi píšťalami táhne.",
+   "question": "Na Půlnočních strunách je místo pro druhý hlas. Komu ho nechám?",
+   "endings": {
+    "a": [
+     "Povolím strunu pro vítr.",
+     "Od té doby vítr začíná sám. Čekám na konec jeho fráze a občas mu to pokazím."
+    ],
+    "b": [
+     "Napnu ji podle svého hlasu.",
+     "Když zazpívám, struna mi vrací můj tón. Spletu-li se, jsme na to dva."
+    ]
+   }
+  },
+  "path_house": {
+   "name": "Dům, který si pamatuje",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "Hodiny za stodolou se zastavily v šest. Kdosi k nim přibil tabulku „Prostřeno“. V zahradě dosud stojí jejich stůl.",
+   "reward": {
+    "page_house": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     6
+    ],
+    [
+     "sit",
+     "Posaď se k prázdnému stolu v Zahradě bez vrat.",
+     7
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     6
+    ]
+   ],
+   "landmark": "Stůl pro dva",
+   "offset": [
+    5,
+    4
+   ],
+   "motif": "table",
+   "finding": "Na spodní straně desky hlásí tužka každý centimetr, o který někdo přes léto vyrostl.",
+   "question": "Mám u hodin nechat místo pro toho, kdo tu měřil svůj růst?",
+   "endings": {
+    "a": [
+     "Prostřu ještě jednou.",
+     "Na čistém talíři ráno přibyly otisky. Pět prstů. Možná mýval. Stejně jsem nachystal snídani."
+    ],
+    "b": [
+     "Z desky udělám lavičku.",
+     "Čárky zůstaly pod sedátkem. Odpoledne si je tam přeměřovalo cizí dítě."
+    ]
+   }
+  },
+  "path_infinite": {
+   "name": "Slepice a nekonečno",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "U ohně stojí v popelu řada stop. Slepice šla pořád rovně, tvrdí vzkaz. U Hvězdy pastýřů ji prý lze vidět dodnes.",
+   "reward": {
+    "page_infinite": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     29
+    ],
+    [
+     "sit",
+     "Vsedě sleduj dva kruhy pod Hvězdou pastýřů.",
+     30
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     29
+    ]
+   ],
+   "landmark": "Začátek kruhu",
+   "offset": [
+    0,
+    8
+   ],
+   "motif": "loop",
+   "finding": "Každou chvíli se vrací stejné pírko. Počítal jsem kola, až jsem zapomněl, kterým jsem začal.",
+   "question": "Na rozcestí se stopy překrývají. Co udělám s jejich kruhem?",
+   "endings": {
+    "a": [
+     "Nechám v něm mezeru.",
+     "Další stopa vedla ven. Po několika krocích si to slepice rozmyslela a vrátila se. Teď už ví kudy."
+    ],
+    "b": [
+     "Přidám vlastní kolo.",
+     "Moje stopa je větší. Po prvním okruhu jsem zvolnil, abychom šli vedle sebe."
+    ]
+   }
+  },
+  "path_last": {
+   "name": "Poslední obyvatel Žernova",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "Na kameni někdo vede seznam obyvatel. Dole je čerstvá mokrá čárka. U Skleněného deště občas vrzne zavřená okenice.",
+   "reward": {
+    "page_last": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     4
+    ],
+    [
+     "listen",
+     "Poslouchej u Okna do deště poblíž Skleněného deště.",
+     5
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     4
+    ]
+   ],
+   "landmark": "Okno do deště",
+   "offset": [
+    -5,
+    4
+   ],
+   "motif": "window",
+   "finding": "Jedno škrábnutí. Pak další. Vlaštovka přilepuje hlínu k prázdnému rámu.",
+   "question": "Počítá se do obce i ten, kdo se sem každé jaro vrací?",
+   "endings": {
+    "a": [
+     "Připíšu celou rodinu.",
+     "Dopsal jsem pět čárek. Příští jaro je nejspíš budu muset přepočítat."
+    ],
+    "b": [
+     "Pověsím rám bez seznamu.",
+     "V rámu se vystřídalo tolik příchozích, že jsem přestal počítat. Okno nechávám otevřené."
+    ]
+   }
+  },
+  "path_garden": {
+   "name": "Zahrada bez zahradníka",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "Na konci záhonu vyrostla řádka kopřiv. Vedle prázdné konve leží plánek ke kolu u studny. Kdo je tu zalévá?",
+   "reward": {
+    "page_garden": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     7
+    ],
+    [
+     "listen",
+     "Naslouchej u Kolečka vody vedle Koruny nad studní.",
+     12
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     7
+    ]
+   ],
+   "landmark": "Kolečko vody",
+   "offset": [
+    5,
+    -4
+   ],
+   "motif": "wheel",
+   "finding": "Zrezivělá lopatka pouští část vody bokem. V kopřivách se klubou housenky.",
+   "question": "Stačí jednou pootočit žlábkem. Komu pošlu vodu?",
+   "endings": {
+    "a": [
+     "Vrátím vodu k sazenicím.",
+     "Sazenice přežily sucho. Ke kopřivám teď musím ráno s konví, jestli chci v létě motýly."
+    ],
+    "b": [
+     "Nechám vodu protékat kopřivami.",
+     "Ubylo salátu. Zato ve stínu přibylo tolik baboček, že se země na okamžik zdála rezavá."
+    ]
+   }
+  },
+  "path_morning": {
+   "name": "Kohout, který odmítl ráno",
+   "category": "Paměť krajiny   ·   Výprava",
+   "story": "V posledním sadu je ticho. Místní kohout má poprvé za devět let volno a obává se, že bez něho slunce nevyjde.",
+   "reward": {
+    "page_morning": 1
+   },
+   "steps": [
+    [
+     "accept",
+     "Prozkoumej místo",
+     39
+    ],
+    [
+     "crow",
+     "Zakokrhej pod Slunečním hřebenem u Spadlých souhvězdí.",
+     40
+    ],
+    [
+     "decide",
+     "Vrať se a rozhodni",
+     39
+    ]
+   ],
+   "landmark": "Sluneční hřeben",
+   "offset": [
+    0,
+    8
+   ],
+   "motif": "sun",
+   "finding": "Na mosazi jsem uviděl světlo o vteřinu dřív, než jsem se nadechl.",
+   "question": "Co mu zítra nabídnu?",
+   "endings": {
+    "a": [
+     "Vezmu za něj ranní směnu.",
+     "Kokrhal jsem. On spal s hlavou pod křídlem. Poprvé vím přesně, pro koho jsem to ráno zpíval."
+    ],
+    "b": [
+     "Necháme ráno přijít samo.",
+     "Přišlo. Ticho vydrželo přesně tak dlouho, než jsme se oba začali smát."
+    ]
    }
   }
  }

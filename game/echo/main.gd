@@ -57,7 +57,7 @@ var title_position=Vector3(-5.3,1.52,-1.7)
 var previous=Vector2.ZERO
 
 func _ready():
-	get_window().title="PATRIK, CESTA ZA ELOHIM VIII    ·    OZVĚNY KRAJINY"
+	get_window().title="PATRIK, CESTA ZA ELOHIM IX    ·    PAMĚŤ KRAJINY"
 	get_tree().auto_accept_quit=false
 	options.radius=cfg.stream_radius
 	options.density=cfg.density

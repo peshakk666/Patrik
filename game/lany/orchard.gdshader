@@ -31,8 +31,8 @@ void fragment(){
         float shade=smoothstep(.24,.76,twig);
         c*=mix(vec3(.39,.61,.57),vec3(.99+.17*col,1.19,.86),shade);
         c*=.84+.19*max(0.,dot(NORMAL,vec3(-.44,.68,.57)));
-        if(v4_season>1.5)c=mix(c,vec3(.72,.25+.23*col,.046),.62);
-        if(v4_season>2.5)c=mix(c,vec3(.75,.82,.84),.67);
+        if(v4_season>1.5 && v4_season<2.5)c=mix(c,vec3(.72,.25+.23*col,.046),.62);
+        if(v4_season>2.5)c=mix(c*vec3(.41,.37,.45),vec3(.76,.85,.98),.36+.56*shade);
         if(v4_season<.5) c=mix(c,vec3(1.,.765+.11*col,.81),smoothstep(.52,.67,twig)*.92);
     }else if(v4_season<.5 && c.r>.57){
         c=vec3(1.,.78+.12*col,.86);

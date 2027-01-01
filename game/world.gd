@@ -461,7 +461,7 @@ func _physics_process(dt: float):
 	if campaign:
 		weather.scenery(get_parent(),dt)
 	weather.tick(dt*get_parent().veil.scale_time() if campaign else dt,focus if free else player.position)
-	life.update_flight(dt,weather.daylight,weather.season)
+	life.update_flight(dt,weather.daylight,weather.display_season())
 	life.update_smoke(1.0+weather.wet*.9)
 	fauna.tick(dt*get_parent().veil.scale_time() if campaign else dt,focus if free else player.position,player.position)
 	if auto_quality:

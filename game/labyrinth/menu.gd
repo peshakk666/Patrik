@@ -328,7 +328,7 @@ func flip_diary():
 func travel_notes(text):
 	var st=w.wild.state
 	heading(text,"Kniha cesty",27,GOLD,true)
-	heading(text,"%d zápisů   ·   %d vlastních značek"%[st.recollections.size(),st.marks.size()],16,JADE)
+	heading(text,"Zápisy   %d    ·    Vlastní značky   %d"%[st.recollections.size(),st.marks.size()],16,JADE)
 	if st.get("greeted",false):heading(text,"Stačí zapískat, když stojíme. Rezka se otočí hned. Slída si dá načas.",17)
 	for id in w.rpg.defs:
 		if id not in w.rpg.data.choices:continue
@@ -345,7 +345,7 @@ func travel_notes(text):
 		var season=clampi(int(st.recollections[id]),0,3)
 		heading(text,s[0]+"   ·   "+["jaro","léto","podzim","zima"][season],20,GOLD,true)
 		heading(text,w.wild.moments[id].text,17)
-		if not w.rpg.inside():button(text,"Nalisti v atlasu",open.bind(1,s[3]+(w.ORIGIN if s[2] else Vector2.ZERO)),"map")
+		if not w.rpg.inside():button(text,"Najít místo v atlasu",open.bind(1,s[3]+(w.ORIGIN if s[2] else Vector2.ZERO)),"map")
 
 func insights():
 	surface("Patrikovo poznání","CESTA    /    "+str(w.veil.memory.seen.size())+"   OTISKŮ")

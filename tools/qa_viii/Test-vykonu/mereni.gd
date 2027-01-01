@@ -20,8 +20,8 @@ func _initialize():
 		printerr("Test vyžaduje oddělený profil. Hra nebyla spuštěna.")
 		quit(2)
 		return
-	if version not in ["8.0.2","8.1.0","8.1.1"] or DisplayServer.get_name()=="headless":
-		printerr("Vyžaduje se vykreslování a PCK 8.0.2, 8.1.0 nebo 8.1.1.")
+	if version not in ["8.0.2","8.1.0","8.1.1","9.0.0"] or DisplayServer.get_name()=="headless":
+		printerr("Vyžaduje se vykreslování a PCK 8.0.2, 8.1.0, 8.1.1 nebo 9.0.0.")
 		quit(2)
 		return
 	report=FileAccess.open(dest.path_join("mereni.csv"),FileAccess.WRITE)

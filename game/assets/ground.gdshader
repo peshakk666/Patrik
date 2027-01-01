@@ -118,6 +118,10 @@ void fragment(){
     vec3 wheel=mix(c*vec3(1.42,1.05,.82),gravel*vec3(1.07,.89,.53),.14*patch);
     c=mix(c,mix(wheel,meadow*vec3(.51,.68,.50),canopy*.75),lane*(1.-path_alpha));
     c*=1.-lane*canopy*.46;
+    // The orchard mask above paints back the local meadow even when snow covers the ground.
+    float grass_lane=lane*(1.-path_alpha)*(1.-cover);
+    if(v4_season>2.5)c=mix(c,vec3(.69,.78,.84)*(.87+.16*shade),grass_lane*(.58+.35*patch));
+    else if(v4_season>1.5)c=mix(c,c*vec3(1.46,.86,.54),grass_lane*.83);
     float shelf=smoothstep(.02,.85,UV2.y)*(1.-path_alpha);
     if(shelf>0.){
         vec3 shingles=mix(gravel*.83,textureGrad(cobbles,g*1.1,gx*1.1,gy*1.1).rgb,noise(g*1.7));

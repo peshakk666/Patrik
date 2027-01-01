@@ -62,6 +62,10 @@ func collect(owner):
 		if n==0:continue
 		var d=w.rpg.defs[id]
 		var e=row("r."+id,d.name,"Martin" if id=="lastbeat" else "Jabloň dvou ocasů" if id=="spring" else "Necach" if id=="returnflow" else "Krajina",4 if id=="lastbeat" else 5,"failed" if n<0 else "done" if n>=d.steps.size() else "turnin" if n==d.steps.size()-1 else "active",d.get("story",d.name),w.rpg.goal(id)[1],"quest",id)
+		if id in w.rpg.paths.ids:
+			e.area=w.wild.PLACES[int(d.steps[0][2])][1]
+			if n>=2:e.steps.append(d.finding)
+			if n==3:e.steps.append(d.endings[w.rpg.data.choices.get(id,"a")][1])
 		if id=="spring":
 			e.area="Sýkořice"
 			if w.rpg.count_item("fox_drop"):e.items.append(w.rpg.items.fox_drop.name)

@@ -1,6 +1,7 @@
 extends Node
 var app
 var ch
+var paths=preload("res://rpg/paths.gd").new()
 var echoes=preload("res://rpg/echoes.gd").new()
 var workshop=preload("res://rpg/workshop.gd").new()
 var cave
@@ -14,6 +15,7 @@ func setup(world):
 	atlas=JSON.parse_string(FileAccess.get_file_as_string("res://rpg/atlas.json"))
 	setup_content()
 	echoes.setup(self)
+	paths.setup(self)
 	add_child(workshop)
 	workshop.init(self)
 func inside():
@@ -39,6 +41,7 @@ func setup_content():
 	reset({})
 
 func reset(memory):
+	paths.reset()
 	leave_cave()
 	clear_hen()
 	data=memory.get("rpg",{})
@@ -110,6 +113,7 @@ func event(key,action):
 	if n<0 or n>=d.steps.size() or (n==0 and not eligible(key)):return false
 	var step=d.steps[n]
 	if action!=step[0]:return false
+	if key in paths.ids and not paths.permits(key,action):return false
 	if step.size()>3:
 		for item in step[3]:
 			if count_item(item)<step[3][item]:return false
@@ -132,6 +136,9 @@ func goal(key):
 		return [d.name,echoes.instruction(k),false,pos,"E",-6]
 	if key=="lastbeat" and k==0:return [d.name,step[1],false,ch.MARTIN,"E",-2]
 	var place=app.wild.PLACES[int(step[2])]
+	if key in paths.ids:
+		if k==1:return [d.name,paths.instruction(d),place[2],paths.destination(key),"",-6]
+		return [d.name,place[0]+"   ·   "+step[1],place[2],place[3],app.keys.key("use"),-6]
 	return [d.name,step[1],place[2],place[3],"Enter",-6]
 
 func travel():
@@ -158,6 +165,10 @@ func journal(key):
 		for id in d.steps[n][3]:lines.append("Potřebuješ   ·   "+items[id].name+" × "+str(int(d.steps[n][3][id])))
 	for i in d.steps.size():
 		if i<=n:lines.append(("✓   " if i<n else "›   ")+(echoes.instruction(i) if key=="returnflow" else d.steps[i][1]))
+	if key in paths.ids:
+		if n==1:lines.append(paths.instruction(d))
+		elif n==2:lines.append(d.finding)
+		elif n==3:lines.append(d.endings[data.choices.get(key,"a")][1])
 	for item in d.reward:lines.append("Odměna    ·    "+items[item].name+" × "+str(int(d.reward[item])))
 	ch.say(d.name,"\n".join(lines),"book")
 	if n>=0 and n<d.steps.size() and not inside() and eligible(key):
@@ -276,9 +287,11 @@ func clear_hen():
 
 func _process(dt):
 	if app==null or app.loading or app.title or inside() or app.editing:return
+	paths.sample(dt)
 	mark_timer-=dt
 	if mark_timer>0:return
 	mark_timer=.22
+	paths.markers()
 	if not inside():
 		for key in ["spring","lastbeat","returnflow"]:
 			var n=phase(key)

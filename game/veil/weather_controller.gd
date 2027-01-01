@@ -66,7 +66,7 @@ func calendar(dt,village):
 		w.geo.woods.foliage.set_shader_parameter("dew",rain)
 	var center=w.wild.player().position
 	var canopy=false
-	if village:
+	if village and season in [0,2] and not a.reduced() and w.options.leaf_quality>0:
 		var g=w.village.grove
 		for cell in g.nearby:
 			for t in g.trunks.get(cell,[]):
@@ -74,7 +74,7 @@ func calendar(dt,village):
 					canopy=true
 					break
 			if canopy:break
-	else:canopy=w.sound.zone=="les"
+	elif not village:canopy=w.sound.zone=="les"
 	dust.visible=season in [0,2] and canopy and not a.reduced() and w.options.leaf_quality>0
 	dust.emitting=dust.visible
 	if not dust.visible:return
