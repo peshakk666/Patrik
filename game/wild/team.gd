@@ -12,6 +12,9 @@ var query=PhysicsShapeQueryParameters3D.new()
 var origin
 var yaw=0.
 var tracks=[]
+var prints=[]
+var paw_index=0
+var paw_distance=0.
 var timer=0.
 var chime=AudioStreamPlayer.new()
 var rng=RandomNumberGenerator.new()
@@ -101,6 +104,12 @@ func build(world):
 	headlights.append(f.light(visual,Vector3(0,1.55,-1.74),"91fcda",1.29,5.1))
 	set_lights(true)
 	flash=f.ring(visual,Vector3.UP*.11,1.,.017,mint)
+	for i in 24:
+		var track=f.ball(visual,Vector3.ZERO,Vector3.ONE,f.mat("675548"))
+		track.top_level=true
+		track.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		track.hide()
+		prints.append(track)
 	rng.randomize()
 	for j in 20:
 		var dust=f.ball(visual,Vector3.ZERO,Vector3.ONE*.051,sun if j%3 else mint)
@@ -160,6 +169,26 @@ func take_place(p,heading):
 				return true
 	return false
 
+func pawprints(dt,dist):
+	for print_node in prints:
+		if print_node.visible:
+			print_node.scale*=exp(-dt*.82)
+			if print_node.scale.x<.025:print_node.hide()
+	if not (app.weather.season==3 or app.weather.rain>.3):return
+	paw_distance+=absf(dist)
+	if paw_distance<.54:return
+	paw_distance=fmod(paw_distance,.54)
+	for animal in foxes:
+		var node=prints[paw_index]
+		var offset=.09 if paw_index%4<2 else -.09
+		var point=transform*(animal.position+Vector3(offset,0,.24))
+		point.y=level(point)+.012
+		node.global_position=point
+		node.rotation=rotation
+		node.scale=Vector3(.126,.017,.19)
+		node.show()
+		paw_index=(paw_index+1)%prints.size()
+
 func drive(dt:float,throttle:float,steer:float,brake:bool,_terrain):
 	if not occupied:return
 	life+=dt
@@ -182,6 +211,7 @@ func drive(dt:float,throttle:float,steer:float,brake:bool,_terrain):
 		dist+=step/count
 	for wheel in wheel_pivots:wheel.rotation.x-=dist/.46
 	for animal in foxes:animal.gait(dt,dist)
+	pawprints(dt,dist)
 	rider.animate(Vector3.ZERO,0.,dt)
 	rider.rotation.z=lerpf(rider.rotation.z,steer*.12*absf(speed)/maximum,.12)
 	flash.visible=life<.86

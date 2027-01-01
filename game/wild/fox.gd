@@ -2,6 +2,9 @@ extends Node3D
 # Ground pivot, nose along local -Z. Profiles are slices through the spine.
 var chest
 var head
+var ears=[]
+var attention=0.
+var rest_time=0.
 var tail
 var limbs=[]
 var calves=[]
@@ -55,6 +58,7 @@ func build(factory,number):
 	f.ball(head,Vector3(0,-.021,-.384),Vector3(.108,.083,.086),dark)
 	for side in [-1,1]:
 		var ear=f.group(head,Vector3(side*.154,.144,.045))
+		ears.append(ear)
 		ear.rotation.z=-side*.266
 		f.show_mesh(ear,f.unit_cone,Vector3.UP*.113,Vector3(.204,.35,.148),dark)
 		f.show_mesh(ear,f.unit_cone,Vector3(0,.086,-.043),Vector3(.146,.239,.094),f.mat("f49776"))
@@ -75,6 +79,10 @@ func build(factory,number):
 	coat(tail,[[0.,0.,.04,.04],[.18,.043,.115,.121],[.461,.01,.17,.179],[.727,.044,.138,.157],[.83,.078,.115,.114],[1.026,.155,0.,0.]],coat_color,ivory,4)
 	f.ring(chest,Vector3(0,.659,-.19),.252,.033,ribbon).rotation.x=PI*.5
 
+func greet():
+	attention=2.3 if index==0 else 2.85
+	rest_time=0.
+
 func gait(dt,metres):
 	clock+=dt
 	var weight=clampf(absf(metres)/maxf(dt,.001)*.32,0.,1.)
@@ -85,6 +93,21 @@ func gait(dt,metres):
 	head.rotation.x=.045*cos(clock*2.4)+weight*.095*sin(phase)
 	tail.rotation.y=.27*sin(clock*2.4+index)+.13*sin(phase)
 	tail.rotation.x=.14+.102*sin(clock*3.1)
+	attention=maxf(0.,attention-dt)
+	rest_time=rest_time+dt if weight<.01 and attention<=0. else 0.
+	var relax=smoothstep(3.+index,5.+index,rest_time)
+	var sniff=pow(maxf(0.,sin(clock*.91+index*2.7)),6.)*relax
+	var greeting=sin(PI*clampf(attention/2.3,0.,1.))*(1.-weight)
+	head.rotation.y+=(1. if index else -1.)*greeting*1.25
+	head.rotation.z=greeting*(.24 if index else -.18)
+	head.rotation.x+=.23*greeting-.62*sniff
+	head.position.y=1.005-.145*sniff+.045*greeting
+	tail.rotation.y+=.46*sin(clock*(8.+index))*greeting
+	tail.rotation.x+=.25*relax-.59*greeting
+	for j in 2:
+		var twitch=pow(maxf(0.,sin(clock*2.17+index*3.+j*.87)),22.)
+		ears[j].rotation.x=-.31*weight+.32*twitch-.24*greeting
+		ears[j].rotation.z=(1.-j*2.)*(.266+.17*twitch+.12*relax)
 	for i in 4:
 		var s=phase+([0.,PI,PI,0.][i])
 		limbs[i].rotation.x=sin(s)*.66*weight

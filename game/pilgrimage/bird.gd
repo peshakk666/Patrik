@@ -90,11 +90,13 @@ func animate(dir:Vector3,speed:float,dt:float):
 	var walking=dir.length_squared()>.01
 	if walking:
 		rotation.y=lerp_angle(rotation.y,atan2(-dir.x,-dir.z),minf(1,dt*11))
-		phase+=dt*clampf(speed*4.05,3.,26.)
+		phase+=dt*clampf(speed*4.05,0.,28.)
 	clock+=dt
 	peck=maxf(0,peck-dt)
 	var bend=sin(peck*PI/.6) if peck>0 else 0.
-	var swing=sin(phase) if walking and not air else 0.
+	var pace=smoothstep(.02,1.15,speed) if walking and not air else 0.
+	var swing=sin(phase)*pace
+	var preen=pow(maxf(0.,sin(clock*.66)),14.) if not walking and not air and rest+listen+crow+scratch+bend<.01 else 0.
 	var call=sin(PI*clampf(crow/1.82,0.,1.))
 	var rake=sin(PI*clampf(scratch/.96,0.,1.))
 	var flutter=.5+.5*sin(clock*19.)
@@ -108,16 +110,17 @@ func animate(dir:Vector3,speed:float,dt:float):
 		if air:stride=.97
 		elif scratch>0. and i==1:stride+=rake*sin(scratch*TAU*3.125)*1.13
 		legs[i].rotation.x=lerpf(legs[i].rotation.x,stride,1.-exp(-dt*29.))
-		legs[i].position.y=.29+maxf(0.,cos(phase)*side)*absf(swing)*.072-.043*absf(swing)
+		var lift=maxf(0.,cos(phase)*side)*pace*.066
+		legs[i].position.y=.29+lift-.247*(1.-cos(legs[i].rotation.x))*(1.-rest)
 		var flap=(1.34+.42*flutter) if air and not glide else (1.52+.08*flutter if glide else .06+absf(swing)*.11+spread+call*1.35)
 		wings[i].rotation.z=lerpf(wings[i].rotation.z,-side*flap,1.-exp(-dt*13.))
-		wings[i].rotation.x=flap*.31
+		wings[i].rotation.x=flap*.31+(.22*preen if i==1 else 0.)
 	breast.position.y=.468+.010*sin(clock*3.1)+.042*absf(swing)-.187*rest-.07*landing+.051*call
 	breast.rotation.x=-bend*1.04+call*.31-.34*rake-.12*float(air)
-	head.position.z=-.293-.052*swing-.054*rake
-	head.rotation.x=.066*sin(clock*2.2)+swing*.14-bend*.38+call*.32-.22*rake
+	head.position.z=-.293-.06*sin(2.*phase-.65)*pace-.054*rake+.094*preen
+	head.rotation.x=.066*sin(clock*2.2)+swing*.14-bend*.38+call*.32-.22*rake-.63*preen
 	head.rotation.z=.48*listen
-	head.rotation.y=.27*listen+.11*sin(clock*.96)*(1.-absf(swing))
+	head.rotation.y=1.28*preen+.27*listen+.11*sin(clock*.96)*(1.-absf(swing))
 	tail.rotation.z=.047*sin(clock*2.)+.057*wind*sin(clock*4.7)
 	tail.rotation.x=.11*absf(swing)+.17*call+.15*rake
 	landing=move_toward(landing,0.,dt*5.5)

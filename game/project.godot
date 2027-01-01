@@ -1,6 +1,6 @@
 config_version=5
 [application]
-config/version="8.3.0"
+config/version="8.4.0"
 config/name="Patrik, cesta za Elohim"
 config/use_custom_user_dir=false
 run/main_scene="res://echo/elohim.tscn"

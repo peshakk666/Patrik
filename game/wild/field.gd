@@ -259,7 +259,12 @@ func consume(k):
 	if riding():
 		match k:
 			KEY_U:team.set_lights(not team.headlights_on)
-			KEY_O:whistle()
+			KEY_O:
+				whistle()
+				if absf(team.speed)<.5 and team.foxes[0].attention<=0.:
+					for fox in team.foxes:fox.greet()
+					app.ui.note("Rezka švihla ocasem. Slída čeká na druhé hvízdnutí." if not state.get("greeted",false) else "Obě se otáčejí za tvým hlasem.")
+					state.greeted=true
 			KEY_X:team.reset_car()
 			KEY_I,KEY_R,KEY_ENTER,KEY_KP_ENTER,KEY_F2,KEY_TAB,KEY_T,KEY_F8:
 				app.ui.note("Zastav klávesou "+app.keys.key("brake")+" a sesedni klávesou "+app.keys.key("fox")+".")
