@@ -2,6 +2,7 @@ extends RefCounted
 # Optional trails use Core.log / choices / reward. Only the sustained gesture is transient.
 const Landmark=preload("res://rpg/landmark.gd")
 const VERBS={"listen":"Naslouchej","crow":"Zakokrhej","sit":"Medituj"}
+var visits=preload("res://rpg/returns.gd").new()
 var core
 var w
 var ids=[]
@@ -14,8 +15,10 @@ func setup(r):
 	w=r.app
 	for id in r.defs:
 		if id.begins_with("path_") and r.defs[id].has("landmark"):ids.append(id)
+	visits.setup(r)
 
 func reset():
+	visits.clear()
 	elapsed.clear()
 	last_prompt=""
 	signs.clear()
@@ -34,6 +37,7 @@ func decorate(glade):
 		if glade.id==int(d.steps[1][2]):Landmark.new().build(glade,d)
 		if glade.id==int(d.steps[0][2]) and core.phase(id)==3:
 			Landmark.consequence(glade,d,core.data.choices.get(id,"a"))
+	visits.decorate(glade)
 
 func near(id):
 	var d=core.defs[id]
@@ -48,6 +52,7 @@ func permits(id,action):
 	return near(id) and elapsed.get(id,0.)>=1.8
 
 func options(site):
+	visits.options(site)
 	for id in ids:
 		var d=core.defs[id]
 		if site!=int(d.steps[0][2]):continue
@@ -86,14 +91,17 @@ func finish(id,choice):
 		return false
 	var g=w.wild.active.get(int(d.steps[0][2]))
 	if is_instance_valid(g):Landmark.consequence(g,d,choice)
-	core.ch.say(d.name,d.endings[choice][1],"book")
+	visits.begin(id)
+	core.ch.say(d.name,d.endings[choice][1]+"\n\nVrať se později. V Knize cesty zjistíš, kdy se tu něco změní.","book")
 	core.ch.option("Zavřít knihu",core.ch.close)
 	return true
 
 func sample(dt,called=false):
 	if w.wild.riding() or core.inside() or w.ui.section!="play" or w.editing or w.loading:
 		elapsed.clear()
+		visits.clear()
 		return
+	visits.sample(dt,called)
 	var prompt=""
 	for id in ids:
 		if core.phase(id)!=1 or not near(id):

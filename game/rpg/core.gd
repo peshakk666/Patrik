@@ -64,6 +64,7 @@ func reset(memory):
 	for key in defs:
 		var n=phase(key)
 		if n>defs[key].steps.size() or n< -1:data.log.erase(key)
+	paths.visits.restore()
 	finale=0.
 	inventory_open=false
 

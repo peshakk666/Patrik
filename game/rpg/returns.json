@@ -1,0 +1,100 @@
+{
+  "path_apple": {
+    "a": {
+      "title": "Černý zpěvák",
+      "hint": "Pod jablkem poskakuje kos. Otevře zobák, zarazí se a otočí hlavu. Na koho čeká?",
+      "action": "listen",
+      "text": "Z hrušně se ozvala druhá půlka písničky. Celou zimu jsem přičítal zásluhy jedinému kosovi."
+    },
+    "b": {
+      "title": "Pod novou korunou",
+      "hint": "Kmínek je sotva vyšší než já. Čehosi se pod ním už dá využít. Zkusím se posadit.",
+      "action": "sit",
+      "text": "Stín přesně na jeden kohoutí pařát. Přesedl jsem si tak, aby se do něj vešel i druhý. Strom má ještě spoustu práce."
+    }
+  },
+  "path_call": {
+    "a": {
+      "title": "Nádech údolí",
+      "hint": "Stébla trávy se naklánějí postupně od lesa až ke struně. Zajímá mě, jestli uslyším vítr dřív, než dorazí.",
+      "action": "listen",
+      "text": "Nejdřív zašustila tráva. Pak mi vítr rozčepýřil peří. Strunu jsem slyšel jako poslední. Takhle dlouhý nástup bych si sám nedovolil."
+    },
+    "b": {
+      "title": "O chlup vedle",
+      "hint": "Napjatá struna si drží můj včerejší tón. Schválně, jestli ho dnes ještě trefím.",
+      "action": "crow",
+      "text": "Hlasy se na okamžik rozkmitaly proti sobě. Včerejší Patrik by mě dneska do sboru nevzal."
+    }
+  },
+  "path_house": {
+    "a": {
+      "title": "Druhá snídaně",
+      "hint": "Na stole zbyl jediný drobek. Pod deskou cosi šustí. Když se chvíli nehnu, třeba se dočkám hosta.",
+      "action": "sit",
+      "text": "Myš vyšplhala ke stolu, očichala drobek a schovala si ho. Pak se po stejné trase vrátila pro drobek, který jsem mezitím přidal."
+    },
+    "b": {
+      "title": "Výška sedu",
+      "hint": "U nohy lavičky je nová rýha. Zkusím se posadit a podívat se na ni pěkně zblízka.",
+      "action": "sit",
+      "text": "Rýha končí ve výšce mého hřebínku. Kdosi mě tu změřil, zatímco jsem spal. A připsal tužkou ‚včetně účesu‘."
+    }
+  },
+  "path_infinite": {
+    "a": {
+      "title": "Zkratka ven",
+      "hint": "Z jedné strany mezery vedou stopy do kruhu. Z druhé slyším škrábání. Kolik nás tu vlastně chodí?",
+      "action": "listen",
+      "text": "Ozval se jediný pár pařátů. Slepice si rozšířila mezeru. Prý aby tudy jednou mohla projít vedle svých kuřat."
+    },
+    "b": {
+      "title": "Druhý okruh",
+      "hint": "Slepice už umí přesně napodobit můj krok. Zkusím se zastavit. Co udělá ona?",
+      "action": "sit",
+      "text": "Obešla mě, došla mi do zad a sedla si vedle mě. Poprvé za celou cestu jsme se viděli do očí."
+    }
+  },
+  "path_last": {
+    "a": {
+      "title": "Šestá čárka",
+      "hint": "Z hnízda nad pěti čárkami vykukuje zobáček. Něco mi na tom počtu nesedí. Zkusím je spočítat po hlase.",
+      "action": "listen",
+      "text": "Pět hlasů v hnízdě, šestý na okapu. Celou dobu jsem vynechával tu, která se pro ostatní od rána shání po jídle."
+    },
+    "b": {
+      "title": "Volné okno",
+      "hint": "Na prázdném rámu sedí vlaštovka a vyhlíží k obzoru. Posadím se čelem stejným směrem.",
+      "action": "sit",
+      "text": "V rámu se objevila druhá vlaštovka. První jí vyletěla naproti. Na okamžik jsem byl v okně jediný a někdo zvenku mohl vyhlížet mě."
+    }
+  },
+  "path_garden": {
+    "a": {
+      "title": "Děravá konev",
+      "hint": "Podél cestičky ke kopřivám roste zelená čára. Odněkud kape voda i za sucha.",
+      "action": "listen",
+      "text": "Dírku v konvi jsem našel podle zvuku. Nechal jsem ji být. Kopřivy u cesty už stačí na první housenky."
+    },
+    "b": {
+      "title": "Přistávací plocha",
+      "hint": "Z kopřiv vyletěla babočka a marně hledá místo, kde se ve větru udržet. Zkusím na chvíli sklopit křídla.",
+      "action": "sit",
+      "text": "Usedla mi na záda. A já si myslel, že když už kohout obětuje salát, bude mít aspoň odpoledne volno."
+    }
+  },
+  "path_morning": {
+    "a": {
+      "title": "Střídání stráží",
+      "hint": "Ve slámě leží pírko a vedle něj otisk hlavy. Zkusím zavolat místo ospalce ještě jednou.",
+      "action": "crow",
+      "text": "Druhý hlas se ke mně přidal až na poslední slabiku. Prý jen abych věděl, že zítra můžu spát já."
+    },
+    "b": {
+      "title": "Kdo nás budí",
+      "hint": "Dnes necháváme službu na sadu. Zkusím rozpoznat, čím to tu každé ráno začíná.",
+      "action": "listen",
+      "text": "Větvička škrtla o kmen. Pak druhá. Když jsem se podíval vzhůru, oba jsme se málem svalili. Budí nás veverka."
+    }
+  }
+}

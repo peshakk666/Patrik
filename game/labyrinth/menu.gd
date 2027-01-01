@@ -39,6 +39,7 @@ var detail=false
 var ledger=preload("res://labyrinth/logbook.gd").new()
 var tab_root=""
 var map_return=false
+var diary_site=-1
 var before=""
 func setup(app):
 	w=app
@@ -56,6 +57,7 @@ func detach():
 	capture=""
 	recalling=false
 	map_return=false
+	diary_site=-1
 func sound():
 	if w.options.ui_volume>0:w.voice.click.play()
 func heading(p,text,n=17,color=INK,book=false):
@@ -125,7 +127,9 @@ func close():
 func open(i,at=null):
 	if w.title or w.editing or w.loading:return
 	if active==6 and i!=6:w.apply()
-	if i!=1:map_return=false
+	if i!=1:
+		map_return=false
+		diary_site=-1
 	if active!=i:detail=false;recalling=false
 	capture=""
 	w.veil.release()
@@ -325,17 +329,45 @@ func flip_diary():
 	diary=not diary
 	open(4)
 
+func show_return(site):
+	if w.rpg.inside():return
+	diary_site=site
+	var s=w.wild.PLACES[site]
+	open(1,s[3]+(w.ORIGIN if s[2] else Vector2.ZERO))
+
 func travel_notes(text):
 	var st=w.wild.state
 	heading(text,"Kniha cesty",27,GOLD,true)
-	heading(text,"Zápisy   %d    ·    Vlastní značky   %d"%[st.recollections.size(),st.marks.size()],16,JADE)
+	heading(text,"Příhody   %d    ·    Vlastní značky   %d"%[st.recollections.size(),st.marks.size()],16,JADE)
 	if st.get("greeted",false):heading(text,"Stačí zapískat, když stojíme. Rezka se otočí hned. Slída si dá načas.",17)
-	for id in w.rpg.defs:
-		if id not in w.rpg.data.choices:continue
+	var visits=w.rpg.paths.visits
+	var heard=w.rpg.data.heard
+	var order=[]
+	for id in visits.rows:
+		if visits.stage(id) in [0,1,2]:order.append(id)
+	order.append_array(heard)
+	if order:
+		heading(text,"Sedm hlasů    /    %d ze 7"%heard.size(),20,GOLD,true)
+		if heard:
+			var score=preload("res://rpg/score.gd").new()
+			score.name="Noty"
+			text.add_child(score)
+			score.build(w,heading(text,"Vyber tón a poslechni si místo, kde jsi ho našel.",16,GREY))
+		if visits.complete():
+			heading(text,"Pod jabloní jsem poznal první tón. Vybavilo se mi i to, kde jsem při něm stál." if w.rpg.data.get("chorus",false) else "Vrať se k Jabloni dvou ocasů v Sýkořicích. Všechny hlasy už znáš.",17,JADE)
+		else:
+			heading(text,"Zastav se znovu tam, kde ses rozhodl. Na místě použij ["+w.keys.key("use")+"] a vyber Návrat.",16,JADE)
+	for id in order:
 		var ending=w.rpg.defs[id].get("endings",{}).get(str(w.rpg.data.choices[id]))
 		if ending:
 			heading(text,w.rpg.defs[id].name,21,GOLD,true)
 			heading(text,ending[1],17)
+			var site=visits.origin(id)
+			if id in heard:
+				heading(text,"%d   /   "%(heard.find(id)+1)+visits.current(id).title,16,JADE)
+				heading(text,visits.current(id).text,17)
+			else:heading(text,visits.label(id),17,JADE)
+			if not w.rpg.inside():button(text,w.wild.PLACES[site][0]+"   ·   Atlas",show_return.bind(site),"map")
 	if not st.recollections:heading(text,"U Jabloně dvou ocasů v Sýkořicích poletuje osamělý lístek. Zastav se a chvíli ho pozoruj.",17)
 	var ids=st.recollections.keys()
 	ids.reverse()
@@ -463,6 +495,7 @@ func back():
 	elif u.section in ["sound","veil_settings"]:u.settings()
 	elif active<0:u.back()
 	elif u.section!=tab_root:open(active)
+	elif active==1 and diary_site>=0:open(4)
 	elif active==1 and map_return:map_return=false;open(0);detail=true;quests()
 	elif active==0 and recalling:recalling=false;quests()
 	elif active==0 and detail:detail=false;quests()

@@ -109,6 +109,7 @@ func note(i):
 	phrase.play()
 
 func leave_map():
+	app.rpg.paths.visits.clear()
 	pending=0
 	opening=false
 	if riding():dismiss()
@@ -296,6 +297,7 @@ func _physics_process(dt):
 			pending=0
 			return
 		if v.car and not riding():return
+	app.rpg.paths.visits.advance(dt)
 	age+=dt
 	if opening:
 		if age<.5 and not is_instance_valid(preview):park()

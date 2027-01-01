@@ -180,7 +180,10 @@ func choose(row):
 	var stage=""
 	if row.kind=="task":
 		stage="Dokončeno" if row.get("done") else "Nabídka" if row.get("available") else "K odevzdání" if row.get("turnin") else "Na cestě"
-	if row.has("field"):stage=["Dosud neobjeveno","Objeveno","Navštíveno","Dokončeno"][app.wild.progress(row.field)]
+	if row.has("revisit"):
+		stage=app.rpg.paths.visits.label(row.revisit)
+		if app.rpg.paths.visits.stage(row.revisit)==2:stage=app.rpg.paths.visits.current(row.revisit).title
+	elif row.has("field"):stage=["Dosud neobjeveno","Objeveno","Navštíveno","Dokončeno"][app.wild.progress(row.field)]
 	if selected_route(row):stage+="   ·   Sleduješ"
 	info.text=row.name+"    ·    %d m"%roundi(pos.distance_to(app.point()))+"\n"+stage+"\n"+str(row.get("info",""))
 	if not is_instance_valid(details):return
@@ -211,6 +214,26 @@ func entry(name_key,pt,kind,scale_at,extra={}):
 	var d={"name":name_key,"at":[pt.x,pt.y],"kind":kind,"zoom":scale_at,"source":"fiction"}
 	d.merge(extra,true)
 	features.append(d)
+func add_place(i):
+	var s=app.wild.PLACES[i]
+	var visits=app.rpg.paths.visits
+	var id=visits.sites.get(i,"")
+	var info=s[1]+("   ·   "+app.wild.stories[i][0] if app.wild.progress(i)>0 else "")
+	var extra={"track":"field","field":i,"info":info}
+	var title=s[0]
+	if visits.stage(id)>=0:
+		extra.revisit=id
+		extra.info=s[1]+"   ·   "+app.keys.key("use")+"   ·   "+app.rpg.defs[id].name
+		if visits.stage(id)==2:title="Návrat   ·   "+title
+	entry(title,s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.1 if extra.has("revisit") else .41,extra)
+
+func select_field(i):
+	for row in features:
+		if row.get("field",-1)==i:
+			choose(row)
+			if not enabled(1):info.text+="\nPro značku zapni vrstvu Průzkum."
+			return
+
 func prepare():
 	for id in app.wild.state.marks:add_mark(id)
 	for mark in chart.points:
@@ -218,6 +241,9 @@ func prepare():
 	clip_contents=true
 	mouse_default_cursor_shape=Control.CURSOR_DRAG
 	var r=app.rpg
+	var visits=r.paths.visits
+	for i in visits.sites:
+		if visits.stage(visits.sites[i])==2:add_place(i)
 	for key in r.defs:
 		if r.phase(key)<0 or (r.phase(key)==0 and not r.eligible(key)):continue
 		var goal=r.goal(key)
@@ -255,8 +281,7 @@ func prepare():
 		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.23,{"track":"site","site":i,"info":s[1]})
 	for i in app.wild.PLACES.size():
 		if not app.wild.revealed(i):continue
-		var s=app.wild.PLACES[i]
-		entry(s[0],s[3]+(app.ORIGIN if s[2] else Vector2.ZERO),"site",.41,{"track":"field","field":i,"info":s[1]+("   ·   "+app.wild.stories[i][0] if app.wild.progress(i)>0 else "")})
+		if visits.stage(visits.sites.get(i,""))!=2:add_place(i)
 	for id in r.workshop.markers:
 		var s=r.workshop.markers[id]
 		entry(s.name,Vector2(s.at[0],s.at[1]),"site",.1,s)
@@ -296,7 +321,16 @@ func label_point(row,occupied,box):
 		sign="done"
 		col=Color("89ad85")
 	var text=row.name
-	if kind=="task" and zoom>.54:text+="   /   "+row.info.split("   ·   ")[0].left(19)
+	if kind=="task" and zoom>.54 and (not row.has("resident") or zoom>=6.):
+		var place=row.info.split("   ·   ")[0]
+		text+="   /   "+(place.left(21)+"…" if place.length()>22 else place)
+	var ready=row.has("revisit") and app.rpg.paths.visits.stage(row.revisit)==2
+	if ready:
+		col=Color(GOLD,alpha)
+		if occupied[0].get_center().distance_to(x)<23.:
+			var start=x
+			x+=Vector2(-24,-22)
+			draw_line(start,x,GOLD,1.,true)
 	var extent=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).ceil()+Vector2(9,4)
 	var dot=Rect2(x-Vector2(9,9),Vector2(18,18))
 	var draw_mark=true
@@ -316,6 +350,9 @@ func label_point(row,occupied,box):
 			if row.landmark=="přelet":
 				draw_arc(x,4,PI,TAU,12,hue,2.,true)
 			else:draw_circle(x,3.8,hue)
+		elif ready:
+			draw_circle(x,9,Color("14142a"))
+			draw_texture(preload("res://labyrinth/art.gd").icon("sound","ffc776",17),x-Vector2(8.5,8.5))
 		elif row.has("field"):
 			var n=app.wild.progress(row.field)
 			var hue=Color(["9286a6","e9b574","d59bfb","87dab7"][n])
@@ -328,6 +365,8 @@ func label_point(row,occupied,box):
 		else:draw_circle(x,3 if kind!="address" else 1.9,col)
 		occupied.append(dot)
 		hits.append([dot,row])
+	# Keep the village roads readable. Hidden neighbours remain in the marker list.
+	if row.has("resident") and row.get("available",false) and (not draw_mark or zoom<3.6):return
 	var jumps=[Vector2(11,-extent.y*.5),-extent-Vector2(11,-extent.y*.5),Vector2(-extent.x*.5,12),Vector2(-extent.x*.5,-extent.y-12)]
 	if kind in ["active","town","task"]:jumps.append_array([Vector2(14,26),Vector2(14,-48),Vector2(-extent.x-4,38),Vector2(-extent.x-4,-67),Vector2(3,64)])
 	for shift in jumps:
@@ -386,7 +425,8 @@ func _draw():
 		if row.priority<90:break
 		label_point(row,busy,box)
 	for row in features:
-		if row.kind=="task" and selected_route(row) and point(row)==pin:continue
+		if (row.kind=="task" or row.has("field")) and selected_route(row) and point(row)==pin:continue
+		if row.get("done",false) and enabled(1) and app.rpg.paths.visits.stage(row.get("quest",""))==2:continue
 		label_point(row,busy,box)
 	for row in app.rpg.atlas.points:
 		if row.priority<90:label_point(row,busy,box)

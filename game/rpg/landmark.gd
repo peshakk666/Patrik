@@ -84,7 +84,9 @@ static func consequence(glade,d,ending):
 	var name_key="Zmena_"+d.motif
 	if glade.has_node(name_key):return
 	var f=glade.f
-	var p=f.group(glade,glade.floor_at(Vector3(1.62,0,1.37)))
+	# Keep the new perch away from the golden apple hanging over the roots.
+	var offset=Vector3(2.07,0,2.01) if d.motif=="scale" else Vector3(1.62,0,1.37)
+	var p=f.group(glade,glade.floor_at(offset))
 	p.name=name_key
 	var gold=f.mat("ffc478",.69)
 	var oak=f.pbr("bark")

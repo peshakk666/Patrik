@@ -9,7 +9,7 @@ echo PATRIK VIII   /   TEST 1920 x 1080
 echo Zavrete hru a dalsi narocne aplikace. Potrebujete 350 MB volneho mista.
 echo 1  Nizka kvalita
 echo 2  Stredni kvalita
-echo 3  Naklady jabloni ve verzi 9.0.0 na nizke kvalite
+echo 3  Naklady jabloni ve verzi 9.1.0 na nizke kvalite
 choice /c 123 /n /m "Volba 1, 2 nebo 3: "
 if errorlevel 4 exit /b 1
 if not errorlevel 1 exit /b 1

@@ -350,7 +350,7 @@ func atlas(center=null):
 	side.custom_minimum_size.x=330
 	side.add_theme_constant_override("separation",5)
 	label(side,"Země mezi věžemi",24,gold,true)
-	label(side,"?   nabídka    ✓   hotovo    ◇   průzkum\nModrý kruh   /   sledovaný cíl",16,silver)
+	label(side,"?   nabídka    ✓   hotovo    ◇   průzkum\nModrý kruh   /   cíl     ·     Zvuk   /   návrat",16,silver)
 	var grid=GridContainer.new()
 	side.add_child(grid)
 	grid.columns=2
@@ -370,6 +370,7 @@ func atlas(center=null):
 	map.details=VBoxContainer.new()
 	side.add_child(map.details)
 	if app.book.map_return:btn(side,"Zpět k výpravě",app.book.back)
+	if app.book.diary_site>=0:btn(side,"Zpět do Knihy cesty",app.book.back)
 	btn(side,"Seznam značek",map.browse)
 	btn(side,"Najít Patrika",func():map.locate(loc,2.4))
 	btn(side,"Celá krajina a všechny vrstvy",map.reset_view)
@@ -391,6 +392,7 @@ func atlas(center=null):
 		map.center=center
 		map.zoom=2.3
 		map.target=map.zoom
+		if app.book.diary_site>=0:map.select_field(app.book.diary_site)
 
 func memories():
 	app.chapter.say("Vzpomínky","\n\n".join(app.memory.fragments.values()) if app.memory.fragments.size() else "Na popelu zatím není ani stopa.","book")

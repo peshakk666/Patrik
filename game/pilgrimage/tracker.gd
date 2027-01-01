@@ -91,7 +91,7 @@ func quest(key):
 			return ["Deset duší",soul.name+"   ·   "+ch.PLACES[i],i in [0,2,3],ch.voice_at(selected_voice),"C",-4]
 		"field":
 			var spot=app.wild.PLACES[app.wild.selected]
-			return [spot[1],spot[0],spot[2],spot[3],"E",-5]
+			return [spot[1],spot[0],spot[2],spot[3],app.keys.key("use"),-5]
 		"site":return location(selected,"Místo obřadu")
 	return []
 
