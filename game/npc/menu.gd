@@ -208,10 +208,16 @@ func draw_collisions():
 	for hit in sim.get_world_3d().direct_space_state.intersect_shape(area,100):
 		var object:CollisionObject3D=hit.collider
 		var owner_id:=object.shape_find_owner(hit.shape)
-		var node=object.shape_owner_get_owner(owner_id)
-		if node is CollisionShape3D and node.shape:
-			var line:=MeshInstance3D.new();line.mesh=node.shape.get_debug_mesh();line.material_override=mat
-			overlay.add_child(line);line.global_transform=node.global_transform
+		# Trunks use shape owners directly. Only draw the intersected shape.
+		for index in object.shape_owner_get_shape_count(owner_id):
+			if object.shape_owner_get_shape_index(owner_id,index)!=hit.shape:continue
+			var shape:=object.shape_owner_get_shape(owner_id,index)
+			if not shape:continue
+			var line:=MeshInstance3D.new()
+			line.mesh=shape.get_debug_mesh()
+			line.material_override=mat
+			overlay.add_child(line)
+			line.global_transform=object.global_transform*object.shape_owner_get_transform(owner_id)
 
 func branch_page(p:Dictionary,branch:Dictionary):
 	begin(sim.full(p))

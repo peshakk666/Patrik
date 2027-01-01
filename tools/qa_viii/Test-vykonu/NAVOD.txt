@@ -1,6 +1,6 @@
-﻿PATRIK VIII   ·   ZKOUŠKA VÝKONU VE FULL HD
+﻿PATRIK IX   ·   ZKOUŠKA VÝKONU VE FULL HD
 
-Tento nástroj je určen pro rozbalenou hru Patrik 9.1.0 pro Windows x64.
+Tento nástroj je určen pro rozbalenou hru Patrik 9.3.0 pro Windows x64.
 Není třeba stahovat novou verzi hry. Test nic neodesílá. Vlastní hru,
 původní uložené pozice ani nastavení hry neupravuje.
 
@@ -10,7 +10,7 @@ původní uložené pozice ani nastavení hry neupravuje.
 3. Dvojklikem spusť Test-vykonu\Spustit.cmd a zvol číslo.
    1   Nízká kvalita
    2   Střední kvalita
-   3   Doplňková diagnostika jabloní v 9.1.0 na nízkou kvalitu
+   3   Doplňková diagnostika jabloní v 9.3.0 na nízkou kvalitu
 4. Nech obraz v popředí, nemačkej klávesy ani neměň velikost okna.
    Hra vyzkouší několik míst a sama se zavře.
 5. Otevři novou složku Vysledky-… vedle Spustit.cmd. Úspěšný běh

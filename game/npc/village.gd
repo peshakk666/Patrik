@@ -286,12 +286,23 @@ func walk(p:Dictionary,dt:float,active:bool):
 		var body:CharacterBody3D=actors[p.id]
 		var desired:=Vector3(dir.x,0,dir.y)*minf(distance,current.distance_to(target)/maxf(dt,.001))
 		if p.stuck>1.0:desired=desired.rotated(Vector3.UP,.7 if hash(p.id)%2==0 else -.7)
-		body.velocity.x=desired.x;body.velocity.z=desired.z;body.velocity.y=maxf(-15,body.velocity.y-18*dt)
-		body.move_and_slide()
-		p.xy=flat(body.position)
-		var floor_y:float=world.terrain.elevation(body.position)+p.height*.5
-		if body.position.y<floor_y-.35:body.position.y=floor_y
-		var actual:Vector3=body.get_real_velocity();actual.y=0
+		var actual:=Vector3.ZERO
+		# A stationary spirit does not collide with actors. Keep its capsule
+		# registered, pose and schedule live. Recheck support in staggered
+		# intervals, or immediately when its route resumes.
+		var resting:bool=not moving and p.id.begins_with("duch-") and body.is_on_floor() and body.get_platform_velocity().is_zero_approx()
+		if resting and (Engine.get_physics_frames()+body.get_instance_id())%12!=0:
+			body.velocity=Vector3.ZERO
+		else:
+			body.velocity.x=desired.x
+			body.velocity.z=desired.z
+			body.velocity.y=maxf(-15,body.velocity.y-18*dt)
+			body.move_and_slide()
+			p.xy=flat(body.position)
+			var floor_y:float=world.terrain.elevation(body.position)+p.height*.5
+			if body.position.y<floor_y-.35:body.position.y=floor_y
+			actual=body.get_real_velocity()
+			actual.y=0
 		var model=body.get_node("Model")
 		if p.id.begins_with("duch-"):
 			# Yield on the path while the player passes. Keep the route unchanged.

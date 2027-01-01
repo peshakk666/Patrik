@@ -108,16 +108,20 @@ func status(key):
 	return "Přijatý" if n==1 else "Probíhá"
 
 func event(key,action):
+	if not defs.has(key):return false
 	if key in ["spring","lastbeat","returnflow"] and not echoes.permits(key,action):return false
 	var d=defs[key]
 	var n=phase(key)
 	if n<0 or n>=d.steps.size() or (n==0 and not eligible(key)):return false
 	var step=d.steps[n]
 	if action!=step[0]:return false
+	if key.begins_with("own-") and not app.wild.within(int(step[2])):return false
 	if key in paths.ids and not paths.permits(key,action):return false
 	if step.size()>3:
 		for item in step[3]:
-			if count_item(item)<step[3][item]:return false
+			var amount=step[3][item]
+			if item not in items or item in STORY or typeof(amount) not in [TYPE_INT,TYPE_FLOAT]:return false
+			if not is_finite(amount) or amount<1 or amount!=floorf(amount) or count_item(item)<amount:return false
 		for item in step[3]:take(item,int(step[3][item]),true)
 	data.log[key]=n+1
 	if n+1==d.steps.size():

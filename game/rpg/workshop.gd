@@ -62,13 +62,16 @@ func validate(doc):
 			pre=doc.quests[pre].get("after","")
 		for goal in q.steps:
 			if not goal is Array or goal.size()!=5 or not goal[1] is String or goal[1].strip_edges()=="":return "Chybí cíl fáze."
-			if not (goal[2] is int or goal[2] is float) or int(goal[2])<0 or int(goal[2])>=r.app.wild.PLACES.size() or int(goal[2])==28:return "Neplatné místo."
+			if not (goal[2] is int or goal[2] is float) or goal[2]!=floorf(goal[2]) or int(goal[2])<0 or int(goal[2])>=r.app.wild.PLACES.size() or int(goal[2])==28:return "Neplatné místo."
 			if goal[4]!="" and goal[4] not in r.app.voice.lines:return "Chybějící dialog."
 			for prizes in [q.reward,goal[3]]:
 				if not prizes is Dictionary:return "Neplatná odměna."
 				for id in prizes:
 					if id not in r.items and id not in doc.items:return "Neznámý předmět "+str(id)
-					if not str(prizes[id]).is_valid_float() or float(prizes[id])<1:return "Chybný počet kusů."
+					var n=prizes[id]
+					if typeof(n) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(n) or n!=floorf(n) or n<1 or n>9999:return "Chybný počet kusů."
+					var item=doc.items.get(id,r.items.get(id,{}))
+					if n>1 and item.type in ["unikát","klíč","listina"]:return "Tento předmět může být v brašně jen jednou."
 					if id in r.STORY or id=="key" or (prizes==goal[3] and id in r.items and r.items[id].type!="běžný" and not id.begins_with("own-")):return "Příběhový předmět je chráněný."
 	return ""
 func open():
@@ -272,11 +275,18 @@ func offers(i):
 		var q=r.defs[k]
 		var n=r.phase(k)
 		if n<0 or n>=q.steps.size() or (n==0 and not r.eligible(k)):continue
-		if int(q.steps[n][2])==i:r.ch.option(q.name+"    /    "+q.steps[n][1],fulfill.bind(k))
-func fulfill(k):
-	var s=r.defs[k].steps[r.phase(k)]
+		if int(q.steps[n][2])==i:r.ch.option(q.name+"    /    "+q.steps[n][1],fulfill.bind(k,n))
+func fulfill(k,n):
+	if not r.defs.has(k) or n!=r.phase(k) or n<0 or n>=r.defs[k].steps.size():return
+	var s=r.defs[k].steps[n]
+	if not r.app.wild.within(int(s[2])):return
 	if not r.event(k,s[0]):
-		r.ch.say("Odevzdání", "Potřebuješ předmět    ·    "+r.items[s[3].keys()[0]].name,"book")
+		var missing:=PackedStringArray()
+		for item in s[3]:
+			var needed:=int(s[3][item])-int(r.count_item(item))
+			if needed>0:missing.append("%s × %d"%[r.items[item].name,needed])
+		if missing.is_empty():return
+		r.ch.say("Odevzdání","Ještě chybí    ·    "+", ".join(missing),"book")
 	else:
 		var msg=r.app.voice.lines[s[4]].text if s[4]!="" else r.status(k)
 		r.ch.say(r.defs[k].name,msg,"book")

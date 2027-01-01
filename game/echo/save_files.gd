@@ -59,7 +59,7 @@ static func dictionaries(d,keys):
 		if d.has(key) and not d[key] is Dictionary:return false
 	return true
 
-static func valid_extensions(s):
+static func valid_extensions(s,story,quests):
 	if not numbers(s,["serial","pitch"]) or not dictionaries(s,["village_view"]):return false
 	if not numbers(s.get("village_view",{}),["yaw","pitch","iso_pitch","zoom","mode"]):return false
 	var m=s.memory
@@ -68,15 +68,32 @@ static func valid_extensions(s):
 	if not numbers(m.get("tracker",{}),["voice","site","echo","ending"]):return false
 	var trip=m.get("pilgrimage",{})
 	if not numbers(trip,["phase","choice"]) or not trip.get("feathers",[]) is Array:return false
+	if trip.get("phase",0.) not in [0.,1.,2.] or trip.get("choice",0.) not in [0.,1.]:return false
+	var feathers=trip.get("feathers",[])
+	if feathers.size()>4:return false
+	for option in feathers:
+		if option not in [0.,1.]:return false
 	var wild=m.get("wilderness",{})
 	if not numbers(wild,["pin","angle"]) or not dictionaries(wild,["found","meetings","visits","events","seen"]):return false
 	var r=m.get("rpg",{})
 	if not numbers(r,["version"]) or not dictionaries(r,["bag","log","choices","cave"]):return false
 	if r.get("version",1)>2 or not r.get("underground",false) is bool:return false
 	if not numbers(r.get("cave",{}),["x","depth","yaw","zoom","escort"]):return false
+	if r.get("underground",false) and (s.village or not story.has("gate")):return false
+	var choices=r.get("choices",{})
+	if not numbers(choices,["escort"]):return false
+	if choices.get("spring","roots") not in ["roots","stream"]:return false
+	for id in choices:
+		if quests.has(id) and quests[id].has("endings") and not quests[id].endings.has(choices[id]):return false
 	for group in ["bag","log"]:
 		var d=r.get(group,{})
 		if not numbers(d,d.keys()):return false
+		for id in d:
+			var n=d[id]
+			if n!=floorf(n):return false
+			if group=="bag":
+				if n<0 or n>9999:return false
+			elif n< -1 or (quests.has(id) and n>quests[id].steps.size()):return false
 	var obs=m.get("observatory",{})
 	if not numbers(obs,["navigation","stone","planted_at"]) or not dictionaries(obs,["veil","side"]):return false
 	var veil=obs.get("veil",{})

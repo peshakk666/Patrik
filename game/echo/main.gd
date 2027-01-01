@@ -678,8 +678,9 @@ func read_save(slot):
 	for k in ["seen","time","fragments","decisions","rain","awareness"]:
 		if not s.memory.has(k):return {}
 	if not s.memory.decisions is Array or not s.memory.fragments is Dictionary or not s.memory.awareness is float or not s.memory.time is float:return {}
-	if not byti.State.new().restore(s.memory.get(byti.KEY)):return {}
-	if not Saves.valid_extensions(s):return {}
+	var story=byti.State.new()
+	if not story.restore(s.memory.get(byti.KEY)):return {}
+	if not Saves.valid_extensions(s,story,rpg.defs):return {}
 	return s
 
 func latest():

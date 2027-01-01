@@ -34,7 +34,8 @@ class V5Assets(unittest.TestCase):
     def test_new_assets_connected(self):
         for n in ['stonewall','cobbles','shakes','brickwork','logs','plaster_green']:
             with Image.open(GAME/'assets/materials'/f'{n}.png') as im:im.verify();self.assertEqual(im.size,(512,512))
-        for n in ['world.gd','terrain.gd','map_ui.gd']:self.assertIn('res://assets/v5/',(GAME/n).read_text())
+        self.assertIn('res://lany/scenery.gd',(GAME/'world.gd').read_text())
+        for n in ['lany/scenery.gd','terrain.gd','map_ui.gd']:self.assertIn('res://assets/v5/',(GAME/n).read_text())
         src=(GAME/'assets/v5_art.gd').read_text()
         for k in TREES+FLOWERS:self.assertIn('"'+k+'"',src)
         self.assertIn('V5.tree(key)',(GAME/'objects.gd').read_text());self.assertIn('V5.plant(key)',(GAME/'objects.gd').read_text())

@@ -260,6 +260,11 @@ func run():
 	check(a.layers.pool.size()<=3,"travel")
 	print("VEIL ",checks," checks, ",bad," failures")
 	w.home()
+	# End the vision loop before draining sound, even during the last fade.
+	a.spirit.set_process(false)
+	w.set_process(false)
+	w.set_physics_process(false)
+	w.music.active=false
 	await w.drain_audio()
 	w.queue_free()
 	for i in 4:await process_frame

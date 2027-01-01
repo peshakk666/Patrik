@@ -305,7 +305,9 @@ func advance(id,rev,physical="",kind=""):
 	project()
 	sites.refresh()
 	a.play()
-	a.save_path("pout")
+	# The cave owns the save after a transition. A second write here would
+	# replace the previous backup with a half-finished change of location.
+	if from not in ["coop.dvere","coop.spolu","coop.sama"]:a.save_path("pout")
 	if from=="coop.dvere":
 		r.enter()
 	elif from in ["coop.spolu","coop.sama"]:
