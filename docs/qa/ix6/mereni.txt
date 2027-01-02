@@ -1,0 +1,161 @@
+Patrik IX 9.6.0 · Godot 4.7.2 stable · Linux · GL Compatibility · llvmpipe
+
+--- 1 · 9.3.0 ---
+LAP 0 delta bytes 14148040
+LAP 1 delta bytes 14442216
+LAP 2 delta bytes 14353304
+LAP 3 delta bytes 14490632
+tiles us n/median/p95/max/sum [484, 2, 1310, 15768, 145757]
+trees us n/median/p95/max/sum [484, 1, 1714, 6305, 95346]
+apples us n/median/p95/max/sum [484, 16, 273, 606, 31079]
+lod us n/median/p95/max/sum [484, 417, 556, 6438, 220306]
+total us n/median/p95/max/sum [484, 483, 3840, 22896, 492488]
+save us n/median/p95/max/sum [20, 5439, 8143, 8481, 119239]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+--- 2 · 9.6.0 ---
+LAP 0 delta bytes 14148040
+LAP 1 delta bytes 14442216
+LAP 2 delta bytes 14353176
+LAP 3 delta bytes 14490504
+tiles us n/median/p95/max/sum [484, 2, 1235, 15473, 135565]
+trees us n/median/p95/max/sum [484, 1, 1696, 5710, 88096]
+apples us n/median/p95/max/sum [484, 16, 267, 573, 29250]
+lod us n/median/p95/max/sum [484, 415, 524, 6262, 212604]
+total us n/median/p95/max/sum [484, 458, 3739, 21988, 465515]
+save us n/median/p95/max/sum [20, 5128, 8116, 9534, 113646]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+--- 3 · 9.6.0 ---
+LAP 0 delta bytes 14148040
+LAP 1 delta bytes 14442216
+LAP 2 delta bytes 14353176
+LAP 3 delta bytes 14490504
+tiles us n/median/p95/max/sum [484, 2, 1211, 15957, 140505]
+trees us n/median/p95/max/sum [484, 1, 1675, 5834, 89658]
+apples us n/median/p95/max/sum [484, 17, 272, 627, 29790]
+lod us n/median/p95/max/sum [484, 416, 517, 6295, 213199]
+total us n/median/p95/max/sum [484, 471, 3738, 22597, 473152]
+save us n/median/p95/max/sum [20, 5246, 7892, 8492, 110833]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+--- 4 · 9.3.0 ---
+LAP 0 delta bytes 14148040
+LAP 1 delta bytes 14442216
+LAP 2 delta bytes 14353304
+LAP 3 delta bytes 14490504
+tiles us n/median/p95/max/sum [484, 2, 1198, 17620, 138446]
+trees us n/median/p95/max/sum [484, 1, 1599, 5812, 89523]
+apples us n/median/p95/max/sum [484, 16, 257, 790, 29005]
+lod us n/median/p95/max/sum [484, 416, 545, 7437, 220837]
+total us n/median/p95/max/sum [484, 464, 3772, 24236, 477811]
+save us n/median/p95/max/sum [20, 5345, 8785, 10203, 118141]
+TRACE 5c4ad5ebf6647c9b582a26320712bc22dcae85335c71a89f08c43ec1946e885b OK true
+
+--- reference/render ---
+SHOT ohen (960, 540) draws 1452.0 nodes 4406
+SHOT skaly (960, 540) draws 1125.0 nodes 6356
+SHOT obec (960, 540) draws 845.0 nodes 37586
+SHOT sad (960, 540) draws 336.0 nodes 36317
+SHOT noc (960, 540) draws 870.0 nodes 37591
+
+--- po/render ---
+SHOT ohen (960, 540) draws 1452.0 nodes 4406
+SHOT skaly (960, 540) draws 1125.0 nodes 6356
+SHOT obec (960, 540) draws 831.0 nodes 37586
+SHOT sad (960, 540) draws 398.0 nodes 36317
+SHOT noc (960, 540) draws 1017.0 nodes 37591
+
+--- migration93 ---
+MIGRATION 4 checks, 0 errors
+MIGRATION 12 checks, 0 errors
+
+--- poslech/render ---
+LISTEN IX 38 checks, 0 errors
+
+--- song.log ---
+MIX 323584 frames, 249616 active, peak 0.69308763742447, rate 44100.0
+POSLECH 3 checks, 0 errors
+
+--- others.log ---
+Ran 68 tests in 17.624s
+OK
+OK · Q0–Q6 a tři dočasné úkoly, obnova, rady, revize, odměny, volná hra
+OK · offline HTML, obousměrné návraty, obnova, staré callbacky, výpadek úložiště, epilog
+HOUSES 286 wall palettes 8 roof palettes 5 contrasting gables 198 ridge caps 249 failures 0
+OK V8: 6655 runtime checks
+
+--- all ---
+CYCLE 12 nodes 4138 memory 975920709
+CODEX 72 checks, 0 errors
+LABYRINTH 30020 steps 3145.41197550483m, 0 failures
+CYCLE 1 nodes 4241 mem 1026671897 orphans 35891.0
+CYCLE 12 nodes 4241 mem 1041349931 orphans 37134.0
+CYCLES VII failures 0
+ELOHIM 16 checks, 0 failures
+FOOTPATHS 37 objects, 9633 steps, 722.552389286458m, 0 failures
+Reached (-2.0, 0.0, 0.0) distance 6551.99137708545 blocks 0 in 17066ms
+VEIL 105 checks, 0 failures
+WAYS 92 checks, 0 errors
+BYTI 0 350 checks, 0 failures
+PATRIK checks 101 failures 0
+MIX checks=37 errors=0
+Editor visible, 88 definitions, 1756 village nodes
+After return: play, routes 300 terrain 13 tiles
+RIPPLES 50 checks, 0 errors
+PLAYABILITY 52 checks, 0 errors
+RETURNS 127 checks, 0 errors
+ACCESS 52 sites, 52 rides, 2907.58707749867 m, 0 errors
+TISOVKA 24 checks, 0 errors
+OK village ear (-154.314, 212.0969)
+OK full loop pad (-154.314, 212.0969)
+OK full loop proud (-154.314, 212.0969)
+OK full loop listi (-154.314, 212.0969)
+OK dry graph to 272 doors (-154.314, 212.0969)
+OK overlay Jabloňové lány · Žernov (-154.314, 212.0969)
+OK overlay Starý sad · Sýkořice (-154.314, 212.0969)
+OK overlay Kaskáda pod rozcestím (-154.314, 212.0969)
+OK overlay Mělký brod (-154.314, 212.0969)
+OK overlay Lávka v zahradě (-154.314, 212.0969)
+OK overlay Betonová lávka (-154.314, 212.0969)
+OK overlay Most na silnici 282 (-154.314, 212.0969)
+OK overlay Přelet přes Tisovku (-154.314, 212.0969)
+OK overlay Přelet přes Tisovku (-154.314, 212.0969)
+OK walk (-147.0, 174.0) (-147.4148, 176.1984)
+OK walk (-138.0, 182.0) (-139.9059, 180.8253)
+OK walk (-154.314, 212.097) (-153.3581, 210.0614)
+OK walk (-185.0, 244.0) (-183.4879, 242.3369)
+OK walk (-190.0, 264.0) (-189.3561, 261.8454)
+OK walk (-154.314, 212.097) (-155.5817, 213.8861)
+OK dry route (-155.5817, 213.8861)
+OK between rows (297.7947, -438.2212)
+OK saved trunk (291.559, -465.304)
+OK solid trunk (291.115, -465.304)
+OK between rows (-307.6004, -80.57993)
+OK saved trunk (-294.903, -105.284)
+OK solid trunk (-295.3762, -105.2839)
+OK both ways 3.0 (-523.5895, 1285.529)
+OK vehicle rules (-519.647, 1289.599)
+OK rail (-518.9019, 1288.881)
+OK both ways 6.5 (-677.762, 986.08)
+OK vehicle rules (-675.492, 975.967)
+OK rail (-678.0707, 974.9203)
+OK fox bridge 1 (-669.3768, 965.4345)
+OK fox bridge -1 (-678.4482, 987.7675)
+OK reuse on return (-154.314, 212.0969)
+LANY 367.452077649534m, 0 errors
+PAMET IX 179 checks, 4888.5971662213 m, 0 errors
+CONTROLS IX 25 checks, 0 errors
+NAVRATY IX 293 checks, 0 errors
+LIGHT IX 198 checks, 0 errors
+POLISH IX 73 checks, failures 0
+TERRAIN IX tiles 330 river quads 10310 rays 37530 worst m 0.0000159367919 failures 0
+CONSISTENCY 32 checks, 0 errors
+BYTI 0 1214 checks, 0 failures
+ENDURANCE IX 10800 simulated seconds, 110 autosaves, 88 residents, 17 states, 19830 ms, 173 checks, 0 errors
+
+--- fullhd/mereni.csv ---
+verze;grafika;predvolba;rozliseni;msaa_rezim;misto;vzorky;fps;prumer_ms;p95_ms;max_ms;prvni_ms;volani_max;primitiva_max;uzly_max;staticka_pamet_MiB
+9.6.0;llvmpipe (LLVM 19.1.7, 256 bits);1;1920x1080;0;obec_den;30;0.56;1786.043;2893.723;4393.962;0;894;1270131;37685;1231.5
+9.6.0;llvmpipe (LLVM 19.1.7, 256 bits);1;1920x1080;0;sad_soumrak;30;0.75;1326.603;1891.333;1975.214;0;388;897529;36317;1228.1
+9.6.0;llvmpipe (LLVM 19.1.7, 256 bits);1;1920x1080;0;obec_noc;30;0.74;1356.37;2383.999;2430.862;0;1141;1292339;37635;1232.0

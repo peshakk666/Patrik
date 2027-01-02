@@ -1,3 +1,93 @@
+# Patrik IX · Světlo a povrchy Českého ráje · 9.6.0
+
+Základem byla [vydaná 9.3.0](https://github.com/peshakk666/Patrik/releases/tag/v9.3.0) z revize `70c271e`. Číslování tří etap navazuje na poslední popsanou 9.3. Rozsah vychází z priorit pro grafiku, atmosféru, plynulost a kontrolu hry. Příběh, úkoly, hlasy, geografická data, kolize a formát uložených cest zůstaly beze změn.
+
+[Porovnání pěti pohledů](qa/ix6/README.md) · [Spuštění a záloha](../START.md) · [Měření na PC](../tools/qa_viii/Test-vykonu/NAVOD.txt)
+
+## Co se změnilo
+
+**9.4 · Povrchy.** Nová dlažba nádvoří rozlišuje hrany, spáry a vlhkost. Vzorkování materiálu cest používá stabilní měřítko detailu i na okrajích masky. Mezi stezkou, štěrkem a trávou je pozvolnější přechod. Jemnější kresbu mají skály, omítky, střechy, voda Tisovky a koruny v sadech. Podzimní zbarvení vychází z pozice stromů v krajině. Při první zkoušce korun stromů jsem opravil neplatný převod do prostoru kamery. V novém exportu už grafický ovladač při snímání nehlásil chybu shaderu.
+
+**9.5 · Světlo a počasí.** V obci řídí výsledné nasvícení jediné místo v `weather.gd`. Předtím se vzájemně přepisovaly hodnoty atmosféry a osvětlení obce. Volba měsíční noci nebo soumraku mění i směr stínů, aniž posune hodiny obyvatel. Vynucený déšť má přednost. Hrad i obce sdílejí tónovou křivku a předvolbu vyhlazování. Stíny od ohně jsou jen u vyšších stupňů kvality stínů. Při omezení pohybu je světlo klidnější.
+
+**9.6 · Kamera, Patrik a zvuk.** Kamera při chůzi tlumí změny výšky. Reakce na pohyb po zemi a míření zůstávají okamžité. Při přenosu do jiné části mapy se filtr resetuje. Nová kresba peří s úhlem pohledu mění lesk ocasu. Vykreslení kontaktního stínu ověřuje výškový rozdíl. Listy před hráčem uvolní větší průhled. První výzva u Jana se už neopakuje nahoře i dole. Prostorový poslech na Troskách se otáčí s kamerou, denní ptáci za deště a v noci ztiší zpěv. Hra rozlišuje kroky na hlíně a zpevněné cestě. Při prudkém přemístění nebo ztlumení se ruší i odložená ozvěna. Při návratu do obce lze obnovit zastavené smyčky bez spuštění hromu.
+
+## Vykreslení
+
+Stejné exportované scény v Godotu 4.7.2 stable na Linuxu, GL Compatibility, Mesa llvmpipe 25.0.7, limit prostředí 2 CPU a 8 GiB. Pět dvojic přímo ze hry v 960 × 540 na střední kvalitu. V obci se před každým snímkem kontroloval kontakt se zemí. Přechod do obce v původním snímacím skriptu zachytil postavu ještě ve vzduchu. Po opravě byly znovu pořízeny obě série.
+
+| Pohled | Vykreslovací volání 9.3.0 | 9.6.0 | Uzly v obou verzích |
+|---|---:|---:|---:|
+| Trosky u ohně | 1 452 | 1 452 | 4 406 |
+| Martinův kruh | 1 125 | 1 125 | 6 356 |
+| Sýkořice ve dne | 845 | 831 | 37 586 |
+| Sad v Žernově za soumraku | 336 | 398 | 36 317 |
+| Sýkořice v noci | 870 | 1 017 | 37 591 |
+
+Jde o hodnoty v jednotlivých snímcích. V sadu přibylo 62 volání a v noci 147. Změnu nákladů na stíny při různých úhlech světla je potřeba ověřit na GPU. Z počtu volání nelze určit FPS. V sadu i před skálami zůstává při průhledu patrný tečkovaný vzorek průhlednosti.
+
+## Ověření
+
+- Přenos 9.3.0 → 9.6.0. Zveřejněný archiv byl před testem ověřen pomocí SHA-256. Čtyři kontroly při vytvoření syntetické pozice a dvanáct při načtení, doplnění a návratu k původní pozici. Zachované rozhodnutí, rozpracovaný úkol, dozrávání, inventář, vlastní značka, navigace i vypnuté sledování.
+- S exportovaným PCK prošly `lighting_ix` (198 kontrol), `polish_ix` (73), `controls_ix` (25), `mix` (37), `homecomings_ix` (293), `recovery_ix` (větev 0, 1 214 kontrol, 99 obnovení, 86 přerušení) a `export_check` (otevření editoru, 88 definic a návrat do hry).
+- Automatický průchod 900 cestami v 90 scénách pokryl všechny hrany dialogového grafu. Zkouška pohybu po přístupové trase k ohni prošla 6 552 metrů bez zablokování. Další test došel k 37 objektům na 723 metrech a zkouška labyrintu urazila 3 145 metrů. Jde o předem určené trasy.
+- Pět plamenů prošlo 350 kontrolami základní větve, Pouť peří 101 a Duchovní zrak 105 kontrolami. Po 12 cyklech přechodů se počet aktivních uzlů vrátil na 4 241. Starý test myši vyžadoval prostřední tlačítko v obou rozloženích. Opravený test ověřil pravé tažení s prostředním resetem a původní prostřední tažení s resetem Z.
+- Prošlo také 68 testů Pythonu, tři testovací skripty scénáře a webového editoru, kontrola 286 budov a 6 655 kontrol původního světa V8.
+- Sedm výprav v testu `memory_ix` vedlo po trase 4 889 m a prošlo 179 kontrolami. Samostatný test sadů prošel 367 m a Tisovka 24 kontrolami.
+- Terén prošel 37 530 paprskovými kontrolami ve 330 sektorech s 10 310 čtyřúhelníky říční sítě. Největší rozdíl mezi vypočteným a změřeným povrchem byl 0,000016 m. Jde o shodu geometrie uvnitř hry. Geografická přesnost vstupních dat je samostatná otázka.
+
+- V grafické relaci s ovladačem Dummy prošlo 38 kontrol kroků na čtyřech površích, potlačení ozvěny, poslechu u hradu a zvukových smyček po návratu. Samostatný záchyt sedmi tónů ze zvukové sběrnice prošel třemi kontrolami. Špička signálu dosáhla 0,693 při 44 100 Hz. Subjektivní poslech ve sluchátkách na Windows zůstává k ověření.
+- Výchozí sada `tools/test_ix.sh` prošla všemi 34 běhy. Zkouška přístupu ověřila 52 míst a 52 jízd. Dlouhodobá zkouška vzdálené simulace prošla 173 kontrolami za deset herních dnů se 110 automatickými uloženími a 88 obyvateli. V záběru nebyly aktivní modely obyvatel. [Vybrané výpisy](qa/ix6/mereni.txt) zahrnují terén, cestování, stav paměti, časy scén a naměřené počty kontrol. Tato verze neopakovala všech sedm variant uložení před každým krokem scénáře z testů 9.3.
+
+## Výkon a známá omezení
+
+**Údržba sektorů bez vykreslování.** První dvojice s běžícími testy a vykreslováním současně dala nesrovnatelné p95 souhrnného času 4,577 a 17,839 ms. Proto po jejich skončení proběhla série ve střídavém pořadí A, B, B, A se stejnou verzí Godotu a pokaždé s novými daty uživatele. A je balík 9.3.0, B je 9.6.0. Jeden běh zahrnuje 484 vzorků při přesunech oběma směry a 20 zápisů. P95 udává čas, do kterého se vešlo 95 % vzorků.
+
+| Běh | Medián údržby | P95 údržby | Maximum údržby | P95 uložení | Změna statické paměti |
+|---|---:|---:|---:|---:|---:|
+| 1 · 9.3.0 | 0,483 ms | 3,840 ms | 22,896 ms | 8,143 ms | 13,82 MiB |
+| 2 · 9.6.0 | 0,458 ms | 3,739 ms | 21,988 ms | 8,116 ms | 13,82 MiB |
+| 3 · 9.6.0 | 0,471 ms | 3,738 ms | 22,597 ms | 7,892 ms | 13,82 MiB |
+| 4 · 9.3.0 | 0,464 ms | 3,772 ms | 24,236 ms | 8,785 ms | 13,82 MiB |
+
+Kontrolní součet poloh, sektorů, skupin stromů a počtů kmenů se ve všech bězích shodoval. Měřil se součet práce nad terénem, stromy, sady a detailem stromů. Tyto časy nezahrnují ostatní simulaci ani vykreslení.
+
+**Zkouška nástroje ve Full HD.** Proběhl zkrácený běh nové volby 4 v Linuxu přímo z projektu, 30 vzorků na pohled. Souběžně probíhaly další testy a vykreslování celé scény počítal procesor. Naměřené hodnoty platí jen pro zdejší softwarový ovladač. Skript pro Windows používá 180 vzorků na místo.
+
+| Místo | Průměr FPS | P95 snímku | Nejvíc volání |
+|---|---:|---:|---:|
+| Sýkořice ve dne | 0,56 | 2893,723 ms | 894 |
+| Sad za soumraku | 0,75 | 1891,333 ms | 388 |
+| Sýkořice v noci | 0,74 | 2383,999 ms | 1141 |
+
+**Windows.** Export vytvořil x64 EXE a PCK. Exportovaná data byla spuštěna v Godotu pod Linuxem. Nebyl k dispozici systém Windows ani hardwarově akcelerovaná grafika. Nativní spuštění EXE, dávkový spouštěč a cíl 60 FPS na herním PC zůstávají neověřené.
+
+## Jak testy opakovat
+
+Po importu projektu v Godotu 4.7.2 použij oddělené dočasné profily. Proměnné OLD a PACK mají obsahovat absolutní cesty ke starému a novému Patrik.pck.
+
+```bash
+bash tools/test_ix.sh
+python -m unittest discover -s tests
+(cd scenar/pet && node test.mjs && node integration.test.mjs && node web.test.mjs)
+MIGRATION_SCRIPT=../qa_ix/navraty WRITE_MODE=write93 READ_MODE=read96 \
+  bash tools/qa_viii/migrate.sh "$OLD" "$PACK"
+VI_PACK="$PACK" bash tools/test_ix.sh polish_ix lighting_ix export_check controls_ix mix recovery_ix homecomings_ix
+for file in "$OLD" "$PACK" "$PACK" "$OLD"; do
+  qa=$(mktemp -d)
+  VI_ISOLATED=yes XDG_DATA_HOME="$qa/data" XDG_CONFIG_HOME="$qa/config" XDG_CACHE_HOME="$qa/cache" \
+    godot --headless --path game --main-pack "$file" --script "$PWD/tools/qa_ix/stabilita.gd"
+done
+```
+
+Pro test zvukových smyček použij [postup ke snímkům](qa/ix6/README.md) s novým prázdným profilem a místo `svetlo.gd` spusť `smycky.gd`. Pro záchyt tónů spusť `poslech.gd` v režimu headless se samostatným profilem.
+
+## Doporučení pro 9.7
+
+Na stejném PC s Windows porovnat 9.3 a 9.6 ve Full HD pomocí volby 4 ve složce Test-vykonu. Třikrát vystřídat obě verze. Při vyšších časech za soumraku nebo v noci změřit v profileru samostatně stíny a průhlednost korun a ověřit, zda dražší záběry souvisejí se směrem světla. Teprve podle výsledku upravit dosah stínů a detail vzdálených stromů. Při cíli 60 FPS sledovat kromě průměru také P95 oproti 16,67 ms na snímek.
+
+---
+
 # Patrik IX · Plynulost krajiny a zkoušky cest · 9.3.0
 
 Vydání spojuje etapy 9.2 a 9.3. Základem je vydaná 9.1.0 (`6a08ab0`). Příběh, mapové souřadnice, dialogy, dabing a ovládání zůstávají stejné. [Záloha postupu a spuštění](../START.md) · [Záznamy měření](qa/ix3/mereni.txt)

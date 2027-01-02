@@ -39,3 +39,7 @@ Soubory `game/byti/drum_center.wav` a `drum_edge.wav` jsou původní syntézou r
 - © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). Lokální výřez `data/raw/area.osm` poskytuje sady, administrativní linie, toky, mosty a komunikace. Odvozená prostorová data OSM a jejich vektorové výstupy se řídí ODbL. [Popis odvození a návod](qa/lany/README.md).
 - ČÚZK, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Původní výškové podklady a půdorysy z projektu slouží k usazení stromů, vizualizaci reliéfu a ochraně budov. Podrobnosti viz [zdroje](zdroje.md). Koryto je lokálně upravené pro hru. Kaskáda, kameny přeletu a jednotlivé jabloně představují autorskou interpretaci.
 - Geometrie, shadery a pět nových efektů vznikly v projektu. `tools/brook_audio.py` vytváří proud, dopad vody, listí, dřevo a šplouchnutí syntézou. Žádné nové hlasy ani vzorky třetích stran. Výtvarná vrstva znovu používá původní `wild/lichen.png` a procedurální geometrické funkce V5. Písmo kontrolní mapy je DejaVu Sans a Serif, v mapě jsou pouze rastrové otisky.
+
+## Patrik IX 9.4–9.6
+
+Nové vykreslení dlažby, peří a stínu pod postavou vzniklo přímo v projektu. Pískovec používá původní podklady Poly Haven uvedené výše. Další úpravy mění stávající materiály a mix dříve zařazených zvuků. Tyto etapy nepřidávají převzaté modely, textury ani nahrávky. Snímky v docs/qa/ix6 jsou výstupem hry se stejnými zdroji geografických dat jako ve verzi 9.3.0.

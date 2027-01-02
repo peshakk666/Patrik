@@ -123,3 +123,9 @@ Aktuální základ je game/project.godot. Pro vydání používejte Godot 4.7.2 
 - Pro změny terénu spusť `bash tools/test_ix.sh terrain_ix lany approaches`. Zachovej diagonálu výškového pole, přesnou půlmetrovou síť Tisovky a fyzické okolí hráče i sledované postavy. Po změně scény zahoď neinstalovanou výzdobu. Z pracovního vlákna nepřidávej uzly do živého stromu.
 - Pro opravy úkolů spusť `bash tools/test_ix.sh consistency_ix workshop recovery_ix`. Opakuj `recovery_ix` s BRANCH 0, 1, 2, 4, 5, 6, 7. Při odevzdání ověř počet každé položky i místo a fázi ještě před první změnou. Při přechodu mezi světy ulož až výslednou polohu.
 - `bash tools/test_ix.sh endurance_ix` měří zrychlenou simulaci vzdálených obyvatel. Pro blízké použij samostatně `tools/qa_ix/obec.gd`. Každé měření spouštěj s novým dočasným profilem podle docs/TEST-REPORT.md. Časy jednotlivých operací nepřepočítávej na FPS.
+
+## IX · Obraz a zvuk 9.4–9.6
+
+- Zachovej GL Compatibility. Světlo obce upravuj v game/weather.gd. Volba atmosféry nesmí posouvat čas úkolů a obyvatel. Vynucený déšť má přednost. Hladinu, kameny a terén kontroluj i ve vykreslené hře, protože režim headless nezachytí chybu kompilace grafického programu na GPU.
+- Spusť `bash tools/test_ix.sh spirits lighting_ix polish_ix mix` a při změně grafiky porovnej záběry podle docs/qa/ix6/README.md. Pro kontrolu zvukových smyček použij v grafické relaci skript tools/qa_ix/smycky.gd s dočasným profilem, VI_ISOLATED=yes a zvukovým ovladačem Dummy.
+- Ověř nové i původní ovládání myši. Tlumení výšky kamery se týká jen zobrazení. Pro interakce, zakrytí postavy a stín pod pařáty používej skutečnou polohu postavy.

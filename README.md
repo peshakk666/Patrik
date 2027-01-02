@@ -1,9 +1,17 @@
 # PATRIK, CESTA ZA ELOHIM IX
 ## PAMĚŤ KRAJINY
 
-**[Stáhnout hru pro Windows 10 a 11 x64 · 9.3.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v93/Patrik-IX-9.3.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.3.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v93/SHA256.txt)
+**[Stáhnout hru pro Windows 10 a 11 x64 · 9.6.0](https://github.com/peshakk666/Patrik/raw/refs/heads/downloads-v96/Patrik-IX-9.6.0-Windows-x64.zip)** · [Poznámky k vydání](https://github.com/peshakk666/Patrik/releases/tag/v9.6.0) · [SHA-256](https://github.com/peshakk666/Patrik/blob/downloads-v96/SHA256.txt)
 
 Rozbal celý ZIP, ponech vedle sebe `Patrik.exe` a `Patrik.pck` a spusť **Patrik/Patrik.exe**. Před prvním načtením starší hry si [zálohuj postup](START.md).
+
+### 9.4 až 9.6 · Světlo a povrchy Českého ráje
+
+Na Troskách si všimni, jak oheň osvětluje spáry mezi kameny. V Sýkořicích zkus přepnout jasný den na měsíční noc. V sadu se koruny rozestupují kolem Patrika a kamera tlumí drobné změny výšky při chůzi. Zvuk kroků rozlišuje i polní cestu a pevnou vozovku. Příběh, ovládání i formát uložených cest zůstávají stejné.
+
+[![Patrik a Jan na Troskách](docs/qa/ix6/po/ohen.jpg)](docs/qa/ix6/README.md)
+
+[Porovnat pět záběrů](docs/qa/ix6/README.md) · [Testy a známá omezení](docs/TEST-REPORT.md) · [Předchozí verze 9.3.0](https://github.com/peshakk666/Patrik/releases/tag/v9.3.0)
 
 ### 9.2 a 9.3 · Plynulost krajiny a zkoušky cest
 
