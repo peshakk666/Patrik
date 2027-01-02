@@ -223,6 +223,7 @@ func _process(dt):
 	var stone=w.forge.mats.cliff
 	stone.set_shader_parameter("detail",w.options.stone)
 	stone.set_shader_parameter("rain",rain)
+	for slab in w.ruins.castle.paving:slab.set_shader_parameter("damp",rain)
 	for mat_bark in w.geo.woods.bark:mat_bark.set_shader_parameter("wet",rain)
 	for id in ["rock","wall","bark","stone","dirt"]:
 		w.forge.pbr(id).roughness=1.-rain*.54

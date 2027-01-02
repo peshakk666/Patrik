@@ -31,12 +31,13 @@ void fragment(){
     float fields=smoothstep(.04,.085,base.r-base.g);
     float forest=1.0-smoothstep(.455,.56,base.g);
     float patch=noise(g/9.0)*.65+noise(g/2.1)*.35;
-    vec3 meadow=texture(grass_detail,g/4.5).rgb;
-    vec3 floor_c=texture(forest_floor,g/4.0).rgb;
+    vec2 warp=texture(lichen,g*.036).rg-.5;
+    vec3 meadow=texture(grass_detail,g/4.5+warp*.13).rgb;
+    vec3 floor_c=texture(forest_floor,g/4.0+warp*.16).rgb;
     // Muted meadow and woodland tones keep pale plaster distinct from the hillside.
     meadow = mix(meadow,vec3(dot(meadow,vec3(.24,.62,.14))),.22)*vec3(.71,.79,.80);
     vec3 c=mix(meadow,floor_c,forest);
-    vec3 tuft = texture(grass_detail,g/1.76+vec2(.1*patch)).rgb;
+    vec3 tuft = texture(grass_detail,vec2(g.y,-g.x)/1.76+vec2(.1*patch)).rgb;
     float shade = noise(g/23.0+.28*noise(g/3.3));
     c=mix(c,tuft,.25*(1.-forest));
     c*=mix(vec3(.71,1.09,.92),vec3(1.47,1.18,.74),smoothstep(.2,.8,shade*.68+patch*.32));
@@ -57,6 +58,8 @@ void fragment(){
     w.a*=1.-UV2.x;
     float trail=texture(trails,UV).r;
     float path_alpha=max(r.a,trail);
+    // Keep centre lines, intersections and the outer boundary of the road mask.
+    path_alpha=clamp(path_alpha+.54*path_alpha*(1.-path_alpha)*(patch-.5),0.,1.);
     float rural=max(trail,smoothstep(.015,.07,r.r-r.g));
     float shore=texture(shoulder,UV).r;
     vec3 gravel=texture(grit,g/3.0).rgb;
@@ -67,7 +70,9 @@ void fragment(){
     vec3 path=vec3(0.);
     if(show_roads && path_alpha>0.){
         path=mix(textureGrad(asphalt,g/3.4,gx/3.4,gy/3.4).rgb,textureGrad(dirt,g/3.7,gx/3.7,gy/3.7).rgb,rural);
-        path=mix(path,gravel,noise(g*.65)*.22);
+        float edge_grit=1.-smoothstep(.44,.94,path_alpha);
+        path=mix(path,gravel,.12*noise(g*.65)+.39*edge_grit);
+        path*=.88+.23*shade+.13*warp.x;
         // Pebbled tracks, weathered wheel ruts and overgrown edges in world-space.
         float tracks=smoothstep(.35,.76,noise(g*.8+vec2(noise(g*.17)*2.0,0.0)));
         path=mix(path,textureGrad(cobbles,g/2.5,gx/2.5,gy/2.5).rgb,tracks*rural*.35);
@@ -104,24 +109,31 @@ void fragment(){
     }
     if(show_roads){c=mix(c,gravel,shore*.5*(1.0-w.a));c=mix(c,path,path_alpha);}
     c*=1.0-v4_wet*.21*(1.0-w.a);
-    c=mix(c,c*vec3(.44,.77,.73)+vec3(.018,.012,.05),1.0-cover);
-    if(show_roads)c=mix(c,c*vec3(.92,.8,1.25)+vec3(.063,.033,.1),path_alpha);
+    // Do not apply the woodland blue wash to asphalt, packed earth or snow.
+    float grass_mask=(1.-cover)*(1.-(show_roads?path_alpha:0.));
+    vec3 stain=mix(vec3(.74,.87,.79),vec3(.58,.82,.83),forest);
+    if(v4_season>2.5)stain=mix(stain,vec3(.88,.9,.98),.82);
+    c=mix(c,c*stain+vec3(.017,.015,.029),grass_mask);
+    if(show_roads){
+        vec3 track=c*mix(vec3(.99,1.,1.08),vec3(1.17,1.03,.84),rural);
+        c=mix(c,track+vec3(.034,.033,.04),path_alpha);
+    }
     vec2 bank=world_pos.xz;
     vec3 vein=texture(lichen,bank*.19).rgb;
     float growth=texture(lichen,bank*.029+vein.g*.022).r;
     float moss=smoothstep(.35,.76,growth*.7+vein.r*.3);
-    c*=mix(vec3(1.11,.88,1.08),vec3(.82,1.21,.84),moss)*(.79+.24*vein.g+.16*vein.b);
+    c*=mix(vec3(1.12,.96,.96),vec3(.93,1.08,.88),moss)*(.79+.24*vein.g+.16*vein.b);
     c+=vec3(.041,.045,.013)*moss*smoothstep(.43,.88,vein.g)*(1.-cover)*(1.-path_alpha);
     vec4 garden=texture(orchards,UV);
     float lane=smoothstep(.07,.31,garden.a);
     float canopy=1.-garden.b;
     vec3 wheel=mix(c*vec3(1.42,1.05,.82),gravel*vec3(1.07,.89,.53),.14*patch);
     c=mix(c,mix(wheel,meadow*vec3(.51,.68,.50),canopy*.75),lane*(1.-path_alpha));
-    c*=1.-lane*canopy*.46;
+    c*=1.-lane*canopy*.36;
     // The orchard mask above paints back the local meadow even when snow covers the ground.
     float grass_lane=lane*(1.-path_alpha)*(1.-cover);
     if(v4_season>2.5)c=mix(c,vec3(.69,.78,.84)*(.87+.16*shade),grass_lane*(.58+.35*patch));
-    else if(v4_season>1.5)c=mix(c,c*vec3(1.46,.86,.54),grass_lane*.83);
+    else if(v4_season>1.5)c=mix(c,c*vec3(1.24,.92,.72),grass_lane*.64);
     float shelf=smoothstep(.02,.85,UV2.y)*(1.-path_alpha);
     if(shelf>0.){
         vec3 shingles=mix(gravel*.83,textureGrad(cobbles,g*1.1,gx*1.1,gy*1.1).rgb,noise(g*1.7));
@@ -131,6 +143,9 @@ void fragment(){
     float cloud_shadow=1.-.145*smoothstep(.33,.69,veil)*(1.-cover);
     c*=cloud_shadow;
     ALBEDO=c*mix(vec3(0.92,0.98,0.97),vec3(0.79,0.89,1.0),v4_wet);
-    ROUGHNESS=mix(.94-v4_wet*.32-.21*shelf,.16+v4_wet*.12,cover);
+    float wet_spots=v4_wet*smoothstep(.25,.79,patch+.23*warp.y)*(1.-rocky);
+    float track_wet=wet_spots*(show_roads?path_alpha:0.);
+    ALBEDO*=1.-.12*track_wet;
+    ROUGHNESS=mix(.94-v4_wet*.28-.31*track_wet-.21*shelf,.16+v4_wet*.12,cover);
     SPECULAR=mix(.22,.46,cover);
 }

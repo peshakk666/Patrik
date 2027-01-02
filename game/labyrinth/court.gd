@@ -43,9 +43,15 @@ func build(c):
 	strip(Vector2(-11,-15),Vector2(-11,-3))
 	strip(Vector2(-14,-3),Vector2.ZERO)
 	strip(Vector2.ZERO,Vector2(19,-2))
+	var rock=f.pbr("stone")
 	for j in 3:
-		var mat=f.pbr("stone").duplicate()
-		mat.albedo_color=Color(["938d87","b3aba1","9e9384"][j])
+		var mat=ShaderMaterial.new()
+		mat.shader=preload("res://labyrinth/flagstone.gdshader")
+		mat.set_shader_parameter("tint",Color(["978f84","bbb29f","a19891"][j]))
+		mat.set_shader_parameter("face",rock.albedo_texture)
+		mat.set_shader_parameter("chips",rock.normal_texture)
+		mat.set_shader_parameter("grit",rock.roughness_texture)
+		c.paving.append(mat)
 		var patch=f.batch(c,f.unit_box,slabs[j],mat,76)
 		patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	f.batch(c,f.unit_box,gold,f.mat("ffbb58",.54),34)

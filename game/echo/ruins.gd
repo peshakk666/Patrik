@@ -19,6 +19,7 @@ const SHRINE=Vector2(-72,-98)
 func setup(factory,land):
 	f=factory
 	geo=land
+	geo.ground_mat.set_shader_parameter("resonance_center",SHRINE)
 	rng.seed=48163828
 	magic=f.mat("56d9c2",2.)
 	shade=f.mat("d9a158",1.3)

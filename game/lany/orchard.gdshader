@@ -9,8 +9,12 @@ uniform sampler2D dapples: filter_linear_mipmap,repeat_enable;
 uniform float wind_gain=1.;
 varying vec3 world;
 varying float col;
+varying float height;
+varying float sunward;
 void vertex(){
     world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    height=VERTEX.y;
+    sunward=clamp(dot(normalize(MODEL_NORMAL_MATRIX*NORMAL),vec3(-.44,.68,.57)),0.,1.);
     col=fract(dot(MODEL_MATRIX[3].xz,vec2(.227,.312)));
     float roll=sin(world.x*.36+world.z*.19-TIME*1.72)+.32*sin(world.z*1.7-TIME*2.7);
     VERTEX.xz+=vec2(.045,.018)*v4_wind*wind_gain*roll*smoothstep(1.1,3.8,VERTEX.y);
@@ -30,8 +34,13 @@ void fragment(){
         float twig=tex.r*.71+tex.b*.29;
         float shade=smoothstep(.24,.76,twig);
         c*=mix(vec3(.39,.61,.57),vec3(.99+.17*col,1.19,.86),shade);
-        c*=.84+.19*max(0.,dot(NORMAL,vec3(-.44,.68,.57)));
-        if(v4_season>1.5 && v4_season<2.5)c=mix(c,vec3(.72,.25+.23*col,.046),.62);
+        // Anchor crown shading to the orchard, not the camera.
+        float tips=smoothstep(1.68,3.54,height+.24*twig);
+        c*=.64+.32*tips+.18*sunward;
+        if(v4_season>1.5 && v4_season<2.5){
+            vec3 leaf=mix(vec3(.26,.087,.052),vec3(.90,.44,.066),smoothstep(.11,.88,col+.35*(shade-.5)));
+            c=mix(c,leaf*(.61+.28*tips+.21*sunward),.75);
+        }
         if(v4_season>2.5)c=mix(c*vec3(.41,.37,.45),vec3(.76,.85,.98),.36+.56*shade);
         if(v4_season<.5) c=mix(c,vec3(1.,.765+.11*col,.81),smoothstep(.52,.67,twig)*.92);
     }else if(v4_season<.5 && c.r>.57){
@@ -40,5 +49,5 @@ void fragment(){
     if(v4_season>2.5 && c.r>c.g*1.35 && c.r>.57)discard;
     ALBEDO=c*(1.-.17*v4_wet);
     ROUGHNESS=(crown?.76:.6)-v4_wet*.29;
-    EMISSION=c*(.091+.19*v4_dark);
+    EMISSION=c*(.049+.103*v4_dark);
 }

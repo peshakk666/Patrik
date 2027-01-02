@@ -33,9 +33,15 @@ void fragment(){
 	vec3 chalk=mix(vec3(1.55,1.22,.91),vec3(1.92,1.74,1.42),.52+.46*reef);
 	chalk*=1.+.059*shell-.17*smoothstep(.88,1.,shell)*smoothstep(.36,.83,band);
 	float seam=smoothstep(.72,.99,band)*smoothstep(.18,.61,arm.g);
+	// Sandstone beds and damp pockets remain in world space across all facets.
+	float sediment=smoothstep(.38,.94,arm.g+.13*band);
+	float wash=smoothstep(.44,.84,tex.g+.33*reef+.17*arm.r);
+	chalk*=mix(vec3(.86,.78,.70),vec3(1.09,1.05,1.02),sediment);
+	chalk*=mix(vec3(1.),vec3(.81,.88,.84),wash);
+	moss*=.62+.38*sediment;
 	vec3 hue=mix(chalk,vec3(.39,.65,.38),clamp(moss+seam*.31,0.,1.));
 	hue*=1.-.17*seam;
-	ALBEDO=tex*hue*(1.+.085*band-.16*smoothstep(.92,1.,band))*COLOR.rgb;
+	ALBEDO=tex*hue*mix(.72,1.,arm.r)*(1.+.085*band-.16*smoothstep(.92,1.,band))*COLOR.rgb;
 	EMISSION=vec3(.011,.013,.022)*(.56+.44*tex.r);
 	ROUGHNESS=clamp(arm.g,.56,1.);
 	AO=arm.r;

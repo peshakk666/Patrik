@@ -9,6 +9,7 @@ var signals=[]
 var f
 var geo
 var wall
+var paving:Array[ShaderMaterial]=[]
 var board
 var iron
 var stone
