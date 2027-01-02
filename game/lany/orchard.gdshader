@@ -23,8 +23,8 @@ void fragment(){
     vec3 ray=world-patrik;
     vec3 look=INV_VIEW_MATRIX[2].xyz;
     float t=dot(ray,look);
-    float keep=smoothstep(.36,1.35,length(ray-look*t));
-    if(t>0. && fract(dot(floor(FRAGCOORD.xy),vec2(.75488,.56984)))>keep) discard;
+    float keep=smoothstep(.57,1.58,length(ray-look*t));
+    if(t>0. && t<55. && fract(52.982*fract(dot(FRAGCOORD.xy,vec2(.06711,.00583))))>keep) discard;
     vec3 c=COLOR.rgb;
     bool crown=c.g>c.r*1.04 && c.g>c.b;
     if(c.r>.7 && c.r>c.g*1.19)c*=vec3(1.29,1.04,.94);

@@ -1,6 +1,6 @@
 ﻿PATRIK IX   ·   ZKOUŠKA VÝKONU VE FULL HD
 
-Tento nástroj je určen pro rozbalenou hru Patrik 9.3.0 pro Windows x64.
+Tento nástroj je určen pro rozbalenou hru Patrik 9.6.0 pro Windows x64.
 Není třeba stahovat novou verzi hry. Test nic neodesílá. Vlastní hru,
 původní uložené pozice ani nastavení hry neupravuje.
 
@@ -10,7 +10,8 @@ původní uložené pozice ani nastavení hry neupravuje.
 3. Dvojklikem spusť Test-vykonu\Spustit.cmd a zvol číslo.
    1   Nízká kvalita
    2   Střední kvalita
-   3   Doplňková diagnostika jabloní v 9.3.0 na nízkou kvalitu
+   3   Doplňková diagnostika jabloní v 9.6.0 na nízkou kvalitu
+   4   Stejná cesta ve dne i v noci a podzimní sad za soumraku
 4. Nech obraz v popředí, nemačkej klávesy ani neměň velikost okna.
    Hra vyzkouší několik míst a sama se zavře.
 5. Otevři novou složku Vysledky-… vedle Spustit.cmd. Úspěšný běh
@@ -34,6 +35,15 @@ Průběh
    _0 dočasně skryté. Nemění se terén, rozvržení stromů ani kolize.
    Test opakuje pořadí vidět, skrýt, skrýt, vidět. První načtení v této
    variantě neměří. Pro 8.0.2 používej jen volby 1 a 2.
+
+   Volba 4 porovnává osvětlení při střední kvalitě. Spusť ji nejprve
+   s Patrik.exe z 9.3.0 a potom s Patrik.exe z 9.6.0. Použij v obou
+   případech nový skript a stejné PC. Porovnej odpovídající řádky
+   obec_den, sad_soumrak a obec_noc. Každé místo má 180 vzorků.
+   Před začátkem se nechá dosednout postava a ustálit světlo.
+   Sloupec prvni_ms je zde 0, dobu přípravy v tomto režimu neměříme.
+   Pokud se objeví záseky, porovnej p95_ms a max_ms mezi běhy.
+   Opakuj aspoň třikrát. Zaznamenej i ovladač grafické karty.
 
 Ochrana dat
    Test vyžaduje zapisovatelnou složku a alespoň 350 MB volného místa

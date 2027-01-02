@@ -9,16 +9,20 @@ echo PATRIK IX   /   TEST 1920 x 1080
 echo Zavrete hru a dalsi narocne aplikace. Potrebujete 350 MB volneho mista.
 echo 1  Nizka kvalita
 echo 2  Stredni kvalita
-echo 3  Naklady jabloni ve verzi 9.3.0 na nizke kvalite
-choice /c 123 /n /m "Volba 1, 2 nebo 3: "
-if errorlevel 4 exit /b 1
+echo 3  Naklady jabloni ve verzi 9.6.0 na nizke kvalite
+echo 4  Den, soumrak a noc na stredni kvalite (9.3.0 a 9.6.0)
+choice /c 1234 /n /m "Volba 1, 2, 3 nebo 4: "
+if errorlevel 5 exit /b 1
 if not errorlevel 1 exit /b 1
 set "MODE=%ERRORLEVEL%"
 set "BENCH_QUALITY=0"
 set "BENCH_DIAG=no"
+set "BENCH_LIGHT=no"
 set "BENCH_FRAMES=30"
 if "%MODE%"=="2" set "BENCH_QUALITY=1"
 if "%MODE%"=="3" set "BENCH_DIAG=yes"
+if "%MODE%"=="4" set "BENCH_QUALITY=1"
+if "%MODE%"=="4" set "BENCH_LIGHT=yes"
 set "VI_ISOLATED=yes"
 set "BENCH_PROFILE=Patrik_Bench_811_%RANDOM%_%RANDOM%"
 set "RUN=%TEMP%\%BENCH_PROFILE%"

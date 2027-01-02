@@ -3,6 +3,16 @@ extends Node3D
 var f=preload("res://echo/forge.gd").new()
 var legs=[]
 var wings=[]
+var plumage={}
+func feather_paint(col):
+	if not plumage.has(col):
+		var m=ShaderMaterial.new()
+		m.shader=preload("res://pilgrimage/plumage.gdshader")
+		m.set_shader_parameter("pigment",Color(col))
+		m.set_shader_parameter("iridescent",col in ["193342","155862","133742","317782"])
+		plumage[col]=m
+	return plumage[col]
+
 var breast
 var head
 var halo
@@ -24,7 +34,8 @@ var wind=0.
 var glide=false
 
 func oval(parent,p,size,col,tilt=0.):
-	var n=f.ball(parent,p,size,f.mat(col))
+	var plumage_part=not holy and col in ["bc5025","fd9f37","802922","193342","155862","133742","317782"]
+	var n=f.ball(parent,p,size,feather_paint(col) if plumage_part else f.mat(col))
 	n.rotation.x=tilt
 	return n
 

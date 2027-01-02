@@ -7,9 +7,11 @@ func check(c,label):
 		failed+=1
 func _initialize():run.call_deferred()
 func run():
+	if OS.get_environment("VI_ISOLATED")!="yes":quit(2);return
 	w=load("res://echo/elohim.tscn").instantiate()
 	root.add_child(w)
 	w.start("forest")
+	w.keys.layout(false)
 	var m=InputEventMouseMotion.new()
 	m.relative=Vector2(70,-40)
 	var original=w.yaw
@@ -18,20 +20,32 @@ func run():
 	await process_frame
 	await process_frame
 	check(original==w.yaw,"no drag")
-	m.button_mask=MOUSE_BUTTON_MASK_MIDDLE
-	Input.parse_input_event(m.duplicate())
-	await process_frame
-	await process_frame
-	await physics_frame
-	check(w.yaw<original and w.elevation_angle<PI/4,"middle drag")
-	check(w.camera.position.distance_to(cam_start)>1,"actual camera rotation")
-	var reset=InputEventKey.new()
-	reset.keycode=KEY_Z
-	reset.pressed=true
-	Input.parse_input_event(reset)
-	await process_frame
-	await process_frame
-	check(is_equal_approx(w.yaw,original),"reset")
+	for legacy in [false,true]:
+		w.keys.layout(legacy)
+		m.button_mask=MOUSE_BUTTON_MASK_MIDDLE if legacy else MOUSE_BUTTON_MASK_RIGHT
+		Input.parse_input_event(m.duplicate())
+		await process_frame
+		await process_frame
+		await physics_frame
+		check(w.yaw<original and w.elevation_angle<PI/4,"drag, legacy="+str(legacy))
+		check(w.camera.position.distance_to(cam_start)>1,"actual camera rotation")
+		var reset
+		if legacy:
+			reset=InputEventKey.new()
+			reset.keycode=KEY_Z
+		else:
+			reset=InputEventMouseButton.new()
+			reset.button_index=MOUSE_BUTTON_MIDDLE
+		reset.pressed=true
+		Input.parse_input_event(reset)
+		await process_frame
+		await process_frame
+		check(is_equal_approx(w.yaw,original),"reset, legacy="+str(legacy))
+		var release=reset.duplicate()
+		release.pressed=false
+		Input.parse_input_event(release)
+		await process_frame
+	w.keys.layout(false)
 	var steps=w.sound.steps
 	for i in 120:steps.advance(1./60.,.061,"leaf",.8)
 	check(steps.count in [4,5,6],"pace")

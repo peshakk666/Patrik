@@ -2,7 +2,7 @@ extends "res://echo/tests/codex.gd"
 # Synthetic round-trip across the last published IX package and this update.
 func run():
 	var mode=OS.get_environment("MODE")
-	if OS.get_environment("VI_ISOLATED")!="yes" or mode not in ["write90","read91","write91","read93"]:quit(2);return
+	if OS.get_environment("VI_ISOLATED")!="yes" or mode not in ["write90","read91","write91","read93","write93","read96"]:quit(2);return
 	w=load("res://echo/elohim.tscn").instantiate()
 	root.add_child(w)
 	m=w.book
@@ -10,7 +10,9 @@ func run():
 	w.preset(0)
 	w.apply(false)
 	w.start("chapter")
-	if mode in ["write90","write91"]:
+	if mode in ["write93","read96"]:
+		expect(ProjectSettings.get_setting("application/config/version")==("9.3.0" if mode=="write93" else "9.6.0"),"published source or new export")
+	if mode in ["write90","write91","write93"]:
 		w.tracker.select_goal("")
 		w.rpg.gain("water",2)
 		w.wild.selected=0
@@ -37,7 +39,7 @@ func run():
 		expect(w.rpg.count_item("water")==2 and w.rpg.count_item("page_apple")==1,"items")
 		expect(w.wild.state.marks["1"].title=="Pod jabloní","mark")
 		var v=w.rpg.paths.visits
-		if mode=="read93":
+		if mode in ["read93","read96"]:
 			expect(v.stage("path_apple")==1 and b.navigation==2,"timer and navigation")
 			v.advance(54.)
 		expect(v.stage("path_apple")==2 and v.stage("path_call")==-1,"old save eligibility")
@@ -50,7 +52,7 @@ func run():
 		w.load_path("druhy")
 		expect(w.rpg.data.heard==["path_apple"] and w.rpg.count_item("page_apple")==1,"restored")
 		w.load_path("cekat")
-		expect(v.stage("path_apple")== (1 if mode=="read93" else 2),"original retained")
+		expect(v.stage("path_apple")== (1 if mode in ["read93","read96"] else 2),"original retained")
 	await w.drain_audio()
 	w.queue_free()
 	for j in 3:await process_frame

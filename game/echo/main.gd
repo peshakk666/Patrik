@@ -24,6 +24,7 @@ var warming
 var scenery
 var paused_village
 var camera=Camera3D.new()
+var follow_height=preload("res://echo/follow_height.gd").new()
 var hero=CharacterBody3D.new()
 var avatar=preload("res://pilgrimage/bird.gd").new()
 var voice=preload("res://rpg/voice.gd").new()
@@ -222,6 +223,7 @@ func old_world(point=null):
 		add_child(village)
 		village.camera.current=true
 		village_config()
+		village.get_node("Atmosfera").resume_audio()
 	else:
 		village=preload("res://world.tscn").instantiate()
 		if point!=null:village.entry=point-ORIGIN
@@ -291,6 +293,7 @@ func home():
 	editing=false
 	hero.hide()
 	hero.position=Vector3(0,-800,0)
+	follow_height.contact(hero.position,false)
 	geo.update(Vector3.ZERO)
 	ruins.castle.focus(hero.position)
 	geo.woods.foliage.set_shader_parameter("observer",hero.position)
@@ -342,7 +345,7 @@ func start(place):
 		chapter.enabled=true
 		chapter.sync()
 		arrive(START)
-		ui.note(keys.key("use")+"   oslovit Jana     ·     "+keys.key("map")+"   mapa cestovních kamenů")
+		ui.note(keys.key("map")+"   mapa cestovních kamenů")
 		return
 	if place=="road":
 		arrive(geo.route[0])
@@ -364,6 +367,8 @@ func arrive(p):
 	camera.size=zoom
 	geo.update(hero.position)
 	previous=p
+	sight_clock=0.
+	limit=.08
 	last_route=-1
 	latch=3.
 	play()
@@ -487,8 +492,10 @@ func back_screen():
 		"codex":book.back()
 
 func follow(dt):
-	var above=hero.position+Vector3.UP*.63
-	camera.size=lerpf(camera.size,zoom,minf(1,dt*9))
+	var head=hero.position+Vector3.UP*.63
+	var above=follow_height.frame(head,dt,veil.reduced())
+	follow_height.contact(hero.position,avatar.visible and options.shadows)
+	camera.size=lerpf(camera.size,zoom,1. if dt>=.25 else 1.-exp(-dt*9.))
 	camera.position=above+Vector3(0,sin(elevation_angle),cos(elevation_angle)).rotated(Vector3.UP,yaw)*34.
 	camera.look_at(above)
 	ruins.castle.focus(above)
@@ -501,9 +508,9 @@ func follow(dt):
 			var hit=get_world_3d().direct_space_state.intersect_ray(ray)
 			limit=clampf(camera.position.distance_to(hit.position)+.28,.08,32.45) if hit else .08
 		camera.near=limit
-	geo.woods.foliage.set_shader_parameter("observer",above)
-	ruins.maze.stone.material.set_shader_parameter("observer",above)
-	for mat in geo.woods.bark:mat.set_shader_parameter("observer",above)
+	geo.woods.foliage.set_shader_parameter("observer",head)
+	ruins.maze.stone.material.set_shader_parameter("observer",head)
+	for mat in geo.woods.bark:mat.set_shader_parameter("observer",head)
 
 func direction_to(p):
 	if p.x< -64. and p.distance_to(ruins.SHRINE)<10.:return Vector2(-62.,-97.65)
@@ -631,7 +638,7 @@ func _physics_process(dt):
 	env.environment.fog_height_density=.002 if panorama else .018
 	if panorama:env.environment.fog_density=.0022*options.mist
 	sound.duck=veil.spirit.duck
-	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)))
+	sound.tick(dt,eye,0. if veil.flying else distance,geo.soil.get_pixelv(geo.pixel(eye.x,eye.z)),camera.basis,weather.rain,weather.sky[6])
 
 func _process(dt):
 	if warming!=null:

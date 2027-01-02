@@ -24,6 +24,7 @@ uniform vec2 sky_drift;
 varying float slope;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+#include "res://echo/footprint.gdshaderinc"
 void vertex(){world_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;slope=1.0-clamp(NORMAL.y,0.0,1.0);}
 void fragment(){
     vec2 g=world_pos.xz;
@@ -148,4 +149,5 @@ void fragment(){
     ALBEDO*=1.-.12*track_wet;
     ROUGHNESS=mix(.94-v4_wet*.28-.31*track_wet-.21*shelf,.16+v4_wet*.12,cover);
     SPECULAR=mix(.22,.46,cover);
+    ALBEDO*=contact_shade(world_pos);
 }

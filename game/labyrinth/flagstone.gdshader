@@ -9,6 +9,7 @@ varying vec3 world;
 varying vec2 tile;
 varying float top;
 varying float wear;
+#include "res://echo/footprint.gdshaderinc"
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz;
 	// BoxMesh spans one local unit, including on the curved parts of the path.
@@ -37,4 +38,5 @@ void fragment() {
 	ALBEDO = stone * (1. - .25 * damp);
 	ROUGHNESS = clamp(.43 + .46 * grain - .14 * bevel - .32 * damp, .24, .96);
 	SPECULAR = .28 + .24 * damp;
+    ALBEDO*=contact_shade(world);
 }

@@ -52,6 +52,7 @@ func setup(world,factory,settings):
 		var a=row[0]
 		a.stream=load("res://echo/sound/"+row[1]+".wav").duplicate()
 		a.stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
+		a.volume_db=-80.
 		a.stream.loop_end=int(a.stream.get_length()*a.stream.mix_rate)
 		add_child(a)
 		if DisplayServer.get_name()!="headless":a.play()
@@ -156,6 +157,19 @@ func setup(world,factory,settings):
 	w.yaw=-.48
 	w.move_camera(1.)
 
+func resume_audio():
+	previous=w.player.position
+	steps.reset()
+	if DisplayServer.get_name()=="headless":return
+	var loops=[mist,music]
+	for key in w.weather.audio:
+		if key!="thunder":loops.append(w.weather.audio[key])
+	for a in loops:
+		if not a.playing:
+			a.volume_db=-80.
+			a.play()
+		a.stream_paused=false
+
 func _physics_process(dt):
 	clock+=dt
 	var p=w.player.position
@@ -165,7 +179,10 @@ func _physics_process(dt):
 	var duck=w.get_parent().veil.spirit.duck
 	if w.car!=null or not w.player.is_on_floor():moving=0.
 	var xy=Vector2(p.x,p.z)
-	var step_kind="rock" if w.terrain.is_road(p) or w.terrain.channel.deck(xy) else "leaf"
+	var road=w.terrain.mask_pixel(w.terrain.road_mask,w.terrain.map_uv(p)) if w.terrain.road_mask!=null else Color.TRANSPARENT
+	var step_kind="leaf"
+	if w.terrain.channel.deck(xy):step_kind="rock"
+	elif road.a>.15:step_kind="trail" if road.r-road.g>.04 else "rock"
 	if xy.distance_to(Vector2(-162,184.5))<1.02:step_kind="wood"
 	elif step_kind=="leaf" and w.terrain.channel.near(xy,3.):step_kind="trail"
 	steps.advance(dt,moving,step_kind,0. if muted else options.effects)

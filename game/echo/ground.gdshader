@@ -16,6 +16,7 @@ uniform sampler2D rough_rock : filter_linear_mipmap;
 uniform sampler2D lichen:filter_linear_mipmap,repeat_enable;
 varying vec3 world;
 varying float incline;
+#include "res://echo/footprint.gdshaderinc"
 void vertex(){
  world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  incline=1.-NORMAL.y;
@@ -110,4 +111,5 @@ void fragment(){
  NORMAL_MAP=mix(texture(normal_leaf,uv).rgb,texture(normal_rock,uv*.62).rgb,w);
  NORMAL_MAP_DEPTH=mix(.73,.28,water);
  ROUGHNESS=mix(mix(texture(rough_leaf,uv).r,texture(rough_rock,uv*.62).r,w)*(1.-wet*.67),.14,water);
+    ALBEDO*=contact_shade(world);
 }

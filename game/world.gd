@@ -11,6 +11,7 @@ var avatar
 var help:=false
 var player:=CharacterBody3D.new()
 var camera:=Camera3D.new()
+var follow_height:=preload("res://echo/follow_height.gd").new()
 var hud:=Label.new()
 var target:=LineEdit.new()
 var layers:={}
@@ -227,6 +228,7 @@ func teleport_local(point:Vector2):
 	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
 	if hit: p.y=maxf(p.y,hit.position.y+1.1)
 	player.position=p
+	follow_height.previous=Vector3.INF
 	player.velocity=Vector3.ZERO
 	objects.lod_timer=0.
 	if terrain.channel.data:grove.refresh(p)
@@ -402,6 +404,11 @@ func move_camera(dt:float):
 	var center:=focus if free else player.position
 	var driving:=is_instance_valid(car)
 	if driving:center=car.position+Vector3.UP*.85
+	if pilgrimage:
+		follow_height.contact(player.position-Vector3.UP*.89,avatar.visible and sun.shadow_enabled and not free)
+		if camera_mode==0 and not free:
+			center=follow_height.frame(center,dt,weather.quiet)
+		else:follow_height.previous=Vector3.INF
 	if residents.following!="" and residents.people.has(residents.following):
 		var pos:=residents.position_at(residents.people[residents.following].xy)+Vector3.UP
 		camera.position=pos+Vector3(10,8,10);camera.look_at(pos)

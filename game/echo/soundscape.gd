@@ -34,8 +34,8 @@ func setup(opts):
 	steps=preload("res://echo/footfalls.gd").new()
 	add_child(steps)
 
-func tick(dt,p,walk,mask):
-	ear.position=p+Vector3.UP
+func tick(dt,p,walk,mask,view=Basis.IDENTITY,rain=0.,night=0.):
+	ear.transform=Transform3D(view,p+Vector3.UP)
 	var xz=Vector2(p.x,p.z)
 	zone="hrad" if xz.length()<51 else ("skály" if xz.distance_to(Vector2(-72,-98))<46 else ("les" if mask.g>.22 else ("vesnice" if p.z< -2900 else "krajina")))
 	var values={"wind":.13 if zone=="les" else .075,"night":.087 if zone=="les" else .036,"birds":.018 if zone=="hrad" else .069,"fire":.61,"bell":.15,"veil":.28 if zone=="skály" else .175}
@@ -47,10 +47,15 @@ func tick(dt,p,walk,mask):
 		values.fire=.48
 	if xz.distance_to(Vector2(-40,-81))<16:values.wind=.22
 	if xz.distance_to(Vector2(-204,-123))<24:values.veil=.45
-	steps.echoing=(absf(xz.y+16.)<3. and absf(xz.x)<22.) or (absf(xz.x+11)<2. and absf(xz.y+10)<3.) or xz.distance_to(Vector2(22,-16))<3. or xz.distance_to(Vector2(-204,-123))<19.
+	var dark=smoothstep(.22,.96,night)
+	var wet=clampf(rain,0.,1.)
+	values.birds*=(1.-.94*dark)*(1.-.80*wet)
+	values.night*=(.28+.86*dark)*(1.-.66*wet)
+	values.wind*=1.+.22*wet
+	steps.echoing=xz.distance_squared_to(Vector2(-72,-98))<324. or (absf(xz.y+16.)<3. and absf(xz.x)<22.) or (absf(xz.x+11)<2. and absf(xz.y+10)<3.) or xz.distance_to(Vector2(22,-16))<3. or xz.distance_to(Vector2(-204,-123))<19.
 	for key in voices:
 		var scale=(0. if suppress else options.music) if key=="veil" else (options.effects if key=="fire" else options.ambience)
-		mix_levels[key]=lerpf(mix_levels[key],values[key]*scale,minf(dt,1.))
+		mix_levels[key]=0. if scale<=0. else lerpf(mix_levels[key],values[key]*scale,1.-exp(-dt*1.6))
 		voices[key].volume_db=linear_to_db(maxf(mix_levels[key]*duck,.0001))
 	var sample="rock" if zone=="hrad" or mask.r>.78 else ("leaf" if mask.r<.18 else "trail")
 	steps.advance(dt,walk,sample,options.effects)

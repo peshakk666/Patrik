@@ -39,7 +39,16 @@ func run():
 	v.iso_pitch=.70
 	v.zoom=15.
 	for slot in [["obec",Vector2(-154.314,212.097),1,1],["sad",Vector2(310,-435),11,3],["noc",Vector2(-154.314,212.097),9,1]]:
+		# Travel spawns above the terrain. Do not compare screenshots mid-fall.
+		RenderingServer.render_loop_enabled=false
 		v.teleport_local(slot[1])
+		for j in 55:
+			await physics_frame
+		RenderingServer.render_loop_enabled=true
+		if not v.player.is_on_floor():
+			printerr("FAIL no ground at ",slot[0])
+			quit(1)
+			return
 		v.weather.hours=14.
 		w.options.weather=slot[2]
 		w.options.season_choice=slot[3]

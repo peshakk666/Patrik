@@ -20,8 +20,8 @@ func _initialize():
 		printerr("Test vyžaduje oddělený profil. Hra nebyla spuštěna.")
 		quit(2)
 		return
-	if version not in ["8.0.2","8.1.0","8.1.1","9.0.0","9.1.0","9.3.0"] or DisplayServer.get_name()=="headless":
-		printerr("Vyžaduje se vykreslování a PCK 8.0.2, 8.1.0, 8.1.1, 9.0.0, 9.1.0 nebo 9.3.0.")
+	if version not in ["8.0.2","8.1.0","8.1.1","9.0.0","9.1.0","9.3.0","9.6.0"] or DisplayServer.get_name()=="headless":
+		printerr("Vyžaduje se vykreslování a PCK 8.0.2, 8.1.0, 8.1.1, 9.0.0, 9.1.0, 9.3.0 nebo 9.6.0.")
 		quit(2)
 		return
 	report=FileAccess.open(dest.path_join("mereni.csv"),FileAccess.WRITE)
@@ -79,6 +79,12 @@ func run():
 	render_name=RenderingServer.get_video_adapter_name()
 	quality=clampi(OS.get_environment("BENCH_QUALITY").to_int(),0,2)
 	var diag=OS.get_environment("BENCH_DIAG")=="yes"
+	var light=OS.get_environment("BENCH_LIGHT")=="yes"
+	if light and (diag or version not in ["9.3.0","9.6.0"]):
+		printerr("Zkouška světla vyžaduje 9.3.0 nebo 9.6.0 a samostatný běh.")
+		quit(2)
+		return
+	if light:seed(963)
 	if diag and version=="8.0.2":
 		printerr("Tato verze nemá jabloňové lány.")
 		quit(2)
@@ -94,6 +100,8 @@ func run():
 	w.save_timer=-1000000.
 	print("RENDER ",ProjectSettings.get_setting("application/config/version")," ",RenderingServer.get_video_adapter_name()," ",root.size," ",quality," ",Time.get_ticks_msec()-init)
 	var views=[["radky",310,-435,22],["stary_sad",-301,-70,18],["kaskada",-138,182,14],["les"]]
+	if light:
+		views=[["obec_den",-154.314,212.097,15,1,1],["sad_soumrak",310,-435,15,11,3],["obec_noc",-154.314,212.097,15,9,1]]
 	for row in views:
 		var t=Time.get_ticks_msec()
 		var label=row[0]
@@ -104,17 +112,32 @@ func run():
 			if not w.in_village():w.old_world(w.ORIGIN+p)
 			var v=w.village
 			v.teleport_local(p)
-			v.weather.hours=15.
+			if light:
+				# Travel intentionally places the player above the surface.
+				RenderingServer.render_loop_enabled=false
+				for j in 55:await physics_frame
+				RenderingServer.render_loop_enabled=true
+				if not v.player.is_on_floor():
+					printerr("Postava nedosedla na zem ",label)
+					quit(4)
+					return
+				w.options.weather=row[4]
+				w.options.season_choice=row[5]
+				v.weather.hours=14.
+				for j in 60:v.weather.scenery(w,.15)
+				w.weather.sky_timer=0.
+				w.weather.calendar(.1,true)
+			else:v.weather.hours=15.
 			v.weather.apply_environment()
 			v.yaw=-.48
-			v.iso_pitch=.73
+			v.iso_pitch=.70 if light else .73
 			v.zoom=row[3]
 			v.move_camera(1.)
 		else:
 			w.arrive(p)
 			w.geo.update(w.hero.position,true)
 		await RenderingServer.frame_post_draw
-		var first=Time.get_ticks_msec()-t
+		var first=0 if light else Time.get_ticks_msec()-t
 		for j in 5:await RenderingServer.frame_post_draw
 		var img=root.get_texture().get_image()
 		print("INIT ",label," ",first," ",img.get_size()," MSAA ",root.msaa_3d," scale ",root.scaling_3d_scale)
