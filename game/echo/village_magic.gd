@@ -169,27 +169,8 @@ func _physics_process(dt):
 	if xy.distance_to(Vector2(-162,184.5))<1.02:step_kind="wood"
 	elif step_kind=="leaf" and w.terrain.channel.near(xy,3.):step_kind="trail"
 	steps.advance(dt,moving,step_kind,0. if muted else options.effects)
-	var north=clampf((-p.z+170.)/700.,0.,1.)
 	music.volume_db=linear_to_db(.0001 if muted or suppress else .205*options.music*sqrt(duck))
 	mist.volume_db=linear_to_db(.0001 if muted else .051*options.ambience*duck)
-	var env=w.weather.environment
-	var mist=1.-smoothstep(.15,2.,absf(w.weather.hours-6.75))
-	var amber=1.-smoothstep(.39,2.1,absf(w.weather.hours-17.35))
-	env.fog_height=p.y-3.+mist*2.7
-	env.fog_height_density=.014+.023*mist
-	env.fog_light_color=Color("466d83").lerp(Color("776994"),north).lerp(Color("b2c9c2"),mist*.47)
-	env.fog_density=(.00167 if w.camera_mode==0 else .008)*(1.55 if w.weather.weather==3 else 1.)
-	env.fog_density*=options.mist*w.get_parent().weather.fog*(1.+.45*w.get_parent().veil.visual)
-	env.fog_enabled=options.fog
-	env.fog_sky_affect=.1
-	env.ambient_light_color=Color("83c2c3").lerp(Color("b3a5db"),north)
-	env.ambient_light_energy=.55+.1*w.weather.daylight
-	w.weather.moon.light_energy=.33
-	w.sun.light_energy=.12+.59*w.weather.daylight+w.weather.flash
-	w.sun.light_color=Color("ffe0b9").lerp(Color("ffb564"),amber*.68).lerp(w.weather.veil_hue,w.weather.dusk_weight)
-	env.ambient_light_color=env.ambient_light_color.lerp(w.weather.veil_hue,.38*w.weather.veil_weight)
-	env.fog_light_color=env.fog_light_color.lerp(w.weather.veil_hue,.58*w.weather.veil_weight)
-	RenderingServer.global_shader_parameter_set("v4_dark",.83-.22*w.weather.daylight)
 	if not wisps.is_empty() and wisps[0].visible!=bool(options.glow):
 		for glow in wisps:glow.visible=options.glow
 	for j in gates.size():
@@ -199,4 +180,6 @@ func _physics_process(dt):
 	for i in lights.size():
 		var lamp=lights[i]
 		lamp.visible=options.glow and p.distance_squared_to(lamp.position)<1300.
-		if lamp.visible:lamp.light_energy=3.12+.26*sin(clock*3.15+i)
+		if lamp.visible:
+			var flicker=0. if w.weather.quiet else .19*sin(clock*3.15+i)
+			lamp.light_energy=(2.65+flicker)*(1.-.83*w.weather.daylight)

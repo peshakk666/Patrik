@@ -11,6 +11,9 @@ var veil_night:=-1.
 var veil_hue:=Color.WHITE
 var veil_weight:=0.
 var dusk_weight:=0.
+var grading_elevation:=32.
+var grading_azimuth:=0.
+var veil_sun:=Color.WHITE
 func scenery(w,dt:float):
 	var manual:int=6 if w.weather.forced() else w.options.weather
 	override_mode=2 if manual==7 else 1 if manual in [5,6] else 3 if manual in [3,4] else 0 if manual else -1
@@ -26,6 +29,12 @@ func scenery(w,dt:float):
 		var row=w.env.PALETTE[mode]
 		veil_hue=veil_hue.lerp(Color(row[0]),minf(1.,dt*1.35))
 		veil_night=move_toward(maxf(0.,veil_night),minf(row[6],1.),dt*.32)
+		# The illustrated sky can be locked while village schedules continue.
+		# Rotate the light over the horizon instead of rotating the game clock.
+		var amount:=1.-exp(-dt*1.6)
+		grading_elevation=lerpf(grading_elevation,[19.,49.,21.,17.,39.,26.,34.][mode],amount)
+		grading_azimuth=lerp_angle(grading_azimuth,deg_to_rad([12.,58.,148.,137.,-68.,54.,-38.][mode]),amount)
+		veil_sun=veil_sun.lerp(Color(row[3]),amount)
 	dusk_weight=move_toward(dusk_weight,float(manual in [11,12]),dt*.43)
 
 var season_override:=-1
@@ -190,10 +199,17 @@ func apply_environment():
 	if sun==null: return
 	var arc:=sin((hours-6.)*TAU/24.)
 	daylight=lerpf(smoothstep(-.15,.22,arc),1.-maxf(0.,veil_night),veil_weight)
-	var twilight:=maxf(0.,1.-absf(arc)*3.2)*daylight
+	var twilight:=lerpf(maxf(0.,1.-absf(arc)*3.2)*daylight,.72,dusk_weight)
+	var village=get_parent()
+	var campaign:bool=village.get("pilgrimage")==true and village.get_parent().has_method("in_village")
 	var overcast:float=clampf([0.,.55,.82,.38][weather]+sky_bias,0.,1.)
 	var sun_tint:=Color("#fff0ce").lerp(Color("#ffad6e"),twilight)
-	sun.rotation_degrees=Vector3(-maxf(arc*70.,.5),hours*15.-105.,0.)
+	var elevation:=maxf(arc*70.,.5)
+	var azimuth:=deg_to_rad(hours*15.-105.)
+	if campaign:
+		elevation=lerpf(maxf(14.,absf(arc)*54.),grading_elevation,veil_weight)
+		azimuth=lerp_angle(azimuth,grading_azimuth,veil_weight)
+	sun.rotation=Vector3(-deg_to_rad(elevation),azimuth,0.)
 	sun.light_color=sun_tint.lerp(Color("#c7d5e0"),overcast*.6)
 	sun.light_energy=maxf(0.,arc)*1.3*(1.-overcast*.78)+flash
 	moon.light_energy=(1.-daylight)*.18
@@ -210,7 +226,9 @@ func apply_environment():
 	sky_material.set_shader_parameter("cloud_offset",cloud_offset)
 	sky_material.set_shader_parameter("daylight",daylight)
 	sky_material.set_shader_parameter("sun_direction",sun.global_transform.basis.z.normalized())
-	sky_material.set_shader_parameter("moon_direction",Vector3(-sin(hours*TAU/24.),maxf(.12,-arc),cos(hours*TAU/24.)).normalized())
+	var moon_direction:=Vector3(-sin(hours*TAU/24.),maxf(.12,-arc),cos(hours*TAU/24.)).normalized()
+	if campaign:moon_direction=moon_direction.lerp(sun.global_transform.basis.z,1.-daylight).normalized()
+	sky_material.set_shader_parameter("moon_direction",moon_direction)
 	environment.ambient_light_color=Color("#8ca7db").lerp(Color("#e2edda"),daylight)
 	environment.ambient_light_energy=lerpf(.29,.80,daylight)*(1.-overcast*.21)+flash*.24
 	environment.fog_light_color=Color("#344962").lerp(sky_horizon,daylight)
@@ -220,16 +238,9 @@ func apply_environment():
 	environment.fog_height_density=.018 if weather==3 else (.006 if weather in [1,2] or twilight>.55 else .0012)
 	environment.fog_sky_affect=.26
 	environment.fog_sun_scatter=.12
-	if get_parent().get("pilgrimage")==true:
-		var veil=clampf(.42+twilight*.43+(1.-daylight)*.20,0.,1.)
-		environment.fog_light_color=environment.fog_light_color.lerp(Color("766394"),veil)
-		environment.ambient_light_color=environment.ambient_light_color.lerp(Color("a698cf"),veil*.61)
-		environment.fog_density+=.0011
-		sky_material.set_shader_parameter("sky_top",Color("302348").lerp(sky_day,daylight*.42))
-		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4))
+	if campaign:
+		village_light(village,twilight,overcast,sky_day,sky_horizon)
 	RenderingServer.global_shader_parameter_set("v4_season",float(displayed))
-	if veil_weight>0.:
-		sky_material.set_shader_parameter("sky_horizon",Color("9784be").lerp(sky_horizon,.4).lerp(veil_hue,veil_weight))
 	RenderingServer.global_shader_parameter_set("v4_wind",breeze if breeze>=0. else [.55,.95,1.65,.32][weather])
 	RenderingServer.global_shader_parameter_set("v4_wet",wet)
 	RenderingServer.global_shader_parameter_set("v4_dark",1.-daylight)
@@ -243,3 +254,38 @@ func apply_environment():
 		rain.lifetime=5. if snowy else 1.6
 	if not snowy:rain_mesh.material.albedo_color=Color(.62,.79,.87,wet*(.27 if quiet else .55))
 	rain.emitting=wet>.04
+
+
+# Single final light pass shared by clock changes, entering a sector and the
+# graphical settings preview. No per-frame writes from village props.
+func village_light(village,twilight:float,overcast:float,sky_day:Color,horizon:Color):
+	var game=village.get_parent()
+	var p:Vector3=village.player.position
+	var north:=clampf((-p.z+170.)/700.,0.,1.)
+	var dawn:float=(1.-smoothstep(.15,2.,absf(hours-6.75)))*(1.-veil_weight)
+	var sight:float=game.veil.visual
+	var moisture:=maxf(wet,.42*overcast)
+	var obscured:float=game.weather.fog
+	var air:=Color("445e82").lerp(Color("877698"),north)
+	air=air.lerp(Color("c5cecb"),dawn*.57+moisture*.28)
+	air=air.lerp(veil_hue,.41*veil_weight).lerp(Color("655589"),twilight*.30)
+	environment.fog_enabled=game.options.fog and game.options.mist>0.
+	environment.fog_height=p.y-3.+dawn*2.7
+	environment.fog_height_density=(.012+.022*dawn+.006*wet)*game.options.mist
+	environment.fog_light_color=air.lerp(Color("60b6af"),.29*sight)
+	var base:=.00122 if village.camera_mode==0 else .0062
+	environment.fog_density=base*(1.55 if weather==3 else 1.)*game.options.mist*obscured*(1.+.45*sight)
+	environment.fog_sky_affect=.13
+	environment.fog_sun_scatter=.07+.14*twilight
+	var cool:=Color("90a5d9").lerp(Color("bbc8e2"),daylight)
+	environment.ambient_light_color=cool.lerp(Color("a999c9"),north*.32).lerp(veil_hue,veil_weight*.10).lerp(Color("9486bc"),twilight*.33)
+	environment.ambient_light_energy=lerpf(.30,.53,daylight)+moisture*.075+flash*.18
+	# Keep directional relief in moonlight and lose hard highlights in rain.
+	moon.light_energy=.105+.065*(1.-daylight)
+	sun.light_energy=lerpf(.33,.86,daylight)*(1.-moisture*.64)+flash
+	var key:=Color("94b5ff").lerp(Color("ffe7bf"),daylight)
+	key=key.lerp(Color("ffc485"),twilight*.66).lerp(veil_sun,veil_weight*.63)
+	sun.light_color=key.lerp(Color("c4d0e5"),moisture*.62)
+	sky_material.set_shader_parameter("sky_top",Color("181834").lerp(sky_day,daylight*.74))
+	var edge:=Color("574974").lerp(horizon,daylight*.84)
+	sky_material.set_shader_parameter("sky_horizon",edge.lerp(veil_hue,veil_weight*.82))

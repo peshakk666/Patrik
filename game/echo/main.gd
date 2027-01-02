@@ -158,6 +158,11 @@ func apply(persist=true):
 	env.apply(options)
 	ruins.maze.stone.material.set_shader_parameter("close_up",options.stone>0)
 	env.sun.directional_shadow_max_distance=[28.,47.,69.,97.][options.shade]
+	ruins.glow.shadow_enabled=options.shadows and options.shade>=2
+	ruins.glow.shadow_bias=.046
+	ruins.glow.shadow_normal_bias=.85
+	ruins.glow.shadow_opacity=.68
+	ruins.glow.shadow_blur=1.48
 	env.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if options.shade<2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	get_viewport().positional_shadow_atlas_size=[512,1024,2048,4096][options.shade]
 	if geo.radius!=options.radius or geo.density!=options.density or geo.woods.grass_density!=options.grass or geo.woods.detail!=options.leaf_quality:
@@ -169,8 +174,8 @@ func apply(persist=true):
 	geo.radius=options.radius
 	for n in ruins.embers:n.emitting=options.glow
 	for n in ruins.candles:n.visible=options.glow
-	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][options.quality]
 	if in_village():village_config()
+	else:apply_samples()
 	if persist:
 		var out=FileAccess.open("user://ether.json",FileAccess.WRITE)
 		if out:out.store_string(JSON.stringify(options))
@@ -178,15 +183,23 @@ func apply(persist=true):
 func in_village():
 	return is_instance_valid(village) and village.is_inside_tree()
 
+func apply_samples():
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][options.quality]
+
 func village_config():
 	village.set_quality(clampi(options.quality,0,2))
+	apply_samples()
 	village.weather.elohim_mix=options.ambience
 	village.sun.shadow_enabled=options.shadows
+	village.sun.shadow_bias=env.sun.shadow_bias
+	village.sun.shadow_normal_bias=env.sun.shadow_normal_bias
+	village.sun.shadow_blur=env.sun.shadow_blur
 	village.sun.directional_shadow_mode=env.sun.directional_shadow_mode
 	village.sun.directional_shadow_max_distance=env.sun.directional_shadow_max_distance
 	village.weather.environment.fog_enabled=options.fog
 	village.weather.environment.glow_enabled=options.glow
-	village.weather.environment.glow_intensity=.45
+	preload("res://echo/ether.gd").grade(village.weather.environment)
+	village.weather.apply_environment()
 
 func prefetch():
 	if warming!=null or paused_village!=null or in_village():return
@@ -612,7 +625,7 @@ func _physics_process(dt):
 		avatar.animate(Vector3.ZERO,0.,dt)
 	var eye=camera.position if title else hero.position
 	ruins.castle.tick(dt)
-	ruins.tick(dt*veil.scale_time(),eye)
+	ruins.tick(dt*veil.scale_time(),eye,veil.reduced())
 	var panorama=ui.section=="vista" or title
 	env.environment.fog_height=eye.y-5. if not panorama else -65.
 	env.environment.fog_height_density=.002 if panorama else .018

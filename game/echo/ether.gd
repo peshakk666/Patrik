@@ -12,6 +12,19 @@ const PALETTE=[
  ["666ca1","101728","8794c0","97b9ff",.52,.005,1.],
  ["8b95a9","383657","a8bdce","c6d3ec",.23,.032,.5],
  ["469393","231738","779fc8","76e6db",.61,.008,1.2]]
+# Shared tone curve for both WorldEnvironments. Compatibility uses glow
+# from the bright emitters only. Avoid washing out the road and snow.
+static func grade(env:Environment):
+	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure=1.04
+	env.glow_intensity=.44
+	env.glow_strength=.84
+	env.glow_bloom=.026
+	env.glow_hdr_threshold=1.12
+	env.adjustment_enabled=true
+	env.adjustment_contrast=1.045
+	env.adjustment_saturation=.94
+
 func setup():
 	var env=Environment.new()
 	environment=env
@@ -27,14 +40,12 @@ func setup():
 	env.fog_sky_affect=.07
 	env.fog_height_density=.018
 	env.fog_height=-5
-	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure=1.02
-	env.glow_intensity=.5
-	env.glow_strength=.86
-	env.glow_bloom=.075
+	grade(env)
 	sun.rotation_degrees=Vector3(-33,-136,0)
 	sun.directional_shadow_max_distance=94
-	sun.shadow_blur=1.25
+	sun.shadow_blur=1.14
+	sun.shadow_bias=.027
+	sun.shadow_normal_bias=.68
 	add_child(sun)
 	moon.rotation_degrees=Vector3(-22,62,0)
 	moon.light_color=Color("9784be")
@@ -47,8 +58,10 @@ func apply(options):
 	sky_mat.set_shader_parameter("horizon",Color(row[0]))
 	sky_mat.set_shader_parameter("zenith",Color(row[1]))
 	sky_mat.set_shader_parameter("night",row[6])
+	sky_mat.set_shader_parameter("sun_axis",sun.transform.basis.z)
+	sky_mat.set_shader_parameter("sunlight",Color(row[3]))
 	environment.ambient_light_color=Color(row[2])
-	environment.fog_enabled=options.fog
+	environment.fog_enabled=options.fog and options.mist>0.
 	environment.fog_density=row[5]
 	environment.fog_light_color=Color(row[0]).lerp(Color(row[1]),.5)
 	sun.light_color=Color(row[3])

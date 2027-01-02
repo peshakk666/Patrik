@@ -243,7 +243,7 @@ func set_quality(value:int):
 	weather.set_quality(quality)
 	sun.shadow_enabled=quality>0
 	sun.directional_shadow_max_distance=[65.0,165.0,260.0][quality]
-	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
+	if not pilgrimage:get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
 	update_view_depth()
 
 func set_camera_mode(mode:int):

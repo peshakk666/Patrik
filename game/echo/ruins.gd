@@ -249,9 +249,10 @@ func particles(parent,p,material,count,size,area,g,life):
 	fx.visibility_range_end=90
 	embers.append(fx)
 
-func tick(dt,eye):
+func tick(dt,eye,quiet:=false):
 	elapsed+=dt
-	glow.light_energy=3.68+.47*sin(elapsed*17.)+.76*sin(elapsed*8.6)+.28*cos(elapsed*26.1)
+	var pulse=.22*sin(elapsed*14.2)+.39*sin(elapsed*6.6)+.14*cos(elapsed*21.1)
+	glow.light_energy=3.47+(0. if quiet else pulse)
 	witness.tick(dt,eye)
 
 func grove():
